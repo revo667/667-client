@@ -119,8 +119,8 @@ static FDiscordCreate GetDiscordCreate()
 }
 #endif
 
-static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1561145168697106564;
-static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1561145168697106564";
+static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1402417044204552343;
+static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1402417044204552343";
 
 static bool ResolveDiscordClientId(DiscordClientId &OutId, char *pOutIdStr, int OutIdStrSize)
 {
