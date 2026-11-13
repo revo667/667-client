@@ -77,7 +77,8 @@ MACRO_CONFIG_INT(UiScale, ui_scale, 100, 50, 110, CFGFLAG_CLIENT | CFGFLAG_SAVE,
 
 // Discord RPC
 MACRO_CONFIG_INT(ScDiscordRPC, sc_discord_rpc, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable Discord Rich Presence")
-MACRO_CONFIG_STR(ScDiscordClientId, sc_discord_client_id, 32, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom Discord application client ID (empty uses the built-in default)")
+MACRO_CONFIG_INT(ScDiscordApp, sc_discord_app, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord application for Rich Presence (0 = Official: shows as DDraceNetwork and stays in the profile's Recent activity, 1 = Cecen: shows as Cecen Client and takes a custom client ID)")
+MACRO_CONFIG_STR(ScDiscordClientId, sc_discord_client_id, 32, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom Discord application client ID for the Cecen application (empty uses the Cecen Client application)")
 MACRO_CONFIG_STR(ScDiscordDetails, sc_discord_details, 128, "{map}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line while playing")
 MACRO_CONFIG_STR(ScDiscordState, sc_discord_state, 128, "{server}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence second line while playing")
 MACRO_CONFIG_STR(ScDiscordMenuDetails, sc_discord_menu_details, 128, "In menus", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line in menus")

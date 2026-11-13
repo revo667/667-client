@@ -119,11 +119,20 @@ static FDiscordCreate GetDiscordCreate()
 }
 #endif
 
-static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1402417044204552343;
-static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1402417044204552343";
+static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1561145168697106564;
+static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1561145168697106564";
+static constexpr DiscordClientId SIXCLIENT_DISCORD_OFFICIAL_APP_ID = 1402417044204552343;
+static constexpr const char *SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR = "1402417044204552343";
 
 static bool ResolveDiscordClientId(DiscordClientId &OutId, char *pOutIdStr, int OutIdStrSize)
 {
+	if(g_Config.m_ScDiscordApp == 0)
+	{
+		OutId = SIXCLIENT_DISCORD_OFFICIAL_APP_ID;
+		str_copy(pOutIdStr, SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR, OutIdStrSize);
+		return true;
+	}
+
 	char aTrimmed[32];
 	str_copy(aTrimmed, str_utf8_skip_whitespaces(g_Config.m_ScDiscordClientId), sizeof(aTrimmed));
 	str_utf8_trim_right(aTrimmed);

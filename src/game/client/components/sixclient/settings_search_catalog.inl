@@ -142,6 +142,7 @@
 	{"Show DM notifications (7 seconds)", SETTINGS_NAV_LEAF_DM, "Cecen DMs", &g_Config.m_ScDmNotify, nullptr},
 	{"Play a sound with DM notifications", SETTINGS_NAV_LEAF_DM, "Cecen DMs", &g_Config.m_ScDmSound, nullptr},
 	{"Discord Rich Presence", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordRPC, nullptr},
+	{"Discord application: Official or Cecen", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordApp, &g_Config.m_ScDiscordRPC},
 	{"Client ID", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordClientId, &g_Config.m_ScDiscordRPC},
 	{"First line", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordDetails, &g_Config.m_ScDiscordRPC},
 	{"Second line", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordState, &g_Config.m_ScDiscordRPC},

@@ -34,7 +34,8 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 	const float Row = LineSize + MarginSmall;
 
 	const bool Enabled = g_Config.m_ScDiscordRPC != 0;
-	const float ExpandedTarget = 14.0f * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall;
+	const bool CecenApp = g_Config.m_ScDiscordApp == 1;
+	const float ExpandedTarget = (CecenApp ? 15.0f : 14.0f) * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall;
 	const float ExpandedHeight = SC_MODULE_REVEAL(Enabled, ExpandedTarget, Client()->RenderFrameTime());
 
 	CUIRect Block;
@@ -53,6 +54,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 	static CButtonContainer s_ResetButton;
 	if(Ui()->DoButton_FontIcon(&s_ResetButton, FontIcon::ARROW_ROTATE_LEFT, 0, &ResetButton, BUTTONFLAG_LEFT))
 	{
+		g_Config.m_ScDiscordApp = DefaultConfig::ScDiscordApp;
 		str_copy(g_Config.m_ScDiscordClientId, DefaultConfig::ScDiscordClientId);
 		str_copy(g_Config.m_ScDiscordDetails, DefaultConfig::ScDiscordDetails);
 		str_copy(g_Config.m_ScDiscordState, DefaultConfig::ScDiscordState);
@@ -108,7 +110,24 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 	static CLineInput s_ClientIdInput, s_DetailsInput, s_StateInput, s_MenuDetailsInput, s_MenuStateInput;
 	static CLineInput s_LargeImageInput, s_LargeTextInput, s_SmallImageInput, s_SmallTextInput;
 
-	RowInput(&s_ClientIdInput, g_Config.m_ScDiscordClientId, sizeof(g_Config.m_ScDiscordClientId), ScLocalize("Client ID"), "");
+	{
+		CUIRect AppLine, AppLabel, OfficialButton, CecenButton;
+		Block.HSplitTop(MarginSmall, nullptr, &Block);
+		Block.HSplitTop(LineSize, &AppLine, &Block);
+		AppLine.VSplitLeft(LabelWidth, &AppLabel, &AppLine);
+		Ui()->DoLabel(&AppLabel, ScLocalize("Application"), 13.0f, TEXTALIGN_ML);
+		AppLine.VSplitMid(&OfficialButton, &CecenButton, 2.0f);
+		static CButtonContainer s_OfficialAppButton, s_CecenAppButton;
+		if(DoButton_Menu(&s_OfficialAppButton, ScLocalize("Official"), g_Config.m_ScDiscordApp == 0, &OfficialButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
+			g_Config.m_ScDiscordApp = 0;
+		if(DoButton_Menu(&s_CecenAppButton, ScLocalize("Cecen"), g_Config.m_ScDiscordApp == 1, &CecenButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
+			g_Config.m_ScDiscordApp = 1;
+		Ui()->DoToolTip(&s_OfficialAppButton, &OfficialButton, ScLocalize("Shows as DDraceNetwork and stays in your Discord profile's Recent activity"));
+		Ui()->DoToolTip(&s_CecenAppButton, &CecenButton, ScLocalize("Shows as Cecen Client or your own Discord app; Discord does not keep it in Recent activity"));
+		SixClientSettingsSearch::DrawItemHighlight(&g_Config.m_ScDiscordApp, &AppLine);
+	}
+	if(CecenApp)
+		RowInput(&s_ClientIdInput, g_Config.m_ScDiscordClientId, sizeof(g_Config.m_ScDiscordClientId), ScLocalize("Client ID"), "Cecen Client");
 	RowSection(ScLocalize("While playing"));
 	RowInput(&s_DetailsInput, g_Config.m_ScDiscordDetails, sizeof(g_Config.m_ScDiscordDetails), ScLocalize("First line"), "{map}");
 	RowInput(&s_StateInput, g_Config.m_ScDiscordState, sizeof(g_Config.m_ScDiscordState), ScLocalize("Second line"), "{server}");
@@ -316,7 +335,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 
 	CUIRect TextLine;
 	Text.HSplitTop(14.0f, &TextLine, &Text);
-	Ui()->DoLabel(&TextLine, "Cecen Client", 13.0f, TEXTALIGN_ML);
+	Ui()->DoLabel(&TextLine, CecenApp ? "Cecen Client" : "DDraceNetwork", 13.0f, TEXTALIGN_ML);
 	if(aDetails[0] != '\0')
 	{
 		Text.HSplitTop(13.0f, &TextLine, &Text);
