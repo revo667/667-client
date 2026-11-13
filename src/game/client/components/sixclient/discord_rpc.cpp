@@ -121,8 +121,8 @@ static FDiscordCreate GetDiscordCreate()
 
 static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1561145168697106564;
 static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1561145168697106564";
-static constexpr DiscordClientId SIXCLIENT_DISCORD_OFFICIAL_APP_ID = 1402417044204552343;
-static constexpr const char *SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR = "1402417044204552343";
+static constexpr DiscordClientId SIXCLIENT_DISCORD_OFFICIAL_APP_ID = 752165779117441075;
+static constexpr const char *SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR = "752165779117441075";
 
 static bool ResolveDiscordClientId(DiscordClientId &OutId, char *pOutIdStr, int OutIdStrSize)
 {
@@ -342,13 +342,46 @@ class CDiscord : public IDiscord
 		};
 		for(const char *pString : apStrings)
 			Hash = Hash * 31u ^ str_quickhash(pString);
-		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2));
+		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2) | (g_Config.m_ScDiscordApp << 3));
 		return Hash;
+	}
+
+	void BuildOfficialActivity()
+	{
+		str_copy(m_aLargeImage, "ddnet_logo");
+		m_aSmallImage[0] = '\0';
+		str_copy(m_Activity.assets.large_image, "ddnet_logo");
+		str_copy(m_Activity.assets.large_text, "DDNet logo");
+		m_Activity.timestamps.start = m_InGame ? m_GameStartTime : m_MenuStartTime;
+		m_Activity.type = DiscordActivityType_Playing;
+		if(!m_InGame)
+		{
+			str_copy(m_Activity.details, "Offline");
+			m_Activity.instance = false;
+			return;
+		}
+
+		str_copy(m_Activity.name, "Online");
+		m_Activity.instance = true;
+		str_copy(m_Activity.details, m_aServer);
+		str_copy(m_Activity.state, m_aMap);
+		m_Activity.party.size.current_size = m_NumPlayers;
+		m_Activity.party.size.max_size = m_MaxPlayers;
+		m_Activity.party.privacy = m_Registered ? DiscordActivityPartyPrivacy_Public : DiscordActivityPartyPrivacy_Private;
+		str_copy(m_Activity.party.id, m_aPartyId);
+		str_copy(m_Activity.secrets.join, m_aJoinSecret);
 	}
 
 	void RebuildActivity()
 	{
 		mem_zero(&m_Activity, sizeof(DiscordActivity));
+
+		if(g_Config.m_ScDiscordApp == 0)
+		{
+			BuildOfficialActivity();
+			m_UpdateActivity = true;
+			return;
+		}
 
 		SDiscordPresenceVars Vars;
 		Vars.m_pMap = m_aMap;
@@ -610,7 +643,7 @@ public:
 			InitDiscord();
 		}
 
-		m_Ipc.Configure(aResolvedClientId);
+		m_Ipc.Configure(g_Config.m_ScDiscordApp == 0 ? "" : aResolvedClientId);
 		m_Ipc.Update();
 		if(m_Ipc.Ready() != m_IpcWasReady)
 		{

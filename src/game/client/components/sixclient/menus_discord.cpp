@@ -35,7 +35,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 
 	const bool Enabled = g_Config.m_ScDiscordRPC != 0;
 	const bool CecenApp = g_Config.m_ScDiscordApp == 1;
-	const float ExpandedTarget = (CecenApp ? 15.0f : 14.0f) * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall;
+	const float ExpandedTarget = CecenApp ? 15.0f * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall : Row + MarginSmall + 2.0f * (HintFontSize + 2.0f);
 	const float ExpandedHeight = SC_MODULE_REVEAL(Enabled, ExpandedTarget, Client()->RenderFrameTime());
 
 	CUIRect Block;
@@ -122,12 +122,24 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 			g_Config.m_ScDiscordApp = 0;
 		if(DoButton_Menu(&s_CecenAppButton, ScLocalize("Cecen"), g_Config.m_ScDiscordApp == 1, &CecenButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
 			g_Config.m_ScDiscordApp = 1;
-		Ui()->DoToolTip(&s_OfficialAppButton, &OfficialButton, ScLocalize("Shows as DDraceNetwork and stays in your Discord profile's Recent activity"));
+		Ui()->DoToolTip(&s_OfficialAppButton, &OfficialButton, ScLocalize("Works like the official DDNet client: shows as DDNet and stays in your Discord profile's Recent activity"));
 		Ui()->DoToolTip(&s_CecenAppButton, &CecenButton, ScLocalize("Shows as Cecen Client or your own Discord app; Discord does not keep it in Recent activity"));
 		SixClientSettingsSearch::DrawItemHighlight(&g_Config.m_ScDiscordApp, &AppLine);
 	}
-	if(CecenApp)
-		RowInput(&s_ClientIdInput, g_Config.m_ScDiscordClientId, sizeof(g_Config.m_ScDiscordClientId), ScLocalize("Client ID"), "Cecen Client");
+	if(!CecenApp)
+	{
+		CUIRect OfficialHint;
+		Block.HSplitTop(MarginSmall, nullptr, &Block);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.6f);
+		Block.HSplitTop(HintFontSize + 2.0f, &OfficialHint, &Block);
+		Ui()->DoLabel(&OfficialHint, ScLocalize("Same as the official DDNet client: shows as DDNet with the server and map,"), HintFontSize, TEXTALIGN_ML);
+		Block.HSplitTop(HintFontSize + 2.0f, &OfficialHint, &Block);
+		Ui()->DoLabel(&OfficialHint, ScLocalize("and stays in your Discord profile's Recent activity. Pick Cecen to customize it."), HintFontSize, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+		Ui()->ClipDisable();
+		return;
+	}
+	RowInput(&s_ClientIdInput, g_Config.m_ScDiscordClientId, sizeof(g_Config.m_ScDiscordClientId), ScLocalize("Client ID"), "Cecen Client");
 	RowSection(ScLocalize("While playing"));
 	RowInput(&s_DetailsInput, g_Config.m_ScDiscordDetails, sizeof(g_Config.m_ScDiscordDetails), ScLocalize("First line"), "{map}");
 	RowInput(&s_StateInput, g_Config.m_ScDiscordState, sizeof(g_Config.m_ScDiscordState), ScLocalize("Second line"), "{server}");
@@ -335,7 +347,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 
 	CUIRect TextLine;
 	Text.HSplitTop(14.0f, &TextLine, &Text);
-	Ui()->DoLabel(&TextLine, CecenApp ? "Cecen Client" : "DDraceNetwork", 13.0f, TEXTALIGN_ML);
+	Ui()->DoLabel(&TextLine, "Cecen Client", 13.0f, TEXTALIGN_ML);
 	if(aDetails[0] != '\0')
 	{
 		Text.HSplitTop(13.0f, &TextLine, &Text);
