@@ -643,7 +643,9 @@ public:
 			InitDiscord();
 		}
 
-		m_Ipc.Configure(g_Config.m_ScDiscordApp == 0 ? "" : aResolvedClientId);
+		// Both modes go through our IPC first: same application, same presence as the Game SDK, but it
+		// reconnects when Discord starts after the game, which the SDK never does. The SDK stays the fallback.
+		m_Ipc.Configure(aResolvedClientId);
 		m_Ipc.Update();
 		if(m_Ipc.Ready() != m_IpcWasReady)
 		{

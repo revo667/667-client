@@ -122,8 +122,8 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 			g_Config.m_ScDiscordApp = 0;
 		if(DoButton_Menu(&s_CecenAppButton, ScLocalize("Cecen"), g_Config.m_ScDiscordApp == 1, &CecenButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
 			g_Config.m_ScDiscordApp = 1;
-		Ui()->DoToolTip(&s_OfficialAppButton, &OfficialButton, ScLocalize("Works like the official DDNet client: shows as DDNet and stays in your Discord profile's Recent activity"));
-		Ui()->DoToolTip(&s_CecenAppButton, &CecenButton, ScLocalize("Shows as Cecen Client or your own Discord app; Discord does not keep it in Recent activity"));
+		Ui()->DoToolTip(&s_OfficialAppButton, &OfficialButton, ScLocalize("Works like the official DDNet client: shows as DDNet with the server and map"));
+		Ui()->DoToolTip(&s_CecenAppButton, &CecenButton, ScLocalize("Shows as Cecen Client or your own Discord app, with your own text and image"));
 		SixClientSettingsSearch::DrawItemHighlight(&g_Config.m_ScDiscordApp, &AppLine);
 	}
 	if(!CecenApp)
@@ -134,7 +134,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 		Block.HSplitTop(HintFontSize + 2.0f, &OfficialHint, &Block);
 		Ui()->DoLabel(&OfficialHint, ScLocalize("Same as the official DDNet client: shows as DDNet with the server and map,"), HintFontSize, TEXTALIGN_ML);
 		Block.HSplitTop(HintFontSize + 2.0f, &OfficialHint, &Block);
-		Ui()->DoLabel(&OfficialHint, ScLocalize("and stays in your Discord profile's Recent activity. Pick Cecen to customize it."), HintFontSize, TEXTALIGN_ML);
+		Ui()->DoLabel(&OfficialHint, ScLocalize("the same app ID and image. Pick Cecen to customize it."), HintFontSize, TEXTALIGN_ML);
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 		Ui()->ClipDisable();
 		return;
