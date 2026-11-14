@@ -780,13 +780,8 @@ int CInput::Update()
 
 	// 667client
 	UpdateJoystickSubsystem();
-	// With cl_refresh_rate 0 the main loop never sleeps and calls this thousands of times per second.
-	// Every pump is a round trip to the window server (and a HID scan while controllers are on), and
-	// any one of them can stall the frame, so pump at most once per millisecond. The input counter
-	// above still advances, so the events of the previous pump are not handed out a second time.
-	if(m_LastEventPump != 0 && Now - m_LastEventPump < time_freq() / 1000)
-		return 0;
-	m_LastEventPump = Now;
+	// Pump on every update: SDL only adds up relative mouse motion while pumping, so a skipped pump
+	// gives that frame no aim movement and the next one double, which makes aim uneven above 1000 FPS.
 	SDL_PumpEvents();
 	while(SDL_PeepEvents(&Event, 1, SDL_GETEVENT, SDL_FIRSTEVENT, SDL_LASTEVENT) > 0)
 	// 667client
