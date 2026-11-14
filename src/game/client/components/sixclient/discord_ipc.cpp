@@ -5,6 +5,7 @@
 #include "discord_ipc.h"
 
 #include <base/dbg.h>
+#include <base/log.h>
 #include <base/mem.h>
 #include <base/process.h>
 #include <base/str.h>
@@ -365,7 +366,7 @@ void CDiscordIpc::HandleFrame(int Opcode, const std::string &Payload)
 		const json_value *pAssets = json_object_get(json_object_get(pJson, "data"), "assets");
 		const char *pLarge = json_string_get(json_object_get(pAssets, "large_image"));
 		const char *pSmall = json_string_get(json_object_get(pAssets, "small_image"));
-		dbg_msg("discord", "activity accepted large='%s' small='%s'", pLarge ? pLarge : "", pSmall ? pSmall : "");
+		log_debug("discord", "activity accepted large='%s' small='%s'", pLarge ? pLarge : "", pSmall ? pSmall : "");
 	}
 	else if(pEvent && str_comp(pEvent, "ERROR") == 0)
 	{

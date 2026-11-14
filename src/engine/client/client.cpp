@@ -1713,6 +1713,7 @@ void CClient::ProcessServerPacket(CNetChunk *pPacket, int Conn, bool Dummy)
 	{
 		SendMsg(Conn, &Packer, MSGFLAG_VITAL);
 	}
+	BetaProbe::SetNetMsg(Msg, Sys); // 667client
 
 	// allocates the memory for the translated data
 	CPacker Packer6;
@@ -2869,6 +2870,7 @@ void CClient::PumpNetwork()
 			if(Conn == CONN_MAIN || Conn == CONN_DUMMY)
 			{
 				const BetaProbe::CScope ProbeScope(BetaProbe::PHASE_NET_PROCESS); // 667client
+				const BetaProbe::CNetMsgScope NetMsgScope; // 667client
 				ProcessServerPacket(&Packet, Conn, g_Config.m_ClDummy ^ Conn);
 			}
 		}

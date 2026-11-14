@@ -9,14 +9,15 @@
 
 #include <engine/client.h>
 #include <engine/shared/config.h>
+#include <engine/shared/console.h>
 
 #include <generated/protocol.h>
 
 #include <game/client/components/camera.h>
 #include <game/client/components/chat.h>
-#include <game/client/components/sixclient/chat_qol.h> // sixclient
 #include <game/client/components/menus.h>
 #include <game/client/components/scoreboard.h>
+#include <game/client/components/sixclient/chat_qol.h> // sixclient
 #include <game/client/gameclient.h>
 #include <game/collision.h>
 #include <game/localization.h>
@@ -85,7 +86,10 @@ void CControls::ConKeyInputState(IConsole::IResult *pResult, void *pUserData)
 
 	int *pVariable = pState->m_apVariables[g_Config.m_ClDummy];
 	const int Value = pResult->GetInteger(0);
-	if(!Value && *pVariable && g_Config.m_ScInputDebounce && pState->m_Input >= 0)
+	// a release in the same ExecuteLine as its press (console, scripts) is not a real tap, don't latch it
+	if(!Value && *pVariable && g_Config.m_ScInputDebounce && pState->m_Input >= 0 &&
+		static_cast<const CConsole *>(pState->m_pControls->Console())->InstantStrokeDepth() == 0 &&
+		pState->m_pControls->IsInputDebounceAllowed())
 		pState->m_pControls->InputDebounce(g_Config.m_ClDummy, pState->m_Input);
 	*pVariable = Value;
 
@@ -109,6 +113,36 @@ void CControls::InputDebounce(int Dummy, int Input)
 	case INPUT_JUMP: m_aInputDebounce[Dummy].m_Jump = m_aLastData[Dummy].m_Jump ? -1 : 1; break;
 	case INPUT_HOOK: m_aInputDebounce[Dummy].m_Hook = m_aLastData[Dummy].m_Hook ? -1 : 1; break;
 	}
+}
+
+bool CControls::IsInputDebounceAllowed() const
+{
+	const int State = Client()->State();
+	if(State != IClient::STATE_ONLINE && State != IClient::STATE_DEMOPLAYBACK)
+		return false;
+	return !GameClient()->m_SnapTap.IsBlockedByCommunity();
+}
+
+bool CControls::IsInputDebounceBlocked() const
+{
+	const int State = Client()->State();
+	if(State != IClient::STATE_ONLINE && State != IClient::STATE_DEMOPLAYBACK)
+		return false;
+	return GameClient()->m_SnapTap.IsBlockedByCommunity();
+}
+
+void CControls::ApplyInputDebounce(int Dummy, CNetObj_PlayerInput &Input) const
+{
+	// the state is only set while allowed and cleared in SnapInput once it isn't, so no server check per call
+	const CInputDebounceState &DebounceState = m_aInputDebounce[Dummy];
+	if(!g_Config.m_ScInputDebounce || DebounceState.Empty())
+		return;
+	if(Input.m_Direction == 0 && DebounceState.m_Direction)
+		Input.m_Direction = DebounceState.m_Direction;
+	if(DebounceState.m_Jump)
+		Input.m_Jump = DebounceState.m_Jump > 0;
+	if(DebounceState.m_Hook)
+		Input.m_Hook = DebounceState.m_Hook > 0;
 }
 
 void CControls::ConKeyInputCounter(IConsole::IResult *pResult, void *pUserData)
@@ -279,6 +313,11 @@ int CControls::SnapInput(int *pData)
 	const int UnlatchedHook = m_aInputData[g_Config.m_ClDummy].m_Hook;
 
 	// 667client
+	if((!m_aInputDebounce[0].Empty() || !m_aInputDebounce[1].Empty()) && (!g_Config.m_ScInputDebounce || !IsInputDebounceAllowed()))
+	{
+		m_aInputDebounce[0] = {};
+		m_aInputDebounce[1] = {};
+	}
 	GameClient()->m_SixClient.UpdateGoresMode();
 	// 667client
 
@@ -386,13 +425,7 @@ int CControls::SnapInput(int *pData)
 		const bool LeftPressed = m_aInputDirectionLeft[g_Config.m_ClDummy] != 0;
 		const bool RightPressed = m_aInputDirectionRight[g_Config.m_ClDummy] != 0;
 		m_aInputData[g_Config.m_ClDummy].m_Direction = GameClient()->m_SnapTap.ResolveMovementDirection(g_Config.m_ClDummy, LeftPressed, RightPressed, true);
-		const CInputDebounceState &DebounceState = m_aInputDebounce[g_Config.m_ClDummy];
-		if(m_aInputData[g_Config.m_ClDummy].m_Direction == 0 && DebounceState.m_Direction)
-			m_aInputData[g_Config.m_ClDummy].m_Direction = DebounceState.m_Direction;
-		if(DebounceState.m_Jump)
-			m_aInputData[g_Config.m_ClDummy].m_Jump = DebounceState.m_Jump > 0;
-		if(DebounceState.m_Hook)
-			m_aInputData[g_Config.m_ClDummy].m_Hook = DebounceState.m_Hook > 0;
+		ApplyInputDebounce(g_Config.m_ClDummy, m_aInputData[g_Config.m_ClDummy]);
 		// 667client
 
 		// dummy copy moves
@@ -467,27 +500,24 @@ int CControls::SnapInput(int *pData)
 	}
 
 	// copy and return size
+	const CInputDebounceState DebounceState = m_aInputDebounce[g_Config.m_ClDummy];
 	m_aLastData[g_Config.m_ClDummy] = m_aInputData[g_Config.m_ClDummy];
 
-	if(!Send)
+	if(Send)
 	{
-		if(m_aInputDebounce[g_Config.m_ClDummy].m_Jump)
-			m_aInputData[g_Config.m_ClDummy].m_Jump = UnlatchedJump;
-		if(m_aInputDebounce[g_Config.m_ClDummy].m_Hook)
-			m_aInputData[g_Config.m_ClDummy].m_Hook = UnlatchedHook;
-		m_aInputDebounce[g_Config.m_ClDummy] = {};
-		return 0;
+		m_LastSendTime = time_get();
+		mem_copy(pData, &m_aInputData[g_Config.m_ClDummy], sizeof(m_aInputData[0]));
+		GameClient()->m_FastInputLog.OnSend(m_aInputData[g_Config.m_ClDummy]);
 	}
 
-	m_LastSendTime = time_get();
-	mem_copy(pData, &m_aInputData[g_Config.m_ClDummy], sizeof(m_aInputData[0]));
-	GameClient()->m_FastInputLog.OnSend(m_aInputData[g_Config.m_ClDummy]);
-	if(m_aInputDebounce[g_Config.m_ClDummy].m_Jump)
+	// 667client: the latched tap went out with this input, go back to the real key state
+	if(DebounceState.m_Jump)
 		m_aInputData[g_Config.m_ClDummy].m_Jump = UnlatchedJump;
-	if(m_aInputDebounce[g_Config.m_ClDummy].m_Hook)
+	if(DebounceState.m_Hook)
 		m_aInputData[g_Config.m_ClDummy].m_Hook = UnlatchedHook;
 	m_aInputDebounce[g_Config.m_ClDummy] = {};
-	return sizeof(m_aInputData[0]);
+	// 667client
+	return Send ? sizeof(m_aInputData[0]) : 0;
 }
 
 void CControls::OnRender()
@@ -643,10 +673,7 @@ bool CControls::CheckNewInput()
 		const bool LeftPressed = m_aInputDirectionLeft[g_Config.m_ClDummy] != 0;
 		const bool RightPressed = m_aInputDirectionRight[g_Config.m_ClDummy] != 0;
 		TestInput.m_Direction = GameClient()->m_SnapTap.ResolveMovementDirection(g_Config.m_ClDummy, LeftPressed, RightPressed, false);
-		const CInputDebounceState &DebounceState = m_aInputDebounce[g_Config.m_ClDummy];
-		if(TestInput.m_Direction == 0 && DebounceState.m_Direction) TestInput.m_Direction = DebounceState.m_Direction;
-		if(DebounceState.m_Jump) TestInput.m_Jump = DebounceState.m_Jump > 0;
-		if(DebounceState.m_Hook) TestInput.m_Hook = DebounceState.m_Hook > 0;
+		ApplyInputDebounce(g_Config.m_ClDummy, TestInput);
 
 		bool NewInput = false;
 		if(m_aFastInput[g_Config.m_ClDummy].m_Direction != TestInput.m_Direction)
@@ -685,10 +712,7 @@ bool CControls::CheckNewInput()
 			const bool LeftPressed = m_aInputDirectionLeft[Dummy] != 0;
 			const bool RightPressed = m_aInputDirectionRight[Dummy] != 0;
 			TestInput.m_Direction = GameClient()->m_SnapTap.ResolveMovementDirection(Dummy, LeftPressed, RightPressed, false);
-			const CInputDebounceState &DebounceState = m_aInputDebounce[Dummy];
-			if(TestInput.m_Direction == 0 && DebounceState.m_Direction) TestInput.m_Direction = DebounceState.m_Direction;
-			if(DebounceState.m_Jump) TestInput.m_Jump = DebounceState.m_Jump > 0;
-			if(DebounceState.m_Hook) TestInput.m_Hook = DebounceState.m_Hook > 0;
+			ApplyInputDebounce(Dummy, TestInput);
 			// 667client
 		}
 

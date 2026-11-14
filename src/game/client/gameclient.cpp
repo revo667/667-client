@@ -755,6 +755,7 @@ void CGameClient::OnReset()
 
 	m_PredictedTick = -1;
 	std::fill(std::begin(m_aLastNewPredictedTick), std::end(m_aLastNewPredictedTick), -1);
+	std::fill(std::begin(m_aBetaIgnoreCorrectionsUntil), std::end(m_aBetaIgnoreCorrectionsUntil), 0); // 667client
 
 	m_LastRoundStartTick = -1;
 	m_LastRaceTick = -1;
@@ -1440,6 +1441,10 @@ void CGameClient::OnMessage(int MsgId, CUnpacker *pUnpacker, int Conn, bool Dumm
 	else if(MsgId == NETMSGTYPE_SV_KILLMSG)
 	{
 		CNetMsg_Sv_KillMsg *pMsg = (CNetMsg_Sv_KillMsg *)pRawMsg;
+		// 667client
+		if(pMsg->m_Victim >= 0 && pMsg->m_Victim < MAX_CLIENTS)
+			m_aBetaIgnoreCorrectionsUntil[pMsg->m_Victim] = Client()->PredGameTick(g_Config.m_ClDummy) + 2 * Client()->GameTickSpeed();
+		// 667client
 		// reset character prediction
 		if(!(m_GameWorld.m_WorldConfig.m_IsFNG && pMsg->m_Weapon == WEAPON_LASER))
 		{
@@ -1486,6 +1491,7 @@ void CGameClient::OnMessage(int MsgId, CUnpacker *pUnpacker, int Conn, bool Dumm
 		{
 			if(m_Teams.Team(i) == pMsg->m_Team)
 			{
+				m_aBetaIgnoreCorrectionsUntil[i] = Client()->PredGameTick(g_Config.m_ClDummy) + 2 * Client()->GameTickSpeed(); // 667client
 				if(CCharacter *pChar = m_GameWorld.GetCharacterById(i))
 				{
 					pChar->ResetPrediction();
@@ -3361,7 +3367,8 @@ void CGameClient::OnPredict()
 	}
 
 	// 667client
-	if(HadPredictionBefore && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
+	const bool LocalRespawning = CorrectionTick < m_aBetaIgnoreCorrectionsUntil[m_Snap.m_LocalClientId];
+	if(HadPredictionBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
 	{
 		const float Correction = distance(PredictedBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[CorrectionSlot]);
 		if(Correction >= 32.0f && Correction < 800.0f)
@@ -3370,7 +3377,7 @@ void CGameClient::OnPredict()
 			m_BetaMaxCorrection = std::max(m_BetaMaxCorrection, Correction);
 		}
 	}
-	if(HadFastBefore && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[FastJumpSlot] == FastJumpTick)
+	if(HadFastBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[FastJumpSlot] == FastJumpTick)
 	{
 		const float Jump = distance(FastBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[FastJumpSlot]);
 		if(Jump >= 24.0f && Jump < 800.0f)
@@ -3381,7 +3388,7 @@ void CGameClient::OnPredict()
 	}
 	for(int i = 0; i < MAX_CLIENTS; i++)
 	{
-		if(!aOthersHadBefore[i] || m_aClients[i].m_aPredTick[CorrectionSlot] != CorrectionTick)
+		if(!aOthersHadBefore[i] || m_aClients[i].m_aPredTick[CorrectionSlot] != CorrectionTick || CorrectionTick < m_aBetaIgnoreCorrectionsUntil[i])
 			continue;
 		const float Correction = distance(aOthersBefore[i], m_aClients[i].m_aPredPos[CorrectionSlot]);
 		if(Correction >= 48.0f && Correction < 800.0f)

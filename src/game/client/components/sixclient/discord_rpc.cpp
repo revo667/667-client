@@ -1,10 +1,11 @@
 #include "discord_rpc.h"
-#include "discord_ipc.h"
 
+#include "discord_ipc.h"
 #include "version.h"
 
 #include <base/dbg.h>
 #include <base/hash.h>
+#include <base/log.h>
 #include <base/mem.h>
 #include <base/net.h>
 #include <base/secure.h>
@@ -633,7 +634,7 @@ public:
 
 			if(m_PresencePush == EPresencePush::NeedClear)
 			{
-				dbg_msg("discord", "clearing activity before image refresh");
+				log_debug("discord", "clearing activity before image refresh"); // debug level: these repeat and pushed everything else out of beta report breadcrumbs
 				if(m_Ipc.Ready())
 					m_Ipc.ClearActivity();
 				if(m_SdkActivitySet && m_pActivityManager)
@@ -655,7 +656,7 @@ public:
 				m_LastActivityUpdate = Now;
 				m_PresencePush = EPresencePush::None;
 
-				dbg_msg("discord", "updating activity large_image='%s' small_image='%s'",
+				log_debug("discord", "updating activity large_image='%s' small_image='%s'",
 					m_aLargeImage, m_aSmallImage);
 				if(m_Ipc.Ready())
 				{

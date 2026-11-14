@@ -1,7 +1,7 @@
 #include "music_player_lyrics.h"
 
-#include <base/math.h>
 #include <base/dbg.h>
+#include <base/math.h>
 #include <base/str.h>
 #include <base/time.h>
 
@@ -9,13 +9,16 @@
 #include <engine/shared/json.h>
 #include <engine/textrender.h>
 
-#include <game/client/sc_ui_animations.h>
 #include <game/client/components/sixclient/version.h>
+#include <game/client/sc_ui_animations.h>
 #include <game/client/ui.h>
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstring>
+#include <initializer_list>
+#include <utility>
 
 namespace
 {
@@ -43,6 +46,152 @@ namespace
 		if(pValue->type == json_double)
 			return pValue->u.dbl;
 		return 0.0;
+	}
+
+	static std::string LyricsAsciiLower(std::string Text)
+	{
+		for(char &Char : Text)
+			Char = (char)std::tolower((unsigned char)Char);
+		return Text;
+	}
+
+	static void LyricsTrim(std::string &Text)
+	{
+		const char *pWhitespace = " \t-_|:~";
+		const size_t First = Text.find_first_not_of(pWhitespace);
+		if(First == std::string::npos)
+		{
+			Text.clear();
+			return;
+		}
+		Text = Text.substr(First, Text.find_last_not_of(pWhitespace) - First + 1);
+	}
+
+	// Comparison form: lower case (unicode), letters and digits only, single spaces.
+	static std::string LyricsFold(const std::string &Text)
+	{
+		std::string Out;
+		Out.reserve(Text.size());
+		const char *p = Text.c_str();
+		bool PendingSpace = false;
+		while(*p)
+		{
+			const int Code = str_utf8_decode(&p);
+			if(Code <= 0)
+				break;
+			const bool Ascii = Code < 128;
+			const bool Keep = !Ascii || std::isalnum(Code);
+			if(!Keep)
+			{
+				PendingSpace = !Out.empty();
+				continue;
+			}
+			if(PendingSpace)
+				Out += ' ';
+			PendingSpace = false;
+			int Lower = str_utf8_tolower_codepoint(Code);
+			if(Lower == 0x131) // dotless i, so "Kışı" and "KIŞI" fold alike
+				Lower = 'i';
+			char aBuf[8];
+			const int Len = str_utf8_encode(aBuf, Lower);
+			Out.append(aBuf, Len);
+		}
+		return Out;
+	}
+
+	static bool LyricsContainsAny(const std::string &LowerText, std::initializer_list<const char *> Needles)
+	{
+		for(const char *pNeedle : Needles)
+			if(LowerText.find(pNeedle) != std::string::npos)
+				return true;
+		return false;
+	}
+
+	// The song name without video/version tags: "Song (feat. X) [Official Video]" -> "Song",
+	// "Song - Remastered 2011" -> "Song".
+	static std::string LyricsCleanTitle(std::string Title)
+	{
+		for(const auto &[Open, Close] : {std::pair<char, char>('(', ')'), std::pair<char, char>('[', ']')})
+		{
+			size_t Start = 0;
+			while((Start = Title.find(Open, Start)) != std::string::npos)
+			{
+				const size_t End = Title.find(Close, Start + 1);
+				if(End == std::string::npos)
+					break;
+				const std::string Inner = LyricsAsciiLower(Title.substr(Start + 1, End - Start - 1));
+				if(LyricsContainsAny(Inner, {"feat", "ft.", "with ", "official", "video", "audio", "lyric", "visuali", "remaster", "version", "explicit", "clean", "prod", " hd", "4k", "mv", "live at", "from "}) || Inner == "hd")
+					Title.erase(Start, End - Start + 1);
+				else
+					Start = End + 1;
+			}
+		}
+		for(const char *pSeparator : {" - ", " – ", " — "})
+		{
+			const size_t Dash = Title.rfind(pSeparator);
+			if(Dash == std::string::npos)
+				continue;
+			const std::string Suffix = LyricsAsciiLower(Title.substr(Dash));
+			if(LyricsContainsAny(Suffix, {"remaster", "version", "edit", "mono", "stereo", "from ", "bonus", "deluxe", "anniversary", "single"}))
+				Title.erase(Dash);
+		}
+		for(const char *pFeat : {" feat. ", " feat ", " ft. ", " Feat. ", " Ft. ", " FEAT. "})
+		{
+			const size_t Feat = Title.find(pFeat);
+			if(Feat != std::string::npos)
+				Title.erase(Feat);
+		}
+		LyricsTrim(Title);
+		return Title;
+	}
+
+	static std::string LyricsPrimaryArtist(std::string Artist)
+	{
+		for(const char *pSuffix : {" - Topic", "VEVO", " Official"})
+		{
+			const size_t Len = str_length(pSuffix);
+			if(Artist.size() > Len && Artist.compare(Artist.size() - Len, Len, pSuffix) == 0)
+				Artist.erase(Artist.size() - Len);
+		}
+		for(const char *pSeparator : {", ", "; ", ";", " & ", " feat. ", " feat ", " ft. ", " x ", " X ", " / "})
+		{
+			const size_t Pos = Artist.find(pSeparator);
+			if(Pos != std::string::npos && Pos > 0)
+				Artist.erase(Pos);
+		}
+		LyricsTrim(Artist);
+		return Artist;
+	}
+
+	// Browsers report YouTube videos as title "Artist - Song", artist = channel name.
+	static void LyricsSplitArtistFromTitle(std::string &Title, std::string &Artist)
+	{
+		for(const char *pSeparator : {" - ", " – ", " — "})
+		{
+			const size_t Dash = Title.find(pSeparator);
+			if(Dash == std::string::npos || Dash == 0)
+				continue;
+			const std::string Left = Title.substr(0, Dash);
+			std::string Right = Title.substr(Dash + str_length(pSeparator));
+			LyricsTrim(Right);
+			if(Right.empty())
+				return;
+			// compared without spaces: channel names drop them ("TheWeekndVEVO" vs "The Weeknd")
+			auto Compact = [](std::string Text) {
+				Text.erase(std::remove(Text.begin(), Text.end(), ' '), Text.end());
+				return Text;
+			};
+			const std::string LeftFold = Compact(LyricsFold(Left));
+			const std::string ArtistFold = Compact(LyricsFold(LyricsPrimaryArtist(Artist)));
+			const bool ArtistUnknown = ArtistFold.empty();
+			const bool SameArtist = !ArtistFold.empty() && (LeftFold.find(ArtistFold) != std::string::npos || ArtistFold.find(LeftFold) != std::string::npos);
+			if(ArtistUnknown || SameArtist)
+			{
+				Artist = LyricsPrimaryArtist(Left);
+				Title = LyricsCleanTitle(Right);
+			}
+			return;
+		}
 	}
 } // namespace
 
@@ -392,10 +541,21 @@ void CMusicPlayerLyrics::StartRequest(IHttp *pHttp, const char *pTitle, const ch
 
 	AbortRequest();
 	m_pHttp = pHttp;
-	m_RequestIsSearch = false;
+	m_RequestStage = 0;
 	m_RequestTitle = pTitle ? pTitle : "";
 	m_RequestArtist = pArtist ? pArtist : "";
 	m_RequestDurationMs = DurationMs;
+	m_RequestCleanTitle = LyricsCleanTitle(m_RequestTitle);
+	m_RequestPrimaryArtist = LyricsPrimaryArtist(m_RequestArtist);
+	LyricsSplitArtistFromTitle(m_RequestCleanTitle, m_RequestPrimaryArtist);
+	if(m_RequestCleanTitle.empty())
+		m_RequestCleanTitle = m_RequestTitle;
+	if(m_RequestArtist.empty())
+	{
+		// no artist from the player: only the title split can find something
+		StartSearchRequest(1);
+		return;
+	}
 
 	char aEscapedTitle[512];
 	char aEscapedArtist[512];
@@ -421,16 +581,29 @@ void CMusicPlayerLyrics::StartRequest(IHttp *pHttp, const char *pTitle, const ch
 	RunRequest(aUrl);
 }
 
-void CMusicPlayerLyrics::StartSearchRequest()
+void CMusicPlayerLyrics::StartSearchRequest(int Stage)
 {
-	char aEscapedTitle[512];
-	char aEscapedArtist[512];
-	EscapeUrl(aEscapedTitle, m_RequestTitle.c_str());
-	EscapeUrl(aEscapedArtist, m_RequestArtist.c_str());
-
 	char aUrl[2048];
-	str_format(aUrl, sizeof(aUrl), "https://lrclib.net/api/search?track_name=%s&artist_name=%s", aEscapedTitle, aEscapedArtist);
-	m_RequestIsSearch = true;
+	if(Stage == 1)
+	{
+		char aEscapedTitle[512];
+		char aEscapedArtist[512];
+		EscapeUrl(aEscapedTitle, m_RequestCleanTitle.c_str());
+		EscapeUrl(aEscapedArtist, m_RequestPrimaryArtist.c_str());
+		if(m_RequestPrimaryArtist.empty())
+			str_format(aUrl, sizeof(aUrl), "https://lrclib.net/api/search?track_name=%s", aEscapedTitle);
+		else
+			str_format(aUrl, sizeof(aUrl), "https://lrclib.net/api/search?track_name=%s&artist_name=%s", aEscapedTitle, aEscapedArtist);
+	}
+	else
+	{
+		char aQuery[1024];
+		str_format(aQuery, sizeof(aQuery), "%s %s", m_RequestPrimaryArtist.c_str(), m_RequestCleanTitle.c_str());
+		char aEscapedQuery[1536];
+		EscapeUrl(aEscapedQuery, aQuery);
+		str_format(aUrl, sizeof(aUrl), "https://lrclib.net/api/search?q=%s", aEscapedQuery);
+	}
+	m_RequestStage = Stage;
 	RunRequest(aUrl);
 }
 
@@ -451,7 +624,11 @@ bool CMusicPlayerLyrics::PickSearchResult(const json_value *pRoot, std::vector<S
 	if(pRoot == nullptr || pRoot == &json_value_none || pRoot->type != json_array)
 		return false;
 
-	int64_t BestDiff = -1;
+	// a result counts when its cleaned title folds to ours and its artist contains our primary artist;
+	// among those the closest duration wins, an exact title breaking ties
+	const std::string WantTitle = LyricsFold(m_RequestCleanTitle);
+	const std::string WantArtist = LyricsFold(m_RequestPrimaryArtist);
+	int64_t BestScore = -1;
 	const char *pBest = nullptr;
 	for(int i = 0; i < json_array_length(pRoot); i++)
 	{
@@ -459,15 +636,24 @@ bool CMusicPlayerLyrics::PickSearchResult(const json_value *pRoot, std::vector<S
 		if(pItem == nullptr || pItem->type != json_object)
 			continue;
 		const char *pSynced = JsonStringOrEmpty(json_object_get(pItem, "syncedLyrics"));
-		if(pSynced[0] == '\0' || str_utf8_comp_nocase(JsonStringOrEmpty(json_object_get(pItem, "trackName")), m_RequestTitle.c_str()) != 0)
+		if(pSynced[0] == '\0')
+			continue;
+		const char *pTrackName = JsonStringOrEmpty(json_object_get(pItem, "trackName"));
+		std::string ItemTitle = LyricsCleanTitle(pTrackName);
+		std::string ItemArtist = JsonStringOrEmpty(json_object_get(pItem, "artistName"));
+		LyricsSplitArtistFromTitle(ItemTitle, ItemArtist);
+		if(LyricsFold(ItemTitle) != WantTitle)
+			continue;
+		if(!WantArtist.empty() && LyricsFold(ItemArtist).find(WantArtist) == std::string::npos)
 			continue;
 		const int64_t DurationMs = (int64_t)(JsonNumberOrZero(json_object_get(pItem, "duration")) * 1000.0);
 		const int64_t Diff = m_RequestDurationMs > 0 ? std::abs(DurationMs - m_RequestDurationMs) : 0;
 		if(Diff > SEARCH_MAX_DURATION_DIFF_MS)
 			continue;
-		if(BestDiff < 0 || Diff < BestDiff)
+		const int64_t Score = Diff * 2 + (str_utf8_comp_nocase(pTrackName, m_RequestTitle.c_str()) == 0 ? 0 : 1);
+		if(BestScore < 0 || Score < BestScore)
 		{
-			BestDiff = Diff;
+			BestScore = Score;
 			pBest = pSynced;
 		}
 	}
@@ -516,7 +702,7 @@ void CMusicPlayerLyrics::ProcessRequest()
 	if(StatusCode != 404)
 	{
 		json_value *pRoot = pFinished->ResultJson();
-		if(m_RequestIsSearch)
+		if(m_RequestStage > 0)
 		{
 			if(PickSearchResult(pRoot, Entry.m_vLines))
 				Entry.m_State = EDisplayState::Ready;
@@ -531,9 +717,9 @@ void CMusicPlayerLyrics::ProcessRequest()
 			json_value_free(pRoot);
 	}
 
-	if(Entry.m_State == EDisplayState::NotFound && !m_RequestIsSearch && ApplyToActive && m_pHttp != nullptr)
+	if(Entry.m_State == EDisplayState::NotFound && m_RequestStage < 2 && ApplyToActive && m_pHttp != nullptr)
 	{
-		StartSearchRequest();
+		StartSearchRequest(m_RequestStage + 1);
 		return;
 	}
 
@@ -588,7 +774,8 @@ void CMusicPlayerLyrics::Update(IHttp *pHttp, const char *pTitle, const char *pA
 	if(pTitle != nullptr && pTitle[0] != '\0' && str_comp(m_TrackTitle.c_str(), pTitle) != 0)
 		m_TrackTitle = pTitle;
 
-	const bool HasIdentity = pTitle && pTitle[0] != '\0' && pArtist && pArtist[0] != '\0';
+	const bool HasArtist = pArtist && pArtist[0] != '\0';
+	const bool HasIdentity = pTitle && pTitle[0] != '\0' && (HasArtist || str_find(pTitle, " - ") != nullptr);
 	if(!HasIdentity)
 	{
 		if(!m_ActiveKey.empty())

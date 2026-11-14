@@ -729,8 +729,12 @@ CConsole::CCommand *CConsole::FindCommand(const char *pName, int FlagMask)
 
 void CConsole::ExecuteLine(const char *pStr, int ClientId, bool InterpretSemicolons)
 {
+	// 667client
+	m_InstantStrokeDepth++;
 	CConsole::ExecuteLineStroked(1, pStr, ClientId, InterpretSemicolons); // press it
 	CConsole::ExecuteLineStroked(0, pStr, ClientId, InterpretSemicolons); // then release it
+	m_InstantStrokeDepth--;
+	// 667client
 }
 
 void CConsole::ExecuteLineFlag(const char *pStr, int FlagMask, int ClientId, bool InterpretSemicolons)

@@ -362,6 +362,9 @@ public:
 	static void ConPerfMeasure(IConsole::IResult *pResult, void *pUserData);
 	std::vector<char> m_vTimedComponents;
 	const std::vector<class CComponent *> &AllComponents() const { return m_vpAll; }
+	const char *NetMsgName(int Msg) const { return m_NetObjHandler.GetMsgName(Msg); }
+	// corrections right after a kill message are the respawn, not lag
+	int m_aBetaIgnoreCorrectionsUntil[MAX_CLIENTS] = {};
 	int m_BetaCorrections = 0;
 	float m_BetaMaxCorrection = 0.0f;
 	int m_BetaFastInputSnapshotJumps = 0;

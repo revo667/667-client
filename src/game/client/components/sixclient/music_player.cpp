@@ -74,16 +74,19 @@
 #endif
 
 #if defined(CONF_PLATFORM_MACOS)
-#include <cerrno>
-#include <climits>
 #include <fcntl.h>
+#include <libproc.h>
 #include <mach-o/dyld.h>
 #include <poll.h>
 #include <signal.h>
 #include <spawn.h>
+#include <sys/param.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+#include <cerrno>
+#include <climits>
 
 extern char **environ;
 #endif
@@ -909,7 +912,9 @@ namespace
 				if(!ReadServiceSnapshot(Service, Candidate))
 					continue;
 
-				int Score = Candidate.m_PlaybackState == EMusicPlaybackState::PLAYING ? 20 : 10;
+				// a playing service always beats a paused one, even the current service (+1000): a paused
+				// video in the browser must not keep the HUD once music starts elsewhere
+				int Score = Candidate.m_PlaybackState == EMusicPlaybackState::PLAYING ? 10000 : 10;
 				Score += MusicServicePriorityScore(Service, Service == m_CurrentService);
 				if(!Candidate.m_Title.empty())
 					Score += 2;
@@ -1212,9 +1217,11 @@ namespace
 
 		static int SessionScore(const SNowPlayingSnapshot &Snapshot, const std::string &CurrentSessionId, const std::string &SystemCurrentSessionId)
 		{
+			// playing outweighs every bonus below together, so a paused session (a series paused in the
+			// browser) never keeps the HUD over music that is playing
 			int Score = 0;
 			if(Snapshot.m_PlaybackState == EMusicPlaybackState::PLAYING)
-				Score += 20;
+				Score += 100;
 			else if(Snapshot.m_PlaybackState == EMusicPlaybackState::PAUSED)
 				Score += 10;
 
@@ -1673,6 +1680,30 @@ namespace
 		return ServiceId.find("spotify") != std::string::npos;
 	}
 
+	static bool MacIsMusicAppService(const std::string &ServiceId)
+	{
+		return MacLooksLikeSpotifyService(ServiceId) || ServiceId == "com.apple.Music";
+	}
+
+	// whether Spotify or Music runs, read from the process list so osascript only starts when one does
+	static bool MacMusicAppRunning()
+	{
+		std::vector<pid_t> vPids(4096);
+		const int Bytes = proc_listallpids(vPids.data(), (int)(vPids.size() * sizeof(pid_t)));
+		if(Bytes <= 0)
+			return false;
+		const int Count = std::min<int>((int)vPids.size(), Bytes / (int)sizeof(pid_t));
+		char aName[2 * MAXCOMLEN + 1];
+		for(int i = 0; i < Count; i++)
+		{
+			if(vPids[i] <= 0 || proc_name(vPids[i], aName, sizeof(aName)) <= 0)
+				continue;
+			if(str_comp(aName, "Spotify") == 0 || str_comp(aName, "Music") == 0)
+				return true;
+		}
+		return false;
+	}
+
 	static std::string MacFetchSpotifyTrackInfo()
 	{
 		static const char *s_pScript =
@@ -1738,6 +1769,10 @@ namespace
 		uint32_t m_ArtHash = 0;
 		std::vector<unsigned char> m_vArtBytes;
 		std::string m_AppleScriptService;
+		// the system now playing app is paused (a series in the browser) while Spotify or Music plays:
+		// show that app instead and send the buttons to it
+		bool m_MusicAppOverride = false;
+		int64_t m_NextMusicAppCheck = 0;
 		bool m_LastPublishedPlaying = false;
 		double m_LastPublishedTimestampUs = 0.0;
 		double m_ResumeTimestampUs = 0.0;
@@ -1835,6 +1870,10 @@ namespace
 
 		void PublishAdapterState(const SState &State)
 		{
+			if(State.m_Playing || MacIsMusicAppService(State.m_Bundle))
+				m_MusicAppOverride = false;
+			else if(m_MusicAppOverride)
+				return;
 			SNowPlayingSnapshot Snapshot;
 			Snapshot.m_Valid = !State.m_Title.empty();
 			Snapshot.m_ServiceId = State.m_Bundle;
@@ -1968,10 +2007,19 @@ namespace
 				while(!ShutdownRequested())
 				{
 					for(int Command : TakeCommands())
-						SendAdapterCommand(Command);
+					{
+						if(m_MusicAppOverride)
+						{
+							SendAppleScriptCommand(Command);
+							m_NextMusicAppCheck = 0;
+						}
+						else
+							SendAdapterCommand(Command);
+					}
 					for(const std::string &Script : TakeScripts())
 						MacRunAppleScript(Script.c_str());
 					ReapCommands();
+					UpdateMusicAppOverride(State);
 
 					struct pollfd PollFd = {Fd, POLLIN, 0};
 					const int Ready = poll(&PollFd, 1, 200);
@@ -1979,7 +2027,7 @@ namespace
 						break;
 					if(Ready <= 0)
 					{
-						if(GotData && ResolveSpotifyTrackInfo(State))
+						if(GotData && !m_MusicAppOverride && ResolveSpotifyTrackInfo(State))
 							PublishAdapterState(State);
 						continue;
 					}
@@ -2042,7 +2090,8 @@ namespace
 			RunAppleScript(aScript);
 		}
 
-		void RunAppleScriptFallback()
+		// Spotify, else Music, when it has a track (playing or paused); false when neither runs or both are stopped
+		bool QueryMusicApp(SNowPlayingSnapshot &Snapshot, double &PositionUs)
 		{
 			static const char *s_pNowPlayingScript =
 				"set out to \"\"\n"
@@ -2066,6 +2115,87 @@ namespace
 				"end if\n"
 				"return out";
 
+			Snapshot = SNowPlayingSnapshot();
+			PositionUs = 0.0;
+			const std::string Output = RunAppleScript(s_pNowPlayingScript);
+			std::vector<std::string> vFields;
+			size_t Start = 0;
+			while(true)
+			{
+				const size_t Tab = Output.find('\t', Start);
+				vFields.push_back(Output.substr(Start, Tab == std::string::npos ? std::string::npos : Tab - Start));
+				if(Tab == std::string::npos)
+					break;
+				Start = Tab + 1;
+			}
+			if(vFields.size() < 8 || vFields[2].empty())
+				return false;
+
+			m_AppleScriptService = vFields[0];
+			Snapshot.m_Valid = true;
+			Snapshot.m_ServiceId = vFields[0] == "music" ? "com.apple.Music" : "com.spotify.client";
+			Snapshot.m_PlaybackState = vFields[1] == "playing" ? EMusicPlaybackState::PLAYING : EMusicPlaybackState::PAUSED;
+			Snapshot.m_Title = vFields[2];
+			Snapshot.m_Artist = vFields[3];
+			Snapshot.m_Album = vFields[4];
+			Snapshot.m_DurationMs = (int64_t)ParseLocaleNumber(vFields[5]);
+			PositionUs = ParseLocaleNumber(vFields[6]) * 1000000.0;
+			Snapshot.m_CanPrev = true;
+			Snapshot.m_CanPlayPause = true;
+			Snapshot.m_CanNext = true;
+			if(vFields.size() >= 9 && IsSpotifyTrackUri(vFields[8].c_str()))
+				Snapshot.m_TrackUri = vFields[8];
+			if(IsUrlScheme(vFields[7], "https://") || IsUrlScheme(vFields[7], "http://"))
+			{
+				Snapshot.m_Art.m_Type = SMusicArt::EType::URL;
+				Snapshot.m_Art.m_Url = vFields[7];
+				Snapshot.m_Art.m_Key = vFields[7];
+			}
+			else
+			{
+				Snapshot.m_Art.m_Key = Snapshot.m_ServiceId + "|" + Snapshot.m_Title + "|" + Snapshot.m_Artist;
+			}
+			return true;
+		}
+
+		void PublishMusicAppSnapshot(SNowPlayingSnapshot &&Snapshot, double PositionUs)
+		{
+			std::lock_guard<std::mutex> Lock(m_Mutex);
+			m_ElapsedUs = PositionUs;
+			m_TimestampUs = (double)MacEpochMicros();
+			m_Rate = 1.0;
+			m_Latest = std::move(Snapshot);
+			m_HasLatest = true;
+		}
+
+		void UpdateMusicAppOverride(const SState &State)
+		{
+			if(State.m_Playing || MacIsMusicAppService(State.m_Bundle))
+				return; // PublishAdapterState already dropped the override
+			const int64_t Now = time_get();
+			if(Now < m_NextMusicAppCheck)
+				return;
+			m_NextMusicAppCheck = Now + time_freq() * (m_MusicAppOverride ? 1 : 3);
+
+			SNowPlayingSnapshot Snapshot;
+			double PositionUs = 0.0;
+			const bool Found = MacMusicAppRunning() && QueryMusicApp(Snapshot, PositionUs);
+			// take over only once the music app plays; after that keep it (also paused) until the system app plays again
+			if(!Found || (!m_MusicAppOverride && Snapshot.m_PlaybackState != EMusicPlaybackState::PLAYING))
+			{
+				if(m_MusicAppOverride)
+				{
+					m_MusicAppOverride = false;
+					PublishAdapterState(State);
+				}
+				return;
+			}
+			m_MusicAppOverride = true;
+			PublishMusicAppSnapshot(std::move(Snapshot), PositionUs);
+		}
+
+		void RunAppleScriptFallback()
+		{
 			while(!ShutdownRequested())
 			{
 				for(int Command : TakeCommands())
@@ -2073,56 +2203,10 @@ namespace
 				for(const std::string &Script : TakeScripts())
 					RunAppleScript(Script.c_str());
 
-				const std::string Output = RunAppleScript(s_pNowPlayingScript);
-				std::vector<std::string> vFields;
-				size_t Start = 0;
-				while(true)
-				{
-					const size_t Tab = Output.find('\t', Start);
-					vFields.push_back(Output.substr(Start, Tab == std::string::npos ? std::string::npos : Tab - Start));
-					if(Tab == std::string::npos)
-						break;
-					Start = Tab + 1;
-				}
-
 				SNowPlayingSnapshot Snapshot;
 				double PositionUs = 0.0;
-				if(vFields.size() >= 8 && !vFields[2].empty())
-				{
-					m_AppleScriptService = vFields[0];
-					Snapshot.m_Valid = true;
-					Snapshot.m_ServiceId = vFields[0] == "music" ? "com.apple.Music" : "com.spotify.client";
-					Snapshot.m_PlaybackState = vFields[1] == "playing" ? EMusicPlaybackState::PLAYING : EMusicPlaybackState::PAUSED;
-					Snapshot.m_Title = vFields[2];
-					Snapshot.m_Artist = vFields[3];
-					Snapshot.m_Album = vFields[4];
-					Snapshot.m_DurationMs = (int64_t)ParseLocaleNumber(vFields[5]);
-					PositionUs = ParseLocaleNumber(vFields[6]) * 1000000.0;
-					Snapshot.m_CanPrev = true;
-					Snapshot.m_CanPlayPause = true;
-					Snapshot.m_CanNext = true;
-					if(vFields.size() >= 9 && IsSpotifyTrackUri(vFields[8].c_str()))
-						Snapshot.m_TrackUri = vFields[8];
-					if(IsUrlScheme(vFields[7], "https://") || IsUrlScheme(vFields[7], "http://"))
-					{
-						Snapshot.m_Art.m_Type = SMusicArt::EType::URL;
-						Snapshot.m_Art.m_Url = vFields[7];
-						Snapshot.m_Art.m_Key = vFields[7];
-					}
-					else
-					{
-						Snapshot.m_Art.m_Key = Snapshot.m_ServiceId + "|" + Snapshot.m_Title + "|" + Snapshot.m_Artist;
-					}
-				}
-
-				{
-					std::lock_guard<std::mutex> Lock(m_Mutex);
-					m_ElapsedUs = PositionUs;
-					m_TimestampUs = (double)MacEpochMicros();
-					m_Rate = 1.0;
-					m_Latest = std::move(Snapshot);
-					m_HasLatest = true;
-				}
+				QueryMusicApp(Snapshot, PositionUs);
+				PublishMusicAppSnapshot(std::move(Snapshot), PositionUs);
 
 				for(int i = 0; i < 10 && !ShutdownRequested(); i++)
 				{
@@ -2427,7 +2511,7 @@ namespace
 		const float VisualW = MusicPlayerVisualizerWidth(true, Scale, WidthScale, 0.0f);
 		const float ArtSize = std::max(0.0f, CompactH - 1.7f * Scale);
 		const float SideGap = 1.05f * Scale * WidthScale;
-		const float TextLeft = View.x + 1.70f * Scale + 0.1f * Scale * WidthScale + ArtSize + SideGap;
+		const float TextLeft = View.x + (CompactH - ArtSize) * 0.5f + ArtSize + SideGap;
 		const float TextRight = View.x + View.w - 1.70f * Scale * WidthScale - VisualW - SideGap;
 		return (TextLeft + TextRight) * 0.5f;
 	}
@@ -2467,214 +2551,16 @@ namespace
 		return LyricsBelowTimerFont(Scale, TextScale) + LyricsBelowTimerPadY(Scale) * 2.0f;
 	}
 
-	static float LyricsBelowTimerFillet(float Scale)
+	// the timer under the player: its own small pill, a short gap below the main one
+	static CUIRect MakeTimerPillRect(float X, float ViewBottom, float W, float FooterH, float Scale)
 	{
-		return 1.85f * Scale;
-	}
-
-	static void DrawLyricsTimerConcaveJunction(IGraphics *pGraphics, float JunctionX, float JunctionY, float Radius, bool LeftSide, ColorRGBA Color)
-	{
-		if(pGraphics == nullptr || Radius <= 0.001f || Color.a <= 0.001f)
-			return;
-
-		const int NumSegments = 8;
-		const float Cx = LeftSide ? (JunctionX - Radius) : (JunctionX + Radius);
-		const float Cy = JunctionY + Radius;
-		const float Angle0 = -pi / 2.0f;
-		const float Angle1 = LeftSide ? 0.0f : -pi;
-
-		pGraphics->TextureClear();
-		pGraphics->QuadsBegin();
-		pGraphics->SetColor(Color);
-		for(int i = 0; i < NumSegments; i += 2)
-		{
-			const float A1 = mix(Angle0, Angle1, i / (float)NumSegments);
-			const float A2 = mix(Angle0, Angle1, (i + 1) / (float)NumSegments);
-			const float A3 = mix(Angle0, Angle1, (i + 2) / (float)NumSegments);
-			const IGraphics::CFreeformItem Item(
-				JunctionX, JunctionY,
-				Cx + std::cos(A1) * Radius, Cy + std::sin(A1) * Radius,
-				Cx + std::cos(A3) * Radius, Cy + std::sin(A3) * Radius,
-				Cx + std::cos(A2) * Radius, Cy + std::sin(A2) * Radius);
-			pGraphics->QuadsDrawFreeform(&Item, 1);
-		}
-		pGraphics->QuadsEnd();
-	}
-
-	static void DrawRoundedRectBottomGap(IGraphics *pGraphics, float X, float Y, float W, float H, float Radius, int Corners, float GapX0, float GapX1, ColorRGBA Color)
-	{
-		if(pGraphics == nullptr || W <= 0.0f || H <= 0.0f || Color.a <= 0.001f)
-			return;
-
-		float R = std::clamp(Radius, 0.0f, std::min(W, H) * 0.5f);
-		GapX0 = std::clamp(GapX0, X, X + W);
-		GapX1 = std::clamp(GapX1, GapX0, X + W);
-		const bool RoundTL = (Corners & IGraphics::CORNER_TL) != 0;
-		const bool RoundTR = (Corners & IGraphics::CORNER_TR) != 0;
-		const bool RoundBL = (Corners & IGraphics::CORNER_BL) != 0;
-		const bool RoundBR = (Corners & IGraphics::CORNER_BR) != 0;
-
-		pGraphics->TextureClear();
-		pGraphics->QuadsBegin();
-		pGraphics->SetColor(Color);
-
-		if(R <= 0.001f || Corners == 0)
-		{
-			IGraphics::CQuadItem Item(X, Y, W, H);
-			pGraphics->QuadsDrawTL(&Item, 1);
-			pGraphics->QuadsEnd();
-			return;
-		}
-
-		const int NumSegments = 8;
-		const float SegmentsAngle = pi / 2.0f / (float)NumSegments;
-		for(int i = 0; i < NumSegments; i += 2)
-		{
-			const float A1 = i * SegmentsAngle;
-			const float A2 = (i + 1) * SegmentsAngle;
-			const float A3 = (i + 2) * SegmentsAngle;
-			const float Ca1 = std::cos(A1);
-			const float Ca2 = std::cos(A2);
-			const float Ca3 = std::cos(A3);
-			const float Sa1 = std::sin(A1);
-			const float Sa2 = std::sin(A2);
-			const float Sa3 = std::sin(A3);
-
-			IGraphics::CFreeformItem aCornerItems[4];
-			size_t NumCornerItems = 0;
-			if(RoundTL)
-			{
-				aCornerItems[NumCornerItems++] = IGraphics::CFreeformItem(
-					X + R, Y + R,
-					X + (1.0f - Ca1) * R, Y + (1.0f - Sa1) * R,
-					X + (1.0f - Ca3) * R, Y + (1.0f - Sa3) * R,
-					X + (1.0f - Ca2) * R, Y + (1.0f - Sa2) * R);
-			}
-			if(RoundTR)
-			{
-				aCornerItems[NumCornerItems++] = IGraphics::CFreeformItem(
-					X + W - R, Y + R,
-					X + W - R + Ca1 * R, Y + (1.0f - Sa1) * R,
-					X + W - R + Ca3 * R, Y + (1.0f - Sa3) * R,
-					X + W - R + Ca2 * R, Y + (1.0f - Sa2) * R);
-			}
-			if(RoundBL && GapX0 > X + R + 0.01f)
-			{
-				aCornerItems[NumCornerItems++] = IGraphics::CFreeformItem(
-					X + R, Y + H - R,
-					X + (1.0f - Ca1) * R, Y + H - R + Sa1 * R,
-					X + (1.0f - Ca3) * R, Y + H - R + Sa3 * R,
-					X + (1.0f - Ca2) * R, Y + H - R + Sa2 * R);
-			}
-			if(RoundBR && GapX1 < X + W - R - 0.01f)
-			{
-				aCornerItems[NumCornerItems++] = IGraphics::CFreeformItem(
-					X + W - R, Y + H - R,
-					X + W - R + Ca1 * R, Y + H - R + Sa1 * R,
-					X + W - R + Ca3 * R, Y + H - R + Sa3 * R,
-					X + W - R + Ca2 * R, Y + H - R + Sa2 * R);
-			}
-			if(NumCornerItems > 0)
-				pGraphics->QuadsDrawFreeform(aCornerItems, NumCornerItems);
-		}
-
-		IGraphics::CQuadItem aQuads[12];
-		size_t NumQuads = 0;
-		aQuads[NumQuads++] = IGraphics::CQuadItem(X + R, Y, W - R * 2.0f, R);
-		aQuads[NumQuads++] = IGraphics::CQuadItem(X, Y + R, R, H - R * 2.0f);
-		aQuads[NumQuads++] = IGraphics::CQuadItem(X + W - R, Y + R, R, H - R * 2.0f);
-
-		if(!RoundTL)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(X, Y, R, R);
-		if(!RoundTR)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(X + W, Y, -R, R);
-		if(!RoundBL)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(X, Y + H, R, -R);
-		if(!RoundBR)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(X + W, Y + H, -R, -R);
-
-		const float CenterTop = Y + R;
-		const float CenterFullH = std::max(0.0f, H - R * 2.0f);
-		const float MidLeftW = std::max(0.0f, GapX0 - (X + R));
-		const float MidRightW = std::max(0.0f, (X + W - R) - GapX1);
-		if(MidLeftW > 0.01f)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(X + R, CenterTop, MidLeftW, CenterFullH);
-		if(MidRightW > 0.01f)
-			aQuads[NumQuads++] = IGraphics::CQuadItem(GapX1, CenterTop, MidRightW, CenterFullH);
-
-		const float BottomY = Y + H - R;
-		if(RoundBL)
-		{
-			const float BottomLeftW = std::max(0.0f, GapX0 - (X + R));
-			if(BottomLeftW > 0.01f)
-				aQuads[NumQuads++] = IGraphics::CQuadItem(X + R, BottomY, BottomLeftW, R);
-		}
-		else
-		{
-			const float FlatLeftW = std::max(0.0f, GapX0 - X);
-			if(FlatLeftW > 0.01f)
-				aQuads[NumQuads++] = IGraphics::CQuadItem(X, BottomY, FlatLeftW, R);
-		}
-		if(RoundBR)
-		{
-			const float BottomRightX = std::max(X + R, GapX1);
-			const float BottomRightW = std::max(0.0f, (X + W - R) - BottomRightX);
-			if(BottomRightW > 0.01f)
-				aQuads[NumQuads++] = IGraphics::CQuadItem(BottomRightX, BottomY, BottomRightW, R);
-		}
-		else
-		{
-			const float FlatRightW = std::max(0.0f, X + W - GapX1);
-			if(FlatRightW > 0.01f)
-				aQuads[NumQuads++] = IGraphics::CQuadItem(GapX1, BottomY, FlatRightW, R);
-		}
-
-		pGraphics->QuadsDrawTL(aQuads, NumQuads);
-		pGraphics->QuadsEnd();
-	}
-
-	static CUIRect MakeLyricsTimerTabRect(float TabX, float TabY, float TabWidth, float TabHeight)
-	{
-		CUIRect Tab;
-		Tab.x = TabX;
-		Tab.y = TabY;
-		Tab.w = TabWidth;
-		Tab.h = TabHeight;
-		return Tab;
-	}
-
-	static void DrawMusicPlayerPanelWithTimerTab(IGraphics *pGraphics, const CUIRect &View, float TabXIn, float TabWidth, float TabHeight, float Fillet, float Rounding, ColorRGBA Color, float CanvasWidth, float CanvasHeight)
-	{
-		if(pGraphics == nullptr || View.w <= 0.0f || View.h <= 0.0f)
-			return;
-
-		const float TabW = std::clamp(TabWidth, 0.0f, View.w);
-		const float TabH = std::max(0.0f, TabHeight);
-		const int BodyCorners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, View.x, View.y, View.w, View.h, CanvasWidth, CanvasHeight);
-		if(TabW <= 0.01f || TabH <= 0.01f)
-		{
-			pGraphics->DrawRect(View.x, View.y, View.w, View.h, Color, BodyCorners, Rounding);
-			return;
-		}
-
-		const float R = std::clamp(Rounding, 0.0f, std::min(View.w, View.h) * 0.5f);
-		const float TabX = std::clamp(TabXIn, View.x, std::max(View.x, View.x + View.w - TabW));
-		const float JunctionY = View.y + View.h;
-		const float TabRounding = std::min(R * 0.75f, TabH * 0.42f);
-		const float SafeFillet = std::min(Fillet, TabW * 0.35f);
-
-		DrawRoundedRectBottomGap(pGraphics, View.x, View.y, View.w, View.h, R, BodyCorners, TabX, TabX + TabW, Color);
-
-		const float StemTop = View.y + R;
-		const float StemH = std::max(0.0f, JunctionY - StemTop) + TabH;
-		const int TabCorners = HudLayout::BackgroundCorners(IGraphics::CORNER_B, TabX, StemTop, TabW, StemH, CanvasWidth, CanvasHeight);
-		pGraphics->DrawRect(TabX, StemTop, TabW, StemH, Color, TabCorners, TabRounding);
-
-		if(SafeFillet > 0.05f)
-		{
-			DrawLyricsTimerConcaveJunction(pGraphics, TabX, JunctionY, SafeFillet, true, Color);
-			DrawLyricsTimerConcaveJunction(pGraphics, TabX + TabW, JunctionY, SafeFillet, false, Color);
-		}
+		const float Gap = std::min(0.9f * Scale, FooterH * 0.5f);
+		CUIRect Pill;
+		Pill.x = X;
+		Pill.y = ViewBottom + Gap;
+		Pill.w = W;
+		Pill.h = std::max(0.0f, FooterH - Gap);
+		return Pill;
 	}
 
 	static std::string FormatMusicPositionMs(int64_t PositionMs)
@@ -2698,10 +2584,13 @@ namespace
 		return std::clamp(Raw, 0.0f, MaxSlot);
 	}
 
-	static float ComputeMiniTextSlotWidth(ITextRender *pTextRender, const SNowPlayingSnapshot &Snapshot, const SGameTimerDisplay &GameTimer, float TitleFont, float Scale, float WidthScale, bool LyricsEnabled)
+	static float ComputeMiniTextSlotWidth(ITextRender *pTextRender, const SNowPlayingSnapshot &Snapshot, const SGameTimerDisplay &GameTimer, float TitleFont, float Scale, float WidthScale, bool LyricsEnabled, bool ShowTitle)
 	{
 		if(LyricsEnabled)
 			return CMusicPlayerLyrics::LyricsTextSlotWidth(Scale, WidthScale);
+
+		if(ShowTitle)
+			return ComputeTrackTitleTextSlotWidth(pTextRender, Snapshot, TitleFont, Scale, WidthScale);
 
 		if(GameTimer.m_Valid && !GameTimer.m_Text.empty())
 		{
@@ -2711,7 +2600,8 @@ namespace
 			return TextWidth + Padding;
 		}
 
-		return ComputeTrackTitleTextSlotWidth(pTextRender, Snapshot, TitleFont, Scale, WidthScale);
+		// idle: the pill closes to the cover and the bars
+		return 0.0f;
 	}
 
 	static float ComputeStableMiniPositionTextSlotWidth(ITextRender *pTextRender, float TitleFont, float Scale, float WidthScale)
@@ -2719,7 +2609,7 @@ namespace
 		SGameTimerDisplay StableTimer;
 		StableTimer.m_Valid = true;
 		StableTimer.m_Text = "8:88:88";
-		return ComputeMiniTextSlotWidth(pTextRender, SNowPlayingSnapshot(), StableTimer, TitleFont, Scale, WidthScale, false);
+		return ComputeMiniTextSlotWidth(pTextRender, SNowPlayingSnapshot(), StableTimer, TitleFont, Scale, WidthScale, false, false);
 	}
 
 	static float ComputeCompactTextSlotWidth(ITextRender *pTextRender, const SGameTimerDisplay &GameTimer, float TitleFont, float Scale, float WidthScale, bool LyricsEnabled)
@@ -3110,7 +3000,7 @@ namespace
 
 	static ColorRGBA MusicPlayerPanelColor()
 	{
-		return ColorRGBA(0.0f, 0.0f, 0.0f, 0.4f);
+		return ColorRGBA(0.0f, 0.0f, 0.0f, 0.70f);
 	}
 
 	static bool MusicPlayerCardStyle()
@@ -3374,13 +3264,14 @@ namespace
 		return Analysis;
 	}
 
-	static CUIRect MakeMusicPlayerRect(float BaseX, float BaseY, float ExpandedW, float Width, float Height, float W, float H)
+	static CUIRect MakeMusicPlayerRect(float BaseX, float BaseY, float ExpandedW, float Width, float Height, float W, float H, float TopGap)
 	{
 		CUIRect Rect;
 		Rect.w = W;
 		Rect.h = H;
 		Rect.x = std::clamp(BaseX + (ExpandedW - W) * 0.5f, 0.0f, std::max(0.0f, Width - W));
-		Rect.y = std::clamp(BaseY, 0.0f, std::max(0.0f, Height - H));
+		// the pill floats a little below the top edge instead of hanging from it
+		Rect.y = std::clamp(std::max(BaseY, TopGap), 0.0f, std::max(0.0f, Height - H));
 		return Rect;
 	}
 
@@ -3395,29 +3286,33 @@ namespace
 		Metrics.m_CompactH = std::max(9.0f * Metrics.m_Scale, CompactTitleFont + CompactPadY * 2.0f);
 
 		auto ComputeCompactW = [&](float TextSlotWidth) {
-			const float PadX = 2.35f * Metrics.m_Scale * Metrics.m_WidthScale;
-			const float CoverGap = 1.35f * Metrics.m_Scale * Metrics.m_WidthScale;
-			const float VisualGap = 1.25f * Metrics.m_Scale * Metrics.m_WidthScale;
-			const float VisualW = MusicPlayerVisualizerWidth(true, Metrics.m_Scale, Metrics.m_WidthScale, 0.0f);
+			// cover concentric with the left end, bars inside the right end (matches the render)
 			const float ArtSize = std::max(0.0f, Metrics.m_CompactH - 1.7f * Metrics.m_Scale);
-			const float DesiredWidth = PadX * 2.0f + TextSlotWidth + VisualGap + VisualW + ArtSize + CoverGap;
+			const float ArtInset = (Metrics.m_CompactH - ArtSize) * 0.5f;
+			const float SideGap = 1.05f * Metrics.m_Scale * Metrics.m_WidthScale;
+			const float VisualRightInset = 1.70f * Metrics.m_Scale * Metrics.m_WidthScale;
+			const float VisualW = MusicPlayerVisualizerWidth(true, Metrics.m_Scale, Metrics.m_WidthScale, 0.0f);
+			const float DesiredWidth = ArtInset + ArtSize + SideGap + TextSlotWidth + SideGap + VisualW + VisualRightInset;
 			return std::min(Width, std::max(18.0f * Metrics.m_Scale * Metrics.m_WidthScale, DesiredWidth));
 		};
 		Metrics.m_CompactW = ComputeCompactW(DisplayedTextSlotWidth);
 
-		const float BottomExtraH = 14.5f * Metrics.m_Scale * TextScale;
+		const float BottomExtraH = 19.0f * Metrics.m_Scale * TextScale;
 		Metrics.m_ExpandedH = Metrics.m_CompactH + BottomExtraH;
+		// the open card is at least lyrics-wide, so the controls fit even when the pill was closed
+		const float MinExpandedW = ComputeCompactW(CMusicPlayerLyrics::LyricsTextSlotWidth(Metrics.m_Scale, Metrics.m_WidthScale));
 		auto ComputeExpandedW = [&](float TextSlotWidth, float CompactW) {
 			(void)TextSlotWidth;
-			return CompactW;
+			return std::max(CompactW, MinExpandedW);
 		};
 		Metrics.m_ExpandedW = ComputeExpandedW(DisplayedTextSlotWidth, Metrics.m_CompactW);
 		const float AnchorCompactW = ComputeCompactW(PositionTextSlotWidth);
 		const float AnchorExpandedW = ComputeExpandedW(PositionTextSlotWidth, AnchorCompactW);
-		Metrics.m_CompactRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, Metrics.m_CompactW, Metrics.m_CompactH);
-		Metrics.m_ExpandedRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, Metrics.m_ExpandedW, Metrics.m_ExpandedH);
-		Metrics.m_ViewRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, mix(Metrics.m_CompactW, Metrics.m_ExpandedW, SizeT), mix(Metrics.m_CompactH, Metrics.m_ExpandedH, SizeT));
-		Metrics.m_Rounding = std::min(5.0f * Metrics.m_Scale, Metrics.m_CompactH * 0.24f);
+		const float TopGap = 1.2f * Metrics.m_Scale;
+		Metrics.m_CompactRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, Metrics.m_CompactW, Metrics.m_CompactH, TopGap);
+		Metrics.m_ExpandedRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, Metrics.m_ExpandedW, Metrics.m_ExpandedH, TopGap);
+		Metrics.m_ViewRect = MakeMusicPlayerRect(Layout.m_X, Layout.m_Y, AnchorExpandedW, Width, Height, mix(Metrics.m_CompactW, Metrics.m_ExpandedW, SizeT), mix(Metrics.m_CompactH, Metrics.m_ExpandedH, SizeT), TopGap);
+		Metrics.m_Rounding = Metrics.m_CompactH * 0.5f; // pill
 		return Metrics;
 	}
 
@@ -3962,6 +3857,7 @@ public:
 	int m_ArtHeight = 0;
 	int64_t m_ArtAnimationStart = 0;
 	float m_CompactTextSlotWidthAnim = 0.0f;
+	int64_t m_TrackChangedAt = 0; // the title shows for a few seconds after a track change, then the pill closes
 	float m_LyricsTimerWidthAnim = 0.0f;
 	float m_LyricsTimerHeightAnim = 0.0f;
 	CMusicPlayer::SHudReservation m_HudReservation;
@@ -4633,6 +4529,8 @@ public:
 			(Snapshot.m_ServiceId != m_Snapshot.m_ServiceId ||
 				Snapshot.m_Title != m_Snapshot.m_Title ||
 				Snapshot.m_Artist != m_Snapshot.m_Artist);
+		if(TrackIdentityChanged && !Snapshot.m_Title.empty())
+			m_TrackChangedAt = Now;
 		const bool StateChanged = Snapshot.m_PlaybackState != m_PlaybackAnchorState;
 		const int64_t PredictedPosition = DisplayPositionMs();
 		const int64_t Drift = SnapshotPosition - PredictedPosition;
@@ -4740,6 +4638,11 @@ public:
 		return m_pLevelThread->Levels();
 	}
 
+	bool TitleFlashActive() const
+	{
+		return m_TrackChangedAt != 0 && m_Snapshot.m_Valid && time_get() - m_TrackChangedAt < time_freq() * 4;
+	}
+
 	void UpdateHudReservation(CMusicPlayer *pOwner)
 	{
 		if(g_Config.m_ClFocusMode && g_Config.m_ClFocusModeHideSongPlayer)
@@ -4773,7 +4676,7 @@ public:
 		const float MiniTitleFont = 6.0f * CompactScale * TextScale;
 		const bool LyricsEnabled = g_Config.m_ScMusicPlayerShowLyrics != 0;
 		const float CompactTextSlotWidthBase = ComputeCompactTextSlotWidth(pOwner->TextRender(), GameTimer, CompactTitleFont, CompactScale, CompactWidthScale, false);
-		const float MiniTextSlotWidthBase = ComputeMiniTextSlotWidth(pOwner->TextRender(), m_Snapshot, GameTimer, MiniTitleFont, CompactScale, CompactWidthScale, false);
+		const float MiniTextSlotWidthBase = ComputeMiniTextSlotWidth(pOwner->TextRender(), m_Snapshot, GameTimer, MiniTitleFont, CompactScale, CompactWidthScale, false, TitleFlashActive());
 		const float CompactTextSlotWidthLyrics = CMusicPlayerLyrics::LyricsTextSlotWidth(CompactScale, CompactWidthScale);
 		const float MiniTextSlotWidthLyrics = CMusicPlayerLyrics::LyricsTextSlotWidth(CompactScale, CompactWidthScale);
 		float CompactTextSlotWidth [[maybe_unused]] = CompactTextSlotWidthBase;
@@ -5193,7 +5096,7 @@ CUIRect CMusicPlayer::GetHudEditorRect(bool ForcePreview) const
 	SNowPlayingSnapshot PreviewSnapshot;
 	PreviewSnapshot.m_Title = "Blinding Lights";
 	const bool LyricsEnabled = g_Config.m_ScMusicPlayerShowLyrics != 0;
-	const float MiniTextSlotWidth = ComputeMiniTextSlotWidth(TextRender(), PreviewSnapshot, GameTimer, MiniTitleFont, LayoutScale, LayoutWidthScale, LyricsEnabled);
+	const float MiniTextSlotWidth = ComputeMiniTextSlotWidth(TextRender(), PreviewSnapshot, GameTimer, MiniTitleFont, LayoutScale, LayoutWidthScale, LyricsEnabled, true);
 	const float PositionTextSlotWidth = ComputeStableMiniPositionTextSlotWidth(TextRender(), MiniTitleFont, LayoutScale, LayoutWidthScale);
 	const SMusicPlayerMetrics Metrics = ComputeMusicPlayerMetrics(Layout, Width, Height, 0.0f, PositionTextSlotWidth, MiniTextSlotWidth, TextScale);
 	Graphics()->MapScreen(PreviousScreen);
@@ -5399,7 +5302,8 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	const float LayoutWidthScale = Width / std::max(HudLayout::CANVAS_WIDTH, 0.001f);
 	const float MiniTitleFont = 6.0f * LayoutScale * TextScale;
 	const bool LyricsEnabled = !ForcePreview && g_Config.m_ScMusicPlayerShowLyrics != 0;
-	const float MiniTextSlotWidth = ComputeMiniTextSlotWidth(TextRender(), Snapshot, GameTimer, MiniTitleFont, LayoutScale, LayoutWidthScale, LyricsEnabled);
+	const bool TitleFlash = ForcePreview || m_pImpl->TitleFlashActive();
+	const float MiniTextSlotWidth = ComputeMiniTextSlotWidth(TextRender(), Snapshot, GameTimer, MiniTitleFont, LayoutScale, LayoutWidthScale, LyricsEnabled, TitleFlash);
 	const int NumBars = MusicPlayerVisualizerColumns();
 
 	const CUIRect UiScreen = *Ui()->Screen();
@@ -5474,9 +5378,9 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	const float SideGap = 1.05f * Scale * WidthScale;
 	const float CoverPad = SideGap;
 	const float VisualPad = SideGap;
-	const float ArtLeftInset = 0.1f * Scale * WidthScale;
+	const float ArtInset = (TopBandH - ArtSize) * 0.5f; // concentric with the pill's left end
 	const float VisualRightInset = 1.70f * Scale * WidthScale;
-	CUIRect ArtRect = {Content.x + ArtLeftInset, TopBandY + (TopBandH - ArtSize) * 0.5f, ArtSize, ArtSize};
+	CUIRect ArtRect = {View.x + ArtInset, TopBandY + ArtInset, ArtSize, ArtSize};
 	CUIRect VisualRect = RenderVisualizer ?
 		CUIRect{View.x + View.w - VisualRightInset - VisualW, TopBandY + (TopBandH - VisualH) * 0.5f, VisualW, VisualH} :
 		CUIRect{View.x + View.w, TopBandY, 0.0f, 0.0f};
@@ -5496,19 +5400,19 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	const float LyricsColumnCenterX = TextArea.x + TextArea.w * 0.5f;
 	const float LyricsTimerCenterX = LockLyricsTimerAnchor ? LyricsTimerAnchorX : LyricsColumnCenterX;
 
+	{
+		const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, View.x, View.y, View.w, View.h, Width, Height);
+		Graphics()->DrawRect(View.x, View.y, View.w, View.h, PanelColor, Corners, std::min(Metrics.m_Rounding, View.h * 0.5f));
+	}
 	if(DrawLyricsTimerTab)
 	{
 		const float TabW = ForcePreview ? std::min(View.w * 0.45f, LyricsBelowTimerFont(Scale, TextScale) * 6.5f) : LyricsTimerTabW;
-		const float TabX = LyricsTimerCenterX - TabW * 0.5f;
-		DrawMusicPlayerPanelWithTimerTab(Graphics(), View, TabX, TabW, LyricsTimerFooterH, LyricsBelowTimerFillet(Scale), Metrics.m_Rounding, PanelColor, Width, Height);
-	}
-	else
-	{
-		const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, View.x, View.y, View.w, View.h, Width, Height);
-		Graphics()->DrawRect(View.x, View.y, View.w, View.h, PanelColor, Corners, Metrics.m_Rounding);
+		const CUIRect TimerPill = MakeTimerPillRect(LyricsTimerCenterX - TabW * 0.5f, View.y + View.h, TabW, LyricsTimerFooterH, Scale);
+		if(TimerPill.h > 0.05f && TimerPill.w > 0.05f)
+			Graphics()->DrawRect(TimerPill.x, TimerPill.y, TimerPill.w, TimerPill.h, PanelColor, IGraphics::CORNER_ALL, TimerPill.h * 0.5f);
 	}
 
-	const float ArtRounding = std::min(2.4f * Scale, ArtRect.w * 0.22f);
+	const float ArtRounding = ArtRect.w * 0.5f; // round cover
 	IGraphics::CTextureHandle ArtTexture;
 	if(ArtRect.w > 0.0f &&
 		!m_pImpl->m_vArtFrames.empty() &&
@@ -5524,13 +5428,26 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		m_pImpl->EnsureLogoTexture(Graphics());
 		DrawRoundedFallbackArt(Graphics(), m_pImpl->m_LogoTexture, ArtRect, Palette, HoverT, Scale, ArtRounding);
 	}
+	const bool ShowPausedArt = Snapshot.m_Valid && Snapshot.m_PlaybackState == EMusicPlaybackState::PAUSED && ArtRect.w > 0.0f;
+	if(ShowPausedArt)
+		Graphics()->DrawRect(ArtRect.x, ArtRect.y, ArtRect.w, ArtRect.h, ColorRGBA(0.0f, 0.0f, 0.0f, 0.5f * ModuleAlpha), IGraphics::CORNER_ALL, ArtRounding);
 
 	const CUIRect UiViewRect = HudToUiRect(View, UiScreen, Width, Height);
 	const bool PlayerHovered = ForcePreview ||
 				   (IsPointInsideRect(View, MousePos, 1.5f * Scale) || IsPointInsideRect(UiViewRect, UiMousePos, 1.5f * Scale * UiFontScale));
 	const std::string TrackTitle = MusicPlayerPrimaryText(Snapshot);
-	const bool ShowGameTimer = !LyricsEnabled && GameTimer.m_Valid && (CompactMiniLayout || !PlayerHovered);
+	const bool ShowGameTimer = !LyricsEnabled && GameTimer.m_Valid && !TitleFlash && (CompactMiniLayout || !PlayerHovered);
 	const bool ShowLyricsLine = LyricsEnabled && (!m_pImpl->m_Lyrics.HasSyncedLines() || ExpandT < 0.25f);
+	// the title shows while it flashes after a track change or while the card is open; once the flash
+	// ends it fades out as the pill closes to the cover and the bars
+	bool ShowTitleText = !ShowLyricsLine && !ShowGameTimer;
+	float TitleTextAlpha = 1.0f;
+	if(ShowTitleText && CompactMiniLayout && !TitleFlash)
+	{
+		const float FullSlot = ComputeTrackTitleTextSlotWidth(TextRender(), Snapshot, MiniTitleFont, LayoutScale, LayoutWidthScale);
+		TitleTextAlpha = std::clamp((AnimatedTextSlotWidth - MiniTextSlotWidth) / std::max(0.001f, FullSlot - MiniTextSlotWidth), 0.0f, 1.0f);
+		ShowTitleText = TitleTextAlpha > 0.02f;
+	}
 	const std::string Title = ShowGameTimer ? GameTimer.m_Text : TrackTitle;
 	const std::string Artist = Snapshot.m_Artist.empty() ? Localize("Unknown artist") : Snapshot.m_Artist;
 	const float TitleFont = (ShowLyricsLine ? 6.0f : (CompactMiniLayout ? 6.0f : (ShowGameTimer ? 6.6f : 5.25f))) * Scale * TextScale;
@@ -5560,6 +5477,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 
 	if(RenderVisualizer)
 		m_pImpl->SubmitVisualizerLevels(Snapshot, (int64_t)PositionMs, NumBars);
+	ColorRGBA AccentColor(0.92f, 0.93f, 0.96f, 1.0f);
 
 	if(RenderVisualizer)
 	{
@@ -5590,6 +5508,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		const bool UseCoverVisualizerColor = CoverColorMode && (m_pImpl->m_HasCoverTint || m_pImpl->m_HasCoverBarTint);
 		const float ContentAlpha = std::clamp(0.86f + 0.08f * HoverT, 0.0f, 1.0f);
 		const std::array<ColorRGBA, COVER_BAR_TINT_CELLS> &aVisualizerBarColors = m_pImpl->UpdateVisualizerBarColors(NumBars, Delta, UseCoverVisualizerColor);
+		AccentColor = ResolveVisualizerBarColor(UseCoverVisualizerColor, StaticVisualizerColorMode, m_pImpl->m_HasCoverBarTint, m_pImpl->m_HasCoverTint, aVisualizerBarColors, NumBars / 2, 1.0f);
 		const float BarsMaxHalf = std::max(0.95f, VisualInnerH * 0.48f);
 		const float BarsDotHalf = std::max(0.55f, std::min(BarsMaxHalf, BarW * 0.42f));
 		float DrawW = SoftRounding ? BarW : std::max(PixelWidth, BarW * 0.82f);
@@ -5644,13 +5563,20 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	}
 
 	const float ControlsRenderT = ControlsT;
+	const float ProgressFont = 3.0f * Scale * TextScale;
+	const CUIRect ProgressRow = {
+		View.x + BottomPadX,
+		ArtistRect.y + ArtistRect.h + 0.5f * Scale,
+		std::max(0.0f, View.w - BottomPadX * 2.0f),
+		ProgressFont + 0.8f * Scale};
+	const float ProgressTimeW = ProgressFont * 2.8f;
 	CUIRect PrevRect;
 	CUIRect PlayRect;
 	CUIRect NextRect;
 	{
 		const float ButtonsPad = BottomPadX;
 		const float ButtonGap = 1.15f * Scale * WidthScale;
-		const float ButtonRowTop = ArtistRect.y + ArtistRect.h + 0.55f * Scale;
+		const float ButtonRowTop = ProgressRow.y + ProgressRow.h + 0.55f * Scale;
 		const float ButtonRowBottom = View.y + View.h - 0.85f * Scale;
 		const float ButtonRowH = std::max(4.8f * Scale * TextScale, ButtonRowBottom - ButtonRowTop);
 		const float ButtonsAreaW = std::max(0.0f, View.w - ButtonsPad * 2.0f);
@@ -5702,7 +5628,27 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		ShowBelowGameTimer = GameTimer.m_Valid;
 		BelowTimerText = ShowBelowGameTimer ? GameTimer.m_Text : FormatMusicPositionMs((int64_t)PositionMs);
 		const float TabW = ForcePreview ? std::min(View.w * 0.45f, LyricsBelowTimerFont(Scale, TextScale) * 6.5f) : std::max(LyricsTimerTabW, 1.0f);
-		BelowTimerHud = MakeLyricsTimerTabRect(LyricsTimerCenterX - TabW * 0.5f, View.y + View.h, TabW, LyricsTimerFooterH);
+		BelowTimerHud = MakeTimerPillRect(LyricsTimerCenterX - TabW * 0.5f, View.y + View.h, TabW, LyricsTimerFooterH, Scale);
+	}
+
+	const bool ShowControls = ControlsRenderT > 0.001f && BottomBandH > 1.0f * Scale;
+	const bool ShowProgress = ShowControls && Snapshot.m_DurationMs > 0;
+	if(ShowProgress)
+	{
+		const float BarH = 0.9f * Scale;
+		const CUIRect Bar = {ProgressRow.x + ProgressTimeW, ProgressRow.y + (ProgressRow.h - BarH) * 0.5f, std::max(0.0f, ProgressRow.w - ProgressTimeW * 2.0f), BarH};
+		const float Fill = std::clamp(PositionMs / (float)Snapshot.m_DurationMs, 0.0f, 1.0f);
+		Graphics()->DrawRect(Bar.x, Bar.y, Bar.w, Bar.h, ColorRGBA(1.0f, 1.0f, 1.0f, 0.16f * ControlsRenderT * ModuleAlpha), IGraphics::CORNER_ALL, BarH * 0.5f);
+		if(Fill > 0.0f)
+			Graphics()->DrawRect(Bar.x, Bar.y, std::max(BarH, Bar.w * Fill), Bar.h, AccentColor.WithAlpha(0.95f * ControlsRenderT * ModuleAlpha), IGraphics::CORNER_ALL, BarH * 0.5f);
+	}
+	if(ShowControls)
+	{
+		// play/pause sits in a filled light circle
+		const float D = std::min(PlayRect.w, PlayRect.h);
+		const float Grow = PlayHovered ? 0.06f * D : 0.0f;
+		Graphics()->DrawRect(PlayRect.x + (PlayRect.w - D) * 0.5f - Grow, PlayRect.y + (PlayRect.h - D) * 0.5f - Grow, D + Grow * 2.0f, D + Grow * 2.0f,
+			ColorRGBA(0.95f, 0.96f, 0.97f, (Snapshot.m_CanPlayPause ? 1.0f : 0.5f) * ControlsRenderT * ModuleAlpha), IGraphics::CORNER_ALL, D * 0.5f + Grow);
 	}
 
 	Ui()->MapScreen();
@@ -5711,9 +5657,9 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	{
 		m_pImpl->m_Lyrics.Render(TextRender(), Ui(), UiTitleRect, UiTitleFont, Delta);
 	}
-	else
+	else if(ShowGameTimer || ShowTitleText)
 	{
-		ColorRGBA TitleColor = ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f).WithAlpha(0.98f);
+		ColorRGBA TitleColor = ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f).WithAlpha(0.98f * (ShowGameTimer ? 1.0f : TitleTextAlpha));
 		if(ShowGameTimer && GameTimer.m_Warning)
 			TitleColor = ColorRGBA(1.0f, 0.25f, 0.25f, GameTimer.m_Blink ? 0.5f : 1.0f);
 		TextRender()->TextColor(TitleColor);
@@ -5806,20 +5752,39 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		TextRender()->TextColor(MixColor(Palette.m_Light, ColorRGBA(0.78f, 0.81f, 0.86f, 1.0f), 0.35f).WithAlpha(0.94f * TextT));
 		Ui()->DoLabel(&UiArtistRect, Artist.c_str(), ArtistFont * UiFontScale, TEXTALIGN_MC, ArtistProps);
 	}
-	if(ControlsRenderT > 0.001f && BottomBandH > 1.0f * Scale)
+	if(ShowPausedArt)
 	{
-		auto RenderButtonIcon = [&](const CUIRect &Rect, const char *pIcon, bool Enabled, bool Hovered) {
+		const CUIRect UiArtRect = HudToUiRect(ArtRect, UiScreen, Width, Height);
+		TextRender()->SetFontPreset(EFontPreset::ICON_FONT);
+		TextRender()->TextColor(ColorRGBA(1.0f, 1.0f, 1.0f, 0.92f * ModuleAlpha));
+		Ui()->DoLabel(&UiArtRect, FontIcon::PAUSE, UiArtRect.h * 0.42f, TEXTALIGN_MC);
+		TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
+	}
+	if(ShowProgress)
+	{
+		const float UiProgressFont = ProgressFont * UiFontScale;
+		TextRender()->TextColor(ColorRGBA(0.70f, 0.73f, 0.78f, 0.95f * ControlsRenderT));
+		CUIRect LeftTime = HudToUiRect({ProgressRow.x, ProgressRow.y, ProgressTimeW - 0.6f * Scale, ProgressRow.h}, UiScreen, Width, Height);
+		CUIRect RightTime = HudToUiRect({ProgressRow.x + ProgressRow.w - ProgressTimeW + 0.6f * Scale, ProgressRow.y, ProgressTimeW - 0.6f * Scale, ProgressRow.h}, UiScreen, Width, Height);
+		Ui()->DoLabel(&LeftTime, FormatMusicPositionMs((int64_t)PositionMs).c_str(), UiProgressFont, TEXTALIGN_ML);
+		Ui()->DoLabel(&RightTime, FormatMusicPositionMs(Snapshot.m_DurationMs).c_str(), UiProgressFont, TEXTALIGN_MR);
+	}
+	if(ShowControls)
+	{
+		auto RenderButtonIcon = [&](const CUIRect &Rect, const char *pIcon, bool Enabled, bool Hovered, bool Filled) {
 			TextRender()->SetFontPreset(EFontPreset::ICON_FONT);
 			ColorRGBA IconColor = Enabled ? MixColor(ColorRGBA(0.90f, 0.92f, 0.96f, 1.0f), ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f), Hovered ? 0.65f : 0.0f) : ColorRGBA(0.46f, 0.49f, 0.54f, 1.0f);
-			IconColor.a = Enabled ? ControlsRenderT * (Hovered ? 1.0f : 0.88f) : ControlsRenderT * 0.72f;
+			if(Filled)
+				IconColor = ColorRGBA(0.04f, 0.04f, 0.05f, 1.0f);
+			IconColor.a = Enabled ? ControlsRenderT * (Hovered || Filled ? 1.0f : 0.88f) : ControlsRenderT * 0.72f;
 			TextRender()->TextColor(IconColor);
-			const float IconScale = Hovered ? 0.98f : 0.92f;
+			const float IconScale = Filled ? 0.46f : (Hovered ? 0.82f : 0.76f);
 			Ui()->DoLabel(&Rect, pIcon, Rect.h * IconScale, TEXTALIGN_MC);
 			TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 		};
-		RenderButtonIcon(UiPrevRect, FontIcon::BACKWARD_STEP, Snapshot.m_CanPrev, PrevHovered);
-		RenderButtonIcon(UiPlayRect, Snapshot.m_PlaybackState == EMusicPlaybackState::PLAYING ? FontIcon::PAUSE : FontIcon::PLAY, Snapshot.m_CanPlayPause, PlayHovered);
-		RenderButtonIcon(UiNextRect, FontIcon::FORWARD_STEP, Snapshot.m_CanNext, NextHovered);
+		RenderButtonIcon(UiPrevRect, FontIcon::BACKWARD_STEP, Snapshot.m_CanPrev, PrevHovered, false);
+		RenderButtonIcon(UiPlayRect, Snapshot.m_PlaybackState == EMusicPlaybackState::PLAYING ? FontIcon::PAUSE : FontIcon::PLAY, Snapshot.m_CanPlayPause, PlayHovered, true);
+		RenderButtonIcon(UiNextRect, FontIcon::FORWARD_STEP, Snapshot.m_CanNext, NextHovered, false);
 	}
 
 	Graphics()->MapScreenToSize(Width, Height);

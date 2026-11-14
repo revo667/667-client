@@ -5,15 +5,14 @@
 #include "beta_reporter.h"
 
 #include "inputs.h"
-#include <game/client/components/sixclient/social_card.h>
-#include <game/client/components/sixclient/spotify_connect.h>
 #include "version.h"
 
 #include <base/dbg.h>
 #include <base/detect.h>
+#include <base/fs.h>
 #include <base/io.h>
-#include <base/net.h>
 #include <base/log.h>
+#include <base/net.h>
 #include <base/os.h>
 #include <base/str.h>
 #include <base/time.h>
@@ -27,6 +26,8 @@
 #include <engine/shared/uuid_manager.h>
 #include <engine/storage.h>
 
+#include <game/client/components/sixclient/social_card.h>
+#include <game/client/components/sixclient/spotify_connect.h>
 #include <game/client/gameclient.h>
 #include <game/version.h>
 
@@ -747,6 +748,8 @@ void CBetaReporter::SendSavedPending()
 void CBetaReporter::OnShutdown()
 {
 	StopWatchdog();
+	if(m_HangFileWritten.exchange(false))
+		Storage()->RemoveFile(HANG_FILE, IStorage::TYPE_SAVE);
 	if(!m_vEvents.empty() && !Storage()->FileExists(PENDING_FILE, IStorage::TYPE_SAVE))
 		SavePending();
 	Storage()->RemoveFile(SESSION_FILE, IStorage::TYPE_SAVE);
@@ -836,6 +839,20 @@ void CBetaReporter::RecordHitch(int ActiveMs, int64_t Now)
 		const int PhaseMs = (int)(BetaProbe::g_aPhaseTicks[Phase] * 1000 / time_freq());
 		if(PhaseMs >= 1)
 			Event.m_vNumbers.emplace_back(BetaProbe::PhaseName(Phase), PhaseMs);
+	}
+
+	// which server message the net_process time went to (sys = engine message, game = NETMSGTYPE_*)
+	const int NetMsgMs = (int)(BetaProbe::g_SlowestNetMsgTicks * 1000 / time_freq());
+	if(NetMsgMs >= 2 && BetaProbe::g_SlowestNetMsg >= 0)
+	{
+		char aNetMsg[64];
+		const char *pName = BetaProbe::g_SlowestNetMsgSys ? nullptr : GameClient()->NetMsgName(BetaProbe::g_SlowestNetMsg);
+		if(pName && pName[0] != '\0')
+			str_format(aNetMsg, sizeof(aNetMsg), "game:%s", pName);
+		else
+			str_format(aNetMsg, sizeof(aNetMsg), "%s:%d", BetaProbe::g_SlowestNetMsgSys ? "sys" : "game", BetaProbe::g_SlowestNetMsg);
+		Event.m_vStrings.emplace_back("net_msg", aNetMsg);
+		Event.m_vNumbers.emplace_back("net_msg_ms", NetMsgMs);
 	}
 
 	const auto &vpComponents = GameClient()->AllComponents();
@@ -1005,14 +1022,15 @@ void CBetaReporter::CollectWindow(int64_t Now)
 
 	std::fill(std::begin(BetaProbe::g_aPhaseTicks), std::end(BetaProbe::g_aPhaseTicks), 0);
 	std::fill(std::begin(BetaProbe::g_aPartTicks), std::end(BetaProbe::g_aPartTicks), 0);
+	BetaProbe::ResetSlowestNetMsg();
 	for(auto &ComponentTime : GameClient()->m_vComponentTimes)
 		ComponentTime = CGameClient::SComponentTime();
 	{
 		const std::lock_guard<std::mutex> Lock(m_WatchdogMutex);
 		m_vHangSamples.clear();
 	}
-	if(m_HangFileWritten.exchange(false))
-		Storage()->RemoveFile(HANG_FILE, IStorage::TYPE_SAVE);
+	// hang.txt is removed by the watchdog once the main thread runs again: deleting it here cost up to
+	// 75 ms on Windows (antivirus) in the frame right after the hang
 	m_WatchArmed = m_Armed;
 }
 
@@ -1311,6 +1329,7 @@ void CBetaReporter::StopWatchdog()
 void CBetaReporter::WatchdogMain()
 {
 	int64_t SampledHeartbeat = 0;
+	int64_t HangFileHeartbeat = 0;
 	int64_t LastSample = 0;
 	int NumSamples = 0;
 	while(true)
@@ -1323,9 +1342,15 @@ void CBetaReporter::WatchdogMain()
 		}
 		const int64_t Heartbeat = BetaProbe::g_MainHeartbeat.load(std::memory_order_relaxed);
 		const int64_t Now = time_get_impl();
+		const int StallMs = Heartbeat == 0 ? 0 : (int)((Now - Heartbeat) * 1000 / time_freq());
+		// the hang is over (the main thread got past the frame that wrote hang.txt), drop the file off the main thread
+		if(m_HangFileWritten && Heartbeat != HangFileHeartbeat && StallMs < SAMPLE_STALL_MS)
+		{
+			(void)fs_remove(gs_aHangPath);
+			m_HangFileWritten = false;
+		}
 		if(!m_WatchArmed || Heartbeat == 0)
 			continue;
-		const int StallMs = (int)((Now - Heartbeat) * 1000 / time_freq());
 		if(StallMs < SAMPLE_STALL_MS)
 			continue;
 		if(Heartbeat != SampledHeartbeat)
@@ -1358,6 +1383,7 @@ void CBetaReporter::WatchdogMain()
 				Text += Frame + "\n";
 			WriteWholeFile(gs_aHangPath, Text.c_str(), Text.size());
 			m_HangFileWritten = true;
+			HangFileHeartbeat = Heartbeat;
 		}
 
 		const std::lock_guard<std::mutex> Lock(m_WatchdogMutex);
