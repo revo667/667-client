@@ -2481,29 +2481,12 @@ namespace
 		return std::clamp(g_Config.m_ScMusicPlayerVisualizerColumns, 5, 10);
 	}
 
-	static float MusicPlayerVisualizerInnerPadX(bool Compact, float Scale, float WidthScale)
-	{
-		return (Compact ? 0.82f : 0.15f) * Scale * WidthScale;
-	}
-
-	static float MusicPlayerVisualizerGap(bool Compact, float Scale, float WidthScale)
-	{
-		return (Compact ? 0.48f : 0.70f) * Scale * WidthScale + 0.40f * Scale * WidthScale;
-	}
-
-	static float MusicPlayerVisualizerBarWidth(bool Compact, float Scale, float WidthScale)
-	{
-		return (Compact ? 1.65f : 1.55f) * Scale * WidthScale;
-	}
-
 	static float MusicPlayerVisualizerWidth(bool Compact, float Scale, float WidthScale, float ExpandT)
 	{
+		// the visualizer is a wave of three lines now, its width no longer follows a bar count
+		(void)Compact;
 		(void)ExpandT;
-		const int NumBars = MusicPlayerVisualizerColumns();
-		const float InnerPadX = MusicPlayerVisualizerInnerPadX(Compact, Scale, WidthScale);
-		const float Gap = MusicPlayerVisualizerGap(Compact, Scale, WidthScale);
-		const float BarW = MusicPlayerVisualizerBarWidth(Compact, Scale, WidthScale);
-		return InnerPadX * 2.0f + NumBars * BarW + std::max(0, NumBars - 1) * Gap;
+		return 15.5f * Scale * WidthScale;
 	}
 
 	static float MusicPlayerTextColumnCenterX(const CUIRect &View, float CompactH, float Scale, float WidthScale)
@@ -2549,6 +2532,143 @@ namespace
 	static float LyricsBelowTimerBlockHeight(float Scale, float TextScale)
 	{
 		return LyricsBelowTimerFont(Scale, TextScale) + LyricsBelowTimerPadY(Scale) * 2.0f;
+	}
+
+	// The game draws without multisampling, so curved edges stair-step. These helpers draw the pill and
+	// the round cover with corners tessellated to the pixel size and a one pixel band that fades out.
+	static void BuildRoundedPerimeter(const CUIRect &Rect, float Radius, float PixelSize, std::vector<vec2> &vPoints, std::vector<vec2> &vNormals)
+	{
+		vPoints.clear();
+		vNormals.clear();
+		const float R = std::clamp(Radius, 0.0f, std::min(Rect.w, Rect.h) * 0.5f);
+		const int Segments = std::clamp((int)(R / std::max(PixelSize, 0.0001f) / 2.0f), 4, 24);
+		// clockwise with y down: top right, bottom right, bottom left, top left
+		const vec2 aCenters[4] = {vec2(Rect.x + Rect.w - R, Rect.y + R), vec2(Rect.x + Rect.w - R, Rect.y + Rect.h - R), vec2(Rect.x + R, Rect.y + Rect.h - R), vec2(Rect.x + R, Rect.y + R)};
+		const float aStart[4] = {-pi / 2.0f, 0.0f, pi / 2.0f, pi};
+		for(int Corner = 0; Corner < 4; Corner++)
+		{
+			for(int i = 0; i <= Segments; i++)
+			{
+				const float Angle = aStart[Corner] + (pi / 2.0f) * i / Segments;
+				const vec2 Normal(std::cos(Angle), std::sin(Angle));
+				vPoints.push_back(aCenters[Corner] + Normal * R);
+				vNormals.push_back(Normal);
+			}
+		}
+	}
+
+	static void DrawSmoothRoundedRect(IGraphics *pGraphics, const CUIRect &Rect, float Radius, ColorRGBA Color, float PixelSize)
+	{
+		if(pGraphics == nullptr || Rect.w <= 0.0f || Rect.h <= 0.0f || Color.a <= 0.001f)
+			return;
+		static std::vector<vec2> s_vPoints, s_vNormals;
+		static std::vector<IGraphics::CFreeformItem> s_vItems;
+		BuildRoundedPerimeter(Rect, Radius, PixelSize, s_vPoints, s_vNormals);
+		const size_t Num = s_vPoints.size();
+		const vec2 Center(Rect.x + Rect.w * 0.5f, Rect.y + Rect.h * 0.5f);
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		pGraphics->SetColor(Color);
+		s_vItems.clear();
+		for(size_t i = 0; i < Num; i++)
+		{
+			const vec2 &A = s_vPoints[i], &B = s_vPoints[(i + 1) % Num];
+			s_vItems.emplace_back(Center.x, Center.y, A.x, A.y, B.x, B.y, B.x, B.y);
+		}
+		pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		// the fading band: X2/X3 are the outer points (the engine colors X3 with the bottom left color)
+		const ColorRGBA Clear = Color.WithAlpha(0.0f);
+		pGraphics->SetColor4(Color, Color, Clear, Clear);
+		s_vItems.clear();
+		for(size_t i = 0; i < Num; i++)
+		{
+			const size_t j = (i + 1) % Num;
+			const vec2 AOut = s_vPoints[i] + s_vNormals[i] * PixelSize;
+			const vec2 BOut = s_vPoints[j] + s_vNormals[j] * PixelSize;
+			s_vItems.emplace_back(s_vPoints[i].x, s_vPoints[i].y, s_vPoints[j].x, s_vPoints[j].y, AOut.x, AOut.y, BOut.x, BOut.y);
+		}
+		pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		pGraphics->QuadsEnd();
+	}
+
+	// a soft ring over the edge of the round cover, hiding the steps of the texture's edge
+	static void DrawSmoothEdgeRing(IGraphics *pGraphics, const CUIRect &Rect, float Radius, ColorRGBA Color, float PixelSize)
+	{
+		if(pGraphics == nullptr || Rect.w <= 0.0f || Rect.h <= 0.0f || Color.a <= 0.001f)
+			return;
+		static std::vector<vec2> s_vPoints, s_vNormals;
+		static std::vector<IGraphics::CFreeformItem> s_vItems;
+		BuildRoundedPerimeter(Rect, Radius, PixelSize, s_vPoints, s_vNormals);
+		const size_t Num = s_vPoints.size();
+		const ColorRGBA Clear = Color.WithAlpha(0.0f);
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		for(int Side = 0; Side < 2; Side++)
+		{
+			// inside: fades in towards the edge, outside: fades out from it
+			if(Side == 0)
+				pGraphics->SetColor4(Clear, Clear, Color, Color);
+			else
+				pGraphics->SetColor4(Color, Color, Clear, Clear);
+			s_vItems.clear();
+			for(size_t i = 0; i < Num; i++)
+			{
+				const size_t j = (i + 1) % Num;
+				const float Offset = Side == 0 ? -PixelSize : PixelSize;
+				const vec2 &A = s_vPoints[i], &B = s_vPoints[j];
+				const vec2 AOff = A + s_vNormals[i] * Offset, BOff = B + s_vNormals[j] * Offset;
+				if(Side == 0)
+					s_vItems.emplace_back(AOff.x, AOff.y, BOff.x, BOff.y, A.x, A.y, B.x, B.y);
+				else
+					s_vItems.emplace_back(A.x, A.y, B.x, B.y, AOff.x, AOff.y, BOff.x, BOff.y);
+			}
+			pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		}
+		pGraphics->QuadsEnd();
+	}
+
+	// A line through the points with an anti-aliased edge: a solid core of the given half widths and a
+	// one pixel band on each side that fades out.
+	static void DrawSmoothPolyline(IGraphics *pGraphics, const std::vector<vec2> &vPoints, const std::vector<float> &vHalfWidths, ColorRGBA Color, float PixelSize)
+	{
+		const size_t Num = vPoints.size();
+		if(pGraphics == nullptr || Num < 2 || vHalfWidths.size() != Num || Color.a <= 0.001f)
+			return;
+		static std::vector<vec2> s_vNormals;
+		static std::vector<IGraphics::CFreeformItem> s_vItems;
+		s_vNormals.resize(Num);
+		for(size_t i = 0; i < Num; i++)
+		{
+			const vec2 Tangent = vPoints[std::min(i + 1, Num - 1)] - vPoints[i == 0 ? 0 : i - 1];
+			const float Len = length(Tangent);
+			s_vNormals[i] = Len > 0.0f ? vec2(-Tangent.y / Len, Tangent.x / Len) : vec2(0.0f, -1.0f);
+		}
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		pGraphics->SetColor(Color);
+		s_vItems.clear();
+		for(size_t i = 0; i + 1 < Num; i++)
+		{
+			const vec2 ALo = vPoints[i] - s_vNormals[i] * vHalfWidths[i], AHi = vPoints[i] + s_vNormals[i] * vHalfWidths[i];
+			const vec2 BLo = vPoints[i + 1] - s_vNormals[i + 1] * vHalfWidths[i + 1], BHi = vPoints[i + 1] + s_vNormals[i + 1] * vHalfWidths[i + 1];
+			s_vItems.emplace_back(ALo.x, ALo.y, BLo.x, BLo.y, AHi.x, AHi.y, BHi.x, BHi.y);
+		}
+		pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		const ColorRGBA Clear = Color.WithAlpha(0.0f);
+		pGraphics->SetColor4(Color, Color, Clear, Clear);
+		for(int Side = -1; Side <= 1; Side += 2)
+		{
+			s_vItems.clear();
+			for(size_t i = 0; i + 1 < Num; i++)
+			{
+				const vec2 NA = s_vNormals[i] * (float)Side, NB = s_vNormals[i + 1] * (float)Side;
+				const vec2 AEdge = vPoints[i] + NA * vHalfWidths[i], BEdge = vPoints[i + 1] + NB * vHalfWidths[i + 1];
+				const vec2 AOut = AEdge + NA * PixelSize, BOut = BEdge + NB * PixelSize;
+				s_vItems.emplace_back(AEdge.x, AEdge.y, BEdge.x, BEdge.y, AOut.x, AOut.y, BOut.x, BOut.y);
+			}
+			pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		}
+		pGraphics->QuadsEnd();
 	}
 
 	// the timer under the player: its own small pill, a short gap below the main one
@@ -3858,6 +3978,10 @@ public:
 	int64_t m_ArtAnimationStart = 0;
 	float m_CompactTextSlotWidthAnim = 0.0f;
 	int64_t m_TrackChangedAt = 0; // the title shows for a few seconds after a track change, then the pill closes
+	// the wave visualizer (bass, mids, treble): flow phase, slow level average and the energy that drives the height
+	float m_aWavePhase[3] = {};
+	float m_aWaveAverage[3] = {};
+	float m_aWaveEnergy[3] = {};
 	float m_LyricsTimerWidthAnim = 0.0f;
 	float m_LyricsTimerHeightAnim = 0.0f;
 	CMusicPlayer::SHudReservation m_HudReservation;
@@ -4661,6 +4785,7 @@ public:
 			if(m_Snapshot.m_Valid)
 			{
 				m_HudReservation.m_Rect = MusicPlayerCardRect(Width, Height);
+				m_HudReservation.m_PillRect = m_HudReservation.m_Rect;
 				m_HudReservation.m_Visible = true;
 				m_HudReservation.m_Active = true;
 				m_HudReservation.m_PushAmount = 1.0f;
@@ -4784,10 +4909,12 @@ public:
 			const float Shift = (ReservationRect.x + ReservationRect.w * 0.5f) - ColumnCenter;
 			ReservationRect.x = std::clamp(ReservationRect.x - Shift, 0.0f, std::max(0.0f, Width - ReservationRect.w));
 		}
+		const CUIRect PillRect = ReservationRect;
 		if(m_LyricsTimerHeightAnim > 0.01f && LyricsWidthPushT > 0.001f)
 			ReservationRect.h += m_LyricsTimerHeightAnim * LyricsWidthPushT;
 
 		m_HudReservation.m_Rect = ReservationRect;
+		m_HudReservation.m_PillRect = PillRect;
 		m_HudReservation.m_Visible = true;
 		m_HudReservation.m_Active = true;
 		m_HudReservation.m_PushAmount = 1.0f;
@@ -4905,6 +5032,7 @@ bool CMusicPlayer::GetDockInfo(SDockInfo &Out) const
 	const SNowPlayingSnapshot &Snapshot = m_pImpl->m_Snapshot;
 	Out.m_HudVisible = m_pImpl->m_HudReservation.m_Visible;
 	Out.m_HudRect = m_pImpl->m_HudReservation.m_Rect;
+	Out.m_HudPillRect = m_pImpl->m_HudReservation.m_PillRect;
 	if(!Snapshot.m_Valid)
 		return false;
 
@@ -5287,6 +5415,9 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		RenderMusicPlayerCard(ForcePreview);
 		return;
 	}
+	// the dock grows out of the pill and draws it while open
+	if(!ForcePreview && GameClient()->m_MusicDock.OpenAmount() > 0.0f)
+		return;
 
 	const SNowPlayingSnapshot PreviewSnapshot = ForcePreview ? MusicPlayerPreviewSnapshot() : SNowPlayingSnapshot();
 	const SNowPlayingSnapshot &Snapshot = ForcePreview ? PreviewSnapshot : m_pImpl->m_Snapshot;
@@ -5402,14 +5533,17 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 
 	{
 		const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, View.x, View.y, View.w, View.h, Width, Height);
-		Graphics()->DrawRect(View.x, View.y, View.w, View.h, PanelColor, Corners, std::min(Metrics.m_Rounding, View.h * 0.5f));
+		if(Corners == IGraphics::CORNER_ALL)
+			DrawSmoothRoundedRect(Graphics(), View, std::min(Metrics.m_Rounding, View.h * 0.5f), PanelColor, PixelWidth);
+		else // placed against a screen edge: square corners there
+			Graphics()->DrawRect(View.x, View.y, View.w, View.h, PanelColor, Corners, std::min(Metrics.m_Rounding, View.h * 0.5f));
 	}
 	if(DrawLyricsTimerTab)
 	{
 		const float TabW = ForcePreview ? std::min(View.w * 0.45f, LyricsBelowTimerFont(Scale, TextScale) * 6.5f) : LyricsTimerTabW;
 		const CUIRect TimerPill = MakeTimerPillRect(LyricsTimerCenterX - TabW * 0.5f, View.y + View.h, TabW, LyricsTimerFooterH, Scale);
 		if(TimerPill.h > 0.05f && TimerPill.w > 0.05f)
-			Graphics()->DrawRect(TimerPill.x, TimerPill.y, TimerPill.w, TimerPill.h, PanelColor, IGraphics::CORNER_ALL, TimerPill.h * 0.5f);
+			DrawSmoothRoundedRect(Graphics(), TimerPill, TimerPill.h * 0.5f, PanelColor, PixelWidth);
 	}
 
 	const float ArtRounding = ArtRect.w * 0.5f; // round cover
@@ -5430,7 +5564,9 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	}
 	const bool ShowPausedArt = Snapshot.m_Valid && Snapshot.m_PlaybackState == EMusicPlaybackState::PAUSED && ArtRect.w > 0.0f;
 	if(ShowPausedArt)
-		Graphics()->DrawRect(ArtRect.x, ArtRect.y, ArtRect.w, ArtRect.h, ColorRGBA(0.0f, 0.0f, 0.0f, 0.5f * ModuleAlpha), IGraphics::CORNER_ALL, ArtRounding);
+		DrawSmoothRoundedRect(Graphics(), ArtRect, ArtRounding, ColorRGBA(0.0f, 0.0f, 0.0f, 0.5f * ModuleAlpha), PixelWidth);
+	if(ArtRect.w > 0.0f)
+		DrawSmoothEdgeRing(Graphics(), ArtRect, ArtRounding, ColorRGBA(0.0f, 0.0f, 0.0f, 0.55f * ModuleAlpha), PixelWidth);
 
 	const CUIRect UiViewRect = HudToUiRect(View, UiScreen, Width, Height);
 	const bool PlayerHovered = ForcePreview ||
@@ -5481,6 +5617,8 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 
 	if(RenderVisualizer)
 	{
+		// Three waves for bass, mids and treble. The levels run from low to high frequencies, so each
+		// line takes the average of a third of them for its height; it tapers to nothing at both ends.
 		const float ClipXScale = Graphics()->ScreenWidth() / Width;
 		const float ClipYScale = Graphics()->ScreenHeight() / Height;
 		Graphics()->ClipEnable(
@@ -5489,76 +5627,80 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 			(int)(View.w * ClipXScale) + 1,
 			(int)(TopBandH * ClipYScale) + 1);
 
-		const bool SoftRounding = IsSoftVisualizerRounding();
-		const float VisualInnerPadX = MusicPlayerVisualizerInnerPadX(true, Scale, WidthScale);
-		const float VisualInnerPadY = std::max(0.8f, 0.9f * Scale);
-		const float VisualInnerW = std::max(0.0f, VisualRect.w - VisualInnerPadX * 2.0f);
-		const float VisualInnerH = std::max(0.0f, VisualRect.h - VisualInnerPadY * 2.0f);
-		const float Gap = MusicPlayerVisualizerGap(true, Scale, WidthScale);
-		const float BarWMax = MusicPlayerVisualizerBarWidth(true, Scale, WidthScale);
-		const float BarW = std::max(PixelWidth, std::min(BarWMax, (VisualInnerW - Gap * (NumBars - 1)) / std::max(1.0f, (float)NumBars)));
-		const float BarsTotalW = NumBars * BarW + (NumBars - 1) * Gap;
-		const float BarsStartX = VisualRect.x + VisualInnerPadX + std::max(0.0f, (VisualInnerW - BarsTotalW) * 0.5f);
-		const float LaneH = std::max(2.8f * Scale, VisualInnerH);
-		const float LaneY = VisualRect.y + VisualInnerPadY + (VisualInnerH - LaneH) * 0.5f;
-		const float BaseMidY = LaneY + LaneH * 0.5f;
-		const int VisualizerMode = std::clamp(g_Config.m_ScMusicPlayerVisualizerMode, 0, 2);
-		const bool CenterMode = VisualizerMode == 1;
-		const bool UpMode = VisualizerMode == 2;
 		const bool UseCoverVisualizerColor = CoverColorMode && (m_pImpl->m_HasCoverTint || m_pImpl->m_HasCoverBarTint);
 		const float ContentAlpha = std::clamp(0.86f + 0.08f * HoverT, 0.0f, 1.0f);
 		const std::array<ColorRGBA, COVER_BAR_TINT_CELLS> &aVisualizerBarColors = m_pImpl->UpdateVisualizerBarColors(NumBars, Delta, UseCoverVisualizerColor);
-		AccentColor = ResolveVisualizerBarColor(UseCoverVisualizerColor, StaticVisualizerColorMode, m_pImpl->m_HasCoverBarTint, m_pImpl->m_HasCoverTint, aVisualizerBarColors, NumBars / 2, 1.0f);
-		const float BarsMaxHalf = std::max(0.95f, VisualInnerH * 0.48f);
-		const float BarsDotHalf = std::max(0.55f, std::min(BarsMaxHalf, BarW * 0.42f));
-		float DrawW = SoftRounding ? BarW : std::max(PixelWidth, BarW * 0.82f);
-		float SlotStep = BarW + Gap;
-		float BarsOriginX = BarsStartX;
-		float BarInsetX = (BarW - DrawW) * 0.5f;
-		if(!SoftRounding && PixelWidth > 0.0f)
-		{
-			DrawW = std::max(PixelWidth, roundf(DrawW / PixelWidth) * PixelWidth);
-			SlotStep = std::max(DrawW, roundf(SlotStep / PixelWidth) * PixelWidth);
-			BarsOriginX = roundf(BarsStartX / PixelWidth) * PixelWidth;
-			BarInsetX = roundf(((BarW - DrawW) * 0.5f) / PixelWidth) * PixelWidth;
-		}
-		const float BarRounding = SoftRounding ? (DrawW * 0.5f) : 0.0f;
+		const ColorRGBA LineColor = ResolveVisualizerBarColor(
+			UseCoverVisualizerColor,
+			StaticVisualizerColorMode,
+			m_pImpl->m_HasCoverBarTint,
+			m_pImpl->m_HasCoverTint,
+			aVisualizerBarColors,
+			NumBars / 2,
+			ContentAlpha);
+		AccentColor = LineColor.WithAlpha(1.0f);
 
 		const std::array<float, CImpl::VISUALIZER_BARS> aVisualizerLevels = m_pImpl->VisualizerLevels();
-		const float GlowPad = DrawW * 0.45f;
-		Graphics()->TextureClear();
-		Graphics()->QuadsBegin();
-		for(int i = 0; i < NumBars; ++i)
+		auto BandLevel = [&](int Band) {
+			const int From = Band * NumBars / 3, To = std::max(From + 1, (Band + 1) * NumBars / 3);
+			float Sum = 0.0f;
+			for(int i = From; i < To; i++)
+				Sum += std::clamp(aVisualizerLevels[i], 0.0f, 1.0f);
+			return Sum / (float)(To - From);
+		};
+
+		struct SWave
 		{
-			const float Activity = std::clamp(aVisualizerLevels[i], 0.0f, 1.0f);
-			const float HalfLen = BarsDotHalf + (BarsMaxHalf - BarsDotHalf) * Activity;
-			const float FullH = HalfLen * 2.0f;
-			const float BX = BarsOriginX + i * SlotStep + BarInsetX;
-			float BY = BaseMidY - HalfLen;
-			if(!CenterMode)
-				BY = UpMode ? LaneY : (LaneY + LaneH - FullH);
-
-			ColorRGBA BarColor = ResolveVisualizerBarColor(
-				UseCoverVisualizerColor,
-				StaticVisualizerColorMode,
-				m_pImpl->m_HasCoverBarTint,
-				m_pImpl->m_HasCoverTint,
-				aVisualizerBarColors,
-				i,
-				ContentAlpha);
-
-			if(Activity > 0.25f)
+			int m_Band;
+			float m_Cycles; // across the width
+			float m_Speed; // phase, radians per second
+			float m_AmpShare; // of the lane's half height
+			float m_WidthPx; // line width in pixels at scale 1
+			float m_Alpha;
+		};
+		static constexpr SWave s_aWaves[] = {
+			{2, 4.6f, 4.5f, 0.6f, 1.3f, 0.45f}, // treble
+			{1, 2.4f, 3.0f, 0.8f, 1.8f, 0.7f}, // mids
+			{0, 1.25f, 2.0f, 1.0f, 2.5f, 1.0f}, // bass, drawn last so it is on top
+		};
+		const float InnerPadX = 0.8f * Scale * WidthScale;
+		const float LaneX = VisualRect.x + InnerPadX;
+		const float LaneW = std::max(1.0f, VisualRect.w - InnerPadX * 2.0f);
+		const float MidY = VisualRect.y + VisualRect.h * 0.5f;
+		const float MaxAmp = VisualRect.h * 0.44f;
+		const int NumPoints = std::clamp((int)(LaneW / std::max(PixelWidth, 0.0001f) / 2.0f), 16, 64);
+		static std::vector<vec2> s_vPoints;
+		static std::vector<float> s_vHalfWidths;
+		for(const SWave &Wave : s_aWaves)
+		{
+			// The music drives both the height and the flow: a hit is the level rising above its slow
+			// average, it makes the line jump and pushes the wave forward; quiet parts nearly stop it.
+			const int Band = Wave.m_Band;
+			const float Level = BandLevel(Band);
+			float &Average = m_pImpl->m_aWaveAverage[Band];
+			float &Energy = m_pImpl->m_aWaveEnergy[Band];
+			Average += (Level - Average) * std::min(1.0f, Delta * 2.0f);
+			const float Hit = std::clamp((Level - Average) * 1.6f, 0.0f, 1.0f);
+			const float EnergyTarget = std::clamp(0.06f + 0.8f * Level + 0.6f * Hit, 0.0f, 1.0f);
+			Energy += (EnergyTarget - Energy) * std::min(1.0f, Delta * (EnergyTarget > Energy ? 12.0f : 4.0f));
+			m_pImpl->m_aWavePhase[Band] = std::fmod(m_pImpl->m_aWavePhase[Band] + Delta * Wave.m_Speed * (0.15f + 1.0f * Energy + 1.0f * Hit), 2.0f * pi * 64.0f);
+			const float Phase = m_pImpl->m_aWavePhase[Band];
+			const float Amp = std::min(MaxAmp * Wave.m_AmpShare * Energy, VisualRect.h * 0.5f); // hits may not leave the lane
+			const float HalfWidth = 0.5f * Wave.m_WidthPx * PixelWidth * std::max(1.0f, Scale);
+			s_vPoints.resize(NumPoints + 1);
+			s_vHalfWidths.resize(NumPoints + 1);
+			for(int i = 0; i <= NumPoints; i++)
 			{
-				const float GlowAlpha = BarColor.a * 0.22f * (Activity - 0.25f) / 0.75f;
-				Graphics()->SetColor(BarColor.WithAlpha(GlowAlpha));
-				Graphics()->DrawRectExt(BX - GlowPad, BY - GlowPad, DrawW + GlowPad * 2.0f, FullH + GlowPad * 2.0f, BarRounding + GlowPad, IGraphics::CORNER_ALL);
+				const float U = i / (float)NumPoints;
+				// all lines meet at the same two ends that never move: the envelope stays flat near
+				// the ends, so only the middle part waves
+				const float Envelope = std::pow(std::sin(U * pi), 2.2f);
+				const float Y = MidY + std::sin(U * Wave.m_Cycles * 2.0f * pi + Phase) * Amp * Envelope;
+				s_vPoints[i] = vec2(LaneX + U * LaneW, Y);
+				s_vHalfWidths[i] = HalfWidth * (0.55f + 0.45f * Envelope);
 			}
-
-			const ColorRGBA TipColor(std::min(1.0f, BarColor.r * 0.75f + 0.25f), std::min(1.0f, BarColor.g * 0.75f + 0.25f), std::min(1.0f, BarColor.b * 0.75f + 0.25f), BarColor.a);
-			Graphics()->SetColor(MixColor(BarColor, TipColor, Activity * 0.6f));
-			Graphics()->DrawRectExt(BX, BY, DrawW, FullH, BarRounding, IGraphics::CORNER_ALL);
+			DrawSmoothPolyline(Graphics(), s_vPoints, s_vHalfWidths, LineColor.WithMultipliedAlpha(Wave.m_Alpha), PixelWidth);
 		}
-		Graphics()->QuadsEnd();
 		Graphics()->ClipDisable();
 	}
 
@@ -5647,8 +5789,8 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		// play/pause sits in a filled light circle
 		const float D = std::min(PlayRect.w, PlayRect.h);
 		const float Grow = PlayHovered ? 0.06f * D : 0.0f;
-		Graphics()->DrawRect(PlayRect.x + (PlayRect.w - D) * 0.5f - Grow, PlayRect.y + (PlayRect.h - D) * 0.5f - Grow, D + Grow * 2.0f, D + Grow * 2.0f,
-			ColorRGBA(0.95f, 0.96f, 0.97f, (Snapshot.m_CanPlayPause ? 1.0f : 0.5f) * ControlsRenderT * ModuleAlpha), IGraphics::CORNER_ALL, D * 0.5f + Grow);
+		const CUIRect PlayCircle = {PlayRect.x + (PlayRect.w - D) * 0.5f - Grow, PlayRect.y + (PlayRect.h - D) * 0.5f - Grow, D + Grow * 2.0f, D + Grow * 2.0f};
+		DrawSmoothRoundedRect(Graphics(), PlayCircle, PlayCircle.h * 0.5f, ColorRGBA(0.95f, 0.96f, 0.97f, (Snapshot.m_CanPlayPause ? 1.0f : 0.5f) * ControlsRenderT * ModuleAlpha), PixelWidth);
 	}
 
 	Ui()->MapScreen();
@@ -5921,4 +6063,9 @@ float MusicPlayerLegacyHudAnchorOffsetCanvasX(ITextRender *pTextRender, int Layo
 	if(pOutReady)
 		*pOutReady = true;
 	return 0.5f * (AnchorExpandedW - CompactW) * (HudLayout::CANVAS_WIDTH / Width);
+}
+
+void MusicPlayerDrawSmoothRoundedRect(IGraphics *pGraphics, const CUIRect &Rect, float Radius, ColorRGBA Color, float PixelSize)
+{
+	DrawSmoothRoundedRect(pGraphics, Rect, Radius, Color, PixelSize);
 }

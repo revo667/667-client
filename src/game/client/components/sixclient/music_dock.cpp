@@ -190,10 +190,7 @@ void CMusicDock::RenderPanel(const CUIRect &Panel, float Scale, float Alpha, vec
 
 	const ColorRGBA Base = Info.m_Valid ? Info.m_PaletteDark : ColorRGBA(0.07f, 0.08f, 0.09f, 1.0f);
 	const ColorRGBA Accent = Info.m_Valid ? Info.m_Accent : ColorRGBA(0.55f, 0.6f, 0.95f, 1.0f);
-	CUIRect Shadow = Panel;
-	Shadow.y += 4.0f * Scale;
-	Shadow.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.35f * Alpha), IGraphics::CORNER_ALL, 16.0f * Scale);
-	Panel.Draw(ColorRGBA(Base.r * 0.85f, Base.g * 0.85f, Base.b * 0.85f, 0.94f * Alpha), IGraphics::CORNER_ALL, 16.0f * Scale);
+	(void)Base; // the background is drawn by OnRender, as the pill growing into the dock
 
 	CUIRect Content;
 	Panel.Margin(PANEL_PADDING * Scale, &Content);
@@ -469,19 +466,24 @@ void CMusicDock::OnRender()
 		const auto Layout = HudLayout::Get(HudLayout::MODULE_MUSIC_PLAYER, HudWidth, HudHeight);
 		Anchor = {Layout.m_X, Layout.m_Y, 60.0f, 12.0f};
 	}
-	Anchor.x = UiScreen.x + Anchor.x * UiScreen.w / HudWidth;
-	Anchor.y = UiScreen.y + Anchor.y * UiScreen.h / HudHeight;
-	Anchor.w *= UiScreen.w / HudWidth;
-	Anchor.h *= UiScreen.h / HudHeight;
+	auto &&HudToUi = [&](CUIRect Rect) {
+		Rect.x = UiScreen.x + Rect.x * UiScreen.w / HudWidth;
+		Rect.y = UiScreen.y + Rect.y * UiScreen.h / HudHeight;
+		Rect.w *= UiScreen.w / HudWidth;
+		Rect.h *= UiScreen.h / HudHeight;
+		return Rect;
+	};
+	const CUIRect Pill = HudToUi(Info.m_HudVisible && Info.m_HudPillRect.w > 0.0f ? Info.m_HudPillRect : Anchor);
+	Anchor = HudToUi(Anchor);
 
-	const float OpenT = std::clamp(m_Open, 0.0f, 1.2f);
-	const float Scale = 0.78f + 0.22f * OpenT;
-	const float CenterX = std::clamp(Anchor.x + Anchor.w * 0.5f, UiScreen.x + PANEL_WIDTH * 0.5f + 6.0f, UiScreen.x + UiScreen.w - PANEL_WIDTH * 0.5f - 6.0f);
+	// The dock is the pill grown: it starts as the pill's own rect and color and springs to the
+	// panel's size, keeping its top edge; the content shows once the shape is mostly open.
+	const float CenterX = std::clamp(Pill.x + Pill.w * 0.5f, UiScreen.x + PANEL_WIDTH * 0.5f + 6.0f, UiScreen.x + UiScreen.w - PANEL_WIDTH * 0.5f - 6.0f);
 	CUIRect Panel;
-	Panel.w = PANEL_WIDTH * Scale;
-	Panel.h = PANEL_HEIGHT * Scale;
+	Panel.w = PANEL_WIDTH;
+	Panel.h = PANEL_HEIGHT;
 	Panel.x = CenterX - Panel.w * 0.5f;
-	Panel.y = UiScreen.y + 6.0f - (1.0f - std::min(OpenT, 1.0f)) * 24.0f;
+	Panel.y = Pill.y;
 
 	bool Hovered = false;
 	if(Allowed)
@@ -497,9 +499,25 @@ void CMusicDock::OnRender()
 	if(m_Open <= 0.01f)
 		return;
 
-	const float Alpha = std::clamp(m_Open * 1.6f, 0.0f, 1.0f);
-	const bool Clicked = Allowed && m_Open > 0.7f && (Ui()->MouseButtonClicked(0) || Input()->KeyPress(KEY_MOUSE_1));
-	RenderPanel(Panel, Scale, Alpha, Mouse, Clicked);
+	const float ShapeT = std::clamp(m_Open, 0.0f, 1.06f); // a little of the spring's overshoot shows as a bounce
+	const float OpenT = std::min(ShapeT, 1.0f);
+	CUIRect Shape;
+	Shape.x = mix(Pill.x, Panel.x, ShapeT);
+	Shape.y = Pill.y;
+	Shape.w = mix(Pill.w, Panel.w, ShapeT);
+	Shape.h = mix(Pill.h, Panel.h, ShapeT);
+	const float Rounding = mix(Pill.h * 0.5f, 22.0f, OpenT);
+	const float PixelSize = UiScreen.w / std::max(1.0f, (float)Graphics()->WindowWidth());
+	MusicPlayerDrawSmoothRoundedRect(Graphics(), Shape, Rounding, ColorRGBA(0.0f, 0.0f, 0.0f, mix(0.70f, 0.86f, OpenT)), PixelSize);
+
+	const float Alpha = std::clamp((m_Open - 0.55f) / 0.35f, 0.0f, 1.0f);
+	if(Alpha > 0.0f)
+	{
+		const bool Clicked = Allowed && m_Open > 0.7f && (Ui()->MouseButtonClicked(0) || Input()->KeyPress(KEY_MOUSE_1));
+		Ui()->ClipEnable(&Shape);
+		RenderPanel(Panel, 1.0f, Alpha, Mouse, Clicked);
+		Ui()->ClipDisable();
+	}
 
 	if(GameClient()->m_Scoreboard.IsMouseUnlocked() && !GameClient()->m_Chat.IsActive())
 	{
