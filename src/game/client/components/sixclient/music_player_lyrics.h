@@ -116,7 +116,8 @@ private:
 	int ResolveDisplayLineIndex() const;
 	void ApplyCacheEntry(const SCacheEntry &Entry);
 	void StartRequest(IHttp *pHttp, const char *pTitle, const char *pArtist, const char *pAlbum, int64_t DurationMs);
-	void StartSearchRequest();
+	// 0 = exact get, 1 = search by cleaned title + primary artist, 2 = free text search
+	void StartSearchRequest(int Stage);
 	void RunRequest(const char *pUrl);
 	bool PickSearchResult(const _json_value *pRoot, std::vector<SLine> &vOut) const;
 	void ProcessRequest();
@@ -136,9 +137,11 @@ private:
 	std::vector<SLine> m_vLines;
 	std::shared_ptr<IHttpRequest> m_pRequest;
 	IHttp *m_pHttp = nullptr;
-	bool m_RequestIsSearch = false;
+	int m_RequestStage = 0;
 	std::string m_RequestTitle;
 	std::string m_RequestArtist;
+	std::string m_RequestCleanTitle; // "(Official Video)", "(feat. X)", "- Remastered" and the like removed
+	std::string m_RequestPrimaryArtist; // first artist only, from the title for "Artist - Title" videos
 	int64_t m_RequestDurationMs = 0;
 	int m_RetryCount = 0;
 	int64_t m_RetryTick = 0;

@@ -55,6 +55,7 @@ public:
 	void OnRender() override;
 
 	bool IsOpen() const { return m_Open > 0.05f; }
+	float OpenAmount() const { return m_Open <= 0.0f ? 0.0f : (m_Open >= 1.0f ? 1.0f : m_Open); }
 };
 
 #endif

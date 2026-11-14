@@ -125,7 +125,9 @@
 	{"Size", SETTINGS_NAV_LEAF_SC_COSMETICS, "Weather", &g_Config.m_ScWeatherDustSize, &g_Config.m_ScAtmosphere},
 	{"Speed", SETTINGS_NAV_LEAF_SC_COSMETICS, "Weather", &g_Config.m_ScWeatherDustSpeed, &g_Config.m_ScAtmosphere},
 
-	{"Cecen UI (settings layout)", SETTINGS_NAV_LEAF_SC_VISUALS, "Cecen UI", &g_Config.m_ScUiStyle, nullptr},
+	{"Cecen UI (settings layout)", SETTINGS_NAV_LEAF_SC_VISUALS, "CECEN", &g_Config.m_ScUiStyle, nullptr},
+	{"Cecen chat", SETTINGS_NAV_LEAF_SC_VISUALS, "CECEN", &g_Config.m_ScChatModernStyle, nullptr},
+	{"Legacy mode", SETTINGS_NAV_LEAF_SC_VISUALS, "CECEN", &g_Config.m_ScLegacyMode, nullptr},
 	{"Map preview in server list", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScServerMapPreview, nullptr},
 	{"Show current checkpoint in hud", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScShowCorrectCheckpoint, nullptr},
 	{"Show spectator nicknames", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScShowSpectatorNames, nullptr},
@@ -140,6 +142,7 @@
 	{"Show DM notifications (7 seconds)", SETTINGS_NAV_LEAF_DM, "Cecen DMs", &g_Config.m_ScDmNotify, nullptr},
 	{"Play a sound with DM notifications", SETTINGS_NAV_LEAF_DM, "Cecen DMs", &g_Config.m_ScDmSound, nullptr},
 	{"Discord Rich Presence", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordRPC, nullptr},
+	{"Discord application: Official or Cecen", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordApp, &g_Config.m_ScDiscordRPC},
 	{"Client ID", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordClientId, &g_Config.m_ScDiscordRPC},
 	{"First line", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordDetails, &g_Config.m_ScDiscordRPC},
 	{"Second line", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", g_Config.m_ScDiscordState, &g_Config.m_ScDiscordRPC},
@@ -177,6 +180,7 @@
 
 	{"Inputs", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay", &g_Config.m_ScInputs, nullptr},
 	{"Sub-Tick aiming", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Inputs", &g_Config.m_ClSubTickAiming, nullptr},
+	{"Input Debounce", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Inputs", &g_Config.m_ScInputDebounce, nullptr},
 
 	{"Auto margin", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay", &g_Config.m_ScAutoMargin, nullptr},
 	{"Lowest margin", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Auto margin", &g_Config.m_ScAutoMarginMin, &g_Config.m_ScAutoMargin},

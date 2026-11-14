@@ -50,6 +50,46 @@ public:
 	CScope &operator=(const CScope &) = delete;
 };
 
+// the slowest server message handled during the current frame, so a hitch in net_process can name it
+extern int g_CurrentNetMsg;
+extern bool g_CurrentNetMsgSys;
+extern int g_SlowestNetMsg;
+extern bool g_SlowestNetMsgSys;
+extern int64_t g_SlowestNetMsgTicks;
+
+inline void SetNetMsg(int Msg, bool Sys)
+{
+	g_CurrentNetMsg = Msg;
+	g_CurrentNetMsgSys = Sys;
+}
+
+class CNetMsgScope
+{
+	int64_t m_Start;
+
+public:
+	CNetMsgScope() :
+		m_Start(time_get_impl()) { g_CurrentNetMsg = -1; }
+	~CNetMsgScope()
+	{
+		const int64_t Ticks = time_get_impl() - m_Start;
+		if(Ticks > g_SlowestNetMsgTicks)
+		{
+			g_SlowestNetMsgTicks = Ticks;
+			g_SlowestNetMsg = g_CurrentNetMsg;
+			g_SlowestNetMsgSys = g_CurrentNetMsgSys;
+		}
+	}
+	CNetMsgScope(const CNetMsgScope &) = delete;
+	CNetMsgScope &operator=(const CNetMsgScope &) = delete;
+};
+
+inline void ResetSlowestNetMsg()
+{
+	g_SlowestNetMsg = -1;
+	g_SlowestNetMsgTicks = 0;
+}
+
 enum EPart
 {
 	PART_SPOTIFY_CONNECT = 0,

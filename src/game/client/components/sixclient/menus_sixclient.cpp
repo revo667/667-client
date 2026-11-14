@@ -1,41 +1,140 @@
-#include <engine/shared/config.h>
-#include <engine/storage.h>
-#include <engine/textrender.h>
-#include <engine/font_icons.h>
-#include <engine/graphics.h>
-#include <engine/client.h>
-#include <engine/keys.h>
-#include <engine/updater.h>
-
+#include <base/io.h>
 #include <base/math.h>
 #include <base/str.h>
 #include <base/time.h>
 
-#include <game/client/sc_ui_animations.h>
+#include <engine/client.h>
+#include <engine/font_icons.h>
+#include <engine/graphics.h>
+#include <engine/keys.h>
+#include <engine/shared/config.h>
+#include <engine/storage.h>
+#include <engine/textrender.h>
+#include <engine/updater.h>
+
+#include <generated/client_data.h>
+#include <generated/protocol.h>
+
+#include <game/client/components/hud_layout.h>
+#include <game/client/components/menus.h>
 #include <game/client/components/sixclient/config_presets.h>
-#include <game/client/components/sixclient/fast_actions.h>
-#include <game/client/components/sixclient/sixclient.h>
 #include <game/client/components/sixclient/cursor_trail.h>
+#include <game/client/components/sixclient/fast_actions.h>
 #include <game/client/components/sixclient/media_decoder.h>
 #include <game/client/components/sixclient/menu_media_background.h>
 #include <game/client/components/sixclient/settings_search.h>
+#include <game/client/components/sixclient/sixclient.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
-#include <game/client/components/hud_layout.h>
-#include <game/client/components/menus.h>
 #include <game/client/gameclient.h>
 #include <game/client/lineinput.h>
+#include <game/client/sc_ui_animations.h>
 #include <game/client/ui.h>
 #include <game/client/ui_listbox.h>
 #include <game/client/ui_scrollregion.h>
 #include <game/localization.h>
 
-#include <generated/client_data.h>
-#include <generated/protocol.h>
-
 #include <algorithm>
 #include <cmath>
 #include <string>
 #include <vector>
+
+// 667client: Legacy mode. Turns off the client's own features that are on by default and that the
+// player never changed (a default value is not in their config), so only what they set themselves
+// stays. Only top-level features are listed: no updater, beta reports, timers, safety filters or the
+// sub-options of features that are off anyway. It is applied when the switch is pressed, never at
+// config load, so a feature the player turns back on later stays on.
+namespace
+{
+	struct SLegacyFeature
+	{
+		const char *m_pName;
+		int *m_pValue;
+		int m_Default;
+	};
+
+#define SC_LEGACY_FEATURE(Var, Name) \
+	{ \
+		Name, &g_Config.m_##Var, DefaultConfig::Var}
+	const SLegacyFeature gs_aLegacyFeatures[] = {
+		SC_LEGACY_FEATURE(ScUiStyle, "sc_ui_style"),
+		SC_LEGACY_FEATURE(ScChatMessageActions, "sc_chat_message_actions"),
+		SC_LEGACY_FEATURE(ScNotifySavesOnMap, "sc_notify_saves_on_map"),
+		SC_LEGACY_FEATURE(ScShowSpectatorNames, "sc_show_spectator_names"),
+		SC_LEGACY_FEATURE(ScClientIndicator, "sc_client_indicator"),
+		SC_LEGACY_FEATURE(ScClientIndicatorShare, "sc_client_indicator_share"),
+		SC_LEGACY_FEATURE(ScSpotifyIndicator, "sc_spotify_indicator"),
+		SC_LEGACY_FEATURE(ScSpotifyNameplate, "sc_spotify_nameplate"),
+		SC_LEGACY_FEATURE(ScSpotifyShare, "sc_spotify_share"),
+		SC_LEGACY_FEATURE(ScSpotifyConnect, "sc_spotify_connect"),
+		SC_LEGACY_FEATURE(ScDmEnabled, "sc_dm_enabled"),
+		SC_LEGACY_FEATURE(ScDiscordRPC, "sc_discord_rpc"),
+		SC_LEGACY_FEATURE(ScFreeviewNumpad, "sc_freeview_numpad"),
+		SC_LEGACY_FEATURE(ScKogFriendPoints, "sc_kog_friend_points"),
+		SC_LEGACY_FEATURE(ScFastActions, "sc_fast_actions"),
+		SC_LEGACY_FEATURE(ScAssetsMarket, "sc_assets_market"),
+		SC_LEGACY_FEATURE(ScBetterPreview, "sc_better_preview"),
+		SC_LEGACY_FEATURE(ScMenuClickSound, "sc_menu_click_sound"),
+		SC_LEGACY_FEATURE(ScMenuRainBackground, "sc_menu_rain_background"),
+		SC_LEGACY_FEATURE(ScStartMenuFox, "sc_start_menu_fox"),
+		SC_LEGACY_FEATURE(ScStartMenuIntro, "sc_start_menu_intro"),
+		SC_LEGACY_FEATURE(ScStartMenuTextLogo, "sc_start_menu_text_logo"),
+		SC_LEGACY_FEATURE(ScStartMenuMonoImages, "sc_start_menu_mono_images"),
+		SC_LEGACY_FEATURE(ScShowFinishedMapOnEgo, "sc_show_finished_map_on_ego"),
+		SC_LEGACY_FEATURE(ScServerMapPreview, "sc_server_map_preview"),
+		SC_LEGACY_FEATURE(ScChatMediaPreview, "sc_chat_media_preview"),
+		SC_LEGACY_FEATURE(ScAnimations, "sc_animations"),
+		SC_LEGACY_FEATURE(ScModuleUiRevealAnimation, "sc_module_ui_reveal_animation"),
+		SC_LEGACY_FEATURE(ScChatAnimation, "sc_chat_animation"),
+		SC_LEGACY_FEATURE(ScChatOpenAnimation, "sc_chat_open_animation"),
+		SC_LEGACY_FEATURE(ScChatTypingAnimation, "sc_chat_typing_animation"),
+		SC_LEGACY_FEATURE(ScKillfeedAnimation, "sc_killfeed_animation"),
+		SC_LEGACY_FEATURE(ScMainMenuAnimation, "sc_main_menu_animation"),
+		SC_LEGACY_FEATURE(ScRunReport, "sc_run_report"),
+		SC_LEGACY_FEATURE(ScRunFeedback, "sc_run_feedback"),
+		SC_LEGACY_FEATURE(ScRunStatsSave, "sc_run_stats_save"),
+		SC_LEGACY_FEATURE(ScMusicDock, "sc_music_dock"),
+		SC_LEGACY_FEATURE(ScMusicPlayer, "sc_music_player"),
+		SC_LEGACY_FEATURE(ScTeamScoreboard, "sc_team_scoreboard"),
+		SC_LEGACY_FEATURE(ScFastPracticeHud, "sc_fast_practice_hud"),
+		SC_LEGACY_FEATURE(TcShowFrozenHud, "tc_frozen_tees_hud"),
+		SC_LEGACY_FEATURE(TcWarList, "tc_warlist"),
+	};
+#undef SC_LEGACY_FEATURE
+
+	// what Legacy mode switched off, as console lines, so turning it off restores exactly that
+	constexpr const char *LEGACY_MODE_BACKUP_FILE = "667Client/legacy_mode_backup.cfg";
+
+	void SetLegacyMode(IConsole *pConsole, IStorage *pStorage, bool Enable)
+	{
+		if(Enable == (g_Config.m_ScLegacyMode != 0))
+			return;
+		if(Enable)
+		{
+			std::string Backup;
+			char aLine[128];
+			for(const SLegacyFeature &Feature : gs_aLegacyFeatures)
+			{
+				if(Feature.m_Default == 0 || *Feature.m_pValue != Feature.m_Default)
+					continue; // changed by the player: theirs, keep it
+				str_format(aLine, sizeof(aLine), "%s %d\n", Feature.m_pName, Feature.m_Default);
+				Backup += aLine;
+				str_format(aLine, sizeof(aLine), "%s 0", Feature.m_pName);
+				pConsole->ExecuteLine(aLine, IConsole::CLIENT_ID_UNSPECIFIED); // through the console so the features' change hooks run
+			}
+			if(IOHANDLE File = pStorage->OpenFile(LEGACY_MODE_BACKUP_FILE, IOFLAG_WRITE, IStorage::TYPE_SAVE))
+			{
+				io_write(File, Backup.data(), Backup.size());
+				io_close(File);
+			}
+		}
+		else if(pStorage->FileExists(LEGACY_MODE_BACKUP_FILE, IStorage::TYPE_SAVE))
+		{
+			pConsole->ExecuteFile(LEGACY_MODE_BACKUP_FILE, IConsole::CLIENT_ID_UNSPECIFIED, false, IStorage::TYPE_SAVE);
+			pStorage->RemoveFile(LEGACY_MODE_BACKUP_FILE, IStorage::TYPE_SAVE);
+		}
+		g_Config.m_ScLegacyMode = Enable ? 1 : 0;
+	}
+} // namespace
 
 enum
 {
@@ -1230,7 +1329,8 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 
 	{
 		const float SwitchHeight = 24.0f;
-		CUIRect CecenUiBlock = NextVisualsBlock(LineSize + MarginSmall + SwitchHeight);
+		const float LegacyHintHeight = 28.0f;
+		CUIRect CecenUiBlock = NextVisualsBlock(LineSize + MarginSmall + SwitchHeight + MarginSmall + SwitchHeight + MarginSmall + SwitchHeight + MarginSmall + LegacyHintHeight);
 		CUIRect CecenUiBlockBg = CecenUiBlock;
 		CecenUiBlockBg.w += BlockPadding;
 		CecenUiBlockBg.h += BlockPadding;
@@ -1240,7 +1340,7 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScUiStyle, &CecenUiBlockBg);
 
 		CecenUiBlock.HSplitTop(LineSize, &Label, &CecenUiBlock);
-		Ui()->DoLabel(&Label, ScLocalize("Cecen UI"), HeadlineFontSize, TEXTALIGN_ML);
+		Ui()->DoLabel(&Label, "CECEN", HeadlineFontSize, TEXTALIGN_ML);
 		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
 
 		CUIRect Switch, OldButton, NewButton;
@@ -1253,6 +1353,41 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 			g_Config.m_ScUiStyle = 1;
 		Ui()->DoToolTip(&s_OldUiButton, &OldButton, ScLocalize("Classic settings layout with tabs"));
 		Ui()->DoToolTip(&s_CecenUiButton, &NewButton, ScLocalize("Settings hub with categories"));
+
+		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
+		CUIRect ChatSwitch, OldChatButton, CecenChatButton;
+		CecenUiBlock.HSplitTop(SwitchHeight, &ChatSwitch, &CecenUiBlock);
+		ChatSwitch.VSplitMid(&OldChatButton, &CecenChatButton);
+		static CButtonContainer s_OldChatButton, s_CecenChatButton;
+		if(DoButton_Menu(&s_OldChatButton, ScLocalize("Old chat"), g_Config.m_ScChatModernStyle == 0, &OldChatButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
+			g_Config.m_ScChatModernStyle = 0;
+		if(DoButton_Menu(&s_CecenChatButton, ScLocalize("Cecen chat"), g_Config.m_ScChatModernStyle == 1, &CecenChatButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
+			g_Config.m_ScChatModernStyle = 1;
+		Ui()->DoToolTip(&s_OldChatButton, &OldChatButton, ScLocalize("The game's classic chat"));
+		Ui()->DoToolTip(&s_CecenChatButton, &CecenChatButton, ScLocalize("Chat lines in rounded backgrounds with a colored accent bar"));
+
+		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
+		CUIRect LegacyRow, LegacyButton, RevertButton;
+		CecenUiBlock.HSplitTop(SwitchHeight, &LegacyRow, &CecenUiBlock);
+		LegacyRow.VSplitMid(&LegacyButton, &RevertButton);
+		const bool LegacyActive = g_Config.m_ScLegacyMode != 0;
+		static CButtonContainer s_LegacyModeButton, s_LegacyRevertButton;
+		if(DoButton_Menu(&s_LegacyModeButton, ScLocalize("Legacy mode"), LegacyActive, &LegacyButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L) && !LegacyActive)
+			SetLegacyMode(Console(), Storage(), true);
+		if(DoButton_Menu(&s_LegacyRevertButton, ScLocalize("Revert"), 0, &RevertButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R, 5.0f, 0.0f, LegacyActive ? ColorRGBA(1.0f, 1.0f, 1.0f, 0.25f) : ColorRGBA(1.0f, 1.0f, 1.0f, 0.08f)) && LegacyActive)
+			SetLegacyMode(Console(), Storage(), false);
+		Ui()->DoToolTip(&s_LegacyModeButton, &LegacyButton, ScLocalize("Turn off the Cecen Client features that are on by default"));
+		Ui()->DoToolTip(&s_LegacyRevertButton, &RevertButton, ScLocalize("Bring back the features Legacy mode turned off"));
+
+		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
+		CUIRect LegacyHint;
+		CecenUiBlock.HSplitTop(LegacyHintHeight, &LegacyHint, &CecenUiBlock);
+		SLabelProperties HintProps;
+		HintProps.m_MaxWidth = LegacyHint.w;
+		HintProps.m_EnableWidthCheck = false; // wrap to a second line instead of shrinking
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		Ui()->DoLabel(&LegacyHint, LegacyActive ? ScLocalize("Legacy mode is on: the features Cecen Client turns on by default are off, only the settings you changed yourself are used. Revert brings them back.") : ScLocalize("For a plain client: turns off the features Cecen Client turns on by default. Settings you changed yourself stay as they are."), 10.0f, TEXTALIGN_TL, HintProps);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
 	const float ColorPickerLineSize = 25.0f;
@@ -2154,7 +2289,8 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 	const float InputsExpandedTargetHeight = (MarginSmall + LineSize) + InputsModeFieldsHeight;
 	const float InputsExpandedHeight = SC_MODULE_REVEAL(InputsEnabled, InputsExpandedTargetHeight, Client()->RenderFrameTime());
 	const float InputsHeaderHeight = LineSize + MarginSmall + LineSize;
-	const float InputsFooterLines = g_Config.m_ClSubTickAiming ? 2.0f : 3.0f;
+	const bool InputDebounceBlocked = GameClient()->m_Controls.IsInputDebounceBlocked();
+	const float InputsFooterLines = (g_Config.m_ClSubTickAiming ? 2.0f : 3.0f) + (InputDebounceBlocked ? 1.0f : 0.0f);
 	const float InputsBlockHeight = InputsHeaderHeight + InputsExpandedHeight + InputsFooterLines * (MarginSmall + LineSize);
 
 	CUIRect InputsBlock = NextGameplayBlock(InputsBlockHeight);
@@ -2432,6 +2568,15 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 	InputsBlock.HSplitTop(LineSize, &Content, &InputsBlock);
 	Ui()->DoToolTip(&g_Config.m_ScInputDebounce, &Content, ScLocalize("Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost."));
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScInputDebounce, ScLocalize("Input Debounce"), &g_Config.m_ScInputDebounce, &Content, LineSize);
+
+	if(InputDebounceBlocked)
+	{
+		InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
+		InputsBlock.HSplitTop(LineSize, &Label, &InputsBlock);
+		TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
+		Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
 
 	const bool AutoMarginExpanded = g_Config.m_ScAutoMargin != 0;
 	const float AutoMarginHeaderHeight = LineSize + MarginSmall + LineSize;

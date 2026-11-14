@@ -107,8 +107,31 @@ void CInput::Init()
 	SDL_EventState(SDL_MOUSEMOTION, SDL_IGNORE);
 	// 667client
 
-	InitJoysticks();
+	// 667client
+	// The joystick subsystem is only started while controllers are enabled: once started, every
+	// SDL_PumpEvents also scans for HID devices, a call into IOKit on macOS that can stall a frame.
+	Console()->Chain("inp_controller_guid", ConchainJoystickGuidChanged, this);
+	UpdateJoystickSubsystem();
+	// 667client
 }
+
+// 667client
+void CInput::UpdateJoystickSubsystem()
+{
+	const bool Wanted = g_Config.m_InpControllerEnable != 0;
+	if(Wanted == m_JoysticksInitialized)
+		return;
+	// Remember the attempt even if init fails, so a broken joystick system is not retried every frame.
+	m_JoysticksInitialized = Wanted;
+	if(Wanted)
+		InitJoysticks();
+	else
+	{
+		CloseJoysticks();
+		log_info("joystick", "Controllers disabled, closed the joystick system");
+	}
+}
+// 667client
 
 void CInput::Shutdown()
 {
@@ -131,8 +154,6 @@ void CInput::InitJoysticks()
 	for(int i = 0; i < NumJoysticks; i++)
 		OpenJoystick(i);
 	UpdateActiveJoystick();
-
-	Console()->Chain("inp_controller_guid", ConchainJoystickGuidChanged, this);
 }
 
 bool CInput::OpenJoystick(int JoystickIndex)
@@ -758,6 +779,14 @@ int CInput::Update()
 #endif
 
 	// 667client
+	UpdateJoystickSubsystem();
+	// With cl_refresh_rate 0 the main loop never sleeps and calls this thousands of times per second.
+	// Every pump is a round trip to the window server (and a HID scan while controllers are on), and
+	// any one of them can stall the frame, so pump at most once per millisecond. The input counter
+	// above still advances, so the events of the previous pump are not handed out a second time.
+	if(m_LastEventPump != 0 && Now - m_LastEventPump < time_freq() / 1000)
+		return 0;
+	m_LastEventPump = Now;
 	SDL_PumpEvents();
 	while(SDL_PeepEvents(&Event, 1, SDL_GETEVENT, SDL_FIRSTEVENT, SDL_LASTEVENT) > 0)
 	// 667client

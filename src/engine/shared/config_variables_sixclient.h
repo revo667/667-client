@@ -59,6 +59,7 @@ MACRO_CONFIG_INT(ScCustomAspectRatioDen, sc_custom_aspect_ratio_den, 0, 0, 10000
 MACRO_CONFIG_INT(ScShowCorrectCheckpoint, sc_show_correct_checkpoint, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show current tele checkpoint in movement information")
 MACRO_CONFIG_INT(ScShowSpectatorNames, sc_show_spectator_names, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show spectator nicknames in the spectator count HUD")
 MACRO_CONFIG_INT(ScUiStyle, sc_ui_style, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Settings layout (0 = Old UI, 1 = Cecen UI)")
+MACRO_CONFIG_INT(ScLegacyMode, sc_legacy_mode, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Legacy mode is on (switched in Settings > Cecen > Visuals; turns off the Cecen Client features that are on by default)")
 MACRO_CONFIG_INT(ScClientIndicator, sc_client_indicator, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the Cecen Client badge next to players who use Cecen Client")
 MACRO_CONFIG_INT(ScClientIndicatorShare, sc_client_indicator_share, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Let other Cecen Client users see that you use Cecen Client")
 MACRO_CONFIG_STR(ScClientIndicatorUrl, sc_client_indicator_url, 128, "https://api.667.wtf/cecen/v1/presence", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Presence service used for Cecen Client badges")
@@ -76,7 +77,8 @@ MACRO_CONFIG_INT(UiScale, ui_scale, 100, 50, 110, CFGFLAG_CLIENT | CFGFLAG_SAVE,
 
 // Discord RPC
 MACRO_CONFIG_INT(ScDiscordRPC, sc_discord_rpc, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable Discord Rich Presence")
-MACRO_CONFIG_STR(ScDiscordClientId, sc_discord_client_id, 32, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom Discord application client ID (empty uses the built-in default)")
+MACRO_CONFIG_INT(ScDiscordApp, sc_discord_app, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord application for Rich Presence (0 = Official: the DDNet application, like the official DDNet client, 1 = Cecen: the Cecen Client application or a custom client ID)")
+MACRO_CONFIG_STR(ScDiscordClientId, sc_discord_client_id, 32, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom Discord application client ID for the Cecen application (empty uses the Cecen Client application)")
 MACRO_CONFIG_STR(ScDiscordDetails, sc_discord_details, 128, "{map}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line while playing")
 MACRO_CONFIG_STR(ScDiscordState, sc_discord_state, 128, "{server}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence second line while playing")
 MACRO_CONFIG_STR(ScDiscordMenuDetails, sc_discord_menu_details, 128, "In menus", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line in menus")
@@ -426,7 +428,7 @@ MACRO_CONFIG_INT(ScMusicDock, sc_music_dock, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_S
 MACRO_CONFIG_INT(ScMusicPlayer, sc_music_player, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable Music Player HUD element")
 MACRO_CONFIG_INT(ScMusicPlayerStyle, sc_music_player_style, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player style (0=normal, 1=card in the top right corner)")
 MACRO_CONFIG_INT(ScMusicPlayerVisualizerMode, sc_music_player_visualizer_mode, 1, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player visualizer mode (0=bottom, 1=center, 2=up)")
-MACRO_CONFIG_INT(ScMusicPlayerVisualizerRounding, sc_music_player_visualizer_rounding, 0, 0, 200, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player visualizer rounding (0=cube, 200=soft)")
+MACRO_CONFIG_INT(ScMusicPlayerVisualizerRounding, sc_music_player_visualizer_rounding, 200, 0, 200, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player visualizer rounding (0=cube, 200=soft)")
 MACRO_CONFIG_INT(ScMusicPlayerVisualizerColumns, sc_music_player_visualizer_columns, 5, 5, 10, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player visualizer bar count")
 MACRO_CONFIG_INT(ScMusicPlayerColorMode, sc_music_player_color_mode, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Music player color mode (0=static visualizer, 1=cover visualizer)")
 MACRO_CONFIG_COL(ScMusicPlayerStaticColor, sc_music_player_static_color, 128, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Static color for the music player when static color mode is selected")

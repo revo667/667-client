@@ -1,10 +1,11 @@
 #include "discord_rpc.h"
-#include "discord_ipc.h"
 
+#include "discord_ipc.h"
 #include "version.h"
 
 #include <base/dbg.h>
 #include <base/hash.h>
+#include <base/log.h>
 #include <base/mem.h>
 #include <base/net.h>
 #include <base/secure.h>
@@ -120,9 +121,18 @@ static FDiscordCreate GetDiscordCreate()
 
 static constexpr DiscordClientId SIXCLIENT_DISCORD_APP_ID = 1561145168697106564;
 static constexpr const char *SIXCLIENT_DISCORD_APP_ID_STR = "1561145168697106564";
+static constexpr DiscordClientId SIXCLIENT_DISCORD_OFFICIAL_APP_ID = 752165779117441075;
+static constexpr const char *SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR = "752165779117441075";
 
 static bool ResolveDiscordClientId(DiscordClientId &OutId, char *pOutIdStr, int OutIdStrSize)
 {
+	if(g_Config.m_ScDiscordApp == 0)
+	{
+		OutId = SIXCLIENT_DISCORD_OFFICIAL_APP_ID;
+		str_copy(pOutIdStr, SIXCLIENT_DISCORD_OFFICIAL_APP_ID_STR, OutIdStrSize);
+		return true;
+	}
+
 	char aTrimmed[32];
 	str_copy(aTrimmed, str_utf8_skip_whitespaces(g_Config.m_ScDiscordClientId), sizeof(aTrimmed));
 	str_utf8_trim_right(aTrimmed);
@@ -332,13 +342,46 @@ class CDiscord : public IDiscord
 		};
 		for(const char *pString : apStrings)
 			Hash = Hash * 31u ^ str_quickhash(pString);
-		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2));
+		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2) | (g_Config.m_ScDiscordApp << 3));
 		return Hash;
+	}
+
+	void BuildOfficialActivity()
+	{
+		str_copy(m_aLargeImage, "ddnet_logo");
+		m_aSmallImage[0] = '\0';
+		str_copy(m_Activity.assets.large_image, "ddnet_logo");
+		str_copy(m_Activity.assets.large_text, "DDNet logo");
+		m_Activity.timestamps.start = m_InGame ? m_GameStartTime : m_MenuStartTime;
+		m_Activity.type = DiscordActivityType_Playing;
+		if(!m_InGame)
+		{
+			str_copy(m_Activity.details, "Offline");
+			m_Activity.instance = false;
+			return;
+		}
+
+		str_copy(m_Activity.name, "Online");
+		m_Activity.instance = true;
+		str_copy(m_Activity.details, m_aServer);
+		str_copy(m_Activity.state, m_aMap);
+		m_Activity.party.size.current_size = m_NumPlayers;
+		m_Activity.party.size.max_size = m_MaxPlayers;
+		m_Activity.party.privacy = m_Registered ? DiscordActivityPartyPrivacy_Public : DiscordActivityPartyPrivacy_Private;
+		str_copy(m_Activity.party.id, m_aPartyId);
+		str_copy(m_Activity.secrets.join, m_aJoinSecret);
 	}
 
 	void RebuildActivity()
 	{
 		mem_zero(&m_Activity, sizeof(DiscordActivity));
+
+		if(g_Config.m_ScDiscordApp == 0)
+		{
+			BuildOfficialActivity();
+			m_UpdateActivity = true;
+			return;
+		}
 
 		SDiscordPresenceVars Vars;
 		Vars.m_pMap = m_aMap;
@@ -600,6 +643,8 @@ public:
 			InitDiscord();
 		}
 
+		// Both modes go through our IPC first: same application, same presence as the Game SDK, but it
+		// reconnects when Discord starts after the game, which the SDK never does. The SDK stays the fallback.
 		m_Ipc.Configure(aResolvedClientId);
 		m_Ipc.Update();
 		if(m_Ipc.Ready() != m_IpcWasReady)
@@ -633,7 +678,7 @@ public:
 
 			if(m_PresencePush == EPresencePush::NeedClear)
 			{
-				dbg_msg("discord", "clearing activity before image refresh");
+				log_debug("discord", "clearing activity before image refresh"); // debug level: these repeat and pushed everything else out of beta report breadcrumbs
 				if(m_Ipc.Ready())
 					m_Ipc.ClearActivity();
 				if(m_SdkActivitySet && m_pActivityManager)
@@ -655,7 +700,7 @@ public:
 				m_LastActivityUpdate = Now;
 				m_PresencePush = EPresencePush::None;
 
-				dbg_msg("discord", "updating activity large_image='%s' small_image='%s'",
+				log_debug("discord", "updating activity large_image='%s' small_image='%s'",
 					m_aLargeImage, m_aSmallImage);
 				if(m_Ipc.Ready())
 				{

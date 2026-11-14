@@ -67,6 +67,10 @@ private:
 	// joystick
 	std::vector<CJoystick> m_vJoysticks;
 	CJoystick *m_pActiveJoystick = nullptr;
+	// 667client
+	bool m_JoysticksInitialized = false;
+	void UpdateJoystickSubsystem();
+	// 667client
 	void InitJoysticks();
 	bool OpenJoystick(int JoystickIndex);
 	void CloseJoysticks();
@@ -88,6 +92,7 @@ private:
 	std::vector<CEvent> m_vInputEvents;
 	int64_t m_LastUpdate;
 	float m_UpdateTime;
+	int64_t m_LastEventPump = 0; // 667client
 	void AddKeyEvent(int Key, int Flags);
 	void AddTextEvent(const char *pText);
 

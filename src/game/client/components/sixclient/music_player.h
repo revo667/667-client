@@ -25,6 +25,7 @@ public:
 	struct SHudReservation
 	{
 		CUIRect m_Rect{};
+		CUIRect m_PillRect{}; // the pill alone, without the timer pill under it
 		bool m_Visible = false;
 		bool m_Active = false;
 		float m_PushAmount = 0.0f;
@@ -49,6 +50,7 @@ public:
 		ColorRGBA m_PaletteDark = ColorRGBA(0.07f, 0.08f, 0.09f, 1.0f);
 		bool m_HudVisible = false;
 		CUIRect m_HudRect{};
+		CUIRect m_HudPillRect{};
 		CMusicPlayerLyrics::EDisplayState m_LyricsState = CMusicPlayerLyrics::EDisplayState::Idle;
 		CMusicPlayerLyrics::SLineWindow m_Lyrics;
 	};
@@ -106,5 +108,8 @@ private:
 	void UpdateSpotifyConnect();
 	void UpdateLayout();
 };
+
+// rounded rect with an anti-aliased edge (the pill style); the music dock grows out of the pill with it
+void MusicPlayerDrawSmoothRoundedRect(IGraphics *pGraphics, const CUIRect &Rect, float Radius, ColorRGBA Color, float PixelSize);
 
 #endif

@@ -14,6 +14,11 @@ namespace BetaProbe
 {
 int64_t g_aPhaseTicks[NUM_PHASES] = {};
 std::atomic<int64_t> g_MainHeartbeat{0};
+int g_CurrentNetMsg = -1;
+bool g_CurrentNetMsgSys = false;
+int g_SlowestNetMsg = -1;
+bool g_SlowestNetMsgSys = false;
+int64_t g_SlowestNetMsgTicks = 0;
 
 static const char *const gs_apPhaseNames[NUM_PHASES] = {
 	"update",

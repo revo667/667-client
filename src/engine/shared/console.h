@@ -170,6 +170,9 @@ class CConsole : public IConsole
 	CCommand *FindCommand(const char *pName, int FlagMask);
 
 	bool m_Cheated;
+	// 667client
+	int m_InstantStrokeDepth = 0;
+	// 667client
 
 public:
 	CConsole(int FlagMask);
@@ -191,6 +194,9 @@ public:
 
 	bool LineIsValid(const char *pStr) override;
 	void ExecuteLine(const char *pStr, int ClientId = IConsole::CLIENT_ID_UNSPECIFIED, bool InterpretSemicolons = true) override;
+	// 667client: > 0 while ExecuteLine presses and releases a command in the same call
+	int InstantStrokeDepth() const { return m_InstantStrokeDepth; }
+	// 667client
 	void ExecuteLineFlag(const char *pStr, int FlagMask, int ClientId = IConsole::CLIENT_ID_UNSPECIFIED, bool InterpretSemicolons = true) override;
 	bool ExecuteFile(const char *pFilename, int ClientId = IConsole::CLIENT_ID_UNSPECIFIED, bool LogFailure = false, int StorageType = IStorage::TYPE_ALL) override;
 

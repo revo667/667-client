@@ -63,14 +63,18 @@ public:
 
 	// 667client
 	void InputDebounce(int Dummy, int Input);
+	// debounce is off where Snap Tap is blocked (DDNet community, ddracenet/0xf gametypes)
+	bool IsInputDebounceAllowed() const;
+	bool IsInputDebounceBlocked() const;
 	struct CInputDebounceState
 	{
 		int m_Direction = 0;
 		int m_Jump = 0;
 		int m_Hook = 0;
+		bool Empty() const { return !m_Direction && !m_Jump && !m_Hook; }
 	};
 	CInputDebounceState m_aInputDebounce[NUM_DUMMIES];
-
+	void ApplyInputDebounce(int Dummy, CNetObj_PlayerInput &Input) const;
 	// 667client
 
 private:
