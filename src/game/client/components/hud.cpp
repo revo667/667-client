@@ -21,6 +21,7 @@
 
 #include <game/client/animstate.h>
 #include <game/client/components/sixclient/hud_extras.h> // sixclient
+#include <game/client/components/sixclient/music_player.h> // sixclient
 #include <game/client/components/sixclient/corner_indicator.h> // sixclient
 #include <game/client/components/sixclient/cursor_trail.h> // sixclient
 #include <game/client/components/scoreboard.h>
@@ -1356,6 +1357,211 @@ void CHud::RenderNinjaBarPos(const float x, float y, const float Width, const fl
 }
 
 // 667client
+namespace
+{
+	struct SSpectatorHudMetrics
+	{
+		float m_Scale = 1.0f;
+		float m_PillH = 0.0f;
+		float m_OverflowH = 0.0f;
+		float m_PillGap = 0.0f;
+		float m_HeaderPadLeft = 0.0f;
+		float m_HeaderPadRight = 0.0f;
+		float m_EyeW = 0.0f;
+		float m_EyeH = 0.0f;
+		float m_EyeToCountGap = 0.0f;
+		float m_CountFontSize = 0.0f;
+		float m_CountToLabelGap = 0.0f;
+		float m_LabelFontSize = 0.0f;
+		float m_TeeLeftPad = 0.0f;
+		float m_TeeSlotW = 0.0f;
+		float m_TeeSize = 0.0f;
+		float m_TeeToNameGap = 0.0f;
+		float m_NameFontSize = 0.0f;
+		float m_RowPadRight = 0.0f;
+		float m_OverflowFontSize = 0.0f;
+		float m_OverflowPadX = 0.0f;
+	};
+
+	SSpectatorHudMetrics MakeSpectatorHudMetrics(float Scale)
+	{
+		SSpectatorHudMetrics M;
+		M.m_Scale = Scale;
+		M.m_PillH = 9.4f * Scale;
+		M.m_OverflowH = 7.2f * Scale;
+		M.m_PillGap = 1.1f * Scale;
+		M.m_HeaderPadLeft = 3.2f * Scale;
+		M.m_HeaderPadRight = 3.4f * Scale;
+		M.m_EyeW = 5.6f * Scale;
+		M.m_EyeH = 3.85f * Scale;
+		M.m_EyeToCountGap = 1.9f * Scale;
+		M.m_CountFontSize = 5.6f * Scale;
+		M.m_CountToLabelGap = 1.6f * Scale;
+		M.m_LabelFontSize = 5.2f * Scale;
+		M.m_TeeLeftPad = 1.1f * Scale;
+		M.m_TeeSlotW = 8.2f * Scale;
+		M.m_TeeSize = 10.4f * Scale;
+		M.m_TeeToNameGap = 1.2f * Scale;
+		M.m_NameFontSize = 5.4f * Scale;
+		M.m_RowPadRight = 3.5f * Scale;
+		M.m_OverflowFontSize = 4.5f * Scale;
+		M.m_OverflowPadX = 2.6f * Scale;
+		return M;
+	}
+
+	struct SSpectatorHudLayoutSizes
+	{
+		float m_HeaderW = 0.0f;
+		float m_CountW = 0.0f;
+		float m_LabelW = 0.0f;
+		float m_aRowW[HudExtras::SSpectatorCountState::MAX_VISIBLE_SPECTATORS] = {};
+		float m_OverflowW = 0.0f;
+		float m_OverflowTextW = 0.0f;
+		float m_BoxWidth = 0.0f;
+		float m_BoxHeight = 0.0f;
+	};
+
+	SSpectatorHudLayoutSizes MeasureSpectatorHud(ITextRender *pTextRender, const HudExtras::SSpectatorCountState &State, const SSpectatorHudMetrics &M, const char *pWatchingLabel)
+	{
+		SSpectatorHudLayoutSizes S;
+		S.m_CountW = pTextRender->TextWidth(M.m_CountFontSize, State.m_aCountBuf);
+		S.m_LabelW = pTextRender->TextWidth(M.m_LabelFontSize, pWatchingLabel);
+		S.m_HeaderW = M.m_HeaderPadLeft + M.m_EyeW + M.m_EyeToCountGap + S.m_CountW + M.m_CountToLabelGap + S.m_LabelW + M.m_HeaderPadRight;
+		S.m_BoxWidth = S.m_HeaderW;
+		S.m_BoxHeight = M.m_PillH;
+
+		for(int i = 0; i < State.m_NumEntries; i++)
+		{
+			const float NameW = pTextRender->TextWidth(M.m_NameFontSize, State.m_aEntries[i].m_aName);
+			S.m_aRowW[i] = M.m_TeeLeftPad + M.m_TeeSlotW + M.m_TeeToNameGap + NameW + M.m_RowPadRight;
+			S.m_BoxWidth = std::max(S.m_BoxWidth, S.m_aRowW[i]);
+			S.m_BoxHeight += M.m_PillGap + M.m_PillH;
+		}
+
+		if(State.m_OverflowCount > 0)
+		{
+			S.m_OverflowTextW = pTextRender->TextWidth(M.m_OverflowFontSize, State.m_aOverflowBuf);
+			S.m_OverflowW = std::max(M.m_OverflowH, S.m_OverflowTextW + M.m_OverflowPadX * 2.0f);
+			S.m_BoxWidth = std::max(S.m_BoxWidth, S.m_OverflowW);
+			S.m_BoxHeight += M.m_PillGap + M.m_OverflowH;
+		}
+		return S;
+	}
+
+	void DrawSmoothClosedStroke(IGraphics *pGraphics, const std::vector<vec2> &vPoints, float HalfWidth, ColorRGBA Color, float PixelSize)
+	{
+		const size_t Num = vPoints.size();
+		if(pGraphics == nullptr || Num < 3 || Color.a <= 0.001f)
+			return;
+		static std::vector<vec2> s_vNormals;
+		static std::vector<IGraphics::CFreeformItem> s_vItems;
+		s_vNormals.resize(Num);
+		for(size_t i = 0; i < Num; i++)
+		{
+			const vec2 &Prev = vPoints[(i + Num - 1) % Num];
+			const vec2 &Curr = vPoints[i];
+			const vec2 &Next = vPoints[(i + 1) % Num];
+			vec2 E0 = Curr - Prev;
+			vec2 E1 = Next - Curr;
+			const float L0 = length(E0);
+			const float L1 = length(E1);
+			const vec2 N0 = L0 > 0.0001f ? vec2(-E0.y / L0, E0.x / L0) : vec2(0.0f, -1.0f);
+			const vec2 N1 = L1 > 0.0001f ? vec2(-E1.y / L1, E1.x / L1) : N0;
+			vec2 Avg = N0 + N1;
+			const float AvgLen = length(Avg);
+			if(AvgLen > 0.0001f)
+			{
+				Avg /= AvgLen;
+				const float Miter = std::clamp(1.0f / std::max(0.45f, dot(Avg, N0)), 1.0f, 1.45f);
+				s_vNormals[i] = Avg * Miter;
+			}
+			else
+			{
+				s_vNormals[i] = N0;
+			}
+		}
+
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		pGraphics->SetColor(Color);
+		s_vItems.clear();
+		for(size_t i = 0; i < Num; i++)
+		{
+			const size_t j = (i + 1) % Num;
+			const vec2 ALo = vPoints[i] - s_vNormals[i] * HalfWidth, AHi = vPoints[i] + s_vNormals[i] * HalfWidth;
+			const vec2 BLo = vPoints[j] - s_vNormals[j] * HalfWidth, BHi = vPoints[j] + s_vNormals[j] * HalfWidth;
+			s_vItems.emplace_back(ALo.x, ALo.y, BLo.x, BLo.y, AHi.x, AHi.y, BHi.x, BHi.y);
+		}
+		pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+
+		const ColorRGBA Clear = Color.WithAlpha(0.0f);
+		pGraphics->SetColor4(Color, Color, Clear, Clear);
+		for(int Side = -1; Side <= 1; Side += 2)
+		{
+			s_vItems.clear();
+			for(size_t i = 0; i < Num; i++)
+			{
+				const size_t j = (i + 1) % Num;
+				const vec2 NA = s_vNormals[i] * (float)Side, NB = s_vNormals[j] * (float)Side;
+				const vec2 AEdge = vPoints[i] + NA * HalfWidth, BEdge = vPoints[j] + NB * HalfWidth;
+				const vec2 AOut = AEdge + NA * PixelSize, BOut = BEdge + NB * PixelSize;
+				s_vItems.emplace_back(AEdge.x, AEdge.y, BEdge.x, BEdge.y, AOut.x, AOut.y, BOut.x, BOut.y);
+			}
+			pGraphics->QuadsDrawFreeform(s_vItems.data(), (int)s_vItems.size());
+		}
+		pGraphics->QuadsEnd();
+	}
+
+	void DrawSpectatorEyeIcon(IGraphics *pGraphics, const CUIRect &Rect, ColorRGBA Color, float Scale, float PixelSize)
+	{
+		if(pGraphics == nullptr || Rect.w <= 0.0f || Rect.h <= 0.0f || Color.a <= 0.001f)
+			return;
+
+		// SVG eye: M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z + circle(12, 12, 3) in [1..23] x [4..20]
+		auto MapPt = [&](float Vx, float Vy) -> vec2 {
+			return vec2(Rect.x + ((Vx - 1.0f) / 22.0f) * Rect.w, Rect.y + ((Vy - 4.0f) / 16.0f) * Rect.h);
+		};
+		auto EvalBezier = [&](vec2 P0, vec2 P1, vec2 P2, vec2 P3, float T) -> vec2 {
+			const float U = 1.0f - T;
+			return P0 * (U * U * U) + P1 * (3.0f * U * U * T) + P2 * (3.0f * U * T * T) + P3 * (T * T * T);
+		};
+
+		static std::vector<vec2> s_vOutline;
+		s_vOutline.clear();
+		constexpr int SegsPerCurve = 8;
+		const vec2 aCurves[4][4] = {
+			{MapPt(1.0f, 12.0f), MapPt(2.2f, 8.8f), MapPt(5.0f, 4.0f), MapPt(12.0f, 4.0f)},
+			{MapPt(12.0f, 4.0f), MapPt(19.0f, 4.0f), MapPt(21.8f, 8.8f), MapPt(23.0f, 12.0f)},
+			{MapPt(23.0f, 12.0f), MapPt(21.8f, 15.2f), MapPt(19.0f, 20.0f), MapPt(12.0f, 20.0f)},
+			{MapPt(12.0f, 20.0f), MapPt(5.0f, 20.0f), MapPt(2.2f, 15.2f), MapPt(1.0f, 12.0f)},
+		};
+		for(int c = 0; c < 4; c++)
+		{
+			for(int i = 0; i < SegsPerCurve; i++)
+			{
+				const float T = i / (float)SegsPerCurve;
+				s_vOutline.push_back(EvalBezier(aCurves[c][0], aCurves[c][1], aCurves[c][2], aCurves[c][3], T));
+			}
+		}
+
+		const float HalfStroke = std::max(0.24f * Scale, 0.55f * PixelSize);
+		DrawSmoothClosedStroke(pGraphics, s_vOutline, HalfStroke, Color, PixelSize);
+
+		static std::vector<vec2> s_vPupil;
+		s_vPupil.clear();
+		constexpr int PupilSegs = 16;
+		const vec2 Center(Rect.x + Rect.w * 0.5f, Rect.y + Rect.h * 0.5f);
+		const float PupilRx = (3.1f / 22.0f) * Rect.w;
+		const float PupilRy = (3.1f / 16.0f) * Rect.h;
+		for(int i = 0; i < PupilSegs; i++)
+		{
+			const float Angle = (2.0f * pi * i) / (float)PupilSegs;
+			s_vPupil.emplace_back(Center.x + std::cos(Angle) * PupilRx, Center.y + std::sin(Angle) * PupilRy);
+		}
+		DrawSmoothClosedStroke(pGraphics, s_vPupil, HalfStroke * 0.92f, Color, PixelSize);
+	}
+} // namespace
+
 void CHud::RenderSpectatorCount(bool ForcePreview)
 {
 	if(!HudLayout::IsEnabled(HudLayout::MODULE_SPECTATOR_COUNT))
@@ -1372,30 +1578,107 @@ void CHud::RenderSpectatorCount(bool ForcePreview)
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_SPECTATOR_COUNT, m_Width, m_Height);
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
 	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_SPECTATOR_COUNT);
-	const float Fontsize = 6.0f * Scale;
-	const float LineHeight = Fontsize + 2.0f * Scale;
-	const float PaddingX = 2.0f * Scale;
-	const float PaddingY = 2.0f * Scale;
-	const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, Rect.x, Rect.y, Rect.w, Rect.h, m_Width, m_Height);
-	if(Layout.m_BackgroundEnabled)
-		Graphics()->DrawRect(Rect.x, Rect.y, Rect.w, Rect.h, color_cast<ColorRGBA>(ColorHSLA(Layout.m_BackgroundColor, true)).WithMultipliedAlpha(ModuleAlpha), Corners, 5.0f * Scale);
-	else
-		Graphics()->DrawRect(Rect.x, Rect.y, Rect.w, Rect.h, ColorRGBA(0.0f, 0.0f, 0.0f, 0.4f * ModuleAlpha), Corners, 5.0f * Scale);
+	const SSpectatorHudMetrics M = MakeSpectatorHudMetrics(Scale);
+	const char *pWatchingLabel = ScLocalize("watching");
+	const SSpectatorHudLayoutSizes Sizes = MeasureSpectatorHud(TextRender(), State, M, pWatchingLabel);
+	const float PixelWidth = m_Width / std::max(1.0f, (float)Graphics()->WindowWidth());
 
-	float y = Rect.y + PaddingY;
-	const float X = Rect.x + PaddingX;
+	ColorRGBA PillColor(0.0f, 0.0f, 0.0f, 0.70f * ModuleAlpha);
+	if(Layout.m_BackgroundEnabled && Layout.m_BackgroundColor != 0x66000000U)
+		PillColor = color_cast<ColorRGBA>(ColorHSLA(Layout.m_BackgroundColor, true)).WithMultipliedAlpha(ModuleAlpha);
 
-	TextRender()->SetFontPreset(EFontPreset::ICON_FONT);
-	TextRender()->Text(X, y, Fontsize, FontIcon::EYE, -1.0f);
-	TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
-	TextRender()->Text(X + Fontsize + 3.0f * Scale, y, Fontsize, State.m_aCountBuf, -1.0f);
+	const ColorRGBA EyeColor(0.941f, 0.541f, 0.294f, ModuleAlpha);
+	const ColorRGBA PrimaryTextColor(0.953f, 0.957f, 0.965f, ModuleAlpha);
+	const ColorRGBA MutedTextColor(0.612f, 0.639f, 0.686f, ModuleAlpha);
 
-	y += LineHeight;
-	for(int i = 0; i < State.m_NumNameLines; i++)
+	const ColorRGBA PrevTextColor = TextRender()->GetTextColor();
+	const ColorRGBA PrevOutlineColor = TextRender()->GetTextOutlineColor();
+	TextRender()->TextOutlineColor(ColorRGBA(0.0f, 0.0f, 0.0f, 0.0f));
+
+	const float RightEdge = Rect.x + Rect.w;
+	float CurY = Rect.y;
+
+	// 1. Header pill: [ (eye) <count> watching ]
 	{
-		TextRender()->Text(X, y, Fontsize, State.m_aaNameLines[i], -1.0f);
-		y += LineHeight;
+		const CUIRect HeaderPill = {RightEdge - Sizes.m_HeaderW, CurY, Sizes.m_HeaderW, M.m_PillH};
+		MusicPlayerDrawSmoothRoundedRect(Graphics(), HeaderPill, HeaderPill.h * 0.5f, PillColor, PixelWidth);
+
+		const float MidY = HeaderPill.y + HeaderPill.h * 0.5f;
+		float CursorX = HeaderPill.x + M.m_HeaderPadLeft;
+
+		const CUIRect EyeRect = {CursorX, MidY - M.m_EyeH * 0.5f, M.m_EyeW, M.m_EyeH};
+		DrawSpectatorEyeIcon(Graphics(), EyeRect, EyeColor, Scale, PixelWidth);
+		CursorX += M.m_EyeW + M.m_EyeToCountGap;
+
+		TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
+		TextRender()->TextColor(PrimaryTextColor);
+		TextRender()->Text(CursorX, HeaderPill.y + (HeaderPill.h - M.m_CountFontSize) * 0.5f - 0.15f * Scale, M.m_CountFontSize, State.m_aCountBuf, -1.0f);
+		CursorX += Sizes.m_CountW + M.m_CountToLabelGap;
+
+		TextRender()->TextColor(MutedTextColor);
+		TextRender()->Text(CursorX, HeaderPill.y + (HeaderPill.h - M.m_LabelFontSize) * 0.5f - 0.1f * Scale, M.m_LabelFontSize, pWatchingLabel, -1.0f);
+
+		CurY += M.m_PillH + M.m_PillGap;
 	}
+
+	// 2. Individual spectator pills: [ (tee) <name> ]
+	static constexpr ColorRGBA s_aPreviewColors[3] = {
+		ColorRGBA(0.86f, 0.67f, 0.44f, 1.0f),
+		ColorRGBA(0.65f, 0.69f, 0.75f, 1.0f),
+		ColorRGBA(0.49f, 0.69f, 0.91f, 1.0f),
+	};
+	for(int i = 0; i < State.m_NumEntries; i++)
+	{
+		const auto &Entry = State.m_aEntries[i];
+		const float RowW = Sizes.m_aRowW[i];
+		const CUIRect RowPill = {RightEdge - RowW, CurY, RowW, M.m_PillH};
+		MusicPlayerDrawSmoothRoundedRect(Graphics(), RowPill, RowPill.h * 0.5f, PillColor, PixelWidth);
+
+		CTeeRenderInfo TeeInfo;
+		if(!ForcePreview && Entry.m_ClientId >= 0 && Entry.m_ClientId < MAX_CLIENTS && GameClient()->m_aClients[Entry.m_ClientId].m_Active)
+		{
+			TeeInfo = GameClient()->m_aClients[Entry.m_ClientId].m_RenderInfo;
+		}
+		else
+		{
+			TeeInfo.Apply(GameClient()->m_Skins.Find("default"));
+			const ColorRGBA PreviewColor = s_aPreviewColors[i % 3];
+			TeeInfo.m_CustomColoredSkin = true;
+			TeeInfo.m_ColorBody = PreviewColor;
+			TeeInfo.m_ColorFeet = PreviewColor;
+		}
+		TeeInfo.m_Size = M.m_TeeSize;
+
+		const CAnimState *pIdleState = CAnimState::GetIdle();
+		vec2 OffsetToMid;
+		CRenderTools::GetRenderTeeOffsetToRenderedTee(pIdleState, &TeeInfo, OffsetToMid);
+		const vec2 TeePos(RowPill.x + M.m_TeeLeftPad + M.m_TeeSlotW * 0.5f, RowPill.y + RowPill.h * 0.5f + OffsetToMid.y);
+		RenderTools()->RenderTee(pIdleState, &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), TeePos, ModuleAlpha);
+
+		const float NameX = RowPill.x + M.m_TeeLeftPad + M.m_TeeSlotW + M.m_TeeToNameGap;
+		TextRender()->TextColor(PrimaryTextColor);
+		TextRender()->Text(NameX, RowPill.y + (RowPill.h - M.m_NameFontSize) * 0.5f - 0.15f * Scale, M.m_NameFontSize, Entry.m_aName, -1.0f);
+
+		CurY += M.m_PillH + M.m_PillGap;
+	}
+
+	// 3. Overflow pill: [ +N ]
+	if(State.m_OverflowCount > 0)
+	{
+		const CUIRect OverflowPill = {RightEdge - Sizes.m_OverflowW, CurY, Sizes.m_OverflowW, M.m_OverflowH};
+		MusicPlayerDrawSmoothRoundedRect(Graphics(), OverflowPill, OverflowPill.h * 0.5f, PillColor, PixelWidth);
+
+		TextRender()->TextColor(MutedTextColor);
+		TextRender()->Text(
+			OverflowPill.x + (OverflowPill.w - Sizes.m_OverflowTextW) * 0.5f,
+			OverflowPill.y + (OverflowPill.h - M.m_OverflowFontSize) * 0.5f - 0.1f * Scale,
+			M.m_OverflowFontSize,
+			State.m_aOverflowBuf,
+			-1.0f);
+	}
+
+	TextRender()->TextColor(PrevTextColor);
+	TextRender()->TextOutlineColor(PrevOutlineColor);
 }
 
 CUIRect CHud::GetSpectatorCountRect(bool ForcePreview)
@@ -1409,16 +1692,10 @@ CUIRect CHud::GetSpectatorCountRect(bool ForcePreview)
 
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_SPECTATOR_COUNT, m_Width, m_Height);
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
-	const float Fontsize = 6.0f * Scale;
-	const float LineHeight = Fontsize + 2.0f * Scale;
-	const float PaddingX = 2.0f * Scale;
-	const float PaddingY = 2.0f * Scale;
-	float MaxLineWidth = Fontsize + 3.0f * Scale + TextRender()->TextWidth(Fontsize, State.m_aCountBuf);
-	for(int i = 0; i < State.m_NumNameLines; i++)
-		MaxLineWidth = std::max(MaxLineWidth, TextRender()->TextWidth(Fontsize, State.m_aaNameLines[i]));
-
-	const float BoxHeight = PaddingY * 2.0f + LineHeight * (1 + State.m_NumNameLines);
-	const float BoxWidth = PaddingX * 2.0f + MaxLineWidth;
+	const SSpectatorHudMetrics M = MakeSpectatorHudMetrics(Scale);
+	const SSpectatorHudLayoutSizes Sizes = MeasureSpectatorHud(TextRender(), State, M, ScLocalize("watching"));
+	const float BoxWidth = Sizes.m_BoxWidth;
+	const float BoxHeight = Sizes.m_BoxHeight;
 
 	HudLayout::SModuleRect RawRect;
 	if(!HudLayout::HasPositionOverride(HudLayout::MODULE_SPECTATOR_COUNT))
@@ -1436,7 +1713,8 @@ CUIRect CHud::GetSpectatorCountRect(bool ForcePreview)
 			if(DummyActionsRect.h > 0.0f)
 				Y -= 4.0f + DummyActionsRect.h;
 		}
-		RawRect = {m_Width - BoxWidth, Y, BoxWidth, BoxHeight, 5.0f * Scale};
+		const float RightMargin = 2.5f * Scale;
+		RawRect = {m_Width - BoxWidth - RightMargin, Y, BoxWidth, BoxHeight, M.m_PillH * 0.5f};
 	}
 	else
 	{
@@ -1447,7 +1725,7 @@ CUIRect CHud::GetSpectatorCountRect(bool ForcePreview)
 			X -= BoxWidth;
 			Y -= BoxHeight;
 		}
-		RawRect = {X, Y, BoxWidth, BoxHeight, 5.0f * Scale};
+		RawRect = {X, Y, BoxWidth, BoxHeight, M.m_PillH * 0.5f};
 	}
 	const auto ClampedRect = HudLayout::ClampRectToScreen(RawRect, m_Width, m_Height);
 	return PushHudRectFromMusicPlayer(GameClient(), {ClampedRect.m_X, ClampedRect.m_Y, ClampedRect.m_W, ClampedRect.m_H}, m_Width, m_Height, ForcePreview);

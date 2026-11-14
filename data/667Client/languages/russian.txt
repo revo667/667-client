@@ -2249,3 +2249,7 @@ Mentions
 [667Client]
 Friend heart
 == Сердечко друзей
+
+[667Client]
+watching
+== смотрят

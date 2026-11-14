@@ -75,9 +75,12 @@ bool HudExtras::GetSpectatorCountState(CGameClient *pGameClient, IClient *pClien
 		str_copy(State.m_aCountBuf, "5");
 		if(g_Config.m_ScShowSpectatorNames)
 		{
-			str_copy(State.m_aaNameLines[0], "revo667");
-			str_copy(State.m_aaNameLines[1], "+4");
-			State.m_NumNameLines = 2;
+			str_copy(State.m_aEntries[0].m_aName, "Lumen");
+			str_copy(State.m_aEntries[1].m_aName, "fox_on_ice");
+			str_copy(State.m_aEntries[2].m_aName, "Cpt. Freeze");
+			State.m_NumEntries = 3;
+			State.m_OverflowCount = 2;
+			str_copy(State.m_aOverflowBuf, "+2");
 		}
 		return true;
 	}
@@ -199,25 +202,27 @@ bool HudExtras::GetSpectatorCountState(CGameClient *pGameClient, IClient *pClien
 
 	if(g_Config.m_ScShowSpectatorNames && (HasExactSpectatorNames || HasReliableFallbackSpectatorNames) && NumSpectatorIds > 0)
 	{
-		const int MaxVisibleNames = 5;
+		const int MaxVisibleNames = SSpectatorCountState::MAX_VISIBLE_SPECTATORS;
 		const int VisibleNames = std::min(NumSpectatorIds, MaxVisibleNames);
 
 		int ShownNames = 0;
 		for(int i = 0; i < NumSpectatorIds && ShownNames < VisibleNames; i++)
 		{
-			const char *pName = pGameClient->m_aClients[aSpectatorIds[i]].m_aName;
+			const int SpecId = aSpectatorIds[i];
+			const char *pName = pGameClient->m_aClients[SpecId].m_aName;
 			if(pName[0] == '\0')
 				continue;
-			str_copy(State.m_aaNameLines[State.m_NumNameLines], pName);
-			++State.m_NumNameLines;
+			State.m_aEntries[State.m_NumEntries].m_ClientId = SpecId;
+			str_copy(State.m_aEntries[State.m_NumEntries].m_aName, pName);
+			++State.m_NumEntries;
 			++ShownNames;
 		}
 
 		const int Remaining = std::max(0, Count - ShownNames);
-		if(Remaining > 0 && State.m_NumNameLines < 6)
+		if(Remaining > 0)
 		{
-			str_format(State.m_aaNameLines[State.m_NumNameLines], sizeof(State.m_aaNameLines[State.m_NumNameLines]), "+%d", Remaining);
-			++State.m_NumNameLines;
+			State.m_OverflowCount = Remaining;
+			str_format(State.m_aOverflowBuf, sizeof(State.m_aOverflowBuf), "+%d", Remaining);
 		}
 	}
 

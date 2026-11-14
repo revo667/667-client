@@ -2768,3 +2768,7 @@ not bound
 
 Show cursor
 == 
+
+[667Client]
+watching
+== izliyor

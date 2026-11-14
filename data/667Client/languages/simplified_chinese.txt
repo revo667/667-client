@@ -2245,3 +2245,7 @@ Mentions
 [667Client]
 Friend heart
 == 好友爱心
+
+[667Client]
+watching
+== 正在观看
