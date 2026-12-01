@@ -20,7 +20,7 @@
 
 <img src="docs/images/inputs.png" alt="Cecen Client input settings" width="900">
 
-- **Inputs** — 667, Fast, Saiko, Cloud and Meow input prediction, Auto Margin, Input Debounce
+- **Inputs** — 667, Fast, Saiko, Cloud, Meow and Next input prediction, Auto Margin, Input Debounce
 - **Snap Tap** — instant opposite left/right switching
 - **Optimizer** — disable particles/quads, FPS fog
 - **Gores mode** — entity-like mode with auto-disable while holding weapons

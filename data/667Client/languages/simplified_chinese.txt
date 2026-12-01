@@ -859,6 +859,10 @@ Meow input others
 == Meow 输入（其他玩家）
 
 [667Client]
+Next input others
+== Next 输入（其他玩家）
+
+[667Client]
 Sub-Tick aiming
 == 子 Tick 瞄准
 

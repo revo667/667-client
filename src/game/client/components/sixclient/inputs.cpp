@@ -53,6 +53,13 @@ namespace
 			return 0.0f;
 		return g_Config.m_ScMeowInputAmount / 1000.0f;
 	}
+
+	float NextModeOffsetTicks()
+	{
+		if(g_Config.m_ScInputs != SC_INPUTS_NEXT || g_Config.m_ScNextInputAmount <= 0)
+			return 0.0f;
+		return g_Config.m_ScNextInputAmount / 100.0f;
+	}
 } // namespace
 
 float ScInputs::EffectiveOffsetTicks()
@@ -64,6 +71,7 @@ float ScInputs::EffectiveOffsetTicks()
 	case SC_INPUTS_SAIKO: return SaikoModeOffsetTicks();
 	case SC_INPUTS_F: return FModeOffsetTicks();
 	case SC_INPUTS_MEOW: return MeowModeOffsetTicks();
+	case SC_INPUTS_NEXT: return NextModeOffsetTicks();
 	case SC_INPUTS_SIX: return gs_SixOffsetTicks;
 	default: return 0.0f;
 	}
@@ -78,6 +86,9 @@ int ScInputs::PredictionTicks(float OffsetTicks)
 {
 	if(OffsetTicks <= 0.0f)
 		return 0;
+	// Next input simulates one tick past the offset: the tee is drawn at the offset, the hook at the last tick
+	if(g_Config.m_ScInputs == SC_INPUTS_NEXT)
+		OffsetTicks += 1.0f;
 	return (int)std::ceil(OffsetTicks);
 }
 
@@ -85,6 +96,8 @@ int ScInputs::PredictionTicksOthers(float OffsetTicks)
 {
 	if(g_Config.m_ScInputs == SC_INPUTS_MEOW)
 		return OffsetTicks > 0.0f ? 1 : 0;
+	if(g_Config.m_ScInputs == SC_INPUTS_NEXT)
+		return OffsetTicks > 0.0f ? (int)std::ceil(OffsetTicks) : 0;
 	return PredictionTicks(OffsetTicks);
 }
 
@@ -167,12 +180,17 @@ bool ScInputs::MeowOthers()
 	return g_Config.m_ScInputs == SC_INPUTS_MEOW && g_Config.m_ScMeowInputOthers != 0;
 }
 
+bool ScInputs::NextOthers()
+{
+	return g_Config.m_ScInputs == SC_INPUTS_NEXT && g_Config.m_ScNextInputOthers != 0;
+}
+
 bool ScInputs::AnyOthers()
 {
-	return FastOthers() || BestOthers() || SaikoOthers() || FOthers() || CloudOthers() || SixOthers() || MeowOthers();
+	return FastOthers() || BestOthers() || SaikoOthers() || FOthers() || CloudOthers() || SixOthers() || MeowOthers() || NextOthers();
 }
 
 bool ScInputs::ImmediateOthers()
 {
-	return BestOthers() || SaikoOthers();
+	return BestOthers() || SaikoOthers() || NextOthers();
 }

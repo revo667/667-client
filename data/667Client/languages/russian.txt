@@ -859,6 +859,10 @@ Meow input others
 == Мяу инпут других
 
 [667Client]
+Next input others
+== Некст инпут других
+
+[667Client]
 Sub-Tick aiming
 == Сабтик аиминг
 

@@ -47,6 +47,7 @@ namespace
 		case SC_INPUTS_CLOUD: return "cloud";
 		case SC_INPUTS_SIX: return "667";
 		case SC_INPUTS_MEOW: return "meow";
+		case SC_INPUTS_NEXT: return "next";
 		default: return "off";
 		}
 	}

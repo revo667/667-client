@@ -24,6 +24,7 @@ namespace ScInputs
 	bool CloudOthers();
 	bool SixOthers();
 	bool MeowOthers();
+	bool NextOthers();
 	bool AnyOthers();
 	bool ImmediateOthers();
 } // namespace ScInputs

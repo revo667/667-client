@@ -3145,6 +3145,7 @@ void CGameClient::OnPredict()
 	const int FastInputTicks = CloudInputMode ? m_CloudInput.SelfTickOffset() : ScInputs::PredictionTicks(FastInputOffsetTicks);
 	const bool FastInputOthers = CloudInputMode ? (g_Config.m_ScCloudInputOthers != 0 && m_ReceivedPreInput) : ScInputs::AnyOthers();
 	const int FastInputTicksOthers = CloudInputMode ? (FastInputOthers ? m_CloudInput.OthersTickOffset() : 0) : (FastInputOthers ? ScInputs::PredictionTicksOthers(FastInputOffsetTicks) : 0);
+	const bool NextInputMode = g_Config.m_ScInputs == SC_INPUTS_NEXT && FastInputTicks > 0;
 	// 667client
 
 	int FinalTickRegular = Client()->PredGameTick(g_Config.m_ClDummy); // The vanilla final tick disregarding fast input
@@ -3190,6 +3191,8 @@ void CGameClient::OnPredict()
 			m_PrevPredictedWorld.CopyWorld(&m_PredictedWorld);
 			m_PredictedPrevChar = pLocalChar->GetCore();
 			m_aClients[m_Snap.m_LocalClientId].m_PrevPredicted = pLocalChar->GetCore();
+			if(NextInputMode && pDummyChar)
+				m_aClients[m_aLocalIds[!g_Config.m_ClDummy]].m_PrevPredicted = pDummyChar->GetCore();
 		}
 		if(Tick == FinalTickOthers)
 		{
@@ -3277,6 +3280,8 @@ void CGameClient::OnPredict()
 		{
 			m_PredictedChar = pLocalChar->GetCore();
 			m_aClients[m_Snap.m_LocalClientId].m_Predicted = pLocalChar->GetCore();
+			if(NextInputMode && pDummyChar)
+				m_aClients[m_aLocalIds[!g_Config.m_ClDummy]].m_Predicted = pDummyChar->GetCore();
 		}
 		if(Tick == FinalTickOthers)
 		{

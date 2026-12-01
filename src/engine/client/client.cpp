@@ -3105,7 +3105,8 @@ void CClient::Update()
 					(g_Config.m_ScInputs == SC_INPUTS_F && g_Config.m_ScFInputAmount > 0) ||
 					(g_Config.m_ScInputs == SC_INPUTS_CLOUD && g_Config.m_ScCloudInputAmount > 0) ||
 					(g_Config.m_ScInputs == SC_INPUTS_SIX && g_Config.m_ScSixInputAmount > 0) ||
-					(g_Config.m_ScInputs == SC_INPUTS_MEOW && g_Config.m_ScMeowInputAmount > 0);
+					(g_Config.m_ScInputs == SC_INPUTS_MEOW && g_Config.m_ScMeowInputAmount > 0) ||
+					(g_Config.m_ScInputs == SC_INPUTS_NEXT && g_Config.m_ScNextInputAmount > 0);
 				if(HasFastInput && GameClient()->CheckNewInput())
 				{
 					Repredict = true;

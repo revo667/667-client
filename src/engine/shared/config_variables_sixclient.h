@@ -137,7 +137,7 @@ MACRO_CONFIG_INT(ScToggleSmallSens, sc_toggle_small_sens, 0, 0, 1, CFGFLAG_CLIEN
 
 // Inputs
 MACRO_CONFIG_INT(ScInputDebounce, sc_input_debounce, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Preserve button presses shorter than one simulation tick")
-MACRO_CONFIG_INT(ScInputs, sc_inputs, 0, 0, 8, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Input prediction mode (0 = off, 1 = fast, 2 = best, 3 = saiko, 5 = f, 6 = cloud, 7 = 667, 8 = meow; 4 was removed)")
+MACRO_CONFIG_INT(ScInputs, sc_inputs, 0, 0, 9, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Input prediction mode (0 = off, 1 = fast, 2 = best, 3 = saiko, 5 = f, 6 = cloud, 7 = 667, 8 = meow, 9 = next; 4 was removed)")
 MACRO_CONFIG_INT(ScBestInputAmount, sc_best_input_amount, 100, 0, 1000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Best input prediction amount in 0.01 ticks")
 MACRO_CONFIG_INT(ScBestInputSmoothing, sc_best_input_smoothing, 0, 0, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Best input smoothing amount (0-100%)")
 MACRO_CONFIG_INT(ScBestInputLatencyComp, sc_best_input_latency_comp, 0, 0, 50, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Best input latency compensation (0-50%)")
@@ -157,6 +157,8 @@ MACRO_CONFIG_INT(ScSixInputOthers, sc_667_input_others, 0, 0, 1, CFGFLAG_CLIENT 
 MACRO_CONFIG_INT(ScCloudInputOthers, sc_cloud_input_others, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Apply cloud input to other tees")
 MACRO_CONFIG_INT(ScMeowInputAmount, sc_meow_input_amount, 0, 0, 5000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Meow input amount in 0.001-tick units (0=off, 1000=1.000 ticks, max 5000=5.000 ticks)")
 MACRO_CONFIG_INT(ScMeowInputOthers, sc_meow_input_others, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict other tees one extra tick with meow input")
+MACRO_CONFIG_INT(ScNextInputAmount, sc_next_input_amount, 0, 0, 500, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Next input amount in 0.01 ticks")
+MACRO_CONFIG_INT(ScNextInputOthers, sc_next_input_others, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Apply Next input to other tees")
 MACRO_CONFIG_INT(ScAutoMargin, sc_auto_margin, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Set the prediction margin automatically from how late your inputs reach the server")
 MACRO_CONFIG_INT(ScAutoMarginMin, sc_auto_margin_min, 5, 1, 50, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Lowest prediction margin auto margin may use, in ms")
 MACRO_CONFIG_INT(ScAutoMarginMax, sc_auto_margin_max, 60, 10, 150, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Highest prediction margin auto margin may use, in ms")

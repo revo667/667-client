@@ -72,6 +72,7 @@ enum
 	SC_INPUTS_CLOUD,
 	SC_INPUTS_SIX,
 	SC_INPUTS_MEOW,
+	SC_INPUTS_NEXT,
 };
 // 667client
 
