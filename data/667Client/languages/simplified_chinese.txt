@@ -979,6 +979,10 @@ Strength
 == 强度
 
 [667Client]
+Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps.
+== 加入服务器和重置缩放时使用的缩放级别。按住 Ctrl（macOS 为 Cmd）并滚动滚轮可按 0.1 步进调整。
+
+[667Client]
 Extend zoom (0.5 steps)
 == 扩展缩放（步进 0.5）
 

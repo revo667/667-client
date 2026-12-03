@@ -17,6 +17,7 @@
 
 #include <game/client/components/hud_layout.h>
 #include <game/client/components/menus.h>
+#include <game/client/components/sixclient/camera_extras.h>
 #include <game/client/components/sixclient/config_presets.h>
 #include <game/client/components/sixclient/cursor_trail.h>
 #include <game/client/components/sixclient/fast_actions.h>
@@ -2233,6 +2234,40 @@ void CMenus::DoTickAmountSlider(int *pValue, const CUIRect *pRect, const char *p
 	*pValue = std::clamp(Value, Min, Max);
 }
 
+void CMenus::DoDefaultZoomSlider(const void *pId, const CUIRect *pRect, const char *pLabel)
+{
+	const int Max = CCameraExtras::MAX_DEFAULT_ZOOM_TENTHS;
+	const int Current = CCameraExtras::DefaultZoomTenths();
+	int Value = Current;
+
+	// one wheel notch is 0.1, so exact values are reachable even where a pixel of the slider is more than that
+	if(Input()->ModifierIsPressed() && Ui()->MouseInside(pRect))
+	{
+		if(Input()->KeyPress(KEY_MOUSE_WHEEL_UP))
+			Value = std::min(Value + 1, Max);
+		if(Input()->KeyPress(KEY_MOUSE_WHEEL_DOWN))
+			Value = std::max(Value - 1, 0);
+	}
+
+	char aBuf[256];
+	str_format(aBuf, sizeof(aBuf), "%s: %d.%d", pLabel, Value / 10, Value % 10);
+
+	CUIRect Label, ScrollBar;
+	pRect->VSplitMid(&Label, &ScrollBar, std::min(10.0f, pRect->w * 0.05f));
+	Ui()->DoLabel(&Label, aBuf, Label.h * CUi::ms_FontmodHeight * 0.8f, TEXTALIGN_ML);
+
+	SixClientSettingsSearch::DrawItemHighlight(pId, pRect);
+
+	const float NewRel = Ui()->DoScrollbarH(pId, &ScrollBar, Value / (float)Max, nullptr, nullptr);
+	Value = std::clamp((int)(NewRel * Max + 0.5f), 0, Max);
+
+	if(Value != Current)
+	{
+		CCameraExtras::SetDefaultZoomTenths(Value);
+		GameClient()->m_Camera.SetZoom(CCamera::ZoomStepsToValue(CCameraExtras::DefaultZoomLevel() - 10.0f), g_Config.m_ClSmoothZoomTime, true);
+	}
+}
+
 void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 {
 	const float LineSize = 20.0f;
@@ -2969,7 +3004,7 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 #endif
 	const float GameplayQoLBlockHeight =
 		LineSize + MarginSmall +
-		8.0f * LineSize +
+		9.0f * LineSize +
 		AutoUpdateHeight +
 		CinematicStrengthHeight + BetterSpectateDelayHeight + SpecMovedNotifyTextHeight + AutoLockDelayHeight;
 	CUIRect GameplayQoLBlock = NextGameplayBlock(GameplayQoLBlockHeight);
@@ -2995,6 +3030,9 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
 		Ui()->DoScrollbarOption(&g_Config.m_ScCinematicCameraStrength, &g_Config.m_ScCinematicCameraStrength, &Button, ScLocalize("Strength"), 0, 100, &CUi::ms_LinearScrollbarScale, 0, "%");
 	}
+	GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+	DoDefaultZoomSlider(&g_Config.m_ScDefaultZoomTenths, &Button, Localize("Default zoom"));
+	Ui()->DoToolTip(&g_Config.m_ScDefaultZoomTenths, &Button, ScLocalize("Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps."));
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScExtendZoom, ScLocalize("Extend zoom (0.5 steps)"), &g_Config.m_ScExtendZoom, &GameplayQoLBlock, LineSize);
 	{
 		CUIRect BetterSpectateRow;

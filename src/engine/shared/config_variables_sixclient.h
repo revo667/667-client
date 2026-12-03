@@ -110,6 +110,7 @@ MACRO_CONFIG_INT(ScSpecMovedNotify, sc_spec_moved_notify, 0, 0, 1, CFGFLAG_CLIEN
 MACRO_CONFIG_STR(ScSpecMovedNotifyText, sc_spec_moved_notify_text, 128, "you moved in game", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Text shown when someone hooks/hits your character while you are in spectator")
 MACRO_CONFIG_INT(ScAutoTeamLock, sc_auto_team_lock, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Automatically lock your team after joining it")
 MACRO_CONFIG_INT(ScAutoTeamLockDelay, sc_auto_team_lock_delay, 5, 0, 30, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Delay before auto-locking team after joining, in seconds")
+MACRO_CONFIG_INT(ScDefaultZoomTenths, sc_default_zoom_tenths, 0, 0, 9, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Tenths added to cl_default_zoom (5 with cl_default_zoom 10 = 10.5)")
 MACRO_CONFIG_INT(ScExtendZoom, sc_extend_zoom, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Use 0.5 zoom steps instead of 1 for finer scroll zoom (10, 9.5, 9, 8.5 ...)")
 MACRO_CONFIG_INT(ScBetterSpectate, sc_better_spectate, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Replace say /pause bind (default Q) with +specpause radio menu")
 MACRO_CONFIG_INT(ScSpecPauseShowDelay, sc_spec_pause_show_delay, 0, 0, 1000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Delay before the spec pause radio becomes visible (ms)")

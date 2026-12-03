@@ -1,6 +1,25 @@
 #include "camera_extras.h"
 
+#include <engine/shared/config.h>
+
 #include <algorithm>
+
+int CCameraExtras::DefaultZoomTenths()
+{
+	return std::min(g_Config.m_ClDefaultZoom * 10 + g_Config.m_ScDefaultZoomTenths, MAX_DEFAULT_ZOOM_TENTHS);
+}
+
+void CCameraExtras::SetDefaultZoomTenths(int Tenths)
+{
+	Tenths = std::clamp(Tenths, 0, MAX_DEFAULT_ZOOM_TENTHS);
+	g_Config.m_ClDefaultZoom = Tenths / 10;
+	g_Config.m_ScDefaultZoomTenths = Tenths % 10;
+}
+
+float CCameraExtras::DefaultZoomLevel()
+{
+	return DefaultZoomTenths() / 10.0f;
+}
 
 float CCameraExtras::DefaultZoomStep(bool ExtendZoom)
 {

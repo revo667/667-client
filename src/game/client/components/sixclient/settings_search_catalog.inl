@@ -215,6 +215,7 @@
 
 	{"Automatic update", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScAutoUpdate, nullptr},
 	{"Cinematic camera", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScCinematicCamera, nullptr},
+	{"Default zoom", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScDefaultZoomTenths, nullptr},
 	{"Extend zoom (0.5 steps)", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScExtendZoom, nullptr},
 	{"Better spectate", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScBetterSpectate, nullptr},
 	{"Notify when moved in spec", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay QoL", &g_Config.m_ScSpecMovedNotify, nullptr},

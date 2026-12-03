@@ -983,6 +983,10 @@ Strength
 == Сила
 
 [667Client]
+Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps.
+== Масштаб при входе на сервер и при сбросе зума. Удерживайте Ctrl (Cmd на macOS) и крутите колесо для шага 0.1.
+
+[667Client]
 Extend zoom (0.5 steps)
 == Расширить зум (шаг 0.5)
 

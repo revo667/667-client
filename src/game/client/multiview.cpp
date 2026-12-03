@@ -7,13 +7,14 @@
 
 #include <generated/protocol.h>
 
+#include <game/client/components/sixclient/camera_extras.h> // 667client
 #include <game/client/components/spectator.h>
 
 #include <algorithm>
 
 void CGameClient::ResetMultiView()
 {
-	m_Camera.SetZoom(CCamera::ZoomStepsToValue(g_Config.m_ClDefaultZoom - 10), g_Config.m_ClSmoothZoomTime, true);
+	m_Camera.SetZoom(CCamera::ZoomStepsToValue(CCameraExtras::DefaultZoomLevel() - 10.0f), g_Config.m_ClSmoothZoomTime, true);
 	m_MultiViewPersonalZoom = 0.0f;
 	m_MultiViewActivated = false;
 	m_MultiView.m_Solo = false;
@@ -325,7 +326,7 @@ float CGameClient::CalculateMultiViewZoom(vec2 MinPos, vec2 MaxPos, float Vel)
 	// zoom should stay between 1.1 and 20.0
 	Zoom = std::clamp(Zoom + Diff, 1.1f, 20.0f);
 	// dont go below default zoom
-	Zoom = std::max(CCamera::ZoomStepsToValue(g_Config.m_ClDefaultZoom - 10), Zoom);
+	Zoom = std::max(CCamera::ZoomStepsToValue(CCameraExtras::DefaultZoomLevel() - 10.0f), Zoom);
 	// add the user preference
 	Zoom -= Zoom * 0.1f * m_MultiViewPersonalZoom;
 	m_MultiView.m_OldPersonalZoom = m_MultiViewPersonalZoom;

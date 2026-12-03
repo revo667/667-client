@@ -211,7 +211,7 @@ void CCamera::UpdateCamera()
 		m_Zooming = false;
 		m_AutoSpecCameraZooming = false;
 	}
-	else if(!m_ZoomSet && g_Config.m_ClDefaultZoom != 10)
+	else if(!m_ZoomSet && CCameraExtras::DefaultZoomTenths() != 100) // 667client
 	{
 		m_ZoomSet = true;
 		OnReset();
@@ -463,10 +463,10 @@ void CCamera::OnReset()
 {
 	m_CameraSmoothing = false;
 
-	m_Zoom = CCamera::ZoomStepsToValue(g_Config.m_ClDefaultZoom - 10);
+	m_Zoom = CCamera::ZoomStepsToValue(CCameraExtras::DefaultZoomLevel() - 10.0f);
 	m_Zooming = false;
 	m_AutoSpecCameraZooming = false;
-	m_UserZoomTarget = CCamera::ZoomStepsToValue(g_Config.m_ClDefaultZoom - 10);
+	m_UserZoomTarget = CCamera::ZoomStepsToValue(CCameraExtras::DefaultZoomLevel() - 10.0f);
 	// 667client
 	CCameraDemos::Reset();
 	// 667client
@@ -511,7 +511,7 @@ void CCamera::ConZoom(IConsole::IResult *pResult, void *pUserData)
 
 	bool IsReset = !pResult->NumArguments();
 
-	float TargetLevel = !IsReset ? pResult->GetFloat(0) : g_Config.m_ClDefaultZoom;
+	float TargetLevel = !IsReset ? pResult->GetFloat(0) : CCameraExtras::DefaultZoomLevel(); // 667client
 
 	if(!pSelf->CanUseAutoSpecCamera() || !pSelf->m_CanUseCameraInfo)
 		pSelf->ChangeZoom(CCamera::ZoomStepsToValue(TargetLevel - 10.0f), pSelf->GameClient()->m_Snap.m_SpecInfo.m_Active && pSelf->GameClient()->m_MultiViewActivated ? g_Config.m_ClMultiViewZoomSmoothness : g_Config.m_ClSmoothZoomTime, true);
