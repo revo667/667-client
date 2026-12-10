@@ -4,6 +4,8 @@
 
 #include "system_volume.h"
 
+#include <base/detect.h>
+
 #include <algorithm>
 
 #if defined(CONF_PLATFORM_MACOS)

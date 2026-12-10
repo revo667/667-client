@@ -993,7 +993,20 @@ private:
 
 	// TClient: found in menus_tclient.cpp
 	void RenderSettingsTClient(CUIRect MainView);
-	void RenderSettingsTClientSettings(CUIRect MainView);
+	// 667client: TClient pages and the parts of its settings page, shown inside Cecen Client
+	enum
+	{
+		TCLIENT_PART_ALL = -1,
+		TCLIENT_PART_VISUAL = 0,
+		TCLIENT_PART_LATENCY,
+		TCLIENT_PART_AUTOMATION,
+	};
+	void RenderSettingsTClientSection(int Tab, int Part, CUIRect MainView);
+	static float TClientAntiLatencyHeight(int Block);
+	void RenderTClientAntiLatency(int Block, CUIRect &Column);
+	void RenderSettingsSixClientTab(int Tab, CUIRect MainView);
+	void RedirectTClientSettingsPage();
+	void RenderSettingsTClientSettings(CUIRect MainView, int Part = -1);
 	void RenderSettingsTClientBindWheel(CUIRect MainView);
 	void RenderSettingsTClientChatBinds(CUIRect MainView);
 	void RenderSettingsTClientWarList(CUIRect MainView);
@@ -1014,7 +1027,14 @@ private:
 
 	void RenderSettingsSixClient(CUIRect MainView);
 	void RenderSettingsSixClientVisuals(CUIRect MainView);
+	void RenderSettingsSixClientUi(CUIRect MainView);
+	void RenderUiPreviewScene(const CUIRect &Area, float TeeX, float DimAlpha); // 667client
+	void RenderUiStylePreview(const CUIRect &Area, int Kind); // 667client
 	void RenderSettingsSixClientGameplay(CUIRect MainView);
+	void RenderSettingsSixClientInputs(CUIRect MainView); // 667client
+	void RenderSettingsSixClientPerformance(CUIRect MainView); // 667client
+	void RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight); // 667client
+	void RenderSettingsSixClientPlaceholder(CUIRect MainView, const char *pIcon, const char *pTitle, const char *pDescription); // 667client
 	void RenderSettingsSixClientOthers(CUIRect MainView);
 	// 667client
 	void RenderSettingsSixClientFun(CUIRect MainView);
@@ -1036,6 +1056,22 @@ private:
 	void IngameDisconnect();
 	void RenderIngamePanel(const CUIRect &Screen);
 	void RenderIngameGameActions(CUIRect View);
+	struct SIngameAction
+	{
+		int m_Id;
+		const char *m_pIcon;
+		const char *m_pLabel;
+		bool m_Disabled;
+		bool m_Checked;
+		const char *m_pTooltip;
+	};
+	void CollectIngameActions(std::vector<SIngameAction> &vActions);
+	void RunIngameAction(int Id);
+	void RenderIngamePanelPage(int Page, CUIRect View);
+	void RenderIngameDock(const CUIRect &Screen);
+	void RenderIngameSide(const CUIRect &Screen);
+	bool IngameMusicCardVisible() const;
+	void RenderIngameMusicCard(const CUIRect &Card);
 	void RenderSettingsWindow(const CUIRect &Screen);
 	bool m_SettingsSidebarTabs = false;
 	int m_AppearanceTab = 0;

@@ -15,6 +15,7 @@
 #include <generated/client_data.h>
 #include <generated/protocol.h>
 
+#include <game/client/animstate.h>
 #include <game/client/components/hud_layout.h>
 #include <game/client/components/menus.h>
 #include <game/client/components/sixclient/camera_extras.h>
@@ -23,8 +24,10 @@
 #include <game/client/components/sixclient/fast_actions.h>
 #include <game/client/components/sixclient/media_decoder.h>
 #include <game/client/components/sixclient/menu_media_background.h>
+#include <game/client/components/sixclient/settings_columns.h>
 #include <game/client/components/sixclient/settings_search.h>
 #include <game/client/components/sixclient/sixclient.h>
+#include <game/client/components/sixclient/ui_theme/panel.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
 #include <game/client/gameclient.h>
 #include <game/client/lineinput.h>
@@ -58,6 +61,10 @@ namespace
 		Name, &g_Config.m_##Var, DefaultConfig::Var}
 	const SLegacyFeature gs_aLegacyFeatures[] = {
 		SC_LEGACY_FEATURE(ScUiStyle, "sc_ui_style"),
+		SC_LEGACY_FEATURE(ScEscMenuStyle, "sc_esc_menu_style"),
+		SC_LEGACY_FEATURE(ScSettingsStyle, "sc_settings_style"),
+		SC_LEGACY_FEATURE(ScUiLiquidGlass, "sc_ui_liquid_glass"),
+		SC_LEGACY_FEATURE(ScUiPillButtons, "sc_ui_pill_buttons"),
 		SC_LEGACY_FEATURE(ScChatMessageActions, "sc_chat_message_actions"),
 		SC_LEGACY_FEATURE(ScNotifySavesOnMap, "sc_notify_saves_on_map"),
 		SC_LEGACY_FEATURE(ScShowSpectatorNames, "sc_show_spectator_names"),
@@ -148,6 +155,20 @@ enum
 	SIXCLIENT_TAB_CONFIGS,
 	SIXCLIENT_TAB_INFO,
 	SIXCLIENT_TAB_ASSETS_MARKET,
+	SIXCLIENT_TAB_UI,
+	SIXCLIENT_TAB_INPUTS,
+	SIXCLIENT_TAB_PERFORMANCE,
+	SIXCLIENT_TAB_BADGES,
+	SIXCLIENT_TAB_INGAME_CUSTOMIZE,
+	// the TClient pages, which live here since TClient has no settings page of its own
+	SIXCLIENT_TAB_TC_VISUAL,
+	SIXCLIENT_TAB_TC_LATENCY,
+	SIXCLIENT_TAB_TC_AUTOMATION,
+	SIXCLIENT_TAB_TC_BINDWHEEL,
+	SIXCLIENT_TAB_TC_CHATBINDS,
+	SIXCLIENT_TAB_TC_WARLIST,
+	SIXCLIENT_TAB_TC_STATUSBAR,
+	SIXCLIENT_TAB_TC_INFO,
 	NUM_SIXCLIENT_TABS,
 };
 
@@ -217,7 +238,7 @@ public:
 		m_vLeft = vBest;
 		m_NeedSplit = false;
 	}
-	bool IsLeft(int Index) const { return m_vLeft[Index]; }
+	bool IsLeft(int Index) const { return SixClientSettingsColumns::SingleColumn() || m_vLeft[Index]; }
 	void Record(int Index, float Height) { m_vHeights[Index] = Height; }
 };
 static bool s_ShowSixClientFun = false;
@@ -226,6 +247,11 @@ void CMenus::SetSixClientSettingsTab(int Tab)
 {
 	if(Tab < SIXCLIENT_TAB_VISUALS || Tab >= NUM_SIXCLIENT_TABS)
 		Tab = SIXCLIENT_TAB_VISUALS;
+	// anti latency moved into Inputs and the TClient info page is gone
+	if(Tab == SIXCLIENT_TAB_TC_LATENCY)
+		Tab = SIXCLIENT_TAB_INPUTS;
+	else if(Tab == SIXCLIENT_TAB_TC_INFO)
+		Tab = SIXCLIENT_TAB_INFO;
 	s_CurSixClientTab = Tab;
 }
 
@@ -347,6 +373,193 @@ static bool ScUiThemeImportFromText(const char *pText)
 	g_Config.m_ScCustomUiMainPanelOpacity = std::clamp(g_Config.m_ScCustomUiMainPanelOpacity, 0, 100);
 	g_Config.m_ScCustomUiNavTabOpacity = std::clamp(g_Config.m_ScCustomUiNavTabOpacity, 0, 100);
 	return true;
+}
+
+// Puts every UI Themes color back to what a fresh install has.
+static void ScUiThemeResetDefaults()
+{
+	g_Config.m_ScUiThemeElement = 0;
+	g_Config.m_ScCustomUiBackground = 0;
+	g_Config.m_ScCustomUiText = 0;
+	g_Config.m_ScCustomUiTextColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiTextGradient = 0;
+	g_Config.m_ScCustomUiTextGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiTextUseAccent = 0;
+	g_Config.m_ScCustomUiTextAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiCheckbox = 0;
+	g_Config.m_ScCustomUiCheckboxColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiCheckboxGradient = 0;
+	g_Config.m_ScCustomUiCheckboxGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiCheckboxUseAccent = 0;
+	g_Config.m_ScCustomUiCheckboxAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiScrollbar = 0;
+	g_Config.m_ScCustomUiScrollbarColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiScrollbarGradient = 0;
+	g_Config.m_ScCustomUiScrollbarGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiScrollbarUseAccent = 0;
+	g_Config.m_ScCustomUiScrollbarAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiButton = 0;
+	g_Config.m_ScCustomUiButtonColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiButtonGradient = 0;
+	g_Config.m_ScCustomUiButtonGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiButtonUseAccent = 0;
+	g_Config.m_ScCustomUiButtonAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiDropdown = 0;
+	g_Config.m_ScCustomUiDropdownColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiDropdownGradient = 0;
+	g_Config.m_ScCustomUiDropdownGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiDropdownUseAccent = 0;
+	g_Config.m_ScCustomUiDropdownAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiEditBox = 0;
+	g_Config.m_ScCustomUiEditBoxColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiEditBoxGradient = 0;
+	g_Config.m_ScCustomUiEditBoxGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiEditBoxUseAccent = 0;
+	g_Config.m_ScCustomUiEditBoxAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiBlock = 0;
+	g_Config.m_ScCustomUiBlockColor = 0xFF000000U;
+	g_Config.m_ScCustomUiBlockGradient = 0;
+	g_Config.m_ScCustomUiBlockGradientColor = 0xFF000000U;
+	g_Config.m_ScCustomUiBlockUseAccent = 0;
+	g_Config.m_ScCustomUiBlockAccentColor = 0xFF000000U;
+	g_Config.m_ScCustomUiBlockOpacity = 25;
+	g_Config.m_ScCustomUiMainPanel = 0;
+	g_Config.m_ScCustomUiMainPanelColor = 0xFF000000U;
+	g_Config.m_ScCustomUiMainPanelGradient = 0;
+	g_Config.m_ScCustomUiMainPanelGradientColor = 0xFF000000U;
+	g_Config.m_ScCustomUiMainPanelUseAccent = 0;
+	g_Config.m_ScCustomUiMainPanelAccentColor = 0xFF000000U;
+	g_Config.m_ScCustomUiMainPanelOpacity = 50;
+	g_Config.m_ScCustomUiNavTab = 0;
+	g_Config.m_ScCustomUiNavTabColor = 0xFF000000U;
+	g_Config.m_ScCustomUiNavTabGradient = 0;
+	g_Config.m_ScCustomUiNavTabGradientColor = 0xFF000000U;
+	g_Config.m_ScCustomUiNavTabUseAccent = 0;
+	g_Config.m_ScCustomUiNavTabAccentColor = 0xFF000000U;
+	g_Config.m_ScCustomUiNavTabOpacity = 50;
+	g_Config.m_ScCustomUiBadge = 0;
+	g_Config.m_ScCustomUiBadgeColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiBadgeGradient = 0;
+	g_Config.m_ScCustomUiBadgeGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiBadgeUseAccent = 0;
+	g_Config.m_ScCustomUiBadgeAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiBind = 0;
+	g_Config.m_ScCustomUiBindColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiBindGradient = 0;
+	g_Config.m_ScCustomUiBindGradientColor = 0xFFA0A0A0U;
+	g_Config.m_ScCustomUiBindUseAccent = 0;
+	g_Config.m_ScCustomUiBindAccentColor = 0xFFFFFFFFU;
+	g_Config.m_ScCustomUiGradientAnimateSpeed = 35;
+	g_Config.m_UiColor = 0xE4A046AFU;
+}
+
+// Ready-made UI themes shown as cards at the top of the UI Themes block. Each one fills the per-element colors below.
+struct SScUiThemePreset
+{
+	const char *m_pName;
+	unsigned m_Bg; // 0xRRGGBB
+	unsigned m_Accent;
+	unsigned m_Accent2;
+	bool m_Default; // the stock red look: UI Themes off, every color reset
+};
+
+static const SScUiThemePreset gs_aScUiThemePresets[] = {
+	{"Default", 0x1E1214, 0xED333B, 0xB81D2A, true},
+	{"Sakura", 0x2A1626, 0xF49AC1, 0xE07BB8},
+	{"Dark", 0x131318, 0xA99CFF, 0x7C6CF2},
+	{"Ocean", 0x0D1C2E, 0x3FA2F5, 0x4FE0E0},
+	{"Matcha", 0x152114, 0x8FD45A, 0xC8E66A},
+	{"Neon", 0x120A1C, 0xFF4FD8, 0x3EF0FF},
+};
+
+static ColorRGBA ScUiThemeRgb(unsigned Rgb, float Alpha = 1.0f)
+{
+	return ColorRGBA(((Rgb >> 16) & 0xFF) / 255.0f, ((Rgb >> 8) & 0xFF) / 255.0f, (Rgb & 0xFF) / 255.0f, Alpha);
+}
+
+static ColorRGBA ScUiThemeMix(ColorRGBA A, ColorRGBA B, float T)
+{
+	return ColorRGBA(A.r + (B.r - A.r) * T, A.g + (B.g - A.g) * T, A.b + (B.b - A.b) * T, A.a + (B.a - A.a) * T);
+}
+
+static unsigned ScUiThemePack(ColorRGBA Color)
+{
+	return color_cast<ColorHSLA>(Color).Pack(true);
+}
+
+struct SScUiThemePresetColors
+{
+	unsigned m_Bg;
+	unsigned m_Block;
+	unsigned m_Soft;
+	unsigned m_Accent;
+	unsigned m_Accent2;
+	unsigned m_UiColor;
+};
+
+static SScUiThemePresetColors ScUiThemePresetColors(const SScUiThemePreset &Preset)
+{
+	const ColorRGBA Bg = ScUiThemeRgb(Preset.m_Bg);
+	const ColorRGBA Accent = ScUiThemeRgb(Preset.m_Accent);
+	SScUiThemePresetColors Colors;
+	Colors.m_Bg = ScUiThemePack(Bg);
+	Colors.m_Block = ScUiThemePack(ScUiThemeMix(Bg, Accent, 0.12f));
+	Colors.m_Soft = ScUiThemePack(ScUiThemeMix(Accent, ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f), 0.55f));
+	Colors.m_Accent = ScUiThemePack(Accent);
+	Colors.m_Accent2 = ScUiThemePack(ScUiThemeRgb(Preset.m_Accent2));
+	Colors.m_UiColor = ScUiThemePack(ScUiThemeRgb(Preset.m_Bg, 0xAF / 255.0f));
+	return Colors;
+}
+
+static void ScUiThemeApplyPreset(const SScUiThemePreset &Preset)
+{
+	if(Preset.m_Default)
+	{
+		ScUiThemeResetDefaults();
+		g_Config.m_ScUiThemes = 0;
+		return;
+	}
+	const SScUiThemePresetColors C = ScUiThemePresetColors(Preset);
+	auto SetElem = [](int *pEnable, unsigned *pColor, int *pGradient, unsigned *pGradientColor, int *pAccent, unsigned *pAccentColor, unsigned Color, unsigned GradientColor, bool Gradient, unsigned AccentColor, bool Accent) {
+		*pEnable = 1;
+		*pColor = Color;
+		*pGradient = Gradient ? 1 : 0;
+		*pGradientColor = GradientColor;
+		*pAccent = Accent ? 1 : 0;
+		*pAccentColor = AccentColor;
+	};
+
+	g_Config.m_ScUiThemes = 1;
+	g_Config.m_ScCustomUiText = 0;
+	SetElem(&g_Config.m_ScCustomUiCheckbox, &g_Config.m_ScCustomUiCheckboxColor, &g_Config.m_ScCustomUiCheckboxGradient, &g_Config.m_ScCustomUiCheckboxGradientColor, &g_Config.m_ScCustomUiCheckboxUseAccent, &g_Config.m_ScCustomUiCheckboxAccentColor, C.m_Accent, C.m_Accent2, false, C.m_Accent, false);
+	SetElem(&g_Config.m_ScCustomUiScrollbar, &g_Config.m_ScCustomUiScrollbarColor, &g_Config.m_ScCustomUiScrollbarGradient, &g_Config.m_ScCustomUiScrollbarGradientColor, &g_Config.m_ScCustomUiScrollbarUseAccent, &g_Config.m_ScCustomUiScrollbarAccentColor, C.m_Accent, C.m_Accent2, true, C.m_Accent, false);
+	SetElem(&g_Config.m_ScCustomUiButton, &g_Config.m_ScCustomUiButtonColor, &g_Config.m_ScCustomUiButtonGradient, &g_Config.m_ScCustomUiButtonGradientColor, &g_Config.m_ScCustomUiButtonUseAccent, &g_Config.m_ScCustomUiButtonAccentColor, C.m_Soft, C.m_Accent2, false, C.m_Accent, true);
+	SetElem(&g_Config.m_ScCustomUiDropdown, &g_Config.m_ScCustomUiDropdownColor, &g_Config.m_ScCustomUiDropdownGradient, &g_Config.m_ScCustomUiDropdownGradientColor, &g_Config.m_ScCustomUiDropdownUseAccent, &g_Config.m_ScCustomUiDropdownAccentColor, C.m_Soft, C.m_Accent2, false, C.m_Accent, true);
+	SetElem(&g_Config.m_ScCustomUiEditBox, &g_Config.m_ScCustomUiEditBoxColor, &g_Config.m_ScCustomUiEditBoxGradient, &g_Config.m_ScCustomUiEditBoxGradientColor, &g_Config.m_ScCustomUiEditBoxUseAccent, &g_Config.m_ScCustomUiEditBoxAccentColor, C.m_Soft, C.m_Accent2, false, C.m_Accent, true);
+	SetElem(&g_Config.m_ScCustomUiBlock, &g_Config.m_ScCustomUiBlockColor, &g_Config.m_ScCustomUiBlockGradient, &g_Config.m_ScCustomUiBlockGradientColor, &g_Config.m_ScCustomUiBlockUseAccent, &g_Config.m_ScCustomUiBlockAccentColor, C.m_Block, C.m_Bg, false, C.m_Block, false);
+	SetElem(&g_Config.m_ScCustomUiMainPanel, &g_Config.m_ScCustomUiMainPanelColor, &g_Config.m_ScCustomUiMainPanelGradient, &g_Config.m_ScCustomUiMainPanelGradientColor, &g_Config.m_ScCustomUiMainPanelUseAccent, &g_Config.m_ScCustomUiMainPanelAccentColor, C.m_Bg, C.m_Block, false, C.m_Bg, false);
+	SetElem(&g_Config.m_ScCustomUiNavTab, &g_Config.m_ScCustomUiNavTabColor, &g_Config.m_ScCustomUiNavTabGradient, &g_Config.m_ScCustomUiNavTabGradientColor, &g_Config.m_ScCustomUiNavTabUseAccent, &g_Config.m_ScCustomUiNavTabAccentColor, C.m_Bg, C.m_Block, false, C.m_Accent, true);
+	SetElem(&g_Config.m_ScCustomUiBadge, &g_Config.m_ScCustomUiBadgeColor, &g_Config.m_ScCustomUiBadgeGradient, &g_Config.m_ScCustomUiBadgeGradientColor, &g_Config.m_ScCustomUiBadgeUseAccent, &g_Config.m_ScCustomUiBadgeAccentColor, C.m_Accent, C.m_Accent2, true, C.m_Accent, false);
+	SetElem(&g_Config.m_ScCustomUiBind, &g_Config.m_ScCustomUiBindColor, &g_Config.m_ScCustomUiBindGradient, &g_Config.m_ScCustomUiBindGradientColor, &g_Config.m_ScCustomUiBindUseAccent, &g_Config.m_ScCustomUiBindAccentColor, C.m_Soft, C.m_Accent2, false, C.m_Accent, true);
+	g_Config.m_ScCustomUiBlockOpacity = 35;
+	g_Config.m_ScCustomUiMainPanelOpacity = 60;
+	g_Config.m_ScCustomUiNavTabOpacity = 50;
+	g_Config.m_UiColor = C.m_UiColor;
+}
+
+// A card counts as selected while UI Themes is on and the colors it sets are still in place.
+static bool ScUiThemeIsPresetActive(const SScUiThemePreset &Preset)
+{
+	if(Preset.m_Default)
+		return !g_Config.m_ScUiThemes;
+	if(!g_Config.m_ScUiThemes)
+		return false;
+	const SScUiThemePresetColors C = ScUiThemePresetColors(Preset);
+	return g_Config.m_ScCustomUiCheckbox && g_Config.m_ScCustomUiCheckboxColor == C.m_Accent &&
+	       g_Config.m_ScCustomUiButton && g_Config.m_ScCustomUiButtonColor == C.m_Soft &&
+	       g_Config.m_ScCustomUiMainPanel && g_Config.m_ScCustomUiMainPanelColor == C.m_Bg &&
+	       g_Config.m_ScCustomUiNavTab && g_Config.m_ScCustomUiNavTabAccentColor == C.m_Accent &&
+	       g_Config.m_ScCustomUiScrollbar && g_Config.m_ScCustomUiScrollbarGradientColor == C.m_Accent2;
 }
 
 void CMenus::RenderSettingsSixClientChatBlock(CUIRect &Column)
@@ -571,6 +784,64 @@ static bool IsSixClientTabFlagSet(int32_t Flags, int Tab)
 {
 	return (Flags & (1 << Tab)) != 0;
 }
+// 667client: the content of one Cecen Client tab
+void CMenus::RenderSettingsSixClientTab(int Tab, CUIRect MainView)
+{
+	if(Tab == SIXCLIENT_TAB_VISUALS)
+		RenderSettingsSixClientVisuals(MainView);
+	else if(Tab == SIXCLIENT_TAB_UI)
+		RenderSettingsSixClientUi(MainView);
+	else if(Tab == SIXCLIENT_TAB_GAMEPLAY)
+		RenderSettingsSixClientGameplay(MainView);
+	else if(Tab == SIXCLIENT_TAB_OTHERS)
+		RenderSettingsSixClientOthers(MainView);
+	else if(Tab == SIXCLIENT_TAB_COSMETICS)
+		RenderSettingsSixClientCosmetics(MainView);
+	else if(Tab == SIXCLIENT_TAB_SENSITIVITY)
+		RenderSettingsSixClientSensitivity(MainView);
+	else if(Tab == SIXCLIENT_TAB_ASSETS)
+		RenderSettingsSixClientAssetsEditor(MainView);
+	else if(Tab == SIXCLIENT_TAB_ASSETS_MARKET)
+		RenderSettingsSixClientAssetsMarket(MainView);
+	else if(Tab == SIXCLIENT_TAB_CONFIGS)
+		RenderSettingsSixClientConfigPresets(MainView);
+	else if(Tab == SIXCLIENT_TAB_INFO)
+		RenderSettingsSixClientInfo(MainView);
+	else if(Tab == SIXCLIENT_TAB_INPUTS)
+		RenderSettingsSixClientInputs(MainView);
+	else if(Tab == SIXCLIENT_TAB_PERFORMANCE)
+		RenderSettingsSixClientPerformance(MainView);
+	else if(Tab == SIXCLIENT_TAB_BADGES)
+		RenderSettingsSixClientPlaceholder(MainView, "\xEF\x95\x99", ScLocalize("Badges"), ScLocalize("Your Cecen Client badges and how they show next to names. This page is being built."));
+	else if(Tab == SIXCLIENT_TAB_INGAME_CUSTOMIZE)
+		RenderSettingsSixClientPlaceholder(MainView, "\xEF\x87\x9E", ScLocalize("Ingame Customize"), ScLocalize("Change how the game looks while you play. This page is being built."));
+	else if(Tab == SIXCLIENT_TAB_TC_VISUAL)
+		RenderSettingsTClientSection(0, TCLIENT_PART_VISUAL, MainView);
+	else if(Tab == SIXCLIENT_TAB_TC_AUTOMATION)
+		RenderSettingsTClientSection(0, TCLIENT_PART_AUTOMATION, MainView);
+	else if(Tab == SIXCLIENT_TAB_TC_BINDWHEEL)
+		RenderSettingsTClientSection(1, TCLIENT_PART_ALL, MainView);
+	else if(Tab == SIXCLIENT_TAB_TC_WARLIST)
+		RenderSettingsTClientSection(2, TCLIENT_PART_ALL, MainView);
+	else if(Tab == SIXCLIENT_TAB_TC_CHATBINDS)
+		RenderSettingsTClientSection(3, TCLIENT_PART_ALL, MainView);
+	else if(Tab == SIXCLIENT_TAB_TC_STATUSBAR)
+		RenderSettingsTClientSection(4, TCLIENT_PART_ALL, MainView);
+}
+
+// 667client: TClient has no settings page anymore, its pages are Cecen Client sections; a saved
+// page or a link that still points there lands on the matching section
+void CMenus::RedirectTClientSettingsPage()
+{
+	if(g_Config.m_UiSettingsPage != SETTINGS_TCLIENT)
+		return;
+	static const int s_aTabs[] = {SIXCLIENT_TAB_TC_VISUAL, SIXCLIENT_TAB_TC_BINDWHEEL, SIXCLIENT_TAB_TC_WARLIST, SIXCLIENT_TAB_TC_CHATBINDS, SIXCLIENT_TAB_TC_STATUSBAR, SIXCLIENT_TAB_INFO};
+	const int TClientTab = std::clamp(GetTClientSettingsTab(), 0, (int)std::size(s_aTabs) - 1);
+	g_Config.m_UiSettingsPage = SETTINGS_SIXCLIENT;
+	SetSixClientSettingsTab(s_aTabs[TClientTab]);
+	CloseSixClientFun();
+}
+
 void CMenus::RenderSettingsSixClient(CUIRect MainView)
 {
 	const float TopExtend = m_SettingsSidebarTabs ? 0.0f : 20.0f;
@@ -582,7 +853,7 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 		MainView.HSplitTop(8.0f, nullptr, &MainView);
 
 	auto IsTabHidden = [&](int Tab) {
-		return Tab != SIXCLIENT_TAB_INFO && IsSixClientTabFlagSet(g_Config.m_ScSixClientSettingsTabs, Tab);
+		return Tab != SIXCLIENT_TAB_INFO && Tab != SIXCLIENT_TAB_UI && IsSixClientTabFlagSet(g_Config.m_ScSixClientSettingsTabs, Tab);
 	};
 
 	const char *apTabNames[NUM_SIXCLIENT_TABS] = {
@@ -595,15 +866,39 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 		ScLocalize("Configs"),
 		ScLocalize("Info"),
 		ScLocalize("Assets Market"),
+		ScLocalize("UI"),
+		ScLocalize("Inputs"),
+		ScLocalize("Performance"),
+		ScLocalize("Badges"),
+		ScLocalize("Ingame Customize"),
+		ScLocalize("Visual & HUD"),
+		ScLocalize("Anti Latency"),
+		ScLocalize("Automation"),
+		ScLocalize("Bind Wheel"),
+		ScLocalize("Chat Binds"),
+		ScLocalize("War List"),
+		ScLocalize("Status Bar"),
+		ScLocalize("TClient"),
 	};
 	const int aTabOrder[NUM_SIXCLIENT_TABS] = {
 		SIXCLIENT_TAB_VISUALS,
-		SIXCLIENT_TAB_GAMEPLAY,
-		SIXCLIENT_TAB_OTHERS,
+		SIXCLIENT_TAB_UI,
+		SIXCLIENT_TAB_INGAME_CUSTOMIZE,
 		SIXCLIENT_TAB_COSMETICS,
+		SIXCLIENT_TAB_TC_VISUAL,
+		SIXCLIENT_TAB_TC_STATUSBAR,
+		SIXCLIENT_TAB_GAMEPLAY,
+		SIXCLIENT_TAB_INPUTS,
 		SIXCLIENT_TAB_SENSITIVITY,
+		SIXCLIENT_TAB_TC_BINDWHEEL,
+		SIXCLIENT_TAB_TC_CHATBINDS,
+		SIXCLIENT_TAB_PERFORMANCE,
+		SIXCLIENT_TAB_TC_AUTOMATION,
+		SIXCLIENT_TAB_BADGES,
+		SIXCLIENT_TAB_TC_WARLIST,
 		SIXCLIENT_TAB_ASSETS,
 		SIXCLIENT_TAB_ASSETS_MARKET,
+		SIXCLIENT_TAB_OTHERS,
 		SIXCLIENT_TAB_CONFIGS,
 		SIXCLIENT_TAB_INFO,
 	};
@@ -647,13 +942,22 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 	}
 	else
 	{
+		// with the TClient pages there are too many tabs for one row, so they wrap to two
+		const int NumRows = VisibleCount > 12 ? 2 : 1;
+		const int PerRow = (VisibleCount + NumRows - 1) / NumRows;
 		CUIRect TabBar, TabButton;
-		MainView.HSplitTop(24.0f, &TabBar, &MainView);
-		const float TabWidth = TabBar.w / (float)VisibleCount;
 		for(int i = 0; i < VisibleCount; ++i)
 		{
-			TabBar.VSplitLeft(TabWidth, &TabButton, &TabBar);
-			const int Corners = i == 0 ? IGraphics::CORNER_L : (i == VisibleCount - 1 ? IGraphics::CORNER_R : IGraphics::CORNER_NONE);
+			const int Column = i % PerRow;
+			const int InRow = std::min(PerRow, VisibleCount - (i / PerRow) * PerRow);
+			if(Column == 0)
+			{
+				if(i > 0)
+					MainView.HSplitTop(2.0f, nullptr, &MainView);
+				MainView.HSplitTop(24.0f, &TabBar, &MainView);
+			}
+			TabBar.VSplitLeft(TabBar.w / (float)(InRow - Column), &TabButton, &TabBar);
+			const int Corners = InRow == 1 ? IGraphics::CORNER_ALL : (Column == 0 ? IGraphics::CORNER_L : (Column == InRow - 1 ? IGraphics::CORNER_R : IGraphics::CORNER_NONE));
 			if(DoButton_MenuTab(apVisibleButtons[i], apVisibleNames[i], s_CurSixClientTab == aVisibleValues[i], &TabButton, Corners, nullptr, nullptr, nullptr, nullptr, 4.0f))
 			{
 				s_CurSixClientTab = aVisibleValues[i];
@@ -670,26 +974,7 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 		return;
 	}
 
-	auto RenderTabContent = [&](int Tab, CUIRect Content) {
-		if(Tab == SIXCLIENT_TAB_VISUALS)
-			RenderSettingsSixClientVisuals(Content);
-		else if(Tab == SIXCLIENT_TAB_GAMEPLAY)
-			RenderSettingsSixClientGameplay(Content);
-		else if(Tab == SIXCLIENT_TAB_OTHERS)
-			RenderSettingsSixClientOthers(Content);
-		else if(Tab == SIXCLIENT_TAB_COSMETICS)
-			RenderSettingsSixClientCosmetics(Content);
-		else if(Tab == SIXCLIENT_TAB_SENSITIVITY)
-			RenderSettingsSixClientSensitivity(Content);
-		else if(Tab == SIXCLIENT_TAB_ASSETS)
-			RenderSettingsSixClientAssetsEditor(Content);
-		else if(Tab == SIXCLIENT_TAB_ASSETS_MARKET)
-			RenderSettingsSixClientAssetsMarket(Content);
-		else if(Tab == SIXCLIENT_TAB_CONFIGS)
-			RenderSettingsSixClientConfigPresets(Content);
-		else if(Tab == SIXCLIENT_TAB_INFO)
-			RenderSettingsSixClientInfo(Content);
-	};
+	auto RenderTabContent = [&](int Tab, CUIRect Content) { RenderSettingsSixClientTab(Tab, Content); };
 
 	const SCUiAnimations::STabSwitch TabSwitch = SCUiAnimations::AnimateTabSwitch(SelectedVisibleIndex, VisibleCount, Client()->RenderFrameTime(), 0);
 	const int FromTab = aVisibleValues[TabSwitch.m_FromIndex];
@@ -722,12 +1007,6 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const float HeadlineFontSize = 20.0f;
 	const float MarginBetweenViews = 30.0f;
 	const float BlockPadding = MarginBetweenViews * 0.6666f;
-	const auto DoHighFpsIntakeTooltip = [&](const void *pId, const CUIRect &Row) {
-		Ui()->DoToolTip(pId, &Row, ScLocalize("high fps intake"));
-		Ui()->Tooltips()->SetFadeTime(pId, 0.0f);
-		Ui()->Tooltips()->SetTextColor(pId, ColorRGBA(1.0f, 0.55f, 0.16f, 1.0f));
-	};
-
 	if(!m_SettingsSidebarTabs)
 	{
 		CUIRect HudButtonRow;
@@ -756,7 +1035,7 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 
 	CUIRect Content, Label, Button, LeftView, RightView, Column;
 
-	MainView.VSplitMid(&LeftView, &RightView, MarginBetweenViews);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
 	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
 	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
 
@@ -768,7 +1047,7 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const float RightColumnStartY = RightColumn.y;
 
 	static CSixClientColumnSplit s_VisualsColumns;
-	s_VisualsColumns.Begin(13, 8, MarginBetweenViews, 8);
+	s_VisualsColumns.Begin(7, 4, MarginBetweenViews);
 	int VisualsBlockIndex = 0;
 	const auto NextVisualsColumn = [&]() -> CUIRect & {
 		const bool Left = s_VisualsColumns.IsLeft(VisualsBlockIndex++);
@@ -1119,6 +1398,1046 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		Ui()->ClipDisable();
 	}
 
+	const bool AspectBlocked = GameClient()->m_AspectRatio.IsBlockedByFng();
+	const int AspectMode = g_Config.m_ScCustomAspectRatioMode >= 0 ? g_Config.m_ScCustomAspectRatioMode : (g_Config.m_ScCustomAspectRatio > 0 ? 1 : 0);
+	const bool AspectCustomMode = AspectMode == 2;
+	const float AspectHeaderHeight = LineSize + MarginSmall + LineSize + MarginSmall + LineSize;
+	const float AspectExpandedHeight = AspectCustomMode ? (MarginSmall + LineSize + MarginSmall + LineSize) : 0.0f;
+	const float AspectBlockedHintHeight = AspectBlocked ? (MarginSmall + LineSize) : 0.0f;
+	const float AspectBlockHeight = AspectHeaderHeight + AspectExpandedHeight + AspectBlockedHintHeight;
+
+	CUIRect AspectBlock = NextVisualsBlock(AspectBlockHeight);
+
+	CUIRect AspectBlockBg = AspectBlock;
+	AspectBlockBg.w += BlockPadding;
+	AspectBlockBg.h += BlockPadding;
+	AspectBlockBg.x -= BlockPadding * 0.5f;
+	AspectBlockBg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&AspectBlockBg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScCustomAspectRatioMode, &AspectBlockBg);
+
+	MainView = AspectBlock;
+
+	MainView.HSplitTop(LineSize, &Label, &MainView);
+	Ui()->DoLabel(&Label, ScLocalize("Aspect Ratio"), HeadlineFontSize, TEXTALIGN_ML);
+	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+
+	const auto SplitRowLabelControl = [&](CUIRect &InRow, CUIRect &OutLabel, CUIRect &OutControl) {
+		const float LabelWidth = std::clamp(InRow.w * 0.40f, 90.0f, 170.0f);
+		InRow.VSplitLeft(LabelWidth, &OutLabel, &OutControl);
+	};
+
+	const char *apAspectPresetNames[] = {
+		ScLocalize("Off (default)"),
+		"5:4",
+		"4:3",
+		"3:2",
+		ScLocalize("Custom"),
+	};
+	static const int s_aAspectPresetValues[] = {0, 125, 133, 150};
+	static CUi::SDropDownState s_AspectPresetState;
+	static CScrollRegion s_AspectPresetScrollRegion;
+	s_AspectPresetState.m_SelectionPopupContext.m_pScrollRegion = &s_AspectPresetScrollRegion;
+
+	auto GetAspectPresetIndex = [&]() -> int {
+		const int CustomPresetIndex = (int)std::size(apAspectPresetNames) - 1;
+		if(AspectMode <= 0 || g_Config.m_ScCustomAspectRatio == 0)
+			return 0;
+		if(AspectMode == 2)
+			return CustomPresetIndex;
+
+		int BestIndex = 1;
+		int BestDiff = absolute(g_Config.m_ScCustomAspectRatio - s_aAspectPresetValues[BestIndex]);
+		for(size_t i = 1; i < std::size(s_aAspectPresetValues); ++i)
+		{
+			const int CurDiff = absolute(g_Config.m_ScCustomAspectRatio - s_aAspectPresetValues[i]);
+			if(CurDiff < BestDiff)
+			{
+				BestDiff = CurDiff;
+				BestIndex = (int)i;
+			}
+		}
+		return BestIndex;
+	};
+
+	const int CurrentPreset = GetAspectPresetIndex();
+	CUIRect PresetLabel, PresetDropDown;
+	MainView.HSplitTop(LineSize, &Button, &MainView);
+	SplitRowLabelControl(Button, PresetLabel, PresetDropDown);
+	Ui()->DoLabel(&PresetLabel, ScLocalize("Preset"), 14.0f, TEXTALIGN_ML);
+	const int NewPreset = Ui()->DoDropDown(&PresetDropDown, CurrentPreset, apAspectPresetNames, (int)std::size(apAspectPresetNames), s_AspectPresetState);
+	const int CustomPresetIndex = (int)std::size(apAspectPresetNames) - 1;
+	if(NewPreset != CurrentPreset)
+	{
+		if(NewPreset == 0)
+		{
+			g_Config.m_ScCustomAspectRatioMode = 0;
+			g_Config.m_ScCustomAspectRatio = 0;
+		}
+		else if(NewPreset == CustomPresetIndex)
+		{
+			g_Config.m_ScCustomAspectRatioMode = 2;
+			if(g_Config.m_ScCustomAspectRatio < 100)
+				g_Config.m_ScCustomAspectRatio = 178;
+			if(g_Config.m_ScCustomAspectRatioNum <= 0 || g_Config.m_ScCustomAspectRatioDen <= 0)
+			{
+				g_Config.m_ScCustomAspectRatioNum = 16;
+				g_Config.m_ScCustomAspectRatioDen = 9;
+				g_Config.m_ScCustomAspectRatio = 178;
+			}
+		}
+		else
+		{
+			g_Config.m_ScCustomAspectRatioMode = 1;
+			g_Config.m_ScCustomAspectRatio = s_aAspectPresetValues[NewPreset];
+		}
+		GameClient()->m_TClient.SetForcedAspect();
+	}
+
+	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+	CUIRect ApplyLabel, ApplyDropDown;
+	MainView.HSplitTop(LineSize, &Button, &MainView);
+	SplitRowLabelControl(Button, ApplyLabel, ApplyDropDown);
+	Ui()->DoLabel(&ApplyLabel, ScLocalize("Apply"), 14.0f, TEXTALIGN_ML);
+	const char *apAspectApplyNames[3] = {
+		ScLocalize("Game only"),
+		ScLocalize("Full"),
+		ScLocalize("Game no HUD"),
+	};
+	static CUi::SDropDownState s_AspectApplyState;
+	static CScrollRegion s_AspectApplyScrollRegion;
+	s_AspectApplyState.m_SelectionPopupContext.m_pScrollRegion = &s_AspectApplyScrollRegion;
+	const int CurrentApplyMode = g_Config.m_ScCustomAspectRatioApplyMode;
+	const int NewApplyMode = Ui()->DoDropDown(&ApplyDropDown, CurrentApplyMode, apAspectApplyNames, (int)std::size(apAspectApplyNames), s_AspectApplyState);
+	if(NewApplyMode != CurrentApplyMode)
+	{
+		g_Config.m_ScCustomAspectRatioApplyMode = NewApplyMode;
+		GameClient()->m_TClient.SetForcedAspect();
+	}
+
+	const int EffectiveAspectMode = g_Config.m_ScCustomAspectRatioMode >= 0 ? g_Config.m_ScCustomAspectRatioMode : (g_Config.m_ScCustomAspectRatio > 0 ? 1 : 0);
+	static CLineInputNumber s_CustomAspectNumeratorInput;
+	static CLineInputNumber s_CustomAspectDenominatorInput;
+	static bool s_CustomAspectInitialized = false;
+	static int s_LastSyncedNum = -1;
+	static int s_LastSyncedDen = -1;
+	if(EffectiveAspectMode == 2)
+	{
+		const int CfgNum = g_Config.m_ScCustomAspectRatioNum > 0 ? g_Config.m_ScCustomAspectRatioNum : 16;
+		const int CfgDen = g_Config.m_ScCustomAspectRatioDen > 0 ? g_Config.m_ScCustomAspectRatioDen : 9;
+		if(!s_CustomAspectNumeratorInput.IsActive() && !s_CustomAspectDenominatorInput.IsActive() &&
+			(!s_CustomAspectInitialized || s_LastSyncedNum != CfgNum || s_LastSyncedDen != CfgDen))
+		{
+			s_CustomAspectNumeratorInput.SetInteger(CfgNum);
+			s_CustomAspectDenominatorInput.SetInteger(CfgDen);
+			s_LastSyncedNum = CfgNum;
+			s_LastSyncedDen = CfgDen;
+			s_CustomAspectInitialized = true;
+		}
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		CUIRect RatioLabel, RatioControls;
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		SplitRowLabelControl(Button, RatioLabel, RatioControls);
+		Ui()->DoLabel(&RatioLabel, ScLocalize("Custom size"), 14.0f, TEXTALIGN_ML);
+
+		CUIRect NumeratorRect, SeparatorRect, DenominatorRect;
+		const float Gap = std::min(6.0f, RatioControls.w * 0.08f);
+		const float SeparatorWidth = std::min(12.0f, RatioControls.w * 0.18f);
+		const float FieldWidth = std::max(1.0f, (RatioControls.w - SeparatorWidth - 2.0f * Gap) / 2.0f);
+		RatioControls.VSplitLeft(FieldWidth, &NumeratorRect, &RatioControls);
+		RatioControls.VSplitLeft(Gap, nullptr, &RatioControls);
+		RatioControls.VSplitLeft(SeparatorWidth, &SeparatorRect, &RatioControls);
+		RatioControls.VSplitLeft(Gap, nullptr, &RatioControls);
+		RatioControls.VSplitLeft(FieldWidth, &DenominatorRect, nullptr);
+
+		Ui()->DoEditBox(&s_CustomAspectNumeratorInput, &NumeratorRect, 14.0f);
+		Ui()->DoLabel(&SeparatorRect, ":", 14.0f, TEXTALIGN_MC);
+		Ui()->DoEditBox(&s_CustomAspectDenominatorInput, &DenominatorRect, 14.0f);
+
+		const int InputNum = std::max(1, s_CustomAspectNumeratorInput.GetInteger());
+		const int InputDen = std::max(1, s_CustomAspectDenominatorInput.GetInteger());
+		const bool HasPendingCustomChange = InputNum != g_Config.m_ScCustomAspectRatioNum || InputDen != g_Config.m_ScCustomAspectRatioDen;
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		CUIRect ButtonSpace, ApplyButton;
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		SplitRowLabelControl(Button, ButtonSpace, ApplyButton);
+		(void)ButtonSpace;
+		static CButtonContainer s_AspectApplyButton;
+		if(DoButton_Menu(&s_AspectApplyButton, ScLocalize("Apply"), HasPendingCustomChange ? 0 : -1, &ApplyButton) && HasPendingCustomChange)
+		{
+			g_Config.m_ScCustomAspectRatioNum = InputNum;
+			g_Config.m_ScCustomAspectRatioDen = InputDen;
+			g_Config.m_ScCustomAspectRatio = std::clamp((int)std::lround((double)InputNum * 100.0 / (double)InputDen), 100, 1000);
+			s_LastSyncedNum = InputNum;
+			s_LastSyncedDen = InputDen;
+			GameClient()->m_TClient.SetForcedAspect();
+		}
+	}
+	else
+	{
+		s_CustomAspectInitialized = false;
+		s_LastSyncedNum = -1;
+		s_LastSyncedDen = -1;
+	}
+
+	if(AspectBlocked)
+	{
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Label, &MainView);
+		TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
+		Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), 14.0f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
+	const float LeftColumnEndY = Column.y;
+	const float RightColumnEndY = RightColumn.y;
+	CUIRect VisualsScrollContentRect;
+	VisualsScrollContentRect.x = VisualsScrollContentX;
+	VisualsScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
+	VisualsScrollContentRect.w = VisualsScrollContentW;
+	VisualsScrollContentRect.h = 0.0f;
+	s_VisualsScrollRegion.AddRect(VisualsScrollContentRect);
+	s_VisualsScrollRegion.End();
+}
+
+// 667client: previews of the menu layouts, drawn like the real menus at the size of a card: the game with
+// the own tee behind them, glass panels, labels and icons
+enum
+{
+	UI_PREVIEW_ESC_CLASSIC = 0,
+	UI_PREVIEW_ESC_PANEL,
+	UI_PREVIEW_ESC_DOCK,
+	UI_PREVIEW_ESC_SIDE,
+	UI_PREVIEW_SETTINGS_CLASSIC,
+	UI_PREVIEW_SETTINGS_WINDOW,
+	UI_PREVIEW_SETTINGS_SIDEBAR,
+	UI_PREVIEW_SETTINGS_TABS,
+	UI_PREVIEW_SETTINGS_RAIL,
+};
+
+// a small piece of a map: sky, hills, grass tiles and the own tee standing on them
+void CMenus::RenderUiPreviewScene(const CUIRect &Area, float TeeX, float DimAlpha)
+{
+	const float Rounding = 6.0f;
+	const auto R = [&](float X, float Y, float W, float H) {
+		return CUIRect{Area.x + X * Area.w, Area.y + Y * Area.h, W * Area.w, H * Area.h};
+	};
+	Ui()->ClipEnable(&Area);
+
+	const ColorRGBA SkyTop(0.27f, 0.43f, 0.66f, 1.0f);
+	const ColorRGBA SkyBottom(0.6f, 0.74f, 0.88f, 1.0f);
+	Area.Draw4(SkyTop, SkyTop, SkyBottom, SkyBottom, IGraphics::CORNER_ALL, Rounding);
+
+	// sized by the height, so a wide strip repeats the scene instead of stretching it
+	const float H = Area.h;
+	const float Right = Area.x + Area.w;
+	const auto Cloud = [&](float X, float Y, float W) {
+		const ColorRGBA Color(1.0f, 1.0f, 1.0f, 0.38f);
+		const CUIRect Base = {X, Area.y + Y * H, W * H, 0.055f * H};
+		Base.Draw(Color, IGraphics::CORNER_ALL, Base.h * 0.5f);
+		const CUIRect Puff = {Base.x + Base.w * 0.22f, Base.y - Base.h * 0.55f, Base.w * 0.42f, Base.h * 1.2f};
+		Puff.Draw(Color, IGraphics::CORNER_ALL, Puff.h * 0.5f);
+	};
+	const float CloudPeriod = 2.3f * H;
+	for(float X = Area.x + 0.15f * H; X < Right; X += CloudPeriod)
+	{
+		Cloud(X, 0.15f, 0.42f);
+		Cloud(X + 1.25f * H, 0.25f, 0.32f);
+	}
+
+	// hills in the distance, bluer the farther they are
+	const ColorRGBA FarHill(0.42f, 0.56f, 0.72f, 1.0f);
+	const ColorRGBA NearHill(0.33f, 0.47f, 0.6f, 1.0f);
+	const auto Hill = [&](float X, float Y, float W, ColorRGBA Color) {
+		const CUIRect Rect = {X, Area.y + Y * H, W * H, (0.82f - Y) * H};
+		Rect.Draw(Color, IGraphics::CORNER_T, std::min(Rect.h, Rect.w * 0.5f));
+	};
+	const float HillPeriod = 2.0f * H;
+	for(float X = Area.x - 0.2f * H; X < Right; X += HillPeriod)
+		Hill(X + 0.9f * H, 0.5f, 1.15f, FarHill);
+	for(float X = Area.x - 0.2f * H; X < Right; X += HillPeriod)
+	{
+		Hill(X, 0.58f, 0.95f, NearHill);
+		Hill(X + 1.45f * H, 0.63f, 0.75f, NearHill);
+	}
+
+	// solid tiles in the black of the entities view, with their tile edges showing
+	const ColorRGBA SolidTop(0.09f, 0.09f, 0.1f, 1.0f);
+	const ColorRGBA SolidBottom(0.03f, 0.03f, 0.035f, 1.0f);
+	const ColorRGBA Seam(1.0f, 1.0f, 1.0f, 0.07f);
+	const ColorRGBA Edge(1.0f, 1.0f, 1.0f, 0.16f);
+	const float Tile = Area.h * 0.09f;
+	const float Line = std::max(0.5f, Area.h * 0.005f);
+	const auto Tiles = [&](const CUIRect &Rect, int Corners, float TileRounding) {
+		Rect.Draw4(SolidTop, SolidTop, SolidBottom, SolidBottom, Corners, TileRounding);
+		for(float X = Rect.x + Tile; X < Rect.x + Rect.w - Rounding; X += Tile)
+		{
+			const CUIRect SeamRect = {X, Rect.y, Line, Rect.h - (Corners & IGraphics::CORNER_B ? Rounding : 0.0f)};
+			SeamRect.Draw(Seam, IGraphics::CORNER_NONE, 0.0f);
+		}
+		for(float Y = Rect.y + Tile; Y < Rect.y + Rect.h - Line - (Corners & IGraphics::CORNER_B ? Rounding : 0.0f); Y += Tile)
+		{
+			const CUIRect SeamRect = {Rect.x, Y, Rect.w, Line};
+			SeamRect.Draw(Seam, IGraphics::CORNER_NONE, 0.0f);
+		}
+		const CUIRect EdgeRect = {Rect.x, Rect.y, Rect.w, Line};
+		EdgeRect.Draw(Edge, IGraphics::CORNER_NONE, 0.0f);
+	};
+	const CUIRect Ground = R(0.0f, 0.8f, 1.0f, 0.2f);
+	Tiles(Ground, IGraphics::CORNER_B, Rounding);
+	const float PlatformPeriod = 2.2f * H;
+	for(float X = Area.x + 0.16f * H; X < Right - Tile * 3.0f; X += PlatformPeriod)
+	{
+		Tiles(CUIRect{X, Area.y + 0.5f * H, Tile * 3.0f, Tile}, IGraphics::CORNER_ALL, Tile * 0.12f);
+		if(X + 1.45f * H + Tile * 2.0f < Right)
+			Tiles(CUIRect{X + 1.45f * H, Area.y + 0.4f * H, Tile * 2.0f, Tile}, IGraphics::CORNER_ALL, Tile * 0.12f);
+	}
+
+	// the own tee, standing on the grass
+	CTeeRenderInfo TeeInfo;
+	TeeInfo.Apply(GameClient()->m_Skins.Find(g_Config.m_ClPlayerSkin));
+	TeeInfo.ApplyColors(g_Config.m_ClPlayerUseCustomColor, g_Config.m_ClPlayerColorBody, g_Config.m_ClPlayerColorFeet);
+	TeeInfo.m_Size = Area.h * 0.2f;
+	RenderTools()->RenderTee(CAnimState::GetIdle(), &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), vec2(Area.x + TeeX * Area.w, Ground.y - TeeInfo.m_Size * 0.3f));
+
+	if(DimAlpha > 0.0f)
+		Area.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, DimAlpha), IGraphics::CORNER_ALL, Rounding);
+	Ui()->ClipDisable();
+}
+
+void CMenus::RenderUiStylePreview(const CUIRect &Area, int Kind)
+{
+	const ColorRGBA Accent = SixClientUiTheme::CecenUiAccent();
+	const ColorRGBA AccentDark(Accent.r * 0.78f, Accent.g * 0.78f, Accent.b * 0.78f, 1.0f);
+	const ColorRGBA White(1.0f, 1.0f, 1.0f, 0.95f);
+	const ColorRGBA Soft(1.0f, 1.0f, 1.0f, 0.72f);
+	const ColorRGBA Faint(1.0f, 1.0f, 1.0f, 0.5f);
+	const ColorRGBA Row(1.0f, 1.0f, 1.0f, 0.09f);
+	const ColorRGBA Red(1.0f, 0.45f, 0.47f, 1.0f);
+	const bool Glass = SixClientUiTheme::IsLiquidGlass();
+	const float S = Area.h / 90.0f; // one unit of the preview, the real menus are about six times as big
+	const float FontSize = 5.0f * S;
+
+	const auto R = [&](float X, float Y, float W, float H) {
+		return CUIRect{Area.x + X * Area.w, Area.y + Y * Area.h, W * Area.w, H * Area.h};
+	};
+	const auto Panel = [&](const CUIRect &Rect, float Rounding) {
+		SixClientUiTheme::DrawGlassPanel(Rect, Rounding, false);
+	};
+	const auto AccentFill = [&](const CUIRect &Rect, float Rounding, float Alpha) {
+		const ColorRGBA Top = Accent.WithAlpha(Alpha);
+		const ColorRGBA Bottom = AccentDark.WithAlpha(Alpha);
+		Rect.Draw4(Top, Top, Bottom, Bottom, IGraphics::CORNER_ALL, Rounding);
+	};
+	const auto Label = [&](const CUIRect &Rect, const char *pText, float Size, int Align, ColorRGBA Color) {
+		SLabelProperties Props;
+		Props.m_MaxWidth = Rect.w;
+		Props.m_EllipsisAtEnd = true;
+		TextRender()->TextColor(Color);
+		Ui()->DoLabel(&Rect, pText, Size, Align, Props);
+	};
+	const auto Icon = [&](const CUIRect &Rect, const char *pIcon, float Size, ColorRGBA Color) {
+		TextRender()->SetFontPreset(EFontPreset::ICON_FONT);
+		TextRender()->SetRenderFlags(ETextRenderFlags::TEXT_RENDER_FLAG_ONLY_ADVANCE_WIDTH | ETextRenderFlags::TEXT_RENDER_FLAG_NO_X_BEARING | ETextRenderFlags::TEXT_RENDER_FLAG_NO_Y_BEARING | ETextRenderFlags::TEXT_RENDER_FLAG_NO_OVERSIZE);
+		TextRender()->TextColor(Color);
+		Ui()->DoLabel(&Rect, pIcon, Size, TEXTALIGN_MC);
+		TextRender()->SetRenderFlags(0);
+		TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
+	};
+	const auto RowRounding = [&](const CUIRect &Rect) {
+		return SixClientUiTheme::RowRounding(Rect, 2.0f * S);
+	};
+	// a menu row: an icon and a label, filled with the accent on the open page
+	const auto MenuRow = [&](const CUIRect &Rect, const char *pIcon, const char *pText, bool Active, ColorRGBA Color) {
+		if(Active)
+			AccentFill(Rect, RowRounding(Rect), 1.0f);
+		CUIRect IconRect, LabelRect;
+		Rect.VSplitLeft(Rect.h * 1.15f, &IconRect, &LabelRect);
+		Icon(IconRect, pIcon, Rect.h * 0.46f, Active ? White : Color);
+		Label(LabelRect, pText, std::min(FontSize, Rect.h * 0.6f), TEXTALIGN_ML, Active ? White : Color);
+	};
+	// a settings row: a label with a switch or a slider
+	const auto SettingRow = [&](const CUIRect &Rect, const char *pText, int Control) {
+		CUIRect LabelRect, ControlRect;
+		Rect.VSplitRight(std::min(Rect.w * 0.36f, Rect.h * 2.6f), &LabelRect, &ControlRect);
+		Label(LabelRect, pText, std::min(FontSize * 0.9f, Rect.h * 0.58f), TEXTALIGN_ML, Soft);
+		if(Control == 2)
+		{
+			const float TrackH = std::max(1.0f, 1.1f * S);
+			const CUIRect Track = {ControlRect.x + ControlRect.w * 0.12f, ControlRect.y + (ControlRect.h - TrackH) * 0.5f, ControlRect.w * 0.88f, TrackH};
+			Track.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.2f), IGraphics::CORNER_ALL, TrackH * 0.5f);
+			const CUIRect Fill = {Track.x, Track.y, Track.w * 0.62f, Track.h};
+			Fill.Draw(Accent, IGraphics::CORNER_ALL, TrackH * 0.5f);
+			const float Knob = std::min(ControlRect.h, 3.4f * S);
+			const CUIRect KnobRect = {Fill.x + Fill.w - Knob * 0.5f, Track.y + TrackH * 0.5f - Knob * 0.5f, Knob, Knob};
+			KnobRect.Draw(White, IGraphics::CORNER_ALL, Knob * 0.5f);
+			return;
+		}
+		const float H = std::min(ControlRect.h * 0.8f, 4.4f * S);
+		const float W = H * 1.75f;
+		const CUIRect Switch = {ControlRect.x + ControlRect.w - W, ControlRect.y + (ControlRect.h - H) * 0.5f, W, H};
+		if(Control == 0)
+			AccentFill(Switch, H * 0.5f, 1.0f);
+		else
+			Switch.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.2f), IGraphics::CORNER_ALL, H * 0.5f);
+		const float Inset = H * 0.14f;
+		const float Knob = H - Inset * 2.0f;
+		const CUIRect KnobRect = {Control == 0 ? Switch.x + Switch.w - Inset - Knob : Switch.x + Inset, Switch.y + Inset, Knob, Knob};
+		KnobRect.Draw(White, IGraphics::CORNER_ALL, Knob * 0.5f);
+	};
+	const char *apSettingNames[] = {ScLocalize("Liquid glass"), ScLocalize("Pill buttons"), ScLocalize("Opacity"), ScLocalize("Animations"), ScLocalize("Blur"), ScLocalize("Speed"), ScLocalize("Shadows"), ScLocalize("Rounding")};
+	// a block of the settings page: a title and its rows
+	const auto SettingsBlock = [&](const CUIRect &Rect, const char *pTitle, int NumRows, int First) {
+		Rect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, Glass ? 0.05f : 0.04f), IGraphics::CORNER_ALL, 3.0f * S);
+		CUIRect Inner, Title;
+		Rect.Margin(2.5f * S, &Inner);
+		Inner.HSplitTop(FontSize * 1.4f, &Title, &Inner);
+		Label(Title, pTitle, FontSize, TEXTALIGN_ML, White);
+		const float RowH = std::min(6.6f * S, Inner.h / std::max(1, NumRows));
+		for(int i = 0; i < NumRows; i++)
+		{
+			CUIRect RowRect;
+			Inner.HSplitTop(RowH, &RowRect, &Inner);
+			const int Index = (First + i) % (int)std::size(apSettingNames);
+			SettingRow(RowRect, apSettingNames[Index], Index % 3 == 2 ? 2 : Index % 2);
+		}
+	};
+	// a DDNet check box row
+	const auto CheckRow = [&](const CUIRect &Rect, const char *pText, bool Checked) {
+		CUIRect Box, LabelRect;
+		Rect.VSplitLeft(Rect.h, &Box, &LabelRect);
+		Box.Margin(Rect.h * 0.16f, &Box);
+		Box.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.25f), IGraphics::CORNER_ALL, Box.h * 0.2f);
+		if(Checked)
+			Label(Box, "X", Box.h * 0.85f, TEXTALIGN_MC, White);
+		LabelRect.VSplitLeft(1.2f * S, nullptr, &LabelRect);
+		Label(LabelRect, pText, std::min(FontSize * 0.9f, Rect.h * 0.62f), TEXTALIGN_ML, Soft);
+	};
+	const auto Circle = [&](const CUIRect &Center, float Size) {
+		return CUIRect{Center.x + (Center.w - Size) * 0.5f, Center.y + (Center.h - Size) * 0.5f, Size, Size};
+	};
+	const ColorRGBA ClassicActive(0.0f, 0.0f, 0.0f, 0.5f);
+	const ColorRGBA ClassicInactive(0.0f, 0.0f, 0.0f, 0.25f);
+	const ColorRGBA ClassicButton(1.0f, 1.0f, 1.0f, 0.25f);
+
+	switch(Kind)
+	{
+	case UI_PREVIEW_ESC_CLASSIC:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.0f);
+		// the DDNet game menu: tabs on top, the button bar under them and the game below
+		CUIRect Bar = R(0.03f, 0.05f, 0.94f, 0.11f);
+		CUIRect Tabs, Gear;
+		Bar.VSplitRight(Bar.h * 1.5f, &Tabs, &Gear);
+		Tabs.VSplitRight(1.0f * S, &Tabs, nullptr);
+		const char *apTabs[] = {Localize("Game"), Localize("Players"), Localize("Server info"), Localize("Call vote")};
+		const float TabW = Tabs.w / std::size(apTabs);
+		for(int i = 0; i < (int)std::size(apTabs); i++)
+		{
+			const CUIRect Tab = {Tabs.x + i * TabW, Tabs.y, TabW - 0.6f * S, Tabs.h};
+			Tab.Draw(i == 0 ? ClassicActive : ClassicInactive, IGraphics::CORNER_T, 2.5f * S);
+			Label(Tab, apTabs[i], FontSize * 0.95f, TEXTALIGN_MC, i == 0 ? White : Soft);
+		}
+		Gear.Draw(ClassicInactive, IGraphics::CORNER_T, 2.5f * S);
+		Icon(Gear, FontIcon::GEAR, Gear.h * 0.5f, Soft);
+
+		CUIRect ButtonBar = R(0.03f, 0.16f, 0.94f, 0.14f);
+		ButtonBar.Draw(ClassicActive, IGraphics::CORNER_B, 3.5f * S);
+		ButtonBar.Margin(2.4f * S, &ButtonBar);
+		const char *apButtons[] = {Localize("Spectate"), Localize("Kill"), Localize("Pause")};
+		CUIRect Button;
+		for(const char *pButton : apButtons)
+		{
+			ButtonBar.VSplitLeft(Area.w * 0.17f, &Button, &ButtonBar);
+			ButtonBar.VSplitLeft(1.5f * S, nullptr, &ButtonBar);
+			Button.Draw(ClassicButton, IGraphics::CORNER_ALL, Button.h * 0.2f);
+			Label(Button, pButton, FontSize * 0.9f, TEXTALIGN_MC, White);
+		}
+		ButtonBar.VSplitRight(Area.w * 0.22f, nullptr, &Button);
+		Button.Draw(ClassicButton, IGraphics::CORNER_ALL, Button.h * 0.2f);
+		Label(Button, Localize("Disconnect"), FontSize * 0.9f, TEXTALIGN_MC, White);
+		break;
+	}
+	case UI_PREVIEW_ESC_PANEL:
+	{
+		RenderUiPreviewScene(Area, 0.17f, Glass ? 0.3f : 0.15f);
+		const CUIRect PanelRect = R(0.32f, 0.07f, 0.36f, 0.86f);
+		Panel(PanelRect, 5.0f * S);
+		CUIRect Inner, Header;
+		PanelRect.Margin(3.0f * S, &Inner);
+		Inner.HSplitTop(8.0f * S, &Header, &Inner);
+		Label(Header, Localize("Menu"), FontSize * 1.2f, TEXTALIGN_ML, White);
+		Inner.HSplitTop(1.5f * S, nullptr, &Inner);
+		const char *apIcons[] = {FontIcon::HOUSE, FontIcon::USER_GROUP, FontIcon::INFO, FontIcon::LIST_UL, FontIcon::GEAR};
+		const char *apLabels[] = {Localize("Game"), Localize("Players"), Localize("Server info"), Localize("Call vote"), Localize("Settings")};
+		for(int i = 0; i < (int)std::size(apIcons); i++)
+		{
+			CUIRect RowRect;
+			Inner.HSplitTop(8.4f * S, &RowRect, &Inner);
+			Inner.HSplitTop(1.0f * S, nullptr, &Inner);
+			MenuRow(RowRect, apIcons[i], apLabels[i], i == 0, Soft);
+		}
+		CUIRect Bottom;
+		Inner.HSplitBottom(8.4f * S, nullptr, &Bottom);
+		Bottom.Draw(Red.WithAlpha(0.12f), IGraphics::CORNER_ALL, RowRounding(Bottom));
+		MenuRow(Bottom, FontIcon::RIGHT_FROM_BRACKET, Localize("Disconnect"), false, Red);
+		break;
+	}
+	case UI_PREVIEW_ESC_DOCK:
+	{
+		RenderUiPreviewScene(Area, 0.5f, Glass ? 0.28f : 0.12f);
+		// the pages in a glass pill on top
+		const CUIRect TabBar = R(0.17f, 0.06f, 0.66f, 0.12f);
+		Panel(TabBar, TabBar.h * 0.5f);
+		CUIRect Tabs;
+		TabBar.Margin(1.2f * S, &Tabs);
+		const char *apTabs[] = {Localize("Game"), Localize("Players"), Localize("Server info"), Localize("Call vote")};
+		const float TabW = Tabs.w / std::size(apTabs);
+		for(int i = 0; i < (int)std::size(apTabs); i++)
+		{
+			const CUIRect Tab = {Tabs.x + i * TabW, Tabs.y, TabW, Tabs.h};
+			if(i == 0)
+				Tab.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.92f), IGraphics::CORNER_ALL, Tab.h * 0.5f);
+			Label(Tab, apTabs[i], std::min(FontSize * 0.9f, Tab.h * 0.55f), TEXTALIGN_MC, i == 0 ? ColorRGBA(0.06f, 0.07f, 0.09f, 1.0f) : Soft);
+		}
+		// the race time chip
+		const CUIRect Chip = R(0.38f, 0.21f, 0.24f, 0.08f);
+		Panel(Chip, Chip.h * 0.5f);
+		CUIRect ChipIcon, ChipLabel;
+		Chip.VSplitLeft(Chip.h * 1.3f, &ChipIcon, &ChipLabel);
+		Icon(ChipIcon, FontIcon::FLAG_CHECKERED, Chip.h * 0.45f, Soft);
+		Label(ChipLabel, "01:23.45", Chip.h * 0.55f, TEXTALIGN_ML, White);
+		// the dock
+		const CUIRect Dock = R(0.1f, 0.73f, 0.8f, 0.19f);
+		Panel(Dock, Dock.h * 0.5f);
+		const char *apIcons[] = {FontIcon::PLAY, FontIcon::USER_GROUP, FontIcon::INFO, FontIcon::LIST_UL, FontIcon::GEAR, FontIcon::MUSIC, FontIcon::POWER_OFF};
+		const int NumIcons = (int)std::size(apIcons);
+		const float Size = Dock.h * 0.72f;
+		const float Gap = (Dock.w - NumIcons * Size) / (NumIcons + 1);
+		for(int i = 0; i < NumIcons; i++)
+		{
+			const CUIRect Item = {Dock.x + Gap + i * (Size + Gap), Dock.y + (Dock.h - Size) * 0.5f, Size, Size};
+			const bool Quit = i == NumIcons - 1;
+			if(i == 0)
+				AccentFill(Item, Size * 0.5f, 1.0f);
+			else
+				Item.Draw(Quit ? Red.WithAlpha(0.18f) : Row, IGraphics::CORNER_ALL, Size * 0.5f);
+			Icon(Item, apIcons[i], Size * 0.42f, Quit ? Red : White);
+		}
+		break;
+	}
+	case UI_PREVIEW_ESC_SIDE:
+	{
+		RenderUiPreviewScene(Area, 0.52f, Glass ? 0.28f : 0.12f);
+		const CUIRect Side = R(0.03f, 0.05f, 0.32f, 0.9f);
+		Panel(Side, 6.0f * S);
+		CUIRect Inner;
+		Side.Margin(3.0f * S, &Inner);
+		// the own tee and name
+		CUIRect Profile, Avatar;
+		Inner.HSplitTop(10.0f * S, &Profile, &Inner);
+		Profile.VSplitLeft(Profile.h, &Avatar, &Profile);
+		Avatar.Draw(Accent.WithAlpha(0.3f), IGraphics::CORNER_ALL, Avatar.h * 0.5f);
+		{
+			CTeeRenderInfo TeeInfo;
+			TeeInfo.Apply(GameClient()->m_Skins.Find(g_Config.m_ClPlayerSkin));
+			TeeInfo.ApplyColors(g_Config.m_ClPlayerUseCustomColor, g_Config.m_ClPlayerColorBody, g_Config.m_ClPlayerColorFeet);
+			TeeInfo.m_Size = Avatar.h * 1.05f;
+			vec2 OffsetToMid;
+			CRenderTools::GetRenderTeeOffsetToRenderedTee(CAnimState::GetIdle(), &TeeInfo, OffsetToMid);
+			RenderTools()->RenderTee(CAnimState::GetIdle(), &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), Avatar.Center() + OffsetToMid);
+		}
+		Profile.VSplitLeft(2.0f * S, nullptr, &Profile);
+		Label(Profile, g_Config.m_PlayerName[0] ? g_Config.m_PlayerName : "nameless tee", FontSize, TEXTALIGN_ML, White);
+		Inner.HSplitTop(3.0f * S, nullptr, &Inner);
+		const char *apIcons[] = {FontIcon::HOUSE, FontIcon::USER_GROUP, FontIcon::INFO, FontIcon::LIST_UL};
+		const char *apLabels[] = {Localize("Game"), Localize("Players"), Localize("Server info"), Localize("Call vote")};
+		for(int i = 0; i < (int)std::size(apIcons); i++)
+		{
+			CUIRect RowRect;
+			Inner.HSplitTop(7.6f * S, &RowRect, &Inner);
+			Inner.HSplitTop(0.8f * S, nullptr, &Inner);
+			MenuRow(RowRect, apIcons[i], apLabels[i], i == 0, Soft);
+		}
+		// quick actions
+		Inner.HSplitTop(2.0f * S, nullptr, &Inner);
+		const char *apQuick[] = {FontIcon::PAUSE, FontIcon::FLAG_CHECKERED, FontIcon::PEN_TO_SQUARE, FontIcon::USER};
+		for(int i = 0; i < 2; i++)
+		{
+			CUIRect QuickRow, Left, Right;
+			Inner.HSplitTop(7.6f * S, &QuickRow, &Inner);
+			Inner.HSplitTop(1.2f * S, nullptr, &Inner);
+			QuickRow.VSplitMid(&Left, &Right, 1.2f * S);
+			Left.Draw(Row, IGraphics::CORNER_ALL, RowRounding(Left));
+			Right.Draw(Row, IGraphics::CORNER_ALL, RowRounding(Right));
+			Icon(Left, apQuick[i * 2], Left.h * 0.45f, Soft);
+			Icon(Right, apQuick[i * 2 + 1], Right.h * 0.45f, Soft);
+		}
+		CUIRect Continue;
+		Inner.HSplitBottom(8.4f * S, nullptr, &Continue);
+		AccentFill(Continue, RowRounding(Continue), 1.0f);
+		Label(Continue, Localize("Continue"), FontSize, TEXTALIGN_MC, White);
+
+		// the music card
+		const CUIRect Card = R(0.66f, 0.05f, 0.31f, 0.46f);
+		Panel(Card, 6.0f * S);
+		CUIRect CardInner, CardHeader, Cover, Info;
+		Card.Margin(3.0f * S, &CardInner);
+		CardInner.HSplitTop(5.5f * S, &CardHeader, &CardInner);
+		CUIRect HeaderIcon;
+		CardHeader.VSplitLeft(CardHeader.h * 1.2f, &HeaderIcon, &CardHeader);
+		Icon(HeaderIcon, FontIcon::MUSIC, CardHeader.h * 0.7f, Accent);
+		Label(CardHeader, ScLocalize("Music"), FontSize * 0.9f, TEXTALIGN_ML, Soft);
+		CardInner.HSplitTop(2.0f * S, nullptr, &CardInner);
+		CUIRect CoverRow;
+		CardInner.HSplitTop(12.0f * S, &CoverRow, &CardInner);
+		CoverRow.VSplitLeft(CoverRow.h, &Cover, &Info);
+		CMusicPlayer::SDockInfo DockInfo;
+		const bool Playing = GameClient()->m_MusicPlayer.GetDockInfo(DockInfo) && DockInfo.m_Valid;
+		if(!Playing || !DockInfo.m_HasArt || !GameClient()->m_MusicPlayer.DrawCoverArt(Cover, 2.0f * S))
+		{
+			AccentFill(Cover, 2.0f * S, 0.85f);
+			Icon(Cover, FontIcon::MUSIC, Cover.h * 0.45f, White);
+		}
+		Info.VSplitLeft(2.0f * S, nullptr, &Info);
+		CUIRect TitleRect, ArtistRect;
+		Info.HSplitMid(&TitleRect, &ArtistRect);
+		Label(TitleRect, Playing ? DockInfo.m_Title.c_str() : ScLocalize("Nothing playing"), FontSize * 0.9f, TEXTALIGN_BL, White);
+		Label(ArtistRect, Playing ? DockInfo.m_Artist.c_str() : "Spotify", FontSize * 0.75f, TEXTALIGN_TL, Faint);
+		CardInner.HSplitTop(2.5f * S, nullptr, &CardInner);
+		CUIRect Progress;
+		CardInner.HSplitTop(std::max(1.0f, 1.0f * S), &Progress, &CardInner);
+		Progress.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.18f), IGraphics::CORNER_ALL, Progress.h * 0.5f);
+		const float Done = Playing && DockInfo.m_DurationMs > 0 ? std::clamp((float)DockInfo.m_PositionMs / DockInfo.m_DurationMs, 0.0f, 1.0f) : 0.4f;
+		const CUIRect ProgressFill = {Progress.x, Progress.y, std::max(Progress.h, Progress.w * Done), Progress.h};
+		ProgressFill.Draw(White, IGraphics::CORNER_ALL, Progress.h * 0.5f);
+		CardInner.HSplitTop(1.5f * S, nullptr, &CardInner);
+		CUIRect Controls, Prev, Play, Next;
+		CardInner.HSplitTop(std::min(CardInner.h, 8.0f * S), &Controls, &CardInner);
+		Controls.VSplitMid(&Prev, &Next);
+		Prev.VSplitRight(Controls.h * 0.5f, &Prev, nullptr);
+		Next.VSplitLeft(Controls.h * 0.5f, nullptr, &Next);
+		Play = Circle(Controls, Controls.h);
+		Prev.VSplitRight(Controls.h * 0.6f, nullptr, &Prev);
+		Next.VSplitLeft(Controls.h * 0.6f, &Next, nullptr);
+		Play.Draw(White, IGraphics::CORNER_ALL, Play.h * 0.5f);
+		Icon(Play, Playing && DockInfo.m_Playing ? FontIcon::PAUSE : FontIcon::PLAY, Play.h * 0.42f, ColorRGBA(0.05f, 0.05f, 0.06f, 1.0f));
+		Icon(Prev, FontIcon::BACKWARD_STEP, Controls.h * 0.45f, Soft);
+		Icon(Next, FontIcon::FORWARD_STEP, Controls.h * 0.45f, Soft);
+		break;
+	}
+	case UI_PREVIEW_SETTINGS_CLASSIC:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.35f);
+		// DDNet's settings: the page with check boxes, the tabs on its right
+		const CUIRect Page = R(0.03f, 0.05f, 0.75f, 0.9f);
+		Page.Draw(ClassicActive, IGraphics::CORNER_ALL, 3.0f * S);
+		const char *apTabs[] = {Localize("Language"), Localize("General"), Localize("Player"), Localize("Tee"), Localize("Appearance"), Localize("Controls"), Localize("Graphics")};
+		for(int i = 0; i < (int)std::size(apTabs); i++)
+		{
+			const CUIRect Tab = R(0.78f, 0.07f + i * 0.123f, 0.19f, 0.105f);
+			Tab.Draw(i == 1 ? ClassicActive : ClassicInactive, IGraphics::CORNER_R, 2.5f * S);
+			CUIRect TabLabel;
+			Tab.VMargin(1.0f * S, &TabLabel);
+			Label(TabLabel, apTabs[i], std::min(FontSize * 0.8f, Tab.h * 0.5f), TEXTALIGN_MC, i == 1 ? White : Soft);
+		}
+		CUIRect Inner, Left, Right;
+		Page.Margin(3.5f * S, &Inner);
+		Inner.VSplitMid(&Left, &Right, 3.0f * S);
+		const auto CheckColumn = [&](CUIRect Column, const char *pTitle, const char **ppRows, int NumRows) {
+			CUIRect Title;
+			Column.HSplitTop(FontSize * 1.6f, &Title, &Column);
+			Label(Title, pTitle, FontSize * 1.05f, TEXTALIGN_ML, White);
+			for(int i = 0; i < NumRows; i++)
+			{
+				CUIRect RowRect;
+				Column.HSplitTop(6.4f * S, &RowRect, &Column);
+				Column.HSplitTop(0.8f * S, nullptr, &Column);
+				CheckRow(RowRect, ppRows[i], i % 3 != 1);
+			}
+		};
+		const char *apDemo[] = {Localize("Auto demos"), Localize("Screenshots"), Localize("Auto statboard")};
+		const char *apClient[] = {Localize("Show FPS"), Localize("Dynamic camera"), Localize("Show chat"), Localize("Show HUD"), Localize("Show kill messages")};
+		CheckColumn(Left, Localize("Demo"), apDemo, (int)std::size(apDemo));
+		CheckColumn(Right, Localize("Client"), apClient, (int)std::size(apClient));
+		break;
+	}
+	case UI_PREVIEW_SETTINGS_WINDOW:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.35f);
+		const CUIRect Window = R(0.07f, 0.06f, 0.86f, 0.88f);
+		Panel(Window, 6.0f * S);
+		CUIRect Inner, Nav, Content;
+		Window.Margin(3.0f * S, &Inner);
+		Inner.VSplitLeft(Inner.w * 0.3f, &Nav, &Content);
+		const CUIRect Divider = {Nav.x + Nav.w + 1.4f * S, Inner.y, std::max(0.5f, 0.3f * S), Inner.h};
+		Divider.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.12f), IGraphics::CORNER_NONE, 0.0f);
+		Content.VSplitLeft(3.4f * S, nullptr, &Content);
+		const char *apIcons[] = {FontIcon::GEAR, FontIcon::USER, FontIcon::SHIRT, FontIcon::BRUSH, FontIcon::KEYBOARD, FontIcon::VOLUME_HIGH, FontIcon::STAR};
+		const char *apLabels[] = {Localize("General"), Localize("Player"), Localize("Tee"), Localize("Appearance"), Localize("Controls"), Localize("Sound"), "Cecen"};
+		for(int i = 0; i < (int)std::size(apIcons); i++)
+		{
+			CUIRect RowRect;
+			Nav.HSplitTop(7.0f * S, &RowRect, &Nav);
+			Nav.HSplitTop(0.8f * S, nullptr, &Nav);
+			MenuRow(RowRect, apIcons[i], apLabels[i], i == 6, Soft);
+		}
+		CUIRect Title, Top, Bottom;
+		Content.HSplitTop(FontSize * 1.8f, &Title, &Content);
+		Label(Title, ScLocalize("Visuals"), FontSize * 1.25f, TEXTALIGN_ML, White);
+		Content.HSplitMid(&Top, &Bottom, 2.0f * S);
+		SettingsBlock(Top, ScLocalize("Look"), 3, 0);
+		SettingsBlock(Bottom, ScLocalize("Animations"), 3, 3);
+		break;
+	}
+	case UI_PREVIEW_SETTINGS_SIDEBAR:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.35f);
+		const CUIRect Sidebar = R(0.03f, 0.05f, 0.29f, 0.9f);
+		Panel(Sidebar, 7.0f * S);
+		CUIRect Inner;
+		Sidebar.Margin(2.6f * S, &Inner);
+		CUIRect Search, SearchIcon;
+		Inner.HSplitTop(7.0f * S, &Search, &Inner);
+		Search.Draw(Row, IGraphics::CORNER_ALL, Search.h * 0.5f);
+		Search.VSplitLeft(Search.h * 1.1f, &SearchIcon, &Search);
+		Icon(SearchIcon, FontIcon::MAGNIFYING_GLASS, Search.h * 0.42f, Faint);
+		Label(Search, Localize("Search"), FontSize * 0.85f, TEXTALIGN_ML, Faint);
+		const auto Group = [&](const char *pName) {
+			CUIRect GroupRect;
+			Inner.HSplitTop(2.0f * S, nullptr, &Inner);
+			Inner.HSplitTop(5.0f * S, &GroupRect, &Inner);
+			Label(GroupRect, pName, FontSize * 0.7f, TEXTALIGN_ML, Faint);
+		};
+		const auto Item = [&](const char *pIcon, const char *pText, bool Active) {
+			CUIRect RowRect;
+			Inner.HSplitTop(6.4f * S, &RowRect, &Inner);
+			Inner.HSplitTop(0.5f * S, nullptr, &Inner);
+			MenuRow(RowRect, pIcon, pText, Active, Soft);
+		};
+		Group(ScLocalize("Appearance"));
+		Item(FontIcon::BRUSH, ScLocalize("Visuals"), false);
+		Item(FontIcon::LAYER_GROUP, ScLocalize("UI"), true);
+		Item(FontIcon::SHIRT, ScLocalize("Cosmetics"), false);
+		Group(ScLocalize("Play & controls"));
+		Item(FontIcon::FLAG_CHECKERED, ScLocalize("Gameplay"), false);
+		Item(FontIcon::KEYBOARD, ScLocalize("Inputs"), false);
+
+		const CUIRect ContentRect = R(0.345f, 0.05f, 0.625f, 0.9f);
+		Panel(ContentRect, 7.0f * S);
+		CUIRect Content, Header, Left, Right;
+		ContentRect.Margin(3.0f * S, &Content);
+		Content.HSplitTop(13.0f * S, &Header, &Content);
+		Header.Draw(Row, IGraphics::CORNER_ALL, 3.5f * S);
+		CUIRect HeaderIcon, HeaderTitle, HeaderText;
+		Header.VMargin(2.5f * S, &Header);
+		Header.VSplitLeft(Header.h * 0.75f, &HeaderIcon, &Header);
+		AccentFill(Circle(HeaderIcon, HeaderIcon.w), HeaderIcon.w * 0.5f, 1.0f);
+		Icon(Circle(HeaderIcon, HeaderIcon.w), FontIcon::LAYER_GROUP, HeaderIcon.w * 0.45f, White);
+		Header.VSplitLeft(2.4f * S, nullptr, &Header);
+		Header.HSplitMid(&HeaderTitle, &HeaderText);
+		Label(HeaderTitle, ScLocalize("UI"), FontSize * 1.1f, TEXTALIGN_BL, White);
+		Label(HeaderText, ScLocalize("Menu style, glass and animations"), FontSize * 0.75f, TEXTALIGN_TL, Faint);
+		Content.HSplitTop(2.5f * S, nullptr, &Content);
+		Content.VSplitMid(&Left, &Right, 2.5f * S);
+		SettingsBlock(Left, ScLocalize("Look"), 4, 0);
+		SettingsBlock(Right, ScLocalize("Animations"), 4, 3);
+		break;
+	}
+	case UI_PREVIEW_SETTINGS_TABS:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.35f);
+		const CUIRect TabBar = R(0.18f, 0.05f, 0.64f, 0.12f);
+		Panel(TabBar, TabBar.h * 0.5f);
+		CUIRect Tabs;
+		TabBar.Margin(1.2f * S, &Tabs);
+		const char *apTabs[] = {Localize("General"), Localize("Controls"), "Cecen", Localize("Sound")};
+		const float TabW = Tabs.w / std::size(apTabs);
+		for(int i = 0; i < (int)std::size(apTabs); i++)
+		{
+			const CUIRect Tab = {Tabs.x + i * TabW, Tabs.y, TabW, Tabs.h};
+			if(i == 2)
+				Tab.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.92f), IGraphics::CORNER_ALL, Tab.h * 0.5f);
+			Label(Tab, apTabs[i], std::min(FontSize * 0.85f, Tab.h * 0.55f), TEXTALIGN_MC, i == 2 ? ColorRGBA(0.06f, 0.07f, 0.09f, 1.0f) : Soft);
+		}
+		const char *apCategories[] = {ScLocalize("Visuals"), ScLocalize("UI"), ScLocalize("Gameplay"), ScLocalize("Inputs"), ScLocalize("Binds")};
+		const int NumCategories = (int)std::size(apCategories);
+		const CUIRect CategoryRow = R(0.05f, 0.2f, 0.9f, 0.075f);
+		const float CategoryGap = 1.5f * S;
+		const float CategoryW = (CategoryRow.w - CategoryGap * (NumCategories - 1)) / NumCategories;
+		for(int i = 0; i < NumCategories; i++)
+		{
+			const CUIRect Category = {CategoryRow.x + i * (CategoryW + CategoryGap), CategoryRow.y, CategoryW, CategoryRow.h};
+			if(i == 1)
+				AccentFill(Category, Category.h * 0.5f, 1.0f);
+			else
+				Panel(Category, Category.h * 0.5f);
+			Label(Category, apCategories[i], std::min(FontSize * 0.8f, Category.h * 0.6f), TEXTALIGN_MC, i == 1 ? White : Soft);
+		}
+		const CUIRect ContentRect = R(0.05f, 0.32f, 0.9f, 0.63f);
+		Panel(ContentRect, 7.0f * S);
+		CUIRect Content;
+		ContentRect.Margin(3.0f * S, &Content);
+		const float ColumnGap = 2.5f * S;
+		const float ColumnW = (Content.w - ColumnGap * 2.0f) / 3.0f;
+		const char *apTitles[] = {ScLocalize("Look"), ScLocalize("Menus"), ScLocalize("Animations")};
+		for(int i = 0; i < 3; i++)
+			SettingsBlock(CUIRect{Content.x + i * (ColumnW + ColumnGap), Content.y, ColumnW, Content.h}, apTitles[i], 3, i * 3);
+		break;
+	}
+	case UI_PREVIEW_SETTINGS_RAIL:
+	{
+		RenderUiPreviewScene(Area, 0.5f, 0.35f);
+		// the main menu buttons on top
+		const char *apTop[] = {FontIcon::HOUSE, FontIcon::PLAY, FontIcon::CLAPPERBOARD, FontIcon::PEN_TO_SQUARE, FontIcon::GEAR};
+		for(int i = 0; i < (int)std::size(apTop); i++)
+		{
+			const CUIRect Button = R(0.03f + i * 0.11f, 0.05f, 0.1f, 0.08f);
+			if(i == 4)
+				AccentFill(Button, Button.h * 0.5f, 1.0f);
+			else
+				Panel(Button, Button.h * 0.5f);
+			Icon(Button, apTop[i], Button.h * 0.5f, i == 4 ? White : Soft);
+		}
+		const CUIRect Main = R(0.03f, 0.16f, 0.74f, 0.8f);
+		Panel(Main, 6.0f * S);
+		CUIRect Inner, Title, SubNav, Content;
+		Main.Margin(3.0f * S, &Inner);
+		Inner.HSplitTop(FontSize * 1.8f, &Title, &Inner);
+		Label(Title, Localize("Settings"), FontSize * 1.2f, TEXTALIGN_ML, White);
+		Inner.VSplitLeft(Inner.w * 0.27f, &SubNav, &Content);
+		SubNav.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.2f), IGraphics::CORNER_ALL, 3.0f * S);
+		SubNav.Margin(1.5f * S, &SubNav);
+		const char *apSub[] = {ScLocalize("Visuals"), ScLocalize("UI"), ScLocalize("Gameplay"), ScLocalize("Inputs"), ScLocalize("Binds"), ScLocalize("Others")};
+		for(int i = 0; i < (int)std::size(apSub); i++)
+		{
+			CUIRect RowRect;
+			SubNav.HSplitTop(6.0f * S, &RowRect, &SubNav);
+			SubNav.HSplitTop(0.6f * S, nullptr, &SubNav);
+			if(i == 1)
+				RowRect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.16f), IGraphics::CORNER_ALL, RowRounding(RowRect));
+			CUIRect RowLabel;
+			RowRect.VMargin(1.5f * S, &RowLabel);
+			Label(RowLabel, apSub[i], std::min(FontSize * 0.8f, RowRect.h * 0.6f), TEXTALIGN_ML, i == 1 ? White : Soft);
+		}
+		Content.VSplitLeft(2.5f * S, nullptr, &Content);
+		CUIRect Header, HeaderIcon;
+		Content.HSplitTop(9.0f * S, &Header, &Content);
+		Header.Draw(Row, IGraphics::CORNER_ALL, 3.0f * S);
+		Header.VSplitLeft(Header.h, &HeaderIcon, &Header);
+		const CUIRect IconCircle = Circle(HeaderIcon, HeaderIcon.h * 0.66f);
+		AccentFill(IconCircle, IconCircle.h * 0.5f, 1.0f);
+		Icon(IconCircle, FontIcon::LAYER_GROUP, IconCircle.h * 0.5f, White);
+		Label(Header, ScLocalize("UI"), FontSize, TEXTALIGN_ML, White);
+		Content.HSplitTop(2.0f * S, nullptr, &Content);
+		for(int i = 0; i < 4 && Content.h > 6.0f * S; i++)
+		{
+			CUIRect TileRow, Left, Right;
+			Content.HSplitTop(7.4f * S, &TileRow, &Content);
+			Content.HSplitTop(1.2f * S, nullptr, &Content);
+			TileRow.VSplitMid(&Left, &Right, 1.5f * S);
+			Left.Draw(Row, IGraphics::CORNER_ALL, 2.0f * S);
+			Right.Draw(Row, IGraphics::CORNER_ALL, 2.0f * S);
+			Left.VMargin(1.6f * S, &Left);
+			Right.VMargin(1.6f * S, &Right);
+			SettingRow(Left, apSettingNames[i * 2], (i * 2) % 3 == 2 ? 2 : i % 2);
+			SettingRow(Right, apSettingNames[i * 2 + 1], (i * 2 + 1) % 3 == 2 ? 2 : (i + 1) % 2);
+		}
+		// the settings pages on the right rail
+		const CUIRect Rail = R(0.79f, 0.05f, 0.18f, 0.91f);
+		Panel(Rail, 6.0f * S);
+		CUIRect RailInner;
+		Rail.Margin(1.6f * S, &RailInner);
+		const char *apRailIcons[] = {FontIcon::GEAR, FontIcon::USER, FontIcon::SHIRT, FontIcon::BRUSH, FontIcon::KEYBOARD, FontIcon::IMAGE, FontIcon::STAR, FontIcon::VOLUME_HIGH, FontIcon::NETWORK_WIRED, FontIcon::FOLDER};
+		const float RailRowH = RailInner.h / std::size(apRailIcons);
+		for(int i = 0; i < (int)std::size(apRailIcons); i++)
+		{
+			const CUIRect RowRect = {RailInner.x, RailInner.y + i * RailRowH, RailInner.w, RailRowH - 0.6f * S};
+			if(i == 6)
+				AccentFill(RowRect, RowRounding(RowRect), 1.0f);
+			Icon(RowRect, apRailIcons[i], RowRect.h * 0.5f, i == 6 ? White : Soft);
+		}
+		break;
+	}
+	default:
+		break;
+	}
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+}
+
+void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
+{
+	const float LineSize = 20.0f;
+	const float MarginSmall = 5.0f;
+	const float HeadlineFontSize = 20.0f;
+	const float MarginBetweenViews = 30.0f;
+	const float BlockPadding = MarginBetweenViews * 0.6666f;
+
+	static CScrollRegion s_UiScrollRegion;
+	CScrollRegionParams UiScrollParams;
+	UiScrollParams.m_ScrollUnit = 60.0f;
+	UiScrollParams.m_ScrollbarMargin = 5.0f;
+	s_UiScrollRegion.Begin(&MainView, &UiScrollParams);
+	MainView.VSplitRight(5.0f, &MainView, nullptr);
+	MainView.VSplitLeft(5.0f, nullptr, &MainView);
+	const float UiScrollContentX = MainView.x;
+	const float UiScrollContentW = MainView.w;
+
+	CUIRect Content, Label, Button, LeftView, RightView, Column;
+
+	// menu layouts: the ESC menu and the settings menu, each picked from a row of previews
+	{
+		const float CardPreviewHeight = 92.0f;
+		const float CardLabelHeight = 18.0f;
+		const float CardRowHeight = CardPreviewHeight + CardLabelHeight;
+		const float StyleBlockHeight = LineSize + MarginSmall + 2.0f * (LineSize + MarginSmall + CardRowHeight) + MarginSmall * 2.0f;
+
+		MainView.HSplitTop(10.0f, nullptr, &MainView);
+		CUIRect StyleBlock;
+		MainView.HSplitTop(StyleBlockHeight, &StyleBlock, &MainView);
+		StyleBlock.VMargin(MarginSmall, &StyleBlock);
+
+		CUIRect StyleBlockBg = StyleBlock;
+		StyleBlockBg.w += BlockPadding;
+		StyleBlockBg.h += BlockPadding;
+		StyleBlockBg.x -= BlockPadding * 0.5f;
+		StyleBlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&StyleBlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScUiStyle, &StyleBlockBg);
+
+		StyleBlock.HSplitTop(LineSize, &Label, &StyleBlock);
+		Ui()->DoLabel(&Label, ScLocalize("Menu style"), HeadlineFontSize, TEXTALIGN_ML);
+
+		struct SStyleCard
+		{
+			int m_Preview;
+			const char *m_pName;
+			int m_Style; // -1: classic layout (sc_ui_style 0)
+		};
+		const auto DoCardRow = [&](const char *pTitle, const SStyleCard *pCards, int NumCards, int *pStyle, CButtonContainer *pButtons) {
+			StyleBlock.HSplitTop(MarginSmall * 2.0f, nullptr, &StyleBlock);
+			CUIRect RowLabel, Row;
+			StyleBlock.HSplitTop(LineSize, &RowLabel, &StyleBlock);
+			StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+			StyleBlock.HSplitTop(CardRowHeight, &Row, &StyleBlock);
+			Ui()->DoLabel(&RowLabel, pTitle, 14.0f, TEXTALIGN_ML);
+
+			const float Gap = 10.0f;
+			const float CardWidth = (Row.w - Gap * (NumCards - 1)) / NumCards;
+			for(int i = 0; i < NumCards; i++)
+			{
+				const SStyleCard &Card = pCards[i];
+				CUIRect Slot = {Row.x + i * (CardWidth + Gap), Row.y, CardWidth, Row.h};
+				CUIRect Preview, Name;
+				Slot.HSplitTop(CardPreviewHeight, &Preview, &Name);
+				const bool Selected = Card.m_Style < 0 ? g_Config.m_ScUiStyle == 0 : (g_Config.m_ScUiStyle == 1 && *pStyle == Card.m_Style);
+				const bool Hovered = Ui()->HotItem() == &pButtons[i];
+				if(Ui()->DoButtonLogic(&pButtons[i], Selected, &Preview, BUTTONFLAG_LEFT))
+				{
+					if(Card.m_Style < 0)
+						g_Config.m_ScUiStyle = 0;
+					else
+					{
+						g_Config.m_ScUiStyle = 1;
+						*pStyle = Card.m_Style;
+					}
+				}
+				const ColorRGBA Accent = SixClientUiTheme::CecenUiAccent();
+				Preview.Draw(Selected ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.35f : 0.12f), IGraphics::CORNER_ALL, 8.0f);
+				CUIRect Inner;
+				Preview.Margin(Selected ? 2.0f : 1.0f, &Inner);
+				RenderUiStylePreview(Inner, Card.m_Preview);
+				TextRender()->TextColor(Selected ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.9f : 0.65f));
+				Ui()->DoLabel(&Name, Card.m_pName, 12.0f, TEXTALIGN_MC);
+				TextRender()->TextColor(TextRender()->DefaultTextColor());
+			}
+		};
+
+		const SStyleCard aEscCards[] = {
+			{UI_PREVIEW_ESC_CLASSIC, ScLocalize("Classic"), -1},
+			{UI_PREVIEW_ESC_PANEL, ScLocalize("Cecen panel"), 0},
+			{UI_PREVIEW_ESC_DOCK, ScLocalize("Glass dock"), 1},
+			{UI_PREVIEW_ESC_SIDE, ScLocalize("Side panel"), 2},
+		};
+		static CButtonContainer s_aEscCardButtons[std::size(aEscCards)];
+		DoCardRow(ScLocalize("ESC menu"), aEscCards, (int)std::size(aEscCards), &g_Config.m_ScEscMenuStyle, s_aEscCardButtons);
+
+		const SStyleCard aSettingsCards[] = {
+			{UI_PREVIEW_SETTINGS_CLASSIC, ScLocalize("Classic"), -1},
+			{UI_PREVIEW_SETTINGS_WINDOW, ScLocalize("Cecen window"), 0},
+			{UI_PREVIEW_SETTINGS_SIDEBAR, ScLocalize("Glass sidebar"), 1},
+			{UI_PREVIEW_SETTINGS_TABS, ScLocalize("Pill tabs"), 2},
+			{UI_PREVIEW_SETTINGS_RAIL, ScLocalize("Right rail"), 3},
+		};
+		static CButtonContainer s_aSettingsCardButtons[std::size(aSettingsCards)];
+		DoCardRow(ScLocalize("Settings menu"), aSettingsCards, (int)std::size(aSettingsCards), &g_Config.m_ScSettingsStyle, s_aSettingsCardButtons);
+	}
+
+	MainView.HSplitTop(MarginBetweenViews, nullptr, &MainView);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
+	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
+	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
+
+	Column = LeftView;
+	CUIRect RightColumn = RightView;
+	const float LeftColumnStartY = Column.y;
+	const float RightColumnStartY = RightColumn.y;
+
+	static CSixClientColumnSplit s_UiColumns;
+	s_UiColumns.Begin(7, 4, MarginBetweenViews);
+	int VisualsBlockIndex = 0;
+	const auto NextVisualsColumn = [&]() -> CUIRect & {
+		const bool Left = s_UiColumns.IsLeft(VisualsBlockIndex++);
+		CUIRect &Target = Left ? Column : RightColumn;
+		if(Target.y > (Left ? LeftColumnStartY : RightColumnStartY))
+			Target.HSplitTop(MarginBetweenViews, nullptr, &Target);
+		return Target;
+	};
+	const auto NextVisualsBlock = [&](float Height) {
+		CUIRect &Target = NextVisualsColumn();
+		CUIRect Block;
+		Target.HSplitTop(Height, &Block, &Target);
+		s_UiColumns.Record(VisualsBlockIndex - 1, Height);
+		return Block;
+	};
+
+	// glass and pill look
+	{
+		const bool GlassOn = g_Config.m_ScUiLiquidGlass != 0;
+		const float GlassExpanded = SC_MODULE_REVEAL(GlassOn, MarginSmall + LineSize, Client()->RenderFrameTime());
+		const float LookBlockHeight = LineSize + MarginSmall + LineSize + GlassExpanded + MarginSmall + LineSize;
+		CUIRect LookBlock = NextVisualsBlock(LookBlockHeight);
+
+		CUIRect LookBlockBg = LookBlock;
+		LookBlockBg.w += BlockPadding;
+		LookBlockBg.h += BlockPadding;
+		LookBlockBg.x -= BlockPadding * 0.5f;
+		LookBlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&LookBlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScUiLiquidGlass, &LookBlockBg);
+
+		CUIRect LookView = LookBlock;
+		LookView.HSplitTop(LineSize, &Label, &LookView);
+		Ui()->DoLabel(&Label, ScLocalize("Look"), HeadlineFontSize, TEXTALIGN_ML);
+		LookView.HSplitTop(MarginSmall, nullptr, &LookView);
+		LookView.HSplitTop(LineSize, &Content, &LookView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiLiquidGlass, ScLocalize("Liquid glass panels"), &g_Config.m_ScUiLiquidGlass, &Content, LineSize);
+		if(GlassExpanded > 0.5f)
+		{
+			CUIRect Visible = LookView;
+			Visible.h = GlassExpanded;
+			Ui()->ClipEnable(&Visible);
+			LookView.HSplitTop(MarginSmall, nullptr, &LookView);
+			LookView.HSplitTop(LineSize, &Button, &LookView);
+			Ui()->DoScrollbarOption(&g_Config.m_ScUiGlassOpacity, &g_Config.m_ScUiGlassOpacity, &Button, ScLocalize("Glass darkness"), 0, 100, &CUi::ms_LinearScrollbarScale, 0u, "%");
+			Ui()->ClipDisable();
+		}
+		LookView = LookBlock;
+		LookView.HSplitBottom(LineSize, nullptr, &Content);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiPillButtons, ScLocalize("Pill buttons"), &g_Config.m_ScUiPillButtons, &Content, LineSize);
+	}
 
 	const float MediaBackgroundBlockHeight = LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize;
 
@@ -1283,7 +2602,6 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	Ui()->DoLabel(&Button, pMediaStatusText, 11.0f, TEXTALIGN_ML);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 
-
 	{
 		const bool RainEnabled = g_Config.m_ScMenuRainBackground != 0;
 		const float RainExpanded = SC_MODULE_REVEAL(RainEnabled, MarginSmall + LineSize, Client()->RenderFrameTime());
@@ -1327,35 +2645,22 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScStartMenuMonoImages, ScLocalize("Black and white menu images"), &g_Config.m_ScStartMenuMonoImages, &RainContent, LineSize);
 	}
 
-
 	{
 		const float SwitchHeight = 24.0f;
 		const float LegacyHintHeight = 28.0f;
-		CUIRect CecenUiBlock = NextVisualsBlock(LineSize + MarginSmall + SwitchHeight + MarginSmall + SwitchHeight + MarginSmall + SwitchHeight + MarginSmall + LegacyHintHeight);
+		CUIRect CecenUiBlock = NextVisualsBlock(LineSize + MarginSmall + SwitchHeight + MarginSmall + SwitchHeight + MarginSmall + LegacyHintHeight);
 		CUIRect CecenUiBlockBg = CecenUiBlock;
 		CecenUiBlockBg.w += BlockPadding;
 		CecenUiBlockBg.h += BlockPadding;
 		CecenUiBlockBg.x -= BlockPadding * 0.5f;
 		CecenUiBlockBg.y -= BlockPadding * 0.5f;
 		SixClientUiTheme::DrawUiBlock(&CecenUiBlockBg, IGraphics::CORNER_ALL, 10.0f);
-		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScUiStyle, &CecenUiBlockBg);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScChatModernStyle, &CecenUiBlockBg);
 
 		CecenUiBlock.HSplitTop(LineSize, &Label, &CecenUiBlock);
 		Ui()->DoLabel(&Label, "CECEN", HeadlineFontSize, TEXTALIGN_ML);
 		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
 
-		CUIRect Switch, OldButton, NewButton;
-		CecenUiBlock.HSplitTop(SwitchHeight, &Switch, &CecenUiBlock);
-		Switch.VSplitMid(&OldButton, &NewButton);
-		static CButtonContainer s_OldUiButton, s_CecenUiButton;
-		if(DoButton_Menu(&s_OldUiButton, ScLocalize("Old UI"), g_Config.m_ScUiStyle == 0, &OldButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
-			g_Config.m_ScUiStyle = 0;
-		if(DoButton_Menu(&s_CecenUiButton, ScLocalize("Cecen UI"), g_Config.m_ScUiStyle == 1, &NewButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
-			g_Config.m_ScUiStyle = 1;
-		Ui()->DoToolTip(&s_OldUiButton, &OldButton, ScLocalize("Classic settings layout with tabs"));
-		Ui()->DoToolTip(&s_CecenUiButton, &NewButton, ScLocalize("Settings hub with categories"));
-
-		CecenUiBlock.HSplitTop(MarginSmall, nullptr, &CecenUiBlock);
 		CUIRect ChatSwitch, OldChatButton, CecenChatButton;
 		CecenUiBlock.HSplitTop(SwitchHeight, &ChatSwitch, &CecenUiBlock);
 		ChatSwitch.VSplitMid(&OldChatButton, &CecenChatButton);
@@ -1395,7 +2700,10 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const float ColorPickerSpacing = 5.0f;
 
 	const bool UiThemesExpanded = g_Config.m_ScUiThemes != 0;
-	const float UiThemesHeaderHeight = LineSize + MarginSmall + LineSize;
+	const float ThemeCardHeight = 30.0f;
+	const float ThemeCardLabelHeight = 16.0f;
+	const float ThemeCardRowHeight = ThemeCardHeight + ThemeCardLabelHeight;
+	const float UiThemesHeaderHeight = LineSize + MarginSmall + ThemeCardRowHeight + MarginSmall + LineSize;
 	const float UiThemesBackgroundHeight = MarginSmall + LineSize + (g_Config.m_ScCustomUiBackground ? (ColorPickerSpacing + ColorPickerLineSize) : 0.0f);
 	const float UiThemesExportImportHeight = MarginSmall + LineSize;
 	float UiThemesCustomHeight = 0.0f;
@@ -1448,83 +2756,51 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const bool UiThemesResetClicked = Ui()->DoButton_FontIcon(&s_UiThemesResetButton, FontIcon::ARROW_ROTATE_LEFT, 0, &UiThemesResetButton, BUTTONFLAG_LEFT);
 	Ui()->DoToolTip(&s_UiThemesResetButton, &UiThemesResetButton, ScLocalize("Reset to defaults"));
 	if(UiThemesResetClicked)
-	{
-		g_Config.m_ScUiThemeElement = 0;
-		g_Config.m_ScCustomUiBackground = 0;
-		g_Config.m_ScCustomUiText = 0;
-		g_Config.m_ScCustomUiTextColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiTextGradient = 0;
-		g_Config.m_ScCustomUiTextGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiTextUseAccent = 0;
-		g_Config.m_ScCustomUiTextAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiCheckbox = 0;
-		g_Config.m_ScCustomUiCheckboxColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiCheckboxGradient = 0;
-		g_Config.m_ScCustomUiCheckboxGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiCheckboxUseAccent = 0;
-		g_Config.m_ScCustomUiCheckboxAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiScrollbar = 0;
-		g_Config.m_ScCustomUiScrollbarColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiScrollbarGradient = 0;
-		g_Config.m_ScCustomUiScrollbarGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiScrollbarUseAccent = 0;
-		g_Config.m_ScCustomUiScrollbarAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiButton = 0;
-		g_Config.m_ScCustomUiButtonColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiButtonGradient = 0;
-		g_Config.m_ScCustomUiButtonGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiButtonUseAccent = 0;
-		g_Config.m_ScCustomUiButtonAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiDropdown = 0;
-		g_Config.m_ScCustomUiDropdownColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiDropdownGradient = 0;
-		g_Config.m_ScCustomUiDropdownGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiDropdownUseAccent = 0;
-		g_Config.m_ScCustomUiDropdownAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiEditBox = 0;
-		g_Config.m_ScCustomUiEditBoxColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiEditBoxGradient = 0;
-		g_Config.m_ScCustomUiEditBoxGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiEditBoxUseAccent = 0;
-		g_Config.m_ScCustomUiEditBoxAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiBlock = 0;
-		g_Config.m_ScCustomUiBlockColor = 0xFF000000U;
-		g_Config.m_ScCustomUiBlockGradient = 0;
-		g_Config.m_ScCustomUiBlockGradientColor = 0xFF000000U;
-		g_Config.m_ScCustomUiBlockUseAccent = 0;
-		g_Config.m_ScCustomUiBlockAccentColor = 0xFF000000U;
-		g_Config.m_ScCustomUiBlockOpacity = 25;
-		g_Config.m_ScCustomUiMainPanel = 0;
-		g_Config.m_ScCustomUiMainPanelColor = 0xFF000000U;
-		g_Config.m_ScCustomUiMainPanelGradient = 0;
-		g_Config.m_ScCustomUiMainPanelGradientColor = 0xFF000000U;
-		g_Config.m_ScCustomUiMainPanelUseAccent = 0;
-		g_Config.m_ScCustomUiMainPanelAccentColor = 0xFF000000U;
-		g_Config.m_ScCustomUiMainPanelOpacity = 50;
-		g_Config.m_ScCustomUiNavTab = 0;
-		g_Config.m_ScCustomUiNavTabColor = 0xFF000000U;
-		g_Config.m_ScCustomUiNavTabGradient = 0;
-		g_Config.m_ScCustomUiNavTabGradientColor = 0xFF000000U;
-		g_Config.m_ScCustomUiNavTabUseAccent = 0;
-		g_Config.m_ScCustomUiNavTabAccentColor = 0xFF000000U;
-		g_Config.m_ScCustomUiNavTabOpacity = 50;
-		g_Config.m_ScCustomUiBadge = 0;
-		g_Config.m_ScCustomUiBadgeColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiBadgeGradient = 0;
-		g_Config.m_ScCustomUiBadgeGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiBadgeUseAccent = 0;
-		g_Config.m_ScCustomUiBadgeAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiBind = 0;
-		g_Config.m_ScCustomUiBindColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiBindGradient = 0;
-		g_Config.m_ScCustomUiBindGradientColor = 0xFFA0A0A0U;
-		g_Config.m_ScCustomUiBindUseAccent = 0;
-		g_Config.m_ScCustomUiBindAccentColor = 0xFFFFFFFFU;
-		g_Config.m_ScCustomUiGradientAnimateSpeed = 35;
-		g_Config.m_UiColor = 0xE4A046AFU;
-	}
+		ScUiThemeResetDefaults();
 	UiThemesTitleLabel.VSplitRight(MarginSmall, &UiThemesTitleLabel, nullptr);
 	Ui()->DoLabel(&UiThemesTitleLabel, ScLocalize("UI Themes"), HeadlineFontSize, TEXTALIGN_ML);
+
+	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+	{
+		CUIRect ThemeRow;
+		MainView.HSplitTop(ThemeCardRowHeight, &ThemeRow, &MainView);
+		constexpr int NumPresets = (int)std::size(gs_aScUiThemePresets);
+		static CButtonContainer s_aThemeCardButtons[NumPresets];
+		const float Gap = 8.0f;
+		const float CardWidth = (ThemeRow.w - Gap * (NumPresets - 1)) / NumPresets;
+		const float Rounding = 7.0f;
+		for(int i = 0; i < NumPresets; i++)
+		{
+			const SScUiThemePreset &Preset = gs_aScUiThemePresets[i];
+			CUIRect Slot = {ThemeRow.x + i * (CardWidth + Gap), ThemeRow.y, CardWidth, ThemeRow.h};
+			CUIRect Card, Name;
+			Slot.HSplitTop(ThemeCardHeight, &Card, &Name);
+
+			const bool Active = ScUiThemeIsPresetActive(Preset);
+			const bool Hovered = Ui()->HotItem() == &s_aThemeCardButtons[i];
+			if(Ui()->DoButtonLogic(&s_aThemeCardButtons[i], Active, &Card, BUTTONFLAG_LEFT))
+				ScUiThemeApplyPreset(Preset);
+
+			const ColorRGBA Bg = ScUiThemeRgb(Preset.m_Bg);
+			const ColorRGBA Accent = ScUiThemeRgb(Preset.m_Accent);
+			const ColorRGBA Accent2 = ScUiThemeRgb(Preset.m_Accent2);
+			const float BorderWidth = Active ? 2.0f : 1.0f;
+			Card.Draw(Active ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.3f : 0.12f), IGraphics::CORNER_ALL, Rounding);
+			CUIRect Inner;
+			Card.Margin(BorderWidth, &Inner);
+			const ColorRGBA Top = ScUiThemeMix(Bg, Accent, Hovered ? 0.16f : 0.1f);
+			const ColorRGBA Bottom = ScUiThemeMix(Bg, ColorRGBA(0.0f, 0.0f, 0.0f, 1.0f), 0.35f);
+			Inner.Draw4(Top, Top, Bottom, Bottom, IGraphics::CORNER_ALL, Rounding - BorderWidth * 0.5f);
+
+			CUIRect Bar = {Inner.x + 7.0f, Inner.y + Inner.h - 8.0f, Inner.w - 14.0f, 3.0f};
+			Bar.Draw4(Accent, Accent2, Accent, Accent2, IGraphics::CORNER_ALL, 1.5f);
+
+			TextRender()->TextColor(Active ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.85f : 0.6f));
+			Ui()->DoLabel(&Name, ScLocalize(Preset.m_pName), 11.0f, TEXTALIGN_MC);
+			TextRender()->TextColor(TextRender()->DefaultTextColor());
+		}
+	}
+
 	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
 	MainView.HSplitTop(LineSize, &Content, &MainView);
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiThemes, ScLocalize("Enable"), &g_Config.m_ScUiThemes, &Content, LineSize);
@@ -1757,7 +3033,6 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		Ui()->ClipDisable();
 	}
 
-
 	const bool AnimationsExpanded = g_Config.m_ScAnimations != 0;
 	const float AnimationsExpandedTargetHeight = 6.0f * (MarginSmall + LineSize);
 	const float AnimationsExpandedHeight = SC_MODULE_REVEAL(AnimationsExpanded, AnimationsExpandedTargetHeight, Client()->RenderFrameTime());
@@ -1828,6 +3103,12 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		Ui()->ClipDisable();
 	}
 
+	// music player, moved here from Visuals
+	const auto DoHighFpsIntakeTooltip = [&](const void *pId, const CUIRect &Row) {
+		Ui()->DoToolTip(pId, &Row, ScLocalize("high fps intake"));
+		Ui()->Tooltips()->SetFadeTime(pId, 0.0f);
+		Ui()->Tooltips()->SetTextColor(pId, ColorRGBA(1.0f, 0.55f, 0.16f, 1.0f));
+	};
 
 	const float MusicPlayerColorPickerLineSize = 25.0f;
 	const float MusicPlayerColorPickerLabelSize = 13.0f;
@@ -1836,9 +3117,11 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const bool MusicPlayerShowStaticColor = MusicPlayerEnabled && g_Config.m_ScMusicPlayerColorMode == 0;
 	const bool MusicPlayerShowLyrics = MusicPlayerEnabled && g_Config.m_ScMusicPlayerShowLyrics != 0;
 	const float MusicPlayerBaseRows = 8.0f;
+	const float MusicPlayerPreviewHeight = 84.0f;
 	const float MusicPlayerLyricsTargetHeight = MarginSmall + LineSize;
 	const float MusicPlayerLyricsExpandedHeight = SC_MODULE_REVEAL(MusicPlayerShowLyrics, MusicPlayerLyricsTargetHeight, Client()->RenderFrameTime());
 	const float MusicPlayerExpandedTargetHeight =
+		MarginSmall + MusicPlayerPreviewHeight +
 		(MarginSmall + LineSize) * MusicPlayerBaseRows +
 		(MusicPlayerShowStaticColor ? MusicPlayerColorPickerSpacing + MusicPlayerColorPickerLineSize : 0.0f) +
 		MusicPlayerLyricsExpandedHeight;
@@ -1900,6 +3183,13 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		CUIRect Visible = MainView;
 		Visible.h = MusicPlayerExpandedHeight;
 		Ui()->ClipEnable(&Visible);
+
+		// the player as it looks in game, drawn by the HUD code with these settings
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		CUIRect MusicPlayerPreview;
+		MainView.HSplitTop(MusicPlayerPreviewHeight, &MusicPlayerPreview, &MainView);
+		RenderUiPreviewScene(MusicPlayerPreview, 0.12f, 0.12f);
+		GameClient()->m_MusicPlayer.RenderSettingsPreview(MusicPlayerPreview);
 
 		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
 
@@ -2005,209 +3295,15 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		Ui()->ClipDisable();
 	}
 
-
-	const bool AspectBlocked = GameClient()->m_AspectRatio.IsBlockedByFng();
-	const int AspectMode = g_Config.m_ScCustomAspectRatioMode >= 0 ? g_Config.m_ScCustomAspectRatioMode : (g_Config.m_ScCustomAspectRatio > 0 ? 1 : 0);
-	const bool AspectCustomMode = AspectMode == 2;
-	const float AspectHeaderHeight = LineSize + MarginSmall + LineSize + MarginSmall + LineSize;
-	const float AspectExpandedHeight = AspectCustomMode ? (MarginSmall + LineSize + MarginSmall + LineSize) : 0.0f;
-	const float AspectBlockedHintHeight = AspectBlocked ? (MarginSmall + LineSize) : 0.0f;
-	const float AspectBlockHeight = AspectHeaderHeight + AspectExpandedHeight + AspectBlockedHintHeight;
-
-	CUIRect AspectBlock = NextVisualsBlock(AspectBlockHeight);
-
-	CUIRect AspectBlockBg = AspectBlock;
-	AspectBlockBg.w += BlockPadding;
-	AspectBlockBg.h += BlockPadding;
-	AspectBlockBg.x -= BlockPadding * 0.5f;
-	AspectBlockBg.y -= BlockPadding * 0.5f;
-	SixClientUiTheme::DrawUiBlock(&AspectBlockBg, IGraphics::CORNER_ALL, 10.0f);
-	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScCustomAspectRatioMode, &AspectBlockBg);
-
-	MainView = AspectBlock;
-
-	MainView.HSplitTop(LineSize, &Label, &MainView);
-	Ui()->DoLabel(&Label, ScLocalize("Aspect Ratio"), HeadlineFontSize, TEXTALIGN_ML);
-	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-
-	const auto SplitRowLabelControl = [&](CUIRect &InRow, CUIRect &OutLabel, CUIRect &OutControl) {
-		const float LabelWidth = std::clamp(InRow.w * 0.40f, 90.0f, 170.0f);
-		InRow.VSplitLeft(LabelWidth, &OutLabel, &OutControl);
-	};
-
-	const char *apAspectPresetNames[] = {
-		ScLocalize("Off (default)"),
-		"5:4",
-		"4:3",
-		"3:2",
-		ScLocalize("Custom"),
-	};
-	static const int s_aAspectPresetValues[] = {0, 125, 133, 150};
-	static CUi::SDropDownState s_AspectPresetState;
-	static CScrollRegion s_AspectPresetScrollRegion;
-	s_AspectPresetState.m_SelectionPopupContext.m_pScrollRegion = &s_AspectPresetScrollRegion;
-
-	auto GetAspectPresetIndex = [&]() -> int {
-		const int CustomPresetIndex = (int)std::size(apAspectPresetNames) - 1;
-		if(AspectMode <= 0 || g_Config.m_ScCustomAspectRatio == 0)
-			return 0;
-		if(AspectMode == 2)
-			return CustomPresetIndex;
-
-		int BestIndex = 1;
-		int BestDiff = absolute(g_Config.m_ScCustomAspectRatio - s_aAspectPresetValues[BestIndex]);
-		for(size_t i = 1; i < std::size(s_aAspectPresetValues); ++i)
-		{
-			const int CurDiff = absolute(g_Config.m_ScCustomAspectRatio - s_aAspectPresetValues[i]);
-			if(CurDiff < BestDiff)
-			{
-				BestDiff = CurDiff;
-				BestIndex = (int)i;
-			}
-		}
-		return BestIndex;
-	};
-
-	const int CurrentPreset = GetAspectPresetIndex();
-	CUIRect PresetLabel, PresetDropDown;
-	MainView.HSplitTop(LineSize, &Button, &MainView);
-	SplitRowLabelControl(Button, PresetLabel, PresetDropDown);
-	Ui()->DoLabel(&PresetLabel, ScLocalize("Preset"), 14.0f, TEXTALIGN_ML);
-	const int NewPreset = Ui()->DoDropDown(&PresetDropDown, CurrentPreset, apAspectPresetNames, (int)std::size(apAspectPresetNames), s_AspectPresetState);
-	const int CustomPresetIndex = (int)std::size(apAspectPresetNames) - 1;
-	if(NewPreset != CurrentPreset)
-	{
-		if(NewPreset == 0)
-		{
-			g_Config.m_ScCustomAspectRatioMode = 0;
-			g_Config.m_ScCustomAspectRatio = 0;
-		}
-		else if(NewPreset == CustomPresetIndex)
-		{
-			g_Config.m_ScCustomAspectRatioMode = 2;
-			if(g_Config.m_ScCustomAspectRatio < 100)
-				g_Config.m_ScCustomAspectRatio = 178;
-			if(g_Config.m_ScCustomAspectRatioNum <= 0 || g_Config.m_ScCustomAspectRatioDen <= 0)
-			{
-				g_Config.m_ScCustomAspectRatioNum = 16;
-				g_Config.m_ScCustomAspectRatioDen = 9;
-				g_Config.m_ScCustomAspectRatio = 178;
-			}
-		}
-		else
-		{
-			g_Config.m_ScCustomAspectRatioMode = 1;
-			g_Config.m_ScCustomAspectRatio = s_aAspectPresetValues[NewPreset];
-		}
-		GameClient()->m_TClient.SetForcedAspect();
-	}
-
-	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-	CUIRect ApplyLabel, ApplyDropDown;
-	MainView.HSplitTop(LineSize, &Button, &MainView);
-	SplitRowLabelControl(Button, ApplyLabel, ApplyDropDown);
-	Ui()->DoLabel(&ApplyLabel, ScLocalize("Apply"), 14.0f, TEXTALIGN_ML);
-	const char *apAspectApplyNames[3] = {
-		ScLocalize("Game only"),
-		ScLocalize("Full"),
-		ScLocalize("Game no HUD"),
-	};
-	static CUi::SDropDownState s_AspectApplyState;
-	static CScrollRegion s_AspectApplyScrollRegion;
-	s_AspectApplyState.m_SelectionPopupContext.m_pScrollRegion = &s_AspectApplyScrollRegion;
-	const int CurrentApplyMode = g_Config.m_ScCustomAspectRatioApplyMode;
-	const int NewApplyMode = Ui()->DoDropDown(&ApplyDropDown, CurrentApplyMode, apAspectApplyNames, (int)std::size(apAspectApplyNames), s_AspectApplyState);
-	if(NewApplyMode != CurrentApplyMode)
-	{
-		g_Config.m_ScCustomAspectRatioApplyMode = NewApplyMode;
-		GameClient()->m_TClient.SetForcedAspect();
-	}
-
-	const int EffectiveAspectMode = g_Config.m_ScCustomAspectRatioMode >= 0 ? g_Config.m_ScCustomAspectRatioMode : (g_Config.m_ScCustomAspectRatio > 0 ? 1 : 0);
-	static CLineInputNumber s_CustomAspectNumeratorInput;
-	static CLineInputNumber s_CustomAspectDenominatorInput;
-	static bool s_CustomAspectInitialized = false;
-	static int s_LastSyncedNum = -1;
-	static int s_LastSyncedDen = -1;
-	if(EffectiveAspectMode == 2)
-	{
-		const int CfgNum = g_Config.m_ScCustomAspectRatioNum > 0 ? g_Config.m_ScCustomAspectRatioNum : 16;
-		const int CfgDen = g_Config.m_ScCustomAspectRatioDen > 0 ? g_Config.m_ScCustomAspectRatioDen : 9;
-		if(!s_CustomAspectNumeratorInput.IsActive() && !s_CustomAspectDenominatorInput.IsActive() &&
-			(!s_CustomAspectInitialized || s_LastSyncedNum != CfgNum || s_LastSyncedDen != CfgDen))
-		{
-			s_CustomAspectNumeratorInput.SetInteger(CfgNum);
-			s_CustomAspectDenominatorInput.SetInteger(CfgDen);
-			s_LastSyncedNum = CfgNum;
-			s_LastSyncedDen = CfgDen;
-			s_CustomAspectInitialized = true;
-		}
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		CUIRect RatioLabel, RatioControls;
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		SplitRowLabelControl(Button, RatioLabel, RatioControls);
-		Ui()->DoLabel(&RatioLabel, ScLocalize("Custom size"), 14.0f, TEXTALIGN_ML);
-
-		CUIRect NumeratorRect, SeparatorRect, DenominatorRect;
-		const float Gap = std::min(6.0f, RatioControls.w * 0.08f);
-		const float SeparatorWidth = std::min(12.0f, RatioControls.w * 0.18f);
-		const float FieldWidth = std::max(1.0f, (RatioControls.w - SeparatorWidth - 2.0f * Gap) / 2.0f);
-		RatioControls.VSplitLeft(FieldWidth, &NumeratorRect, &RatioControls);
-		RatioControls.VSplitLeft(Gap, nullptr, &RatioControls);
-		RatioControls.VSplitLeft(SeparatorWidth, &SeparatorRect, &RatioControls);
-		RatioControls.VSplitLeft(Gap, nullptr, &RatioControls);
-		RatioControls.VSplitLeft(FieldWidth, &DenominatorRect, nullptr);
-
-		Ui()->DoEditBox(&s_CustomAspectNumeratorInput, &NumeratorRect, 14.0f);
-		Ui()->DoLabel(&SeparatorRect, ":", 14.0f, TEXTALIGN_MC);
-		Ui()->DoEditBox(&s_CustomAspectDenominatorInput, &DenominatorRect, 14.0f);
-
-		const int InputNum = std::max(1, s_CustomAspectNumeratorInput.GetInteger());
-		const int InputDen = std::max(1, s_CustomAspectDenominatorInput.GetInteger());
-		const bool HasPendingCustomChange = InputNum != g_Config.m_ScCustomAspectRatioNum || InputDen != g_Config.m_ScCustomAspectRatioDen;
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		CUIRect ButtonSpace, ApplyButton;
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		SplitRowLabelControl(Button, ButtonSpace, ApplyButton);
-		(void)ButtonSpace;
-		static CButtonContainer s_AspectApplyButton;
-		if(DoButton_Menu(&s_AspectApplyButton, ScLocalize("Apply"), HasPendingCustomChange ? 0 : -1, &ApplyButton) && HasPendingCustomChange)
-		{
-			g_Config.m_ScCustomAspectRatioNum = InputNum;
-			g_Config.m_ScCustomAspectRatioDen = InputDen;
-			g_Config.m_ScCustomAspectRatio = std::clamp((int)std::lround((double)InputNum * 100.0 / (double)InputDen), 100, 1000);
-			s_LastSyncedNum = InputNum;
-			s_LastSyncedDen = InputDen;
-			GameClient()->m_TClient.SetForcedAspect();
-		}
-	}
-	else
-	{
-		s_CustomAspectInitialized = false;
-		s_LastSyncedNum = -1;
-		s_LastSyncedDen = -1;
-	}
-
-	if(AspectBlocked)
-	{
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Label, &MainView);
-		TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
-		Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), 14.0f, TEXTALIGN_ML);
-		TextRender()->TextColor(TextRender()->DefaultTextColor());
-	}
-
 	const float LeftColumnEndY = Column.y;
 	const float RightColumnEndY = RightColumn.y;
-	CUIRect VisualsScrollContentRect;
-	VisualsScrollContentRect.x = VisualsScrollContentX;
-	VisualsScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
-	VisualsScrollContentRect.w = VisualsScrollContentW;
-	VisualsScrollContentRect.h = 0.0f;
-	s_VisualsScrollRegion.AddRect(VisualsScrollContentRect);
-	s_VisualsScrollRegion.End();
+	CUIRect UiScrollContentRect;
+	UiScrollContentRect.x = UiScrollContentX;
+	UiScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
+	UiScrollContentRect.w = UiScrollContentW;
+	UiScrollContentRect.h = 0.0f;
+	s_UiScrollRegion.AddRect(UiScrollContentRect);
+	s_UiScrollRegion.End();
 }
 
 void CMenus::DoTickAmountSlider(int *pValue, const CUIRect *pRect, const char *pLabel, int Min, int Max, int Scale)
@@ -2291,7 +3387,7 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 
 	CUIRect Content, Label, Button, LeftView, RightView;
 
-	MainView.VSplitMid(&LeftView, &RightView, MarginBetweenViews);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
 	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
 	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
 
@@ -2303,7 +3399,7 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 	const float RightColumnStartY = RightColumn.y;
 
 	static CSixClientColumnSplit s_GameplayColumns;
-	s_GameplayColumns.Begin(11, 6, MarginBetweenViews, 6);
+	s_GameplayColumns.Begin(6, 3, MarginBetweenViews);
 	int GameplayBlockIndex = 0;
 	const auto NextGameplayBlock = [&](float Height) {
 		const int Index = GameplayBlockIndex++;
@@ -2314,6 +3410,560 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 		CUIRect Block;
 		Column.HSplitTop(Height, &Block, &Column);
 		s_GameplayColumns.Record(Index, Height);
+		return Block;
+	};
+
+	const bool GoresModeExpanded = g_Config.m_ScGoresMode != 0;
+	const float GoresModeHeaderHeight = LineSize + MarginSmall + LineSize;
+	const float GoresModeExpandedTargetHeight = MarginSmall + LineSize;
+	const float GoresModeExpandedHeight = SC_MODULE_REVEAL(GoresModeExpanded, GoresModeExpandedTargetHeight, Client()->RenderFrameTime());
+	const float GoresModeBlockHeight = GoresModeHeaderHeight + GoresModeExpandedHeight;
+
+	CUIRect GoresModeBlock = NextGameplayBlock(GoresModeBlockHeight);
+
+	CUIRect GoresModeBlockBg = GoresModeBlock;
+	GoresModeBlockBg.w += BlockPadding;
+	GoresModeBlockBg.h += BlockPadding;
+	GoresModeBlockBg.x -= BlockPadding * 0.5f;
+	GoresModeBlockBg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&GoresModeBlockBg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScGoresMode, &GoresModeBlockBg);
+
+	CUIRect GoresModeView = GoresModeBlock;
+	GoresModeView.HSplitTop(LineSize, &Label, &GoresModeView);
+	Ui()->DoLabel(&Label, ScLocalize("Gores mode"), HeadlineFontSize, TEXTALIGN_ML);
+	GoresModeView.HSplitTop(MarginSmall, nullptr, &GoresModeView);
+
+	GoresModeView.HSplitTop(LineSize, &Content, &GoresModeView);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScGoresMode, ScLocalize("Enable gores mode"), &g_Config.m_ScGoresMode, &Content, LineSize);
+
+	if(GoresModeExpandedHeight > 0.5f)
+	{
+		CUIRect Visible = GoresModeView;
+		Visible.h = GoresModeExpandedHeight;
+		Ui()->ClipEnable(&Visible);
+
+		GoresModeView.HSplitTop(MarginSmall, nullptr, &GoresModeView);
+		GoresModeView.HSplitTop(LineSize, &Content, &GoresModeView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScGoresModeDisableIfWeapons, ScLocalize("Disable if you have shotgun, grenade or laser"), &g_Config.m_ScGoresModeDisableIfWeapons, &Content, LineSize);
+
+		Ui()->ClipDisable();
+	}
+
+	const float CinematicStrengthHeight = g_Config.m_ScCinematicCamera ? LineSize : 0.0f;
+	const float BetterSpectateDelayHeight = g_Config.m_ScBetterSpectate ? LineSize : 0.0f;
+	const float SpecMovedNotifyTextHeight = g_Config.m_ScSpecMovedNotify ? LineSize : 0.0f;
+	const float AutoLockDelayHeight = g_Config.m_ScAutoTeamLock ? LineSize : 0.0f;
+#if defined(CONF_AUTOUPDATE)
+	const float AutoUpdateHeight = LineSize;
+#else
+	const float AutoUpdateHeight = 0.0f;
+#endif
+	const float GameplayQoLBlockHeight =
+		LineSize + MarginSmall +
+		9.0f * LineSize +
+		AutoUpdateHeight +
+		CinematicStrengthHeight + BetterSpectateDelayHeight + SpecMovedNotifyTextHeight + AutoLockDelayHeight;
+	CUIRect GameplayQoLBlock = NextGameplayBlock(GameplayQoLBlockHeight);
+
+	CUIRect GameplayQoLBlockBg = GameplayQoLBlock;
+	GameplayQoLBlockBg.w += BlockPadding;
+	GameplayQoLBlockBg.h += BlockPadding;
+	GameplayQoLBlockBg.x -= BlockPadding * 0.5f;
+	GameplayQoLBlockBg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&GameplayQoLBlockBg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScAutoUpdate, &GameplayQoLBlockBg);
+
+	GameplayQoLBlock.HSplitTop(LineSize, &Label, &GameplayQoLBlock);
+	Ui()->DoLabel(&Label, ScLocalize("Gameplay QoL"), HeadlineFontSize, TEXTALIGN_ML);
+	GameplayQoLBlock.HSplitTop(MarginSmall, nullptr, &GameplayQoLBlock);
+
+#if defined(CONF_AUTOUPDATE)
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoUpdate, ScLocalize("Automatic update"), &g_Config.m_ScAutoUpdate, &GameplayQoLBlock, LineSize);
+#endif
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScCinematicCamera, ScLocalize("Cinematic camera"), &g_Config.m_ScCinematicCamera, &GameplayQoLBlock, LineSize);
+	if(g_Config.m_ScCinematicCamera)
+	{
+		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+		Ui()->DoScrollbarOption(&g_Config.m_ScCinematicCameraStrength, &g_Config.m_ScCinematicCameraStrength, &Button, ScLocalize("Strength"), 0, 100, &CUi::ms_LinearScrollbarScale, 0, "%");
+	}
+	GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+	DoDefaultZoomSlider(&g_Config.m_ScDefaultZoomTenths, &Button, Localize("Default zoom"));
+	Ui()->DoToolTip(&g_Config.m_ScDefaultZoomTenths, &Button, ScLocalize("Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps."));
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScExtendZoom, ScLocalize("Extend zoom (0.5 steps)"), &g_Config.m_ScExtendZoom, &GameplayQoLBlock, LineSize);
+	{
+		CUIRect BetterSpectateRow;
+		GameplayQoLBlock.HSplitTop(LineSize, &BetterSpectateRow, &GameplayQoLBlock);
+		if(DoButton_CheckBox(&g_Config.m_ScBetterSpectate, ScLocalize("Better spectate"), g_Config.m_ScBetterSpectate, &BetterSpectateRow))
+		{
+			g_Config.m_ScBetterSpectate ^= 1;
+			GameClient()->m_SpecPauseRadio.SyncSpectateBinds(g_Config.m_ScBetterSpectate != 0);
+		}
+		Ui()->DoToolTip(&g_Config.m_ScBetterSpectate, &BetterSpectateRow, ScLocalize("Replace your say /pause bind (default: Q) with +specpause (pause/spec radio)"));
+	}
+	if(g_Config.m_ScBetterSpectate)
+	{
+		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+		Ui()->DoScrollbarOption(&g_Config.m_ScSpecPauseShowDelay, &g_Config.m_ScSpecPauseShowDelay, &Button, ScLocalize("Show delay"), 0, 1000, &CUi::ms_LinearScrollbarScale, 0, "ms");
+	}
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScSpecMovedNotify, ScLocalize("Notify when moved in spec"), &g_Config.m_ScSpecMovedNotify, &GameplayQoLBlock, LineSize);
+	if(g_Config.m_ScSpecMovedNotify)
+	{
+		static CLineInput s_SpecMovedNotifyTextInput;
+		s_SpecMovedNotifyTextInput.SetBuffer(g_Config.m_ScSpecMovedNotifyText, sizeof(g_Config.m_ScSpecMovedNotifyText));
+		s_SpecMovedNotifyTextInput.SetEmptyText("you moved in game");
+		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+		CUIRect TextLabel, TextField;
+		Button.VSplitMid(&TextLabel, &TextField, std::min(10.0f, Button.w * 0.05f));
+		Ui()->DoLabel(&TextLabel, ScLocalize("Notification text"), 14.0f, TEXTALIGN_ML);
+		Ui()->DoEditBox(&s_SpecMovedNotifyTextInput, &TextField, 14.0f);
+	}
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoTeamLock, ScLocalize("Lock team automatically after joining"), &g_Config.m_ScAutoTeamLock, &GameplayQoLBlock, LineSize);
+	if(g_Config.m_ScAutoTeamLock)
+	{
+		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
+		Ui()->DoScrollbarOption(&g_Config.m_ScAutoTeamLockDelay, &g_Config.m_ScAutoTeamLockDelay, &Button, ScLocalize("Auto lock delay"), 0, 30, &CUi::ms_LinearScrollbarScale, 0, "s");
+	}
+	{
+		CUIRect ConfirmQuitRow;
+		GameplayQoLBlock.HSplitTop(LineSize, &ConfirmQuitRow, &GameplayQoLBlock);
+		if(DoButton_CheckBox(&g_Config.m_ScConfirmQuit, ScLocalize("Confirm before quitting"), g_Config.m_ScConfirmQuit, &ConfirmQuitRow))
+			g_Config.m_ScConfirmQuit ^= 1;
+	}
+	{
+		CUIRect EgoTilesAntiLagRow;
+		GameplayQoLBlock.HSplitTop(LineSize, &EgoTilesAntiLagRow, &GameplayQoLBlock);
+		if(DoButton_CheckBox(&g_Config.m_TcEgoTilesAntiLag, ScLocalize("Moving/ego tiles prediction"), g_Config.m_TcEgoTilesAntiLag, &EgoTilesAntiLagRow))
+			g_Config.m_TcEgoTilesAntiLag ^= 1;
+	}
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScHidePower, ScLocalize("Hide KoG power effect"), &g_Config.m_ScHidePower, &GameplayQoLBlock, LineSize);
+
+	const bool FastActionsExpanded = g_Config.m_ScFastActions != 0;
+	const float FastActionsHeaderHeight = LineSize + MarginSmall + LineSize;
+	const float FastActionsExpandedTargetHeight = MarginSmall + WheelPreviewHeight + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize * 0.8f + MarginSmall + LineSize;
+	const float FastActionsExpandedHeight = SC_MODULE_REVEAL(FastActionsExpanded, FastActionsExpandedTargetHeight, Client()->RenderFrameTime());
+	const float FastActionsBlockHeight = FastActionsHeaderHeight + FastActionsExpandedHeight;
+
+	CUIRect FastActionsBlock = NextGameplayBlock(FastActionsBlockHeight);
+
+	CUIRect FastActionsBlockBg = FastActionsBlock;
+	FastActionsBlockBg.w += BlockPadding;
+	FastActionsBlockBg.h += BlockPadding;
+	FastActionsBlockBg.x -= BlockPadding * 0.5f;
+	FastActionsBlockBg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&FastActionsBlockBg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFastActions, &FastActionsBlockBg);
+
+	MainView = FastActionsBlock;
+
+	MainView.HSplitTop(LineSize, &Label, &MainView);
+	Ui()->DoLabel(&Label, ScLocalize("Fast Actions"), HeadlineFontSize, TEXTALIGN_ML);
+	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+
+	MainView.HSplitTop(LineSize, &Content, &MainView);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastActions, ScLocalize("Enable Fast Actions"), &g_Config.m_ScFastActions, &Content, LineSize);
+
+	if(FastActionsExpandedHeight > 0.5f)
+	{
+		CUIRect Visible = MainView;
+		Visible.h = FastActionsExpandedHeight;
+		Ui()->ClipEnable(&Visible);
+
+		static char s_aBindName[FAST_ACTIONS_MAX_NAME] = "";
+		static char s_aBindCommand[FAST_ACTIONS_MAX_CMD] = "";
+		static int s_SelectedBindIndex = 0;
+		static int s_LastSelectedBindIndex = -1;
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		CUIRect WheelPreview;
+		MainView.HSplitTop(WheelPreviewHeight, &WheelPreview, &MainView);
+		const vec2 Center = WheelPreview.Center();
+		const float LineInset = 18.0f;
+		const float LineHalfWidth = std::max(40.0f, WheelPreview.w / 2.0f - LineInset);
+		const float LineHeight = std::min(WheelPreview.h * 0.78f, 44.0f);
+		const float SelectBandHalfHeight = LineHeight * 1.2f;
+		const float LabelW = 52.0f;
+		const float LabelH = 52.0f;
+		const float TextHalfRange = std::max(0.0f, LineHalfWidth - LabelW / 2.0f - 2.0f);
+
+		Graphics()->DrawRect(Center.x - LineHalfWidth, Center.y - LineHeight / 2.0f, LineHalfWidth * 2.0f, LineHeight, ColorRGBA(0.0f, 0.0f, 0.0f, 0.3f), IGraphics::CORNER_ALL, 8.0f);
+
+		int HoveringIndex = -1;
+		const vec2 MouseDelta = Ui()->MousePos() - Center;
+		const int SegmentCount = static_cast<int>(GameClient()->m_FastActions.m_vBinds.size());
+		const auto IsLegacySlotName = [](const char *pName, int SlotIndex) {
+			if(pName[0] == '\0')
+				return false;
+			char aSlotName[16];
+			str_format(aSlotName, sizeof(aSlotName), "%d", SlotIndex + 1);
+			return str_comp(pName, aSlotName) == 0;
+		};
+		const bool HoverInsideLine = absolute(MouseDelta.x) <= LineHalfWidth && absolute(MouseDelta.y) <= SelectBandHalfHeight;
+		if(HoverInsideLine && SegmentCount > 0)
+		{
+			const float HoverPos01 = TextHalfRange > 0.0f ? (MouseDelta.x + TextHalfRange) / (2.0f * TextHalfRange) : 0.5f;
+			HoveringIndex = std::clamp((int)std::round(HoverPos01 * (SegmentCount - 1)), 0, SegmentCount - 1);
+
+			if(Ui()->MouseButtonClicked(0) || Ui()->MouseButtonClicked(2))
+			{
+				s_SelectedBindIndex = HoveringIndex;
+				const CFastActions::CBind &Bind = GameClient()->m_FastActions.m_vBinds[HoveringIndex];
+				if(IsLegacySlotName(Bind.m_aName, HoveringIndex))
+					s_aBindName[0] = '\0';
+				else
+					str_copy(s_aBindName, Bind.m_aName);
+				str_copy(s_aBindCommand, GameClient()->m_FastActions.m_vBinds[HoveringIndex].m_aCommand);
+			}
+		}
+
+		s_SelectedBindIndex = std::clamp(s_SelectedBindIndex, 0, std::max(0, SegmentCount - 1));
+		if(s_SelectedBindIndex != s_LastSelectedBindIndex &&
+			s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
+		{
+			const CFastActions::CBind &Bind = GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex];
+			if(IsLegacySlotName(Bind.m_aName, s_SelectedBindIndex))
+				s_aBindName[0] = '\0';
+			else
+				str_copy(s_aBindName, Bind.m_aName);
+			str_copy(s_aBindCommand, GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand);
+			s_LastSelectedBindIndex = s_SelectedBindIndex;
+		}
+
+		for(int i = 0; i < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()); i++)
+		{
+			TextRender()->TextColor(ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f));
+			float SegmentFontSize = FontSize * 1.1f;
+			if(i == s_SelectedBindIndex)
+			{
+				SegmentFontSize = FontSize * 1.7f;
+				TextRender()->TextColor(ColorRGBA(0.5f, 1.0f, 0.75f, 1.0f));
+			}
+			else if(i == HoveringIndex)
+			{
+				SegmentFontSize = FontSize * 1.35f;
+			}
+
+			const float Pos01 = GameClient()->m_FastActions.m_vBinds.size() <= 1 ? 0.5f : (float)i / (float)(GameClient()->m_FastActions.m_vBinds.size() - 1);
+			const vec2 Pos = vec2(Center.x - TextHalfRange + Pos01 * (TextHalfRange * 2.0f), Center.y);
+			const CUIRect Rect = CUIRect{Pos.x - LabelW / 2.0f, Pos.y - LabelH / 2.0f, LabelW, LabelH};
+			char aBindPreviewText[16];
+			str_format(aBindPreviewText, sizeof(aBindPreviewText), "%d", i + 1);
+			Ui()->DoLabel(&Rect, aBindPreviewText, SegmentFontSize, TEXTALIGN_MC);
+		}
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		char aSlotLabel[64];
+		str_format(aSlotLabel, sizeof(aSlotLabel), "%s %d", ScLocalize("Selected slot"), s_SelectedBindIndex + 1);
+		Ui()->DoLabel(&Button, aSlotLabel, FontSize, TEXTALIGN_ML);
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		Button.VSplitLeft(150.0f, &Label, &Button);
+		Ui()->DoLabel(&Label, ScLocalize("Name:"), FontSize, TEXTALIGN_ML);
+		static CLineInput s_BindNameInput;
+		s_BindNameInput.SetBuffer(s_aBindName, sizeof(s_aBindName));
+		s_BindNameInput.SetEmptyText(ScLocalize("Name (optional)"));
+		Ui()->DoEditBox(&s_BindNameInput, &Button, EditBoxFontSize);
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		Button.VSplitLeft(150.0f, &Label, &Button);
+		Ui()->DoLabel(&Label, ScLocalize("Command:"), FontSize, TEXTALIGN_ML);
+		static CLineInput s_BindCommandInput;
+		s_BindCommandInput.SetBuffer(s_aBindCommand, sizeof(s_aBindCommand));
+		s_BindCommandInput.SetEmptyText(ScLocalize("Command"));
+		Ui()->DoEditBox(&s_BindCommandInput, &Button, EditBoxFontSize);
+
+		if(s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
+		{
+			str_copy(GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aName, s_aBindName);
+			str_copy(GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand, s_aBindCommand);
+		}
+
+		static CButtonContainer s_FastActionsClearButton;
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Button, &MainView);
+		if(DoButton_Menu(&s_FastActionsClearButton, ScLocalize("Clear command"), 0, &Button) &&
+			s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
+		{
+			GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand[0] = '\0';
+			s_aBindCommand[0] = '\0';
+		}
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize * 0.8f, &Label, &MainView);
+		Ui()->DoLabel(&Label, ScLocalize("In game: hold bind key, press 1..6, release key to execute"), FontSize * 0.8f, TEXTALIGN_ML);
+
+		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
+		MainView.HSplitTop(LineSize, &Label, &MainView);
+		static CButtonContainer s_FastActionsReaderButton;
+		static CButtonContainer s_FastActionsClearKeyButton;
+		DoLine_KeyReader(Label, s_FastActionsReaderButton, s_FastActionsClearKeyButton, ScLocalize("Fast Actions key"), "+fa");
+
+		Ui()->ClipDisable();
+	}
+
+	{
+		const bool FastPracticeHudEnabled = g_Config.m_ScFastPracticeHud != 0;
+		const int FastPracticeBindCount = 7;
+		const float FastPracticeExpandedTarget = (MarginSmall + LineSize) * 3.0f + (MarginSmall + LineSize) * (1 + FastPracticeBindCount) + MarginSmall + LineSize * 0.8f;
+		const float FastPracticeExpanded = SC_MODULE_REVEAL(FastPracticeHudEnabled, FastPracticeExpandedTarget, Client()->RenderFrameTime());
+		const float FastPracticeBlockHeight = LineSize + MarginSmall + LineSize + FastPracticeExpanded;
+		CUIRect FastPracticeBlock = NextGameplayBlock(FastPracticeBlockHeight);
+
+		CUIRect FastPracticeBlockBg = FastPracticeBlock;
+		FastPracticeBlockBg.w += BlockPadding;
+		FastPracticeBlockBg.h += BlockPadding;
+		FastPracticeBlockBg.x -= BlockPadding * 0.5f;
+		FastPracticeBlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&FastPracticeBlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFastPracticeHud, &FastPracticeBlockBg);
+
+		CUIRect FastPracticeView = FastPracticeBlock;
+		FastPracticeView.HSplitTop(LineSize, &Label, &FastPracticeView);
+		Ui()->DoLabel(&Label, ScLocalize("Fast Practice"), HeadlineFontSize, TEXTALIGN_ML);
+		FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+		FastPracticeView.HSplitTop(LineSize, &Content, &FastPracticeView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastPracticeHud, ScLocalize("Show practice overlay"), &g_Config.m_ScFastPracticeHud, &Content, LineSize);
+
+		if(FastPracticeExpanded > 0.5f)
+		{
+			CUIRect FastPracticeVisible = FastPracticeView;
+			FastPracticeVisible.h = FastPracticeExpanded;
+			Ui()->ClipEnable(&FastPracticeVisible);
+
+			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+			FastPracticeView.HSplitTop(LineSize, &Content, &FastPracticeView);
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastPracticeShowBinds, ScLocalize("Show binds on overlay"), &g_Config.m_ScFastPracticeShowBinds, &Content, LineSize);
+
+			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+			FastPracticeView.HSplitTop(LineSize, &Button, &FastPracticeView);
+			Ui()->DoScrollbarOption(&g_Config.m_ScFastPracticeHudSize, &g_Config.m_ScFastPracticeHudSize, &Button, ScLocalize("Overlay size"), 50, 300, &CUi::ms_LinearScrollbarScale, CUi::SCROLLBAR_OPTION_DELAYUPDATE, "%");
+
+			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+			FastPracticeView.HSplitTop(LineSize, &Button, &FastPracticeView);
+			Ui()->DoScrollbarOption(&g_Config.m_ScFastPracticeHudY, &g_Config.m_ScFastPracticeHudY, &Button, ScLocalize("Vertical offset"), 0, 280);
+
+			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+			FastPracticeView.HSplitTop(LineSize * 0.8f, &Label, &FastPracticeView);
+			Ui()->DoLabel(&Label, ScLocalize("Practice binds (shown in-game while practice is on)"), FontSize * 0.8f, TEXTALIGN_ML);
+
+			struct SPracticeBindRow
+			{
+				const char *m_pLabel;
+				const char *m_pCommand;
+			};
+			static const SPracticeBindRow s_aPracticeBinds[] = {
+				{"Toggle practice", "fast_practice_toggle"},
+				{"/r", "say /r"},
+				{"/invincible", "say /invincible"},
+				{"/telecursor", "say /telecursor"},
+				{"/tp", "say /tp"},
+				{"/lasttp", "say /lasttp"},
+				{"/infjump", "say /infjump"},
+			};
+			static CButtonContainer s_aPracticeBindReaders[std::size(s_aPracticeBinds)];
+			static CButtonContainer s_aPracticeBindClears[std::size(s_aPracticeBinds)];
+
+			for(size_t i = 0; i < std::size(s_aPracticeBinds); i++)
+			{
+				FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
+				FastPracticeView.HSplitTop(LineSize, &Label, &FastPracticeView);
+				DoLine_KeyReader(Label, s_aPracticeBindReaders[i], s_aPracticeBindClears[i], ScLocalize(s_aPracticeBinds[i].m_pLabel), s_aPracticeBinds[i].m_pCommand);
+			}
+
+			Ui()->ClipDisable();
+		}
+	}
+
+	const bool FinishPredictionEnabled = g_Config.m_ScFinishPrediction != 0;
+	const bool FinishPredictionShowTimeOptions = FinishPredictionEnabled && g_Config.m_ScFinishPredictionShowTime != 0;
+	const float FinishPredictionTimeExpandedHeight = SC_MODULE_REVEAL(FinishPredictionShowTimeOptions, (MarginSmall + LineSize) * 2.0f, Client()->RenderFrameTime());
+	const float FinishPredictionExpandedTargetHeight = (MarginSmall + LineSize) + FinishPredictionTimeExpandedHeight + (MarginSmall + LineSize) * 3.0f;
+	const float FinishPredictionExpandedHeight = SC_MODULE_REVEAL(FinishPredictionEnabled, FinishPredictionExpandedTargetHeight, Client()->RenderFrameTime());
+	const float FinishPredictionBlockHeight = LineSize + MarginSmall + LineSize + FinishPredictionExpandedHeight;
+	CUIRect FinishPredictionBlock = NextGameplayBlock(FinishPredictionBlockHeight);
+
+	CUIRect FinishPredictionBlockBg = FinishPredictionBlock;
+	FinishPredictionBlockBg.w += BlockPadding;
+	FinishPredictionBlockBg.h += BlockPadding;
+	FinishPredictionBlockBg.x -= BlockPadding * 0.5f;
+	FinishPredictionBlockBg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&FinishPredictionBlockBg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFinishPrediction, &FinishPredictionBlockBg);
+
+	CUIRect FinishPredictionView = FinishPredictionBlock;
+	FinishPredictionView.HSplitTop(LineSize, &Label, &FinishPredictionView);
+	CUIRect FinishPredictionTitleLabel, FinishPredictionHudEditorButton;
+	Label.VSplitRight(LineSize + 8.0f, &FinishPredictionTitleLabel, &FinishPredictionHudEditorButton);
+	static CButtonContainer s_FinishPredictionHudEditorButton;
+	const bool FinishPredictionCanOpenHudEditor = Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK;
+	const bool FinishPredictionHudEditorClicked = Ui()->DoButton_FontIcon(&s_FinishPredictionHudEditorButton, FontIcon::UP_RIGHT_AND_DOWN_LEFT_FROM_CENTER, FinishPredictionCanOpenHudEditor ? 0 : -1, &FinishPredictionHudEditorButton, BUTTONFLAG_LEFT);
+	Ui()->DoToolTip(&s_FinishPredictionHudEditorButton, &FinishPredictionHudEditorButton, FinishPredictionCanOpenHudEditor ? ScLocalize("Open in HUD editor") : ScLocalize("Join a game first"));
+	Ui()->Tooltips()->SetFadeTime(&s_FinishPredictionHudEditorButton, 0.0f);
+	if(FinishPredictionHudEditorClicked && FinishPredictionCanOpenHudEditor)
+	{
+		SetActive(false);
+		GameClient()->m_HudEditor.Activate();
+	}
+	Ui()->DoLabel(&FinishPredictionTitleLabel, ScLocalize("Finish Prediction"), HeadlineFontSize, TEXTALIGN_ML);
+	FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+
+	FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPrediction, ScLocalize("Enable finish prediction"), &g_Config.m_ScFinishPrediction, &Content, LineSize);
+	HudLayout::SetEnabled(HudLayout::MODULE_FINISH_PREDICTION, g_Config.m_ScFinishPrediction != 0);
+
+	if(FinishPredictionExpandedHeight > 0.5f)
+	{
+		CUIRect Visible = FinishPredictionView;
+		Visible.h = FinishPredictionExpandedHeight;
+		Ui()->ClipEnable(&Visible);
+
+		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowTime, ScLocalize("Show time"), &g_Config.m_ScFinishPredictionShowTime, &Content, LineSize);
+
+		if(FinishPredictionTimeExpandedHeight > 0.5f)
+		{
+			CUIRect TimeVisible = FinishPredictionView;
+			TimeVisible.h = FinishPredictionTimeExpandedHeight;
+			Ui()->ClipEnable(&TimeVisible);
+
+			FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+			FinishPredictionView.HSplitTop(LineSize, &Button, &FinishPredictionView);
+			static CButtonContainer s_FinishPredictionRemainingButton;
+			static CButtonContainer s_FinishPredictionFinishTimeButton;
+			CUIRect Left, Right;
+			Button.VSplitMid(&Left, &Right);
+			if(DoButton_Menu(&s_FinishPredictionRemainingButton, ScLocalize("Time left"), g_Config.m_ScFinishPredictionTimeMode == 0, &Left, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
+				g_Config.m_ScFinishPredictionTimeMode = 0;
+			if(DoButton_Menu(&s_FinishPredictionFinishTimeButton, ScLocalize("Finish time"), g_Config.m_ScFinishPredictionTimeMode == 1, &Right, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
+				g_Config.m_ScFinishPredictionTimeMode = 1;
+
+			FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+			FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowMillis, ScLocalize("Show milliseconds"), &g_Config.m_ScFinishPredictionShowMillis, &Content, LineSize);
+
+			Ui()->ClipDisable();
+		}
+
+		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowPercentage, ScLocalize("Show percentage"), &g_Config.m_ScFinishPredictionShowPercentage, &Content, LineSize);
+
+		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowAlways, ScLocalize("Show always"), &g_Config.m_ScFinishPredictionShowAlways, &Content, LineSize);
+
+		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
+		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
+		const int PrevConsiderFreezeWalls = g_Config.m_ScFinishPredictionConsiderFreezeWalls;
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionConsiderFreezeWalls, ScLocalize("Consider freeze walls"), &g_Config.m_ScFinishPredictionConsiderFreezeWalls, &Content, LineSize);
+		if(PrevConsiderFreezeWalls != g_Config.m_ScFinishPredictionConsiderFreezeWalls)
+			GameClient()->m_FinishPrediction.RequestPathRebuild();
+
+		Ui()->ClipDisable();
+	}
+
+	{
+		const float RunAnalysisBlockHeight = LineSize + 5.0f * (MarginSmall + LineSize);
+		CUIRect RunAnalysisBlock = NextGameplayBlock(RunAnalysisBlockHeight);
+		CUIRect RunAnalysisBlockBg = RunAnalysisBlock;
+		RunAnalysisBlockBg.w += BlockPadding;
+		RunAnalysisBlockBg.h += BlockPadding;
+		RunAnalysisBlockBg.x -= BlockPadding * 0.5f;
+		RunAnalysisBlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&RunAnalysisBlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScRunReport, &RunAnalysisBlockBg);
+
+		CUIRect RunView = RunAnalysisBlock;
+		RunView.HSplitTop(LineSize, &Label, &RunView);
+		Ui()->DoLabel(&Label, ScLocalize("Run Analysis"), HeadlineFontSize, TEXTALIGN_ML);
+
+		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
+		RunView.HSplitTop(LineSize, &Content, &RunView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunReport, ScLocalize("Report after every run"), &g_Config.m_ScRunReport, &Content, LineSize);
+
+		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
+		RunView.HSplitTop(LineSize, &Button, &RunView);
+		Ui()->DoScrollbarOption(&g_Config.m_ScRunReportTime, &g_Config.m_ScRunReportTime, &Button, ScLocalize("Report duration"), 2, 30, &CUi::ms_LinearScrollbarScale, 0, "s");
+
+		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
+		RunView.HSplitTop(LineSize, &Content, &RunView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunFeedback, ScLocalize("Live hook and jump timing vs PB"), &g_Config.m_ScRunFeedback, &Content, LineSize);
+
+		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
+		RunView.HSplitTop(LineSize, &Content, &RunView);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunStatsSave, ScLocalize("Save attempt statistics per map"), &g_Config.m_ScRunStatsSave, &Content, LineSize);
+
+		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
+		RunView.HSplitTop(LineSize, &Label, &RunView);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		Ui()->DoLabel(&Label, ScLocalize("Needs race ghosts enabled. Type sc_run_stats for your map stats."), FontSize * 0.8f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
+	const float LeftColumnEndY = LeftColumn.y;
+	const float RightColumnEndY = RightColumn.y;
+	CUIRect GameplayScrollContentRect;
+	GameplayScrollContentRect.x = GameplayScrollContentX;
+	GameplayScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
+	GameplayScrollContentRect.w = GameplayScrollContentW;
+	GameplayScrollContentRect.h = 0.0f;
+	s_GameplayScrollRegion.AddRect(GameplayScrollContentRect);
+	s_GameplayScrollRegion.End();
+}
+
+// 667client: moved out of the Gameplay page into a tab of its own
+void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
+{
+	[[maybe_unused]] const float LineSize = 20.0f;
+	[[maybe_unused]] const float MarginSmall = 5.0f;
+	[[maybe_unused]] const float HeadlineFontSize = 20.0f;
+	[[maybe_unused]] const float FontSize = 14.0f;
+	[[maybe_unused]] const float EditBoxFontSize = 12.0f;
+	[[maybe_unused]] const float MarginBetweenViews = 30.0f;
+	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.6666f;
+	[[maybe_unused]] const float WheelPreviewHeight = 96.0f;
+
+	static CScrollRegion s_InputsScrollRegion;
+	CScrollRegionParams GameplayScrollParams;
+	GameplayScrollParams.m_ScrollUnit = 60.0f;
+	GameplayScrollParams.m_ScrollbarMargin = 5.0f;
+	s_InputsScrollRegion.Begin(&MainView, &GameplayScrollParams);
+	MainView.VSplitRight(5.0f, &MainView, nullptr);
+	MainView.VSplitLeft(5.0f, nullptr, &MainView);
+	const float GameplayScrollContentX = MainView.x;
+	const float GameplayScrollContentW = MainView.w;
+
+	[[maybe_unused]] CUIRect Content, Label, Button;
+	CUIRect LeftView, RightView;
+
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
+	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
+	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
+
+	CUIRect LeftColumn = LeftView;
+	LeftColumn.HSplitTop(10.0f, nullptr, &LeftColumn);
+	CUIRect RightColumn = RightView;
+	RightColumn.HSplitTop(10.0f, nullptr, &RightColumn);
+	const float LeftColumnStartY = LeftColumn.y;
+	const float RightColumnStartY = RightColumn.y;
+
+	static CSixClientColumnSplit s_InputsColumns;
+	s_InputsColumns.Begin(5, 2, MarginBetweenViews);
+	int GameplayBlockIndex = 0;
+	const auto NextGameplayBlock = [&](float Height) {
+		const int Index = GameplayBlockIndex++;
+		const bool Left = s_InputsColumns.IsLeft(Index);
+		CUIRect &Column = Left ? LeftColumn : RightColumn;
+		if(Column.y > (Left ? LeftColumnStartY : RightColumnStartY))
+			Column.HSplitTop(MarginBetweenViews, nullptr, &Column);
+		CUIRect Block;
+		Column.HSplitTop(Height, &Block, &Column);
+		s_InputsColumns.Record(Index, Height);
 		return Block;
 	};
 
@@ -2758,44 +4408,394 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
-
-	const bool GoresModeExpanded = g_Config.m_ScGoresMode != 0;
-	const float GoresModeHeaderHeight = LineSize + MarginSmall + LineSize;
-	const float GoresModeExpandedTargetHeight = MarginSmall + LineSize;
-	const float GoresModeExpandedHeight = SC_MODULE_REVEAL(GoresModeExpanded, GoresModeExpandedTargetHeight, Client()->RenderFrameTime());
-	const float GoresModeBlockHeight = GoresModeHeaderHeight + GoresModeExpandedHeight;
-
-	CUIRect GoresModeBlock = NextGameplayBlock(GoresModeBlockHeight);
-
-	CUIRect GoresModeBlockBg = GoresModeBlock;
-	GoresModeBlockBg.w += BlockPadding;
-	GoresModeBlockBg.h += BlockPadding;
-	GoresModeBlockBg.x -= BlockPadding * 0.5f;
-	GoresModeBlockBg.y -= BlockPadding * 0.5f;
-	SixClientUiTheme::DrawUiBlock(&GoresModeBlockBg, IGraphics::CORNER_ALL, 10.0f);
-	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScGoresMode, &GoresModeBlockBg);
-
-	CUIRect GoresModeView = GoresModeBlock;
-	GoresModeView.HSplitTop(LineSize, &Label, &GoresModeView);
-	Ui()->DoLabel(&Label, ScLocalize("Gores mode"), HeadlineFontSize, TEXTALIGN_ML);
-	GoresModeView.HSplitTop(MarginSmall, nullptr, &GoresModeView);
-
-	GoresModeView.HSplitTop(LineSize, &Content, &GoresModeView);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScGoresMode, ScLocalize("Enable gores mode"), &g_Config.m_ScGoresMode, &Content, LineSize);
-
-	if(GoresModeExpandedHeight > 0.5f)
+	// the TClient anti latency options live here since they are about how inputs are predicted
+	const char *apLatencyTitles[] = {TCLocalize("Anti Latency Tools"), TCLocalize("Anti Ping Smoothing")};
+	const void *apLatencyIds[] = {&g_Config.m_TcRemoveAnti, &g_Config.m_TcAntiPingImproved};
+	for(int LatencyBlock = 0; LatencyBlock < 2; ++LatencyBlock)
 	{
-		CUIRect Visible = GoresModeView;
-		Visible.h = GoresModeExpandedHeight;
-		Ui()->ClipEnable(&Visible);
+		CUIRect Block = NextGameplayBlock(LineSize + MarginSmall + TClientAntiLatencyHeight(LatencyBlock));
+		CUIRect BlockBg = Block;
+		BlockBg.w += BlockPadding;
+		BlockBg.h += BlockPadding;
+		BlockBg.x -= BlockPadding * 0.5f;
+		BlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&BlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(apLatencyIds[LatencyBlock], &BlockBg);
 
-		GoresModeView.HSplitTop(MarginSmall, nullptr, &GoresModeView);
-		GoresModeView.HSplitTop(LineSize, &Content, &GoresModeView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScGoresModeDisableIfWeapons, ScLocalize("Disable if you have shotgun, grenade or laser"), &g_Config.m_ScGoresModeDisableIfWeapons, &Content, LineSize);
-
-		Ui()->ClipDisable();
+		Block.HSplitTop(LineSize, &Label, &Block);
+		Ui()->DoLabel(&Label, apLatencyTitles[LatencyBlock], HeadlineFontSize, TEXTALIGN_ML);
+		Block.HSplitTop(MarginSmall, nullptr, &Block);
+		RenderTClientAntiLatency(LatencyBlock, Block);
 	}
 
+	const float LeftColumnEndY = LeftColumn.y;
+	const float RightColumnEndY = RightColumn.y;
+	CUIRect GameplayScrollContentRect;
+	GameplayScrollContentRect.x = GameplayScrollContentX;
+	GameplayScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
+	GameplayScrollContentRect.w = GameplayScrollContentW;
+	GameplayScrollContentRect.h = 0.0f;
+	s_InputsScrollRegion.AddRect(GameplayScrollContentRect);
+	s_InputsScrollRegion.End();
+}
+
+namespace
+{
+	// live frame statistics of the performance page; sampled only while the page is drawn, nothing is kept
+	class CPerformanceStats
+	{
+	public:
+		static constexpr int NUM_FRAMES = 180;
+		static constexpr int NUM_BUCKETS = 20;
+		static constexpr float BUCKET_SECONDS = 0.25f;
+
+		void Sample(float FrameTime)
+		{
+			const int64_t Now = time_get();
+			if(m_LastSample == 0 || Now - m_LastSample > time_freq())
+				*this = CPerformanceStats();
+			m_LastSample = Now;
+			FrameTime = std::max(FrameTime, 0.00001f);
+			m_aFrameTimes[m_FrameIndex] = FrameTime;
+			m_FrameIndex = (m_FrameIndex + 1) % NUM_FRAMES;
+			m_NumFrames = std::min(m_NumFrames + 1, NUM_FRAMES);
+			m_Smoothed = m_Smoothed <= 0.0f ? FrameTime : m_Smoothed * 0.92f + FrameTime * 0.08f;
+			m_BucketTime += FrameTime;
+			++m_BucketFrames;
+			if(m_BucketTime >= BUCKET_SECONDS)
+			{
+				m_aBucketTime[m_BucketIndex] = m_BucketTime;
+				m_aBucketFrames[m_BucketIndex] = m_BucketFrames;
+				m_BucketIndex = (m_BucketIndex + 1) % NUM_BUCKETS;
+				m_NumBuckets = std::min(m_NumBuckets + 1, NUM_BUCKETS);
+				m_BucketTime = 0.0f;
+				m_BucketFrames = 0;
+			}
+		}
+
+		float Fps() const { return m_Smoothed > 0.0f ? 1.0f / m_Smoothed : 0.0f; }
+		float FrameTimeMs() const { return m_Smoothed * 1000.0f; }
+		bool HasWindow() const { return m_NumBuckets > 0; }
+		float AverageFps() const
+		{
+			float Time = 0.0f;
+			int Frames = 0;
+			for(int i = 0; i < m_NumBuckets; ++i)
+			{
+				Time += m_aBucketTime[i];
+				Frames += m_aBucketFrames[i];
+			}
+			return Time > 0.0f ? Frames / Time : Fps();
+		}
+		float MaxFps() const
+		{
+			float Max = 0.0f;
+			for(int i = 0; i < m_NumBuckets; ++i)
+				Max = std::max(Max, m_aBucketFrames[i] / m_aBucketTime[i]);
+			return m_NumBuckets > 0 ? Max : Fps();
+		}
+		float MinFps() const
+		{
+			float Min = 0.0f;
+			for(int i = 0; i < m_NumBuckets; ++i)
+			{
+				const float BucketFps = m_aBucketFrames[i] / m_aBucketTime[i];
+				Min = i == 0 ? BucketFps : std::min(Min, BucketFps);
+			}
+			return m_NumBuckets > 0 ? Min : Fps();
+		}
+		int NumFrames() const { return m_NumFrames; }
+		// 0 is the oldest of the kept frames
+		float FrameTime(int Index) const { return m_aFrameTimes[(m_FrameIndex - m_NumFrames + Index + NUM_FRAMES * 2) % NUM_FRAMES]; }
+
+	private:
+		float m_aFrameTimes[NUM_FRAMES] = {};
+		int m_FrameIndex = 0;
+		int m_NumFrames = 0;
+		float m_aBucketTime[NUM_BUCKETS] = {};
+		int m_aBucketFrames[NUM_BUCKETS] = {};
+		int m_BucketIndex = 0;
+		int m_NumBuckets = 0;
+		float m_BucketTime = 0.0f;
+		int m_BucketFrames = 0;
+		float m_Smoothed = 0.0f;
+		int64_t m_LastSample = 0;
+	};
+
+	CPerformanceStats gs_PerformanceStats;
+
+	ColorRGBA PerformanceFpsColor(float Fps)
+	{
+		if(Fps >= 144.0f)
+			return ColorRGBA(0.45f, 0.92f, 0.56f, 1.0f);
+		if(Fps >= 60.0f)
+			return ColorRGBA(0.98f, 0.82f, 0.4f, 1.0f);
+		return ColorRGBA(1.0f, 0.46f, 0.46f, 1.0f);
+	}
+
+	ColorRGBA PerformancePingColor(int Ping)
+	{
+		if(Ping < 50)
+			return ColorRGBA(0.45f, 0.92f, 0.56f, 1.0f);
+		if(Ping < 100)
+			return ColorRGBA(0.98f, 0.82f, 0.4f, 1.0f);
+		return ColorRGBA(1.0f, 0.46f, 0.46f, 1.0f);
+	}
+}
+
+// 667client: live frame rate, frame time, ping and latency, with the presets under them
+void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight)
+{
+	const float LineSize = 20.0f;
+	const float MarginSmall = 5.0f;
+	const float HeadlineFontSize = 20.0f;
+
+	CUIRect Bg = Block;
+	Bg.w += BlockPadding;
+	Bg.h += BlockPadding;
+	Bg.x -= BlockPadding * 0.5f;
+	Bg.y -= BlockPadding * 0.5f;
+	SixClientUiTheme::DrawUiBlock(&Bg, IGraphics::CORNER_ALL, 10.0f);
+	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ClShowfps, &Bg);
+
+	CUIRect Header, Note;
+	Block.HSplitTop(LineSize, &Header, &Block);
+	Header.VSplitRight(260.0f, &Header, &Note);
+	Ui()->DoLabel(&Header, ScLocalize("Live stats"), HeadlineFontSize, TEXTALIGN_ML);
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f);
+	Ui()->DoLabel(&Note, ScLocalize("Average, max and min over the last 5 seconds"), 11.0f, TEXTALIGN_MR);
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+
+	const CPerformanceStats &Stats = gs_PerformanceStats;
+	const bool Online = Client()->State() == IClient::STATE_ONLINE;
+	const int Ping = Online && GameClient()->m_Snap.m_pLocalInfo ? std::max(0, GameClient()->m_Snap.m_pLocalInfo->m_Latency) : -1;
+	const int Latency = Online ? Client()->GetPredictionTime() : -1;
+
+	struct STile
+	{
+		const char *m_pLabel;
+		char m_aValue[32];
+		ColorRGBA m_Color;
+	};
+	const ColorRGBA Neutral(1.0f, 1.0f, 1.0f, 0.95f);
+	STile aTiles[7] = {
+		{ScLocalize("FPS"), "", PerformanceFpsColor(Stats.Fps())},
+		{ScLocalize("Average FPS"), "", PerformanceFpsColor(Stats.AverageFps())},
+		{ScLocalize("Max FPS"), "", PerformanceFpsColor(Stats.MaxFps())},
+		{ScLocalize("Min FPS"), "", PerformanceFpsColor(Stats.MinFps())},
+		{ScLocalize("Frame time"), "", Neutral},
+		{ScLocalize("Ping"), "", Ping >= 0 ? PerformancePingColor(Ping) : Neutral},
+		{ScLocalize("Latency"), "", Latency >= 0 ? PerformancePingColor(Latency) : Neutral},
+	};
+	str_format(aTiles[0].m_aValue, sizeof(aTiles[0].m_aValue), "%d", round_to_int(Stats.Fps()));
+	str_format(aTiles[1].m_aValue, sizeof(aTiles[1].m_aValue), "%d", round_to_int(Stats.AverageFps()));
+	str_format(aTiles[2].m_aValue, sizeof(aTiles[2].m_aValue), "%d", round_to_int(Stats.MaxFps()));
+	str_format(aTiles[3].m_aValue, sizeof(aTiles[3].m_aValue), "%d", round_to_int(Stats.MinFps()));
+	str_format(aTiles[4].m_aValue, sizeof(aTiles[4].m_aValue), "%.2f ms", Stats.FrameTimeMs());
+	if(Ping >= 0)
+		str_format(aTiles[5].m_aValue, sizeof(aTiles[5].m_aValue), "%d ms", Ping);
+	else
+		str_copy(aTiles[5].m_aValue, "-");
+	if(Latency >= 0)
+		str_format(aTiles[6].m_aValue, sizeof(aTiles[6].m_aValue), "%d ms", Latency);
+	else
+		str_copy(aTiles[6].m_aValue, "-");
+
+	CUIRect Tiles;
+	Block.HSplitTop(MarginSmall * 2.0f, nullptr, &Block);
+	Block.HSplitTop(TileHeight, &Tiles, &Block);
+	const float TileGap = 6.0f;
+	const int NumTiles = (int)std::size(aTiles);
+	const float TileWidth = (Tiles.w - TileGap * (NumTiles - 1)) / NumTiles;
+	for(int i = 0; i < NumTiles; ++i)
+	{
+		CUIRect Tile;
+		Tiles.VSplitLeft(TileWidth, &Tile, &Tiles);
+		Tiles.VSplitLeft(TileGap, nullptr, &Tiles);
+		Tile.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.05f), IGraphics::CORNER_ALL, 8.0f);
+		Tile.Margin(vec2(8.0f, 6.0f), &Tile);
+		CUIRect Value, Caption;
+		Tile.HSplitBottom(12.0f, &Value, &Caption);
+		TextRender()->TextColor(aTiles[i].m_Color);
+		Ui()->DoLabel(&Value, aTiles[i].m_aValue, 19.0f, TEXTALIGN_ML);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		Ui()->DoLabel(&Caption, aTiles[i].m_pLabel, 10.5f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
+	// frame time graph: one bar per frame, colored by the frame rate it stands for
+	CUIRect Graph;
+	Block.HSplitTop(MarginSmall * 2.0f, nullptr, &Block);
+	Block.HSplitTop(GraphHeight, &Graph, &Block);
+	Graph.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.2f), IGraphics::CORNER_ALL, 8.0f);
+	const int NumFrames = Stats.NumFrames();
+	if(NumFrames > 1)
+	{
+		// scaled to the usual frames so one hitch does not flatten the rest; hitches reach the top
+		float aSorted[CPerformanceStats::NUM_FRAMES];
+		float Peak = 0.0f;
+		for(int i = 0; i < NumFrames; ++i)
+		{
+			aSorted[i] = Stats.FrameTime(i);
+			Peak = std::max(Peak, aSorted[i]);
+		}
+		std::nth_element(aSorted, aSorted + NumFrames * 9 / 10, aSorted + NumFrames);
+		const float Scale = std::max(aSorted[NumFrames * 9 / 10] * 1.8f, 0.0005f);
+		CUIRect Bars;
+		Graph.Margin(vec2(8.0f, 6.0f), &Bars);
+		const float BarWidth = Bars.w / CPerformanceStats::NUM_FRAMES;
+		Graphics()->TextureClear();
+		Graphics()->QuadsBegin();
+		for(int i = 0; i < NumFrames; ++i)
+		{
+			const float FrameTime = Stats.FrameTime(i);
+			const float Height = std::max(1.0f, std::clamp(FrameTime / Scale, 0.0f, 1.0f) * Bars.h);
+			const ColorRGBA Color = PerformanceFpsColor(1.0f / FrameTime);
+			Graphics()->SetColor(Color.r, Color.g, Color.b, 0.8f);
+			const IGraphics::CQuadItem Bar(Bars.x + (CPerformanceStats::NUM_FRAMES - NumFrames + i) * BarWidth, Bars.y + Bars.h - Height, std::max(1.0f, BarWidth - 1.0f), Height);
+			Graphics()->QuadsDrawTL(&Bar, 1);
+		}
+		Graphics()->QuadsEnd();
+
+		char aPeak[64];
+		str_format(aPeak, sizeof(aPeak), "%s %.2f ms", ScLocalize("Slowest frame"), Peak * 1000.0f);
+		CUIRect PeakLabel;
+		Graph.Margin(vec2(10.0f, 4.0f), &PeakLabel);
+		PeakLabel.h = 12.0f;
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.6f);
+		Ui()->DoLabel(&PeakLabel, aPeak, 10.5f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
+	// presets
+	const bool OptimizerVisuals = !(g_Config.m_ScOptimizer && (g_Config.m_ScOptimizerDisableParticles || g_Config.m_ScOptimizerDisableQuads || g_Config.m_ScOptimizerDisableHighDetail));
+	const bool NoWorkload = !g_Config.m_ScPerfHideTrails && !g_Config.m_ScPerfReduceSparkles && !g_Config.m_ScPerfHideExplosions && !g_Config.m_ScPerfHideFreezeFlakes && !g_Config.m_ScPerfReduceGeneral;
+	const bool MaxFpsActive = g_Config.m_ScOptimizer && g_Config.m_ScOptimizerDisableParticles && g_Config.m_ScOptimizerDisableHighDetail && g_Config.m_GfxRefreshRate == 0;
+	const bool BalancedActive = OptimizerVisuals && !g_Config.m_ScPerfHideTrails && g_Config.m_ScPerfReduceSparkles && !g_Config.m_ScPerfHideExplosions && g_Config.m_ScPerfHideFreezeFlakes && g_Config.m_ScPerfReduceGeneral;
+	const bool DefaultActive = OptimizerVisuals && NoWorkload && g_Config.m_GfxHighDetail && g_Config.m_ClShowQuads;
+	const auto ResetOptimizerVisuals = [&]() {
+		g_Config.m_ScOptimizerDisableParticles = 0;
+		g_Config.m_ScOptimizerDisableQuads = 0;
+		if(g_Config.m_ScOptimizerDisableHighDetail)
+		{
+			g_Config.m_ScOptimizerDisableHighDetail = 0;
+			GameClient()->m_Optimizer.OnOptimizerDisableHighDetailToggled();
+		}
+	};
+
+	CUIRect Presets, MaxFpsButton, BalancedButton, DefaultButton;
+	Block.HSplitTop(MarginSmall * 2.0f, nullptr, &Block);
+	Block.HSplitTop(LineSize, &Presets, &Block);
+	Presets.VSplitLeft((Presets.w - 2.0f * MarginSmall) / 3.0f, &MaxFpsButton, &Presets);
+	Presets.VSplitLeft(MarginSmall, nullptr, &Presets);
+	Presets.VSplitMid(&BalancedButton, &DefaultButton, MarginSmall);
+
+	static CButtonContainer s_MaxFpsPresetButton;
+	if(DoButton_Menu(&s_MaxFpsPresetButton, ScLocalize("Max FPS"), MaxFpsActive, &MaxFpsButton))
+	{
+		GameClient()->m_SystemTuning.ApplyMaxFpsPreset();
+		if(g_Config.m_GfxFsaaSamples > 0)
+		{
+			uint32_t MultiSamplingCount = 0;
+			if(!Graphics()->SetMultiSampling(0, MultiSamplingCount))
+				m_NeedRestartGraphics = true;
+			g_Config.m_GfxFsaaSamples = 0;
+		}
+	}
+	Ui()->DoToolTip(&s_MaxFpsPresetButton, &MaxFpsButton, ScLocalize("Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD"));
+
+	static CButtonContainer s_BalancedPresetButton;
+	if(DoButton_Menu(&s_BalancedPresetButton, ScLocalize("Balanced"), BalancedActive, &BalancedButton))
+	{
+		GameClient()->m_SystemTuning.ApplyLowLatencyPreset();
+		ResetOptimizerVisuals();
+		g_Config.m_ScPerfHideTrails = 0;
+		g_Config.m_ScPerfReduceSparkles = 1;
+		g_Config.m_ScPerfHideExplosions = 0;
+		g_Config.m_ScPerfHideFreezeFlakes = 1;
+		g_Config.m_ScPerfReduceGeneral = 1;
+	}
+	Ui()->DoToolTip(&s_BalancedPresetButton, &BalancedButton, ScLocalize("Low latency preset, the map as it is and fewer small particles"));
+
+	static CButtonContainer s_DefaultPresetButton;
+	if(DoButton_Menu(&s_DefaultPresetButton, ScLocalize("Default visuals"), DefaultActive, &DefaultButton))
+	{
+		ResetOptimizerVisuals();
+		g_Config.m_ScPerfHideTrails = 0;
+		g_Config.m_ScPerfReduceSparkles = 0;
+		g_Config.m_ScPerfHideExplosions = 0;
+		g_Config.m_ScPerfHideFreezeFlakes = 0;
+		g_Config.m_ScPerfReduceGeneral = 0;
+		g_Config.m_GfxHighDetail = 1;
+		g_Config.m_ClShowQuads = 1;
+	}
+	Ui()->DoToolTip(&s_DefaultPresetButton, &DefaultButton, ScLocalize("Every particle, high detail layers and background quads back on"));
+}
+
+// 667client: moved out of the Gameplay page into a tab of its own
+void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
+{
+	[[maybe_unused]] const float LineSize = 20.0f;
+	[[maybe_unused]] const float MarginSmall = 5.0f;
+	[[maybe_unused]] const float HeadlineFontSize = 20.0f;
+	[[maybe_unused]] const float FontSize = 14.0f;
+	[[maybe_unused]] const float EditBoxFontSize = 12.0f;
+	[[maybe_unused]] const float MarginBetweenViews = 30.0f;
+	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.6666f;
+	[[maybe_unused]] const float WheelPreviewHeight = 96.0f;
+
+	static CScrollRegion s_PerformanceScrollRegion;
+	CScrollRegionParams GameplayScrollParams;
+	GameplayScrollParams.m_ScrollUnit = 60.0f;
+	GameplayScrollParams.m_ScrollbarMargin = 5.0f;
+	s_PerformanceScrollRegion.Begin(&MainView, &GameplayScrollParams);
+	MainView.VSplitRight(5.0f, &MainView, nullptr);
+	MainView.VSplitLeft(5.0f, nullptr, &MainView);
+	const float GameplayScrollContentX = MainView.x;
+	const float GameplayScrollContentW = MainView.w;
+
+	[[maybe_unused]] CUIRect Content, Label, Button;
+	CUIRect LeftView, RightView;
+
+	// live stats over the whole width
+	gs_PerformanceStats.Sample(Client()->RenderFrameTime());
+	const float StatsTileHeight = 50.0f;
+	const float StatsGraphHeight = 50.0f;
+	const float StatsBlockHeight = LineSize + MarginSmall * 2.0f + StatsTileHeight + MarginSmall * 2.0f + StatsGraphHeight + MarginSmall * 2.0f + LineSize;
+	{
+		CUIRect StatsBlock;
+		MainView.HSplitTop(10.0f, nullptr, &MainView);
+		MainView.HSplitTop(StatsBlockHeight, &StatsBlock, &MainView);
+		MainView.HSplitTop(MarginBetweenViews - 10.0f, nullptr, &MainView);
+		StatsBlock.VMargin(MarginSmall, &StatsBlock);
+		RenderSettingsSixClientPerformanceStats(StatsBlock, BlockPadding, StatsTileHeight, StatsGraphHeight);
+	}
+
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
+	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
+	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
+
+	CUIRect LeftColumn = LeftView;
+	LeftColumn.HSplitTop(10.0f, nullptr, &LeftColumn);
+	CUIRect RightColumn = RightView;
+	RightColumn.HSplitTop(10.0f, nullptr, &RightColumn);
+	const float LeftColumnStartY = LeftColumn.y;
+	const float RightColumnStartY = RightColumn.y;
+
+	static CSixClientColumnSplit s_PerformanceColumns;
+	s_PerformanceColumns.Begin(5, 3, MarginBetweenViews);
+	int GameplayBlockIndex = 0;
+	const auto NextGameplayBlock = [&](float Height) {
+		const int Index = GameplayBlockIndex++;
+		const bool Left = s_PerformanceColumns.IsLeft(Index);
+		CUIRect &Column = Left ? LeftColumn : RightColumn;
+		if(Column.y > (Left ? LeftColumnStartY : RightColumnStartY))
+			Column.HSplitTop(MarginBetweenViews, nullptr, &Column);
+		CUIRect Block;
+		Column.HSplitTop(Height, &Block, &Column);
+		s_PerformanceColumns.Record(Index, Height);
+		return Block;
+	};
 
 	const bool OptimizerExpanded = g_Config.m_ScOptimizer != 0;
 	const bool OptimizerFpsFogExpanded = OptimizerExpanded && g_Config.m_ScOptimizerFpsFog != 0;
@@ -2887,6 +4887,97 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 		Ui()->ClipDisable();
 	}
 
+	const auto DrawBlockBg = [&](const CUIRect &Block, const void *pHighlightId) {
+		CUIRect Bg = Block;
+		Bg.w += BlockPadding;
+		Bg.h += BlockPadding;
+		Bg.x -= BlockPadding * 0.5f;
+		Bg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&Bg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(pHighlightId, &Bg);
+	};
+	const auto NextRow = [&](CUIRect &Block) {
+		CUIRect Row;
+		Block.HSplitTop(MarginSmall, nullptr, &Block);
+		Block.HSplitTop(LineSize, &Row, &Block);
+		return Row;
+	};
+	char aHz[16];
+	str_copy(aHz, " ");
+	str_append(aHz, Localize("Hz", "Hertz"));
+	const unsigned RateFlags = CUi::SCROLLBAR_OPTION_INFINITE | CUi::SCROLLBAR_OPTION_NOCLAMPVALUE | CUi::SCROLLBAR_OPTION_DELAYUPDATE;
+
+	// particle workload: hide or thin out the particle groups
+	const float WorkloadHintSize = 11.0f;
+	CUIRect WorkloadBlock = NextGameplayBlock(LineSize + 5.0f * (MarginSmall + LineSize) + MarginSmall + WorkloadHintSize + 3.0f);
+	DrawBlockBg(WorkloadBlock, &g_Config.m_ScPerfHideTrails);
+	WorkloadBlock.HSplitTop(LineSize, &Label, &WorkloadBlock);
+	Ui()->DoLabel(&Label, ScLocalize("Particle workload"), HeadlineFontSize, TEXTALIGN_ML);
+	Button = NextRow(WorkloadBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScPerfHideTrails, ScLocalize("Hide grenade and bullet trails"), &g_Config.m_ScPerfHideTrails, &Button, LineSize);
+	Button = NextRow(WorkloadBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScPerfReduceSparkles, ScLocalize("Reduce sparkle trails"), &g_Config.m_ScPerfReduceSparkles, &Button, LineSize);
+	Button = NextRow(WorkloadBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScPerfHideExplosions, ScLocalize("Hide explosion smoke"), &g_Config.m_ScPerfHideExplosions, &Button, LineSize);
+	Button = NextRow(WorkloadBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScPerfHideFreezeFlakes, ScLocalize("Hide freeze snowflakes"), &g_Config.m_ScPerfHideFreezeFlakes, &Button, LineSize);
+	Button = NextRow(WorkloadBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScPerfReduceGeneral, ScLocalize("Reduce jump, hit, spawn and death particles"), &g_Config.m_ScPerfReduceGeneral, &Button, LineSize);
+	WorkloadBlock.HSplitTop(MarginSmall, nullptr, &WorkloadBlock);
+	WorkloadBlock.HSplitTop(WorkloadHintSize + 3.0f, &Label, &WorkloadBlock);
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+	const bool AllParticlesOff = g_Config.m_ScOptimizer && g_Config.m_ScOptimizerDisableParticles;
+	Ui()->DoLabel(&Label, AllParticlesOff ? ScLocalize("All particles are off in the optimizer") : ScLocalize("Reduce keeps every second particle"), WorkloadHintSize, TEXTALIGN_ML);
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+
+	// scene: map and player details that cost draw calls
+	CUIRect SceneBlock = NextGameplayBlock(LineSize + 4.0f * (MarginSmall + LineSize));
+	DrawBlockBg(SceneBlock, &g_Config.m_ClTextEntities);
+	SceneBlock.HSplitTop(LineSize, &Label, &SceneBlock);
+	Ui()->DoLabel(&Label, ScLocalize("Scene"), HeadlineFontSize, TEXTALIGN_ML);
+	Button = NextRow(SceneBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ClShowQuads, ScLocalize("Show background quads"), &g_Config.m_ClShowQuads, &Button, LineSize);
+	Button = NextRow(SceneBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ClTextEntities, ScLocalize("Show numbers on entity tiles"), &g_Config.m_ClTextEntities, &Button, LineSize);
+	Button = NextRow(SceneBlock);
+	if(DoButton_CheckBox(&g_Config.m_ClShowHookCollOther, ScLocalize("Show hook lines of other players"), g_Config.m_ClShowHookCollOther != 0, &Button))
+		g_Config.m_ClShowHookCollOther = g_Config.m_ClShowHookCollOther ? 0 : 1;
+	Button = NextRow(SceneBlock);
+	{
+		CUIRect OthersLabel, OffButton, AllButton, TeamButton;
+		Button.VSplitLeft(Button.w * 0.36f, &OthersLabel, &Button);
+		Ui()->DoLabel(&OthersLabel, ScLocalize("Other teams"), FontSize, TEXTALIGN_ML);
+		Button.VSplitLeft(Button.w / 3.0f, &OffButton, &Button);
+		Button.VSplitMid(&AllButton, &TeamButton);
+		static CButtonContainer s_OthersOff, s_OthersAll, s_OthersTeam;
+		if(DoButton_Menu(&s_OthersOff, ScLocalize("Hide"), g_Config.m_ClShowOthers == 0, &OffButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
+			g_Config.m_ClShowOthers = 0;
+		if(DoButton_Menu(&s_OthersAll, ScLocalize("Show"), g_Config.m_ClShowOthers == 1, &AllButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_NONE))
+			g_Config.m_ClShowOthers = 1;
+		if(DoButton_Menu(&s_OthersTeam, ScLocalize("Own team"), g_Config.m_ClShowOthers == 2, &TeamButton, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
+			g_Config.m_ClShowOthers = 2;
+	}
+
+	// rendering: frame and update rates and how frames are presented
+	CUIRect RenderingBlock = NextGameplayBlock(LineSize + 7.0f * (MarginSmall + LineSize));
+	DrawBlockBg(RenderingBlock, &g_Config.m_GfxRefreshRate);
+	RenderingBlock.HSplitTop(LineSize, &Label, &RenderingBlock);
+	Ui()->DoLabel(&Label, ScLocalize("Rendering"), HeadlineFontSize, TEXTALIGN_ML);
+	Button = NextRow(RenderingBlock);
+	Ui()->DoScrollbarOption(&g_Config.m_GfxRefreshRate, &g_Config.m_GfxRefreshRate, &Button, ScLocalize("FPS limit"), 10, 1000, &CUi::ms_LinearScrollbarScale, RateFlags, aHz);
+	Button = NextRow(RenderingBlock);
+	Ui()->DoScrollbarOption(&g_Config.m_ClRefreshRate, &g_Config.m_ClRefreshRate, &Button, ScLocalize("Game update rate"), 10, 1000, &CUi::ms_LinearScrollbarScale, RateFlags, aHz);
+	Button = NextRow(RenderingBlock);
+	Ui()->DoScrollbarOption(&g_Config.m_ClRefreshRateInactive, &g_Config.m_ClRefreshRateInactive, &Button, ScLocalize("Tabbed out"), 10, 1000, &CUi::ms_LinearScrollbarScale, RateFlags, aHz);
+	Button = NextRow(RenderingBlock);
+	if(DoButton_CheckBox(&g_Config.m_GfxVsync, ScLocalize("V-Sync (adds input delay)"), g_Config.m_GfxVsync, &Button))
+		Graphics()->SetVSync(!g_Config.m_GfxVsync);
+	Button = NextRow(RenderingBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_GfxAsyncRenderOld, ScLocalize("Skip a frame instead of waiting for the GPU"), &g_Config.m_GfxAsyncRenderOld, &Button, LineSize);
+	Button = NextRow(RenderingBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_GfxBackgroundRender, ScLocalize("Render while the window is in the background"), &g_Config.m_GfxBackgroundRender, &Button, LineSize);
+	Button = NextRow(RenderingBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ClShowfps, ScLocalize("Show FPS counter in game"), &g_Config.m_ClShowfps, &Button, LineSize);
 
 #if defined(CONF_FAMILY_WINDOWS)
 	const float PerformanceOptionRows = 4.0f;
@@ -2973,483 +5064,10 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 
 	MainLeft.HSplitTop(MarginSmall, nullptr, &MainLeft);
 	MainLeft.HSplitTop(LineSize, &Button, &MainLeft);
-	CUIRect LowLatencyButton, MaxFpsButton;
-	Button.VSplitMid(&LowLatencyButton, &MaxFpsButton, MarginSmall);
 	static CButtonContainer s_LowLatencyPresetButton;
-	if(DoButton_Menu(&s_LowLatencyPresetButton, ScLocalize("Apply low latency preset"), 0, &LowLatencyButton))
+	if(DoButton_Menu(&s_LowLatencyPresetButton, ScLocalize("Apply low latency preset"), 0, &Button))
 		GameClient()->m_SystemTuning.ApplyLowLatencyPreset();
-	Ui()->DoToolTip(&s_LowLatencyPresetButton, &LowLatencyButton, ScLocalize("Turns off V-Sync, removes the update rate limit and enables the low latency options above"));
-	static CButtonContainer s_MaxFpsPresetButton;
-	if(DoButton_Menu(&s_MaxFpsPresetButton, ScLocalize("Max FPS preset"), 0, &MaxFpsButton))
-	{
-		GameClient()->m_SystemTuning.ApplyMaxFpsPreset();
-		if(g_Config.m_GfxFsaaSamples > 0)
-		{
-			uint32_t MultiSamplingCount = 0;
-			if(!Graphics()->SetMultiSampling(0, MultiSamplingCount))
-				m_NeedRestartGraphics = true;
-			g_Config.m_GfxFsaaSamples = 0;
-		}
-	}
-	Ui()->DoToolTip(&s_MaxFpsPresetButton, &MaxFpsButton, ScLocalize("Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD"));
-
-	const float CinematicStrengthHeight = g_Config.m_ScCinematicCamera ? LineSize : 0.0f;
-	const float BetterSpectateDelayHeight = g_Config.m_ScBetterSpectate ? LineSize : 0.0f;
-	const float SpecMovedNotifyTextHeight = g_Config.m_ScSpecMovedNotify ? LineSize : 0.0f;
-	const float AutoLockDelayHeight = g_Config.m_ScAutoTeamLock ? LineSize : 0.0f;
-#if defined(CONF_AUTOUPDATE)
-	const float AutoUpdateHeight = LineSize;
-#else
-	const float AutoUpdateHeight = 0.0f;
-#endif
-	const float GameplayQoLBlockHeight =
-		LineSize + MarginSmall +
-		9.0f * LineSize +
-		AutoUpdateHeight +
-		CinematicStrengthHeight + BetterSpectateDelayHeight + SpecMovedNotifyTextHeight + AutoLockDelayHeight;
-	CUIRect GameplayQoLBlock = NextGameplayBlock(GameplayQoLBlockHeight);
-
-	CUIRect GameplayQoLBlockBg = GameplayQoLBlock;
-	GameplayQoLBlockBg.w += BlockPadding;
-	GameplayQoLBlockBg.h += BlockPadding;
-	GameplayQoLBlockBg.x -= BlockPadding * 0.5f;
-	GameplayQoLBlockBg.y -= BlockPadding * 0.5f;
-	SixClientUiTheme::DrawUiBlock(&GameplayQoLBlockBg, IGraphics::CORNER_ALL, 10.0f);
-	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScAutoUpdate, &GameplayQoLBlockBg);
-
-	GameplayQoLBlock.HSplitTop(LineSize, &Label, &GameplayQoLBlock);
-	Ui()->DoLabel(&Label, ScLocalize("Gameplay QoL"), HeadlineFontSize, TEXTALIGN_ML);
-	GameplayQoLBlock.HSplitTop(MarginSmall, nullptr, &GameplayQoLBlock);
-
-#if defined(CONF_AUTOUPDATE)
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoUpdate, ScLocalize("Automatic update"), &g_Config.m_ScAutoUpdate, &GameplayQoLBlock, LineSize);
-#endif
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScCinematicCamera, ScLocalize("Cinematic camera"), &g_Config.m_ScCinematicCamera, &GameplayQoLBlock, LineSize);
-	if(g_Config.m_ScCinematicCamera)
-	{
-		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
-		Ui()->DoScrollbarOption(&g_Config.m_ScCinematicCameraStrength, &g_Config.m_ScCinematicCameraStrength, &Button, ScLocalize("Strength"), 0, 100, &CUi::ms_LinearScrollbarScale, 0, "%");
-	}
-	GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
-	DoDefaultZoomSlider(&g_Config.m_ScDefaultZoomTenths, &Button, Localize("Default zoom"));
-	Ui()->DoToolTip(&g_Config.m_ScDefaultZoomTenths, &Button, ScLocalize("Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps."));
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScExtendZoom, ScLocalize("Extend zoom (0.5 steps)"), &g_Config.m_ScExtendZoom, &GameplayQoLBlock, LineSize);
-	{
-		CUIRect BetterSpectateRow;
-		GameplayQoLBlock.HSplitTop(LineSize, &BetterSpectateRow, &GameplayQoLBlock);
-		if(DoButton_CheckBox(&g_Config.m_ScBetterSpectate, ScLocalize("Better spectate"), g_Config.m_ScBetterSpectate, &BetterSpectateRow))
-		{
-			g_Config.m_ScBetterSpectate ^= 1;
-			GameClient()->m_SpecPauseRadio.SyncSpectateBinds(g_Config.m_ScBetterSpectate != 0);
-		}
-		Ui()->DoToolTip(&g_Config.m_ScBetterSpectate, &BetterSpectateRow, ScLocalize("Replace your say /pause bind (default: Q) with +specpause (pause/spec radio)"));
-	}
-	if(g_Config.m_ScBetterSpectate)
-	{
-		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
-		Ui()->DoScrollbarOption(&g_Config.m_ScSpecPauseShowDelay, &g_Config.m_ScSpecPauseShowDelay, &Button, ScLocalize("Show delay"), 0, 1000, &CUi::ms_LinearScrollbarScale, 0, "ms");
-	}
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScSpecMovedNotify, ScLocalize("Notify when moved in spec"), &g_Config.m_ScSpecMovedNotify, &GameplayQoLBlock, LineSize);
-	if(g_Config.m_ScSpecMovedNotify)
-	{
-		static CLineInput s_SpecMovedNotifyTextInput;
-		s_SpecMovedNotifyTextInput.SetBuffer(g_Config.m_ScSpecMovedNotifyText, sizeof(g_Config.m_ScSpecMovedNotifyText));
-		s_SpecMovedNotifyTextInput.SetEmptyText("you moved in game");
-		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
-		CUIRect TextLabel, TextField;
-		Button.VSplitMid(&TextLabel, &TextField, std::min(10.0f, Button.w * 0.05f));
-		Ui()->DoLabel(&TextLabel, ScLocalize("Notification text"), 14.0f, TEXTALIGN_ML);
-		Ui()->DoEditBox(&s_SpecMovedNotifyTextInput, &TextField, 14.0f);
-	}
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoTeamLock, ScLocalize("Lock team automatically after joining"), &g_Config.m_ScAutoTeamLock, &GameplayQoLBlock, LineSize);
-	if(g_Config.m_ScAutoTeamLock)
-	{
-		GameplayQoLBlock.HSplitTop(LineSize, &Button, &GameplayQoLBlock);
-		Ui()->DoScrollbarOption(&g_Config.m_ScAutoTeamLockDelay, &g_Config.m_ScAutoTeamLockDelay, &Button, ScLocalize("Auto lock delay"), 0, 30, &CUi::ms_LinearScrollbarScale, 0, "s");
-	}
-	{
-		CUIRect ConfirmQuitRow;
-		GameplayQoLBlock.HSplitTop(LineSize, &ConfirmQuitRow, &GameplayQoLBlock);
-		if(DoButton_CheckBox(&g_Config.m_ScConfirmQuit, ScLocalize("Confirm before quitting"), g_Config.m_ScConfirmQuit, &ConfirmQuitRow))
-			g_Config.m_ScConfirmQuit ^= 1;
-	}
-	{
-		CUIRect EgoTilesAntiLagRow;
-		GameplayQoLBlock.HSplitTop(LineSize, &EgoTilesAntiLagRow, &GameplayQoLBlock);
-		if(DoButton_CheckBox(&g_Config.m_TcEgoTilesAntiLag, ScLocalize("Moving/ego tiles prediction"), g_Config.m_TcEgoTilesAntiLag, &EgoTilesAntiLagRow))
-			g_Config.m_TcEgoTilesAntiLag ^= 1;
-	}
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScHidePower, ScLocalize("Hide KoG power effect"), &g_Config.m_ScHidePower, &GameplayQoLBlock, LineSize);
-
-
-	const bool FastActionsExpanded = g_Config.m_ScFastActions != 0;
-	const float FastActionsHeaderHeight = LineSize + MarginSmall + LineSize;
-	const float FastActionsExpandedTargetHeight = MarginSmall + WheelPreviewHeight + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize * 0.8f + MarginSmall + LineSize;
-	const float FastActionsExpandedHeight = SC_MODULE_REVEAL(FastActionsExpanded, FastActionsExpandedTargetHeight, Client()->RenderFrameTime());
-	const float FastActionsBlockHeight = FastActionsHeaderHeight + FastActionsExpandedHeight;
-
-	CUIRect FastActionsBlock = NextGameplayBlock(FastActionsBlockHeight);
-
-	CUIRect FastActionsBlockBg = FastActionsBlock;
-	FastActionsBlockBg.w += BlockPadding;
-	FastActionsBlockBg.h += BlockPadding;
-	FastActionsBlockBg.x -= BlockPadding * 0.5f;
-	FastActionsBlockBg.y -= BlockPadding * 0.5f;
-	SixClientUiTheme::DrawUiBlock(&FastActionsBlockBg, IGraphics::CORNER_ALL, 10.0f);
-	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFastActions, &FastActionsBlockBg);
-
-	MainView = FastActionsBlock;
-
-	MainView.HSplitTop(LineSize, &Label, &MainView);
-	Ui()->DoLabel(&Label, ScLocalize("Fast Actions"), HeadlineFontSize, TEXTALIGN_ML);
-	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-
-	MainView.HSplitTop(LineSize, &Content, &MainView);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastActions, ScLocalize("Enable Fast Actions"), &g_Config.m_ScFastActions, &Content, LineSize);
-
-	if(FastActionsExpandedHeight > 0.5f)
-	{
-		CUIRect Visible = MainView;
-		Visible.h = FastActionsExpandedHeight;
-		Ui()->ClipEnable(&Visible);
-
-		static char s_aBindName[FAST_ACTIONS_MAX_NAME] = "";
-		static char s_aBindCommand[FAST_ACTIONS_MAX_CMD] = "";
-		static int s_SelectedBindIndex = 0;
-		static int s_LastSelectedBindIndex = -1;
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		CUIRect WheelPreview;
-		MainView.HSplitTop(WheelPreviewHeight, &WheelPreview, &MainView);
-		const vec2 Center = WheelPreview.Center();
-		const float LineInset = 18.0f;
-		const float LineHalfWidth = std::max(40.0f, WheelPreview.w / 2.0f - LineInset);
-		const float LineHeight = std::min(WheelPreview.h * 0.78f, 44.0f);
-		const float SelectBandHalfHeight = LineHeight * 1.2f;
-		const float LabelW = 52.0f;
-		const float LabelH = 52.0f;
-		const float TextHalfRange = std::max(0.0f, LineHalfWidth - LabelW / 2.0f - 2.0f);
-
-		Graphics()->DrawRect(Center.x - LineHalfWidth, Center.y - LineHeight / 2.0f, LineHalfWidth * 2.0f, LineHeight, ColorRGBA(0.0f, 0.0f, 0.0f, 0.3f), IGraphics::CORNER_ALL, 8.0f);
-
-		int HoveringIndex = -1;
-		const vec2 MouseDelta = Ui()->MousePos() - Center;
-		const int SegmentCount = static_cast<int>(GameClient()->m_FastActions.m_vBinds.size());
-		const auto IsLegacySlotName = [](const char *pName, int SlotIndex) {
-			if(pName[0] == '\0')
-				return false;
-			char aSlotName[16];
-			str_format(aSlotName, sizeof(aSlotName), "%d", SlotIndex + 1);
-			return str_comp(pName, aSlotName) == 0;
-		};
-		const bool HoverInsideLine = absolute(MouseDelta.x) <= LineHalfWidth && absolute(MouseDelta.y) <= SelectBandHalfHeight;
-		if(HoverInsideLine && SegmentCount > 0)
-		{
-			const float HoverPos01 = TextHalfRange > 0.0f ? (MouseDelta.x + TextHalfRange) / (2.0f * TextHalfRange) : 0.5f;
-			HoveringIndex = std::clamp((int)std::round(HoverPos01 * (SegmentCount - 1)), 0, SegmentCount - 1);
-
-			if(Ui()->MouseButtonClicked(0) || Ui()->MouseButtonClicked(2))
-			{
-				s_SelectedBindIndex = HoveringIndex;
-				const CFastActions::CBind &Bind = GameClient()->m_FastActions.m_vBinds[HoveringIndex];
-				if(IsLegacySlotName(Bind.m_aName, HoveringIndex))
-					s_aBindName[0] = '\0';
-				else
-					str_copy(s_aBindName, Bind.m_aName);
-				str_copy(s_aBindCommand, GameClient()->m_FastActions.m_vBinds[HoveringIndex].m_aCommand);
-			}
-		}
-
-		s_SelectedBindIndex = std::clamp(s_SelectedBindIndex, 0, std::max(0, SegmentCount - 1));
-		if(s_SelectedBindIndex != s_LastSelectedBindIndex &&
-			s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
-		{
-			const CFastActions::CBind &Bind = GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex];
-			if(IsLegacySlotName(Bind.m_aName, s_SelectedBindIndex))
-				s_aBindName[0] = '\0';
-			else
-				str_copy(s_aBindName, Bind.m_aName);
-			str_copy(s_aBindCommand, GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand);
-			s_LastSelectedBindIndex = s_SelectedBindIndex;
-		}
-
-		for(int i = 0; i < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()); i++)
-		{
-			TextRender()->TextColor(ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f));
-			float SegmentFontSize = FontSize * 1.1f;
-			if(i == s_SelectedBindIndex)
-			{
-				SegmentFontSize = FontSize * 1.7f;
-				TextRender()->TextColor(ColorRGBA(0.5f, 1.0f, 0.75f, 1.0f));
-			}
-			else if(i == HoveringIndex)
-			{
-				SegmentFontSize = FontSize * 1.35f;
-			}
-
-			const float Pos01 = GameClient()->m_FastActions.m_vBinds.size() <= 1 ? 0.5f : (float)i / (float)(GameClient()->m_FastActions.m_vBinds.size() - 1);
-			const vec2 Pos = vec2(Center.x - TextHalfRange + Pos01 * (TextHalfRange * 2.0f), Center.y);
-			const CUIRect Rect = CUIRect{Pos.x - LabelW / 2.0f, Pos.y - LabelH / 2.0f, LabelW, LabelH};
-			char aBindPreviewText[16];
-			str_format(aBindPreviewText, sizeof(aBindPreviewText), "%d", i + 1);
-			Ui()->DoLabel(&Rect, aBindPreviewText, SegmentFontSize, TEXTALIGN_MC);
-		}
-		TextRender()->TextColor(TextRender()->DefaultTextColor());
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		char aSlotLabel[64];
-		str_format(aSlotLabel, sizeof(aSlotLabel), "%s %d", ScLocalize("Selected slot"), s_SelectedBindIndex + 1);
-		Ui()->DoLabel(&Button, aSlotLabel, FontSize, TEXTALIGN_ML);
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		Button.VSplitLeft(150.0f, &Label, &Button);
-		Ui()->DoLabel(&Label, ScLocalize("Name:"), FontSize, TEXTALIGN_ML);
-		static CLineInput s_BindNameInput;
-		s_BindNameInput.SetBuffer(s_aBindName, sizeof(s_aBindName));
-		s_BindNameInput.SetEmptyText(ScLocalize("Name (optional)"));
-		Ui()->DoEditBox(&s_BindNameInput, &Button, EditBoxFontSize);
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		Button.VSplitLeft(150.0f, &Label, &Button);
-		Ui()->DoLabel(&Label, ScLocalize("Command:"), FontSize, TEXTALIGN_ML);
-		static CLineInput s_BindCommandInput;
-		s_BindCommandInput.SetBuffer(s_aBindCommand, sizeof(s_aBindCommand));
-		s_BindCommandInput.SetEmptyText(ScLocalize("Command"));
-		Ui()->DoEditBox(&s_BindCommandInput, &Button, EditBoxFontSize);
-
-		if(s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
-		{
-			str_copy(GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aName, s_aBindName);
-			str_copy(GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand, s_aBindCommand);
-		}
-
-		static CButtonContainer s_FastActionsClearButton;
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Button, &MainView);
-		if(DoButton_Menu(&s_FastActionsClearButton, ScLocalize("Clear command"), 0, &Button) &&
-			s_SelectedBindIndex < static_cast<int>(GameClient()->m_FastActions.m_vBinds.size()))
-		{
-			GameClient()->m_FastActions.m_vBinds[s_SelectedBindIndex].m_aCommand[0] = '\0';
-			s_aBindCommand[0] = '\0';
-		}
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize * 0.8f, &Label, &MainView);
-		Ui()->DoLabel(&Label, ScLocalize("In game: hold bind key, press 1..6, release key to execute"), FontSize * 0.8f, TEXTALIGN_ML);
-
-		MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-		MainView.HSplitTop(LineSize, &Label, &MainView);
-		static CButtonContainer s_FastActionsReaderButton;
-		static CButtonContainer s_FastActionsClearKeyButton;
-		DoLine_KeyReader(Label, s_FastActionsReaderButton, s_FastActionsClearKeyButton, ScLocalize("Fast Actions key"), "+fa");
-
-		Ui()->ClipDisable();
-	}
-
-
-	{
-		const bool FastPracticeHudEnabled = g_Config.m_ScFastPracticeHud != 0;
-		const int FastPracticeBindCount = 7;
-		const float FastPracticeExpandedTarget = (MarginSmall + LineSize) * 3.0f + (MarginSmall + LineSize) * (1 + FastPracticeBindCount) + MarginSmall + LineSize * 0.8f;
-		const float FastPracticeExpanded = SC_MODULE_REVEAL(FastPracticeHudEnabled, FastPracticeExpandedTarget, Client()->RenderFrameTime());
-		const float FastPracticeBlockHeight = LineSize + MarginSmall + LineSize + FastPracticeExpanded;
-		CUIRect FastPracticeBlock = NextGameplayBlock(FastPracticeBlockHeight);
-
-		CUIRect FastPracticeBlockBg = FastPracticeBlock;
-		FastPracticeBlockBg.w += BlockPadding;
-		FastPracticeBlockBg.h += BlockPadding;
-		FastPracticeBlockBg.x -= BlockPadding * 0.5f;
-		FastPracticeBlockBg.y -= BlockPadding * 0.5f;
-		SixClientUiTheme::DrawUiBlock(&FastPracticeBlockBg, IGraphics::CORNER_ALL, 10.0f);
-		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFastPracticeHud, &FastPracticeBlockBg);
-
-		CUIRect FastPracticeView = FastPracticeBlock;
-		FastPracticeView.HSplitTop(LineSize, &Label, &FastPracticeView);
-		Ui()->DoLabel(&Label, ScLocalize("Fast Practice"), HeadlineFontSize, TEXTALIGN_ML);
-		FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-		FastPracticeView.HSplitTop(LineSize, &Content, &FastPracticeView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastPracticeHud, ScLocalize("Show practice overlay"), &g_Config.m_ScFastPracticeHud, &Content, LineSize);
-
-		if(FastPracticeExpanded > 0.5f)
-		{
-			CUIRect FastPracticeVisible = FastPracticeView;
-			FastPracticeVisible.h = FastPracticeExpanded;
-			Ui()->ClipEnable(&FastPracticeVisible);
-
-			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-			FastPracticeView.HSplitTop(LineSize, &Content, &FastPracticeView);
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFastPracticeShowBinds, ScLocalize("Show binds on overlay"), &g_Config.m_ScFastPracticeShowBinds, &Content, LineSize);
-
-			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-			FastPracticeView.HSplitTop(LineSize, &Button, &FastPracticeView);
-			Ui()->DoScrollbarOption(&g_Config.m_ScFastPracticeHudSize, &g_Config.m_ScFastPracticeHudSize, &Button, ScLocalize("Overlay size"), 50, 300, &CUi::ms_LinearScrollbarScale, CUi::SCROLLBAR_OPTION_DELAYUPDATE, "%");
-
-			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-			FastPracticeView.HSplitTop(LineSize, &Button, &FastPracticeView);
-			Ui()->DoScrollbarOption(&g_Config.m_ScFastPracticeHudY, &g_Config.m_ScFastPracticeHudY, &Button, ScLocalize("Vertical offset"), 0, 280);
-
-			FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-			FastPracticeView.HSplitTop(LineSize * 0.8f, &Label, &FastPracticeView);
-			Ui()->DoLabel(&Label, ScLocalize("Practice binds (shown in-game while practice is on)"), FontSize * 0.8f, TEXTALIGN_ML);
-
-			struct SPracticeBindRow
-			{
-				const char *m_pLabel;
-				const char *m_pCommand;
-			};
-			static const SPracticeBindRow s_aPracticeBinds[] = {
-				{"Toggle practice", "fast_practice_toggle"},
-				{"/r", "say /r"},
-				{"/invincible", "say /invincible"},
-				{"/telecursor", "say /telecursor"},
-				{"/tp", "say /tp"},
-				{"/lasttp", "say /lasttp"},
-				{"/infjump", "say /infjump"},
-			};
-			static CButtonContainer s_aPracticeBindReaders[std::size(s_aPracticeBinds)];
-			static CButtonContainer s_aPracticeBindClears[std::size(s_aPracticeBinds)];
-
-			for(size_t i = 0; i < std::size(s_aPracticeBinds); i++)
-			{
-				FastPracticeView.HSplitTop(MarginSmall, nullptr, &FastPracticeView);
-				FastPracticeView.HSplitTop(LineSize, &Label, &FastPracticeView);
-				DoLine_KeyReader(Label, s_aPracticeBindReaders[i], s_aPracticeBindClears[i], ScLocalize(s_aPracticeBinds[i].m_pLabel), s_aPracticeBinds[i].m_pCommand);
-			}
-
-			Ui()->ClipDisable();
-		}
-	}
-
-
-	const bool FinishPredictionEnabled = g_Config.m_ScFinishPrediction != 0;
-	const bool FinishPredictionShowTimeOptions = FinishPredictionEnabled && g_Config.m_ScFinishPredictionShowTime != 0;
-	const float FinishPredictionTimeExpandedHeight = SC_MODULE_REVEAL(FinishPredictionShowTimeOptions, (MarginSmall + LineSize) * 2.0f, Client()->RenderFrameTime());
-	const float FinishPredictionExpandedTargetHeight = (MarginSmall + LineSize) + FinishPredictionTimeExpandedHeight + (MarginSmall + LineSize) * 3.0f;
-	const float FinishPredictionExpandedHeight = SC_MODULE_REVEAL(FinishPredictionEnabled, FinishPredictionExpandedTargetHeight, Client()->RenderFrameTime());
-	const float FinishPredictionBlockHeight = LineSize + MarginSmall + LineSize + FinishPredictionExpandedHeight;
-	CUIRect FinishPredictionBlock = NextGameplayBlock(FinishPredictionBlockHeight);
-
-	CUIRect FinishPredictionBlockBg = FinishPredictionBlock;
-	FinishPredictionBlockBg.w += BlockPadding;
-	FinishPredictionBlockBg.h += BlockPadding;
-	FinishPredictionBlockBg.x -= BlockPadding * 0.5f;
-	FinishPredictionBlockBg.y -= BlockPadding * 0.5f;
-	SixClientUiTheme::DrawUiBlock(&FinishPredictionBlockBg, IGraphics::CORNER_ALL, 10.0f);
-	SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScFinishPrediction, &FinishPredictionBlockBg);
-
-	CUIRect FinishPredictionView = FinishPredictionBlock;
-	FinishPredictionView.HSplitTop(LineSize, &Label, &FinishPredictionView);
-	CUIRect FinishPredictionTitleLabel, FinishPredictionHudEditorButton;
-	Label.VSplitRight(LineSize + 8.0f, &FinishPredictionTitleLabel, &FinishPredictionHudEditorButton);
-	static CButtonContainer s_FinishPredictionHudEditorButton;
-	const bool FinishPredictionCanOpenHudEditor = Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK;
-	const bool FinishPredictionHudEditorClicked = Ui()->DoButton_FontIcon(&s_FinishPredictionHudEditorButton, FontIcon::UP_RIGHT_AND_DOWN_LEFT_FROM_CENTER, FinishPredictionCanOpenHudEditor ? 0 : -1, &FinishPredictionHudEditorButton, BUTTONFLAG_LEFT);
-	Ui()->DoToolTip(&s_FinishPredictionHudEditorButton, &FinishPredictionHudEditorButton, FinishPredictionCanOpenHudEditor ? ScLocalize("Open in HUD editor") : ScLocalize("Join a game first"));
-	Ui()->Tooltips()->SetFadeTime(&s_FinishPredictionHudEditorButton, 0.0f);
-	if(FinishPredictionHudEditorClicked && FinishPredictionCanOpenHudEditor)
-	{
-		SetActive(false);
-		GameClient()->m_HudEditor.Activate();
-	}
-	Ui()->DoLabel(&FinishPredictionTitleLabel, ScLocalize("Finish Prediction"), HeadlineFontSize, TEXTALIGN_ML);
-	FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-
-	FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPrediction, ScLocalize("Enable finish prediction"), &g_Config.m_ScFinishPrediction, &Content, LineSize);
-	HudLayout::SetEnabled(HudLayout::MODULE_FINISH_PREDICTION, g_Config.m_ScFinishPrediction != 0);
-
-	if(FinishPredictionExpandedHeight > 0.5f)
-	{
-		CUIRect Visible = FinishPredictionView;
-		Visible.h = FinishPredictionExpandedHeight;
-		Ui()->ClipEnable(&Visible);
-
-		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowTime, ScLocalize("Show time"), &g_Config.m_ScFinishPredictionShowTime, &Content, LineSize);
-
-		if(FinishPredictionTimeExpandedHeight > 0.5f)
-		{
-			CUIRect TimeVisible = FinishPredictionView;
-			TimeVisible.h = FinishPredictionTimeExpandedHeight;
-			Ui()->ClipEnable(&TimeVisible);
-
-			FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-			FinishPredictionView.HSplitTop(LineSize, &Button, &FinishPredictionView);
-			static CButtonContainer s_FinishPredictionRemainingButton;
-			static CButtonContainer s_FinishPredictionFinishTimeButton;
-			CUIRect Left, Right;
-			Button.VSplitMid(&Left, &Right);
-			if(DoButton_Menu(&s_FinishPredictionRemainingButton, ScLocalize("Time left"), g_Config.m_ScFinishPredictionTimeMode == 0, &Left, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_L))
-				g_Config.m_ScFinishPredictionTimeMode = 0;
-			if(DoButton_Menu(&s_FinishPredictionFinishTimeButton, ScLocalize("Finish time"), g_Config.m_ScFinishPredictionTimeMode == 1, &Right, BUTTONFLAG_LEFT, nullptr, IGraphics::CORNER_R))
-				g_Config.m_ScFinishPredictionTimeMode = 1;
-
-			FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-			FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowMillis, ScLocalize("Show milliseconds"), &g_Config.m_ScFinishPredictionShowMillis, &Content, LineSize);
-
-			Ui()->ClipDisable();
-		}
-
-		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowPercentage, ScLocalize("Show percentage"), &g_Config.m_ScFinishPredictionShowPercentage, &Content, LineSize);
-
-		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionShowAlways, ScLocalize("Show always"), &g_Config.m_ScFinishPredictionShowAlways, &Content, LineSize);
-
-		FinishPredictionView.HSplitTop(MarginSmall, nullptr, &FinishPredictionView);
-		FinishPredictionView.HSplitTop(LineSize, &Content, &FinishPredictionView);
-		const int PrevConsiderFreezeWalls = g_Config.m_ScFinishPredictionConsiderFreezeWalls;
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFinishPredictionConsiderFreezeWalls, ScLocalize("Consider freeze walls"), &g_Config.m_ScFinishPredictionConsiderFreezeWalls, &Content, LineSize);
-		if(PrevConsiderFreezeWalls != g_Config.m_ScFinishPredictionConsiderFreezeWalls)
-			GameClient()->m_FinishPrediction.RequestPathRebuild();
-
-		Ui()->ClipDisable();
-	}
-
-	{
-		const float RunAnalysisBlockHeight = LineSize + 5.0f * (MarginSmall + LineSize);
-		CUIRect RunAnalysisBlock = NextGameplayBlock(RunAnalysisBlockHeight);
-		CUIRect RunAnalysisBlockBg = RunAnalysisBlock;
-		RunAnalysisBlockBg.w += BlockPadding;
-		RunAnalysisBlockBg.h += BlockPadding;
-		RunAnalysisBlockBg.x -= BlockPadding * 0.5f;
-		RunAnalysisBlockBg.y -= BlockPadding * 0.5f;
-		SixClientUiTheme::DrawUiBlock(&RunAnalysisBlockBg, IGraphics::CORNER_ALL, 10.0f);
-		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScRunReport, &RunAnalysisBlockBg);
-
-		CUIRect RunView = RunAnalysisBlock;
-		RunView.HSplitTop(LineSize, &Label, &RunView);
-		Ui()->DoLabel(&Label, ScLocalize("Run Analysis"), HeadlineFontSize, TEXTALIGN_ML);
-
-		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
-		RunView.HSplitTop(LineSize, &Content, &RunView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunReport, ScLocalize("Report after every run"), &g_Config.m_ScRunReport, &Content, LineSize);
-
-		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
-		RunView.HSplitTop(LineSize, &Button, &RunView);
-		Ui()->DoScrollbarOption(&g_Config.m_ScRunReportTime, &g_Config.m_ScRunReportTime, &Button, ScLocalize("Report duration"), 2, 30, &CUi::ms_LinearScrollbarScale, 0, "s");
-
-		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
-		RunView.HSplitTop(LineSize, &Content, &RunView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunFeedback, ScLocalize("Live hook and jump timing vs PB"), &g_Config.m_ScRunFeedback, &Content, LineSize);
-
-		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
-		RunView.HSplitTop(LineSize, &Content, &RunView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScRunStatsSave, ScLocalize("Save attempt statistics per map"), &g_Config.m_ScRunStatsSave, &Content, LineSize);
-
-		RunView.HSplitTop(MarginSmall, nullptr, &RunView);
-		RunView.HSplitTop(LineSize, &Label, &RunView);
-		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
-		Ui()->DoLabel(&Label, ScLocalize("Needs race ghosts enabled. Type sc_run_stats for your map stats."), FontSize * 0.8f, TEXTALIGN_ML);
-		TextRender()->TextColor(TextRender()->DefaultTextColor());
-	}
+	Ui()->DoToolTip(&s_LowLatencyPresetButton, &Button, ScLocalize("Turns off V-Sync, removes the update rate limit and enables the low latency options above"));
 
 	const float LeftColumnEndY = LeftColumn.y;
 	const float RightColumnEndY = RightColumn.y;
@@ -3458,8 +5076,41 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 	GameplayScrollContentRect.y = std::max(LeftColumnEndY, RightColumnEndY) + MarginSmall * 2.0f;
 	GameplayScrollContentRect.w = GameplayScrollContentW;
 	GameplayScrollContentRect.h = 0.0f;
-	s_GameplayScrollRegion.AddRect(GameplayScrollContentRect);
-	s_GameplayScrollRegion.End();
+	s_PerformanceScrollRegion.AddRect(GameplayScrollContentRect);
+	s_PerformanceScrollRegion.End();
+}
+
+// 667client: a tab whose settings are still to come
+void CMenus::RenderSettingsSixClientPlaceholder(CUIRect MainView, const char *pIcon, const char *pTitle, const char *pDescription)
+{
+	CUIRect Card;
+	MainView.HSplitTop(10.0f, nullptr, &MainView);
+	MainView.HSplitTop(150.0f, &Card, nullptr);
+	Card.VMargin(std::max(0.0f, (Card.w - 460.0f) * 0.5f), &Card);
+	SixClientUiTheme::DrawUiBlock(&Card, IGraphics::CORNER_ALL, 14.0f);
+
+	CUIRect Icon, Title, Badge;
+	Card.Margin(20.0f, &Card);
+	Card.HSplitTop(44.0f, &Icon, &Card);
+	Icon.VSplitLeft(44.0f, &Icon, &Title);
+	Icon.Draw(SixClientUiTheme::CecenUiAccent(0.9f), IGraphics::CORNER_ALL, 12.0f);
+	SixClientUiTheme::SetIconFont(TextRender());
+	Ui()->DoLabel(&Icon, pIcon, 18.0f, TEXTALIGN_MC);
+	SixClientUiTheme::ResetIconFont(TextRender());
+	Title.VSplitLeft(14.0f, nullptr, &Title);
+	Title.VSplitRight(96.0f, &Title, &Badge);
+	Ui()->DoLabel(&Title, pTitle, 20.0f, TEXTALIGN_ML);
+	Badge.HMargin(11.0f, &Badge);
+	Badge.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.1f), IGraphics::CORNER_ALL, Badge.h * 0.5f);
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.75f);
+	Ui()->DoLabel(&Badge, ScLocalize("Coming soon"), 10.5f, TEXTALIGN_MC);
+
+	Card.HSplitTop(16.0f, nullptr, &Card);
+	SLabelProperties Props;
+	Props.m_MaxWidth = Card.w;
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.6f);
+	Ui()->DoLabel(&Card, pDescription, 12.5f, TEXTALIGN_TL, Props);
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
 }
 
 void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
@@ -3483,7 +5134,7 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 
 	CUIRect Content, Label, Button, LeftView, RightView, Column;
 
-	MainView.VSplitMid(&LeftView, &RightView, MarginBetweenViews);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
 	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
 	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
 
@@ -3800,15 +5451,39 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 		ScLocalize("Configs"),
 		ScLocalize("Info"),
 		ScLocalize("Assets Market"),
+		ScLocalize("UI"),
+		ScLocalize("Inputs"),
+		ScLocalize("Performance"),
+		ScLocalize("Badges"),
+		ScLocalize("Ingame Customize"),
+		ScLocalize("Visual & HUD"),
+		ScLocalize("Anti Latency"),
+		ScLocalize("Automation"),
+		ScLocalize("Bind Wheel"),
+		ScLocalize("Chat Binds"),
+		ScLocalize("War List"),
+		ScLocalize("Status Bar"),
+		ScLocalize("TClient"),
 	};
 	const int aTabOrder[NUM_SIXCLIENT_TABS] = {
 		SIXCLIENT_TAB_VISUALS,
-		SIXCLIENT_TAB_GAMEPLAY,
-		SIXCLIENT_TAB_OTHERS,
+		SIXCLIENT_TAB_UI,
+		SIXCLIENT_TAB_INGAME_CUSTOMIZE,
 		SIXCLIENT_TAB_COSMETICS,
+		SIXCLIENT_TAB_TC_VISUAL,
+		SIXCLIENT_TAB_TC_STATUSBAR,
+		SIXCLIENT_TAB_GAMEPLAY,
+		SIXCLIENT_TAB_INPUTS,
 		SIXCLIENT_TAB_SENSITIVITY,
+		SIXCLIENT_TAB_TC_BINDWHEEL,
+		SIXCLIENT_TAB_TC_CHATBINDS,
+		SIXCLIENT_TAB_PERFORMANCE,
+		SIXCLIENT_TAB_TC_AUTOMATION,
+		SIXCLIENT_TAB_BADGES,
+		SIXCLIENT_TAB_TC_WARLIST,
 		SIXCLIENT_TAB_ASSETS,
 		SIXCLIENT_TAB_ASSETS_MARKET,
+		SIXCLIENT_TAB_OTHERS,
 		SIXCLIENT_TAB_CONFIGS,
 		SIXCLIENT_TAB_INFO,
 	};
@@ -3821,7 +5496,7 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 	int HideableVisibleIndex = 0;
 	for(const int Tab : aTabOrder)
 	{
-		if(Tab == SIXCLIENT_TAB_INFO)
+		if(Tab == SIXCLIENT_TAB_INFO || Tab == SIXCLIENT_TAB_UI)
 			continue;
 
 		++HideableTabCount;

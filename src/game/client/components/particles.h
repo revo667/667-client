@@ -97,6 +97,9 @@ private:
 	CParticle m_aParticles[MAX_PARTICLES];
 	int m_FirstFree;
 	int m_aFirstPart[NUM_GROUPS];
+	// 667client: the particle workload options of the performance page
+	unsigned m_aReduceCounter[NUM_GROUPS] = {};
+	bool SkipByWorkload(int Group);
 
 	float m_FrictionFraction = 0.0f;
 	int64_t m_LastRenderTime = 0;

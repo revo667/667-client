@@ -40,10 +40,26 @@ void CParticles::OnReset()
 		FirstPart = -1;
 }
 
+// 667client: groups can be hidden, or reduced to every second particle
+bool CParticles::SkipByWorkload(int Group)
+{
+	bool Reduce = false;
+	switch(Group)
+	{
+	case GROUP_PROJECTILE_TRAIL: return g_Config.m_ScPerfHideTrails != 0;
+	case GROUP_EXPLOSIONS: return g_Config.m_ScPerfHideExplosions != 0;
+	case GROUP_EXTRA: return g_Config.m_ScPerfHideFreezeFlakes != 0;
+	case GROUP_TRAIL_EXTRA: Reduce = g_Config.m_ScPerfReduceSparkles != 0; break;
+	case GROUP_GENERAL: Reduce = g_Config.m_ScPerfReduceGeneral != 0; break;
+	default: return false;
+	}
+	return Reduce && (++m_aReduceCounter[Group] & 1u) != 0;
+}
+
 void CParticles::Add(int Group, CParticle *pPart, float TimePassed, bool Force)
 {
 	// 667client
-	if(!Force && GameClient()->OptimizerDisableParticles())
+	if(!Force && (GameClient()->OptimizerDisableParticles() || SkipByWorkload(Group)))
 		return;
 	// 667client
 

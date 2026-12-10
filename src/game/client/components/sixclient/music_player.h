@@ -4,6 +4,7 @@
 #include "music_player_lyrics.h"
 
 #include <base/color.h>
+#include <base/vmath.h>
 
 #include <engine/graphics.h>
 
@@ -86,6 +87,7 @@ public:
 	bool GetDockInfo(SDockInfo &Out) const;
 	void DockPrevious();
 	void DockPlayPause();
+	bool DrawCoverArt(const CUIRect &Rect, float Rounding); // the current cover, cropped and rounded like on the HUD
 	void DockNext();
 	bool GetSpotifyTrack(SSpotifyTrack &Out) const;
 	void PlaySpotifyTrack(const char *pUri, int64_t PositionMs);
@@ -94,6 +96,9 @@ public:
 	bool SpotifyConnectReady() const;
 	CSpotifyConnect &SpotifyConnect() { return *m_pSpotifyConnect; }
 	void RenderHudEditor(bool ForcePreview);
+	// 667client: the HUD player with the current settings, drawn into a settings rect; it shows the song
+	// that is playing, else a sample one
+	void RenderSettingsPreview(const CUIRect &Rect);
 
 private:
 	class CImpl;
@@ -101,6 +106,15 @@ private:
 	std::unique_ptr<CSpotifyConnect> m_pSpotifyConnect;
 	bool m_SpotifyHelperChecked = false;
 	std::string m_SpotifyHelperPath;
+
+	// 667client: while a settings preview draws, HUD point P lands at m_RectPreviewOffset + P * m_RectPreviewScale in UI units
+	bool m_RectPreview = false;
+	vec2 m_RectPreviewOffset = vec2(0.0f, 0.0f);
+	float m_RectPreviewScale = 1.0f;
+	void MapHudScreen(float Width, float Height);
+	void MapUiScreen(float Height);
+	float PreviewPixelFactor(float Height) const;
+	void UiClipEnable(const CUIRect &UiRect, float Height);
 
 	void RenderMusicPlayer(bool ForcePreview);
 	void RenderMusicPlayerCard(bool ForcePreview);

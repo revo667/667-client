@@ -9,6 +9,7 @@
 #include <engine/textrender.h>
 
 #include <game/client/components/menus.h>
+#include <game/client/components/sixclient/settings_columns.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
 #include <game/client/gameclient.h>
 #include <game/client/lineinput.h>
@@ -26,7 +27,7 @@ void CMenus::RenderSettingsSixClientSensitivity(CUIRect MainView)
 	const float BlockPadding = 10.0f;
 
 	CUIRect LeftView, RightView;
-	MainView.VSplitMid(&LeftView, &RightView, 20.0f);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, 20.0f, 0.0f);
 	LeftView.HSplitTop(BlockPadding / 2.0f, nullptr, &LeftView);
 	RightView.HSplitTop(BlockPadding / 2.0f, nullptr, &RightView);
 
@@ -125,7 +126,7 @@ void CMenus::RenderSettingsSixClientSensitivity(CUIRect MainView)
 	}
 
 	{
-		CUIRect View = DrawBlock(RightView, LineSize + 4.0f * (MarginSmall + LineSize));
+		CUIRect View = DrawBlock(SixClientSettingsColumns::SingleColumn() ? LeftView : RightView, LineSize + 4.0f * (MarginSmall + LineSize));
 		CUIRect Label, Button;
 		View.HSplitTop(LineSize, &Label, &View);
 		Ui()->DoLabel(&Label, ScLocalize("Aim Trainer"), HeadlineFontSize, TEXTALIGN_ML);

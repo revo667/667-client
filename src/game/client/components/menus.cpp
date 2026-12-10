@@ -6,6 +6,7 @@
 // 667client
 #include <game/client/components/sixclient/menu_media_background.h>
 #include <game/client/components/sixclient/settings_search.h>
+#include <game/client/components/sixclient/ui_theme/panel.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
 // 667client
 
@@ -1318,10 +1319,12 @@ void CMenus::Render()
 		// 667client
 		else if(g_Config.m_ScUiStyle == 1 && m_GamePage != PAGE_SETTINGS)
 		{
+			SixClientUiTheme::DrawGlassBackdrop(*Ui()->Screen());
 			RenderIngamePanel(*Ui()->Screen());
 		}
 		else if(g_Config.m_ScUiStyle == 1)
 		{
+			SixClientUiTheme::DrawGlassBackdrop(*Ui()->Screen());
 			RenderSettingsWindow(*Ui()->Screen());
 		}
 		// 667client

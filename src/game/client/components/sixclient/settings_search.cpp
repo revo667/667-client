@@ -10,8 +10,9 @@
 #include <engine/shared/config.h>
 #include <engine/textrender.h>
 
-#include <game/client/components/sixclient/ui_theme/settings_nav.h>
 #include <game/client/components/menus.h>
+#include <game/client/components/sixclient/ui_theme/panel.h>
+#include <game/client/components/sixclient/ui_theme/settings_nav.h>
 #include <game/client/gameclient.h>
 #include <game/client/lineinput.h>
 #include <game/client/ui.h>
@@ -53,6 +54,9 @@ static std::vector<int> gs_vFiltered;
 
 static const char *CatalogText(const SEntry &Entry, const char *pText)
 {
+	// the TClient pages keep their TClient translations though they are Cecen Client sections now
+	if(pText && Entry.m_Leaf >= SETTINGS_NAV_LEAF_TC_SETTINGS && Entry.m_Leaf <= SETTINGS_NAV_LEAF_TC_AUTOMATION)
+		return TCLocalize(pText);
 	if(pText && GroupForLeaf(Entry.m_Leaf) == SETTINGS_NAV_GROUP_SIXCLIENT)
 		return ScLocalize(pText);
 	return Localize(pText);
@@ -62,16 +66,21 @@ static const char *LeafLabel(int Leaf)
 {
 	switch(Leaf)
 	{
-	case SETTINGS_NAV_LEAF_TC_SETTINGS: return TCLocalize("Settings");
-	case SETTINGS_NAV_LEAF_TC_BIND_WHEEL: return TCLocalize("Bind Wheel");
-	case SETTINGS_NAV_LEAF_TC_WAR_LIST: return TCLocalize("War List");
-	case SETTINGS_NAV_LEAF_TC_CHAT_BINDS: return TCLocalize("Chat Binds");
-	case SETTINGS_NAV_LEAF_TC_STATUS_BAR: return TCLocalize("Status Bar");
-	case SETTINGS_NAV_LEAF_TC_INFO: return TCLocalize("Info");
+	case SETTINGS_NAV_LEAF_TC_SETTINGS: return ScLocalize("Visual & HUD");
+	case SETTINGS_NAV_LEAF_TC_LATENCY: return ScLocalize("Inputs");
+	case SETTINGS_NAV_LEAF_TC_AUTOMATION: return ScLocalize("Automation");
+	case SETTINGS_NAV_LEAF_TC_BIND_WHEEL: return ScLocalize("Bind Wheel");
+	case SETTINGS_NAV_LEAF_TC_WAR_LIST: return ScLocalize("War List");
+	case SETTINGS_NAV_LEAF_TC_CHAT_BINDS: return ScLocalize("Chat Binds");
+	case SETTINGS_NAV_LEAF_TC_STATUS_BAR: return ScLocalize("Status Bar");
+	case SETTINGS_NAV_LEAF_TC_INFO: return ScLocalize("Info");
 	case SETTINGS_NAV_LEAF_TC_PROFILE: return TCLocalize("Profiles");
 	case SETTINGS_NAV_LEAF_TC_CONFIGS: return TCLocalize("Configs");
 	case SETTINGS_NAV_LEAF_SC_VISUALS: return ScLocalize("Visuals");
+	case SETTINGS_NAV_LEAF_SC_UI: return ScLocalize("UI");
 	case SETTINGS_NAV_LEAF_SC_GAMEPLAY: return ScLocalize("Gameplay");
+	case SETTINGS_NAV_LEAF_SC_INPUTS: return ScLocalize("Inputs");
+	case SETTINGS_NAV_LEAF_SC_PERFORMANCE: return ScLocalize("Performance");
 	case SETTINGS_NAV_LEAF_SC_OTHERS: return ScLocalize("Others");
 	case SETTINGS_NAV_LEAF_SC_COSMETICS: return ScLocalize("Cosmetics");
 	case SETTINGS_NAV_LEAF_SC_SENSITIVITY: return ScLocalize("Sensitivity");
@@ -88,7 +97,7 @@ static const char *LeafLabel(int Leaf)
 static const char *GroupLabel(int Leaf)
 {
 	if(GroupForLeaf(Leaf) == SETTINGS_NAV_GROUP_TCLIENT)
-		return TCLocalize("TClient");
+		return Localize("Settings");
 	return Localize("Cecen Client");
 }
 
@@ -307,11 +316,24 @@ void RenderSearchField(CMenus *pMenus, CUi *pUi, CGameClient *pGameClient, IInpu
 	static char s_FieldId;
 	const bool Open = pUi->IsPopupOpen(&gs_PopupContext);
 	const bool Hot = pUi->HotItem() == &s_FieldId;
-	Field.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, Open || Hot ? 0.10f : 0.06f), IGraphics::CORNER_ALL, 6.0f);
+	const float Rounding = SixClientUiTheme::PillRounding(&Field, 6.0f);
+	if(SixClientUiTheme::IsLiquidGlass())
+	{
+		// 667client: a glass field matching the glass menus
+		const float Body = Open || Hot ? 0.13f : 0.07f;
+		Field.Draw4(ColorRGBA(1.0f, 1.0f, 1.0f, Body * 1.2f), ColorRGBA(1.0f, 1.0f, 1.0f, Body * 1.2f), ColorRGBA(1.0f, 1.0f, 1.0f, Body * 0.8f), ColorRGBA(1.0f, 1.0f, 1.0f, Body * 0.8f), IGraphics::CORNER_ALL, Rounding);
+		SixClientUiTheme::DrawGlassRim(Field, Rounding, 1.0f, Open || Hot ? 0.45f : 0.32f, 0.09f, 0.15f);
+	}
+	else
+	{
+		Field.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, Open || Hot ? 0.10f : 0.06f), IGraphics::CORNER_ALL, Rounding);
+	}
+	// bigger fields get bigger text
+	const float FontSize = std::clamp(Field.h * 0.4f, 10.5f, 13.0f);
 
 	CUIRect Icon, Label;
-	Field.VSplitLeft(8.0f, nullptr, &Icon);
-	Icon.VSplitLeft(14.0f, &Icon, &Label);
+	Field.VSplitLeft(std::max(8.0f, Rounding * 0.6f), nullptr, &Icon);
+	Icon.VSplitLeft(FontSize + 4.0f, &Icon, &Label);
 	Label.VSplitLeft(6.0f, nullptr, &Label);
 
 	pUi->TextRender()->SetFontPreset(EFontPreset::ICON_FONT);
@@ -319,14 +341,14 @@ void RenderSearchField(CMenus *pMenus, CUi *pUi, CGameClient *pGameClient, IInpu
 	{
 		SLabelProperties Props;
 		Props.SetColor(ColorRGBA(1.0f, 1.0f, 1.0f, Open || Hot ? 0.85f : 0.5f));
-		pUi->DoLabel(&Icon, FontIcon::MAGNIFYING_GLASS, 9.0f, TEXTALIGN_MC, Props);
+		pUi->DoLabel(&Icon, FontIcon::MAGNIFYING_GLASS, FontSize * 0.86f, TEXTALIGN_MC, Props);
 	}
 	pUi->TextRender()->SetRenderFlags(0);
 	pUi->TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 	{
 		SLabelProperties Props;
 		Props.SetColor(ColorRGBA(1.0f, 1.0f, 1.0f, Open || Hot ? 0.7f : 0.45f));
-		pUi->DoLabel(&Label, Localize("Search"), 10.5f, TEXTALIGN_ML, Props);
+		pUi->DoLabel(&Label, Localize("Search"), FontSize, TEXTALIGN_ML, Props);
 	}
 
 	if(pUi->DoButtonLogic(&s_FieldId, 0, &Field, BUTTONFLAG_LEFT))

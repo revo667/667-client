@@ -3,6 +3,7 @@
  * CC-b91f3041 */
 
 #include <game/client/components/menus.h>
+#include <game/client/components/sixclient/settings_columns.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
 #include <game/client/ui.h>
 #include <game/client/ui_scrollregion.h>
@@ -26,7 +27,7 @@ void CMenus::RenderSettingsSixClientCosmetics(CUIRect MainView)
 	MainView.VSplitLeft(5.0f, nullptr, &MainView);
 
 	CUIRect LeftView, RightView;
-	MainView.VSplitMid(&LeftView, &RightView, MarginBetweenViews);
+	SixClientSettingsColumns::Split(MainView, &LeftView, &RightView, MarginBetweenViews);
 	LeftView.VSplitLeft(MarginSmall, nullptr, &LeftView);
 	RightView.VSplitRight(MarginSmall, &RightView, nullptr);
 
@@ -61,8 +62,13 @@ void CMenus::RenderSettingsSixClientCosmetics(CUIRect MainView)
 	Section(&CMenus::RenderTClientBgDraw);
 	const float LeftEnd = Column.y;
 
-	Column = RightView;
-	Column.HSplitTop(10.0f, nullptr, &Column);
+	if(SixClientSettingsColumns::SingleColumn())
+		Column.HSplitTop(MarginBetweenViews, nullptr, &Column);
+	else
+	{
+		Column = RightView;
+		Column.HSplitTop(10.0f, nullptr, &Column);
+	}
 	RenderSettingsSixClientWeaponGlow(Column);
 	Column.HSplitTop(MarginBetweenViews, nullptr, &Column);
 	RenderSettingsSixClientParticles3D(Column);

@@ -12,7 +12,7 @@ MACRO_CONFIG_STR(ScFrozenSkin, sc_frozen_skin, 24, "", CFGFLAG_CLIENT | CFGFLAG_
 MACRO_CONFIG_INT(ScFrozenSkinDarken, sc_frozen_skin_darken, 0, 0, 70, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Darken the frozen skin override (0 - normal, 70 - max darkened)")
 
 // SettingsTabs
-MACRO_CONFIG_INT(ScSixClientSettingsTabs, sc_sixclient_settings_tabs, 0, 0, 65536, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Bit flags to disable Cecen Client settings tabs") // 667client
+MACRO_CONFIG_INT(ScSixClientSettingsTabs, sc_sixclient_settings_tabs, 0, 0, 16777215, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Bit flags to disable Cecen Client settings tabs") // 667client
 
 // Chat QoL
 MACRO_CONFIG_INT(ScSilentTyping, sc_silent_typing, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide PLAYERFLAG_CHATTING from others while typing")
@@ -59,6 +59,11 @@ MACRO_CONFIG_INT(ScCustomAspectRatioDen, sc_custom_aspect_ratio_den, 0, 0, 10000
 MACRO_CONFIG_INT(ScShowCorrectCheckpoint, sc_show_correct_checkpoint, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show current tele checkpoint in movement information")
 MACRO_CONFIG_INT(ScShowSpectatorNames, sc_show_spectator_names, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show spectator nicknames in the spectator count HUD")
 MACRO_CONFIG_INT(ScUiStyle, sc_ui_style, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Settings layout (0 = Old UI, 1 = Cecen UI)")
+MACRO_CONFIG_INT(ScEscMenuStyle, sc_esc_menu_style, 1, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "ESC menu with Cecen UI (0 = panel, 1 = glass dock, 2 = side panel)")
+MACRO_CONFIG_INT(ScSettingsStyle, sc_settings_style, 1, 0, 3, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Settings menu with Cecen UI (0 = window, 1 = glass sidebar, 2 = pill tabs on top, 3 = right rail)")
+MACRO_CONFIG_INT(ScUiLiquidGlass, sc_ui_liquid_glass, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Liquid glass look for the Cecen UI panels")
+MACRO_CONFIG_INT(ScUiGlassOpacity, sc_ui_glass_opacity, 70, 0, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "How dark the liquid glass panels are (%)")
+MACRO_CONFIG_INT(ScUiPillButtons, sc_ui_pill_buttons, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Fully rounded (pill) buttons, inputs and dropdowns in menus")
 MACRO_CONFIG_INT(ScLegacyMode, sc_legacy_mode, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Legacy mode is on (switched in Settings > Cecen > Visuals; turns off the Cecen Client features that are on by default)")
 MACRO_CONFIG_INT(ScClientIndicator, sc_client_indicator, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the Cecen Client badge next to players who use Cecen Client")
 MACRO_CONFIG_INT(ScClientIndicatorShare, sc_client_indicator_share, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Let other Cecen Client users see that you use Cecen Client")
@@ -341,6 +346,12 @@ MACRO_CONFIG_INT(ScOptimizerFpsFogRadiusTiles, sc_optimizer_fps_fog_radius_tiles
 MACRO_CONFIG_INT(ScOptimizerFpsFogZoomPercent, sc_optimizer_fps_fog_zoom_percent, 70, 10, 120, CFGFLAG_CLIENT | CFGFLAG_SAVE, "FPS fog visible area percent in zoom mode")
 MACRO_CONFIG_INT(ScOptimizerFpsFogRenderRect, sc_optimizer_fps_fog_render_rect, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Render an outline rectangle showing the FPS fog area")
 MACRO_CONFIG_INT(ScOptimizerFpsFogCullMapTiles, sc_optimizer_fps_fog_cull_map_tiles, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Cull map tile rendering outside the FPS fog area")
+MACRO_CONFIG_INT(ScSettingsColumns, sc_settings_columns, 1, 1, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Columns of blocks on the Cecen Client settings pages (1 = top to bottom, 2 = side by side)")
+MACRO_CONFIG_INT(ScPerfHideTrails, sc_perf_hide_trails, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide grenade smoke and bullet trail particles")
+MACRO_CONFIG_INT(ScPerfReduceSparkles, sc_perf_reduce_sparkles, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Spawn only half of the sparkle trail particles")
+MACRO_CONFIG_INT(ScPerfHideExplosions, sc_perf_hide_explosions, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide explosion smoke particles")
+MACRO_CONFIG_INT(ScPerfHideFreezeFlakes, sc_perf_hide_freeze_flakes, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide the snowflakes around frozen tees")
+MACRO_CONFIG_INT(ScPerfReduceGeneral, sc_perf_reduce_general, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Spawn only half of the jump, hit, spawn and death particles")
 
 MACRO_CONFIG_INT(ScLowLatencyTimers, sc_low_latency_timers, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Request precise timers while the window is active (Windows: 1 ms timer resolution and no power throttling, macOS: no App Nap or timer coalescing)")
 MACRO_CONFIG_INT(ScMmcss, sc_mmcss, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Register the game thread with the Windows multimedia scheduler (MMCSS Games) while the window is active")

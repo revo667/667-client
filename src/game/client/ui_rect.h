@@ -14,6 +14,7 @@ class CUIRect
 
 public:
 	static void Init(IGraphics *pGraphics) { ms_pGraphics = pGraphics; }
+	static IGraphics *Graphics() { return ms_pGraphics; } // 667client: for custom shapes (glass rims)
 
 	float x, y, w, h;
 
@@ -136,6 +137,7 @@ public:
 	 */
 	void Draw(ColorRGBA Color, int Corners, float Rounding) const;
 	void Draw4(ColorRGBA ColorTopLeft, ColorRGBA ColorTopRight, ColorRGBA ColorBottomLeft, ColorRGBA ColorBottomRight, int Corners, float Rounding) const;
+	void DrawSmooth(ColorRGBA ColorTopLeft, ColorRGBA ColorTopRight, ColorRGBA ColorBottomLeft, ColorRGBA ColorBottomRight, int Corners, float Rounding) const; // 667client
 
 	/**
 	 * Draws the outline of *this* CUIRect using lines.

@@ -3057,6 +3057,7 @@ if(CLIENT)
     components/sixclient/chat_bubbles.h
     components/sixclient/ui_animations.cpp
     components/sixclient/ui_animations.h
+    components/sixclient/settings_columns.h
     components/sixclient/settings_search.cpp
     components/sixclient/settings_search.h
     components/sixclient/gif_bubbles.cpp
@@ -3324,6 +3325,7 @@ if(CLIENT)
     components/sixclient/menus_cecen_ui.cpp
     components/sixclient/menus_friends.cpp
     components/sixclient/menus_ingame_panel.cpp
+    components/sixclient/menus_ingame_styles.cpp
     components/sixclient/menus_profiles.cpp
     components/sixclient/menus_settings_window.cpp
     components/sixclient/menus_social.cpp

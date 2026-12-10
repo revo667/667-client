@@ -3962,6 +3962,10 @@ public:
 	int64_t m_PlaybackAnchorTick = 0;
 	int64_t m_LastRawSnapshotPositionMs = -1;
 	EMusicPlaybackState m_PlaybackAnchorState = EMusicPlaybackState::STOPPED;
+	// after play or pause is pressed the button and the time show the new state at once, until the
+	// player reports it or a few seconds pass
+	int m_PendingPlaying = -1;
+	int64_t m_PendingPlayingUntil = 0;
 	std::string m_LastArtKey;
 	std::string m_LoadedArtTrackKey;
 	std::string m_ArtRetryKey;
@@ -4636,14 +4640,41 @@ public:
 		AttachVisualizerData(m_Snapshot);
 	}
 
+	void SetPendingPlaying(bool Playing)
+	{
+		if(!m_Snapshot.m_Valid)
+			return;
+		const int64_t Now = time_get();
+		m_PlaybackAnchorPositionMs = DisplayPositionMs();
+		m_PlaybackAnchorTick = Now;
+		m_PlaybackAnchorState = Playing ? EMusicPlaybackState::PLAYING : EMusicPlaybackState::PAUSED;
+		m_Snapshot.m_PlaybackState = m_PlaybackAnchorState;
+		m_PendingPlaying = Playing ? 1 : 0;
+		m_PendingPlayingUntil = Now + time_freq() * 3;
+	}
+
 	void ApplySnapshot(SNowPlayingSnapshot Snapshot, int64_t Now)
 	{
 		if(!Snapshot.m_Valid)
 		{
 			m_Snapshot = SNowPlayingSnapshot();
 			m_LastSnapshotTick = 0;
+			m_PendingPlaying = -1;
 			ResetPlaybackAnchor();
 			return;
+		}
+
+		if(m_PendingPlaying >= 0)
+		{
+			const EMusicPlaybackState Pending = m_PendingPlaying ? EMusicPlaybackState::PLAYING : EMusicPlaybackState::PAUSED;
+			if(Snapshot.m_PlaybackState == Pending || Now >= m_PendingPlayingUntil || BuildSnapshotTrackKey(Snapshot) != m_PlaybackTrackKey)
+				m_PendingPlaying = -1;
+			else
+			{
+				// a poll from before the player took the command: keep what was pressed
+				Snapshot.m_PlaybackState = Pending;
+				Snapshot.m_PositionMs = DisplayPositionMs();
+			}
 		}
 
 		const std::string TrackKey = BuildSnapshotTrackKey(Snapshot);
@@ -5062,10 +5093,25 @@ void CMusicPlayer::DockPrevious()
 		m_pImpl->m_pProvider->Previous();
 }
 
+bool CMusicPlayer::DrawCoverArt(const CUIRect &Rect, float Rounding)
+{
+	IGraphics::CTextureHandle ArtTexture;
+	if(!m_pImpl || !m_pImpl->m_Snapshot.m_Valid || m_pImpl->m_vArtFrames.empty() ||
+		!MediaDecoder::GetCurrentFrameTexture(m_pImpl->m_vArtFrames, m_pImpl->m_ArtAnimated, m_pImpl->m_ArtAnimationStart, ArtTexture) ||
+		!ArtTexture.IsValid())
+		return false;
+	DrawRoundedTexture(Graphics(), ArtTexture, Rect, Rounding, m_pImpl->m_ArtWidth, m_pImpl->m_ArtHeight, MusicArtCropProfile(m_pImpl->m_Snapshot.m_ServiceId));
+	return true;
+}
+
 void CMusicPlayer::DockPlayPause()
 {
 	if(m_pImpl && m_pImpl->m_pProvider)
+	{
+		if(m_pImpl->m_Snapshot.m_Valid && m_pImpl->m_Snapshot.m_CanPlayPause)
+			m_pImpl->SetPendingPlaying(m_pImpl->m_Snapshot.m_PlaybackState != EMusicPlaybackState::PLAYING);
 		m_pImpl->m_pProvider->PlayPause();
+	}
 }
 
 bool CMusicPlayer::GetSpotifyTrack(SSpotifyTrack &Out) const
@@ -5419,12 +5465,14 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	if(!ForcePreview && GameClient()->m_MusicDock.OpenAmount() > 0.0f)
 		return;
 
-	const SNowPlayingSnapshot PreviewSnapshot = ForcePreview ? MusicPlayerPreviewSnapshot() : SNowPlayingSnapshot();
-	const SNowPlayingSnapshot &Snapshot = ForcePreview ? PreviewSnapshot : m_pImpl->m_Snapshot;
+	// the settings preview shows the song that is playing; the HUD editor always shows the sample
+	const bool SampleData = ForcePreview && !(m_RectPreview && m_pImpl->m_Snapshot.m_Valid);
+	const SNowPlayingSnapshot PreviewSnapshot = SampleData ? MusicPlayerPreviewSnapshot() : SNowPlayingSnapshot();
+	const SNowPlayingSnapshot &Snapshot = SampleData ? PreviewSnapshot : m_pImpl->m_Snapshot;
 
 	const float Height = HudLayout::CANVAS_HEIGHT;
 	const float Width = Height * Graphics()->ScreenAspect();
-	Graphics()->MapScreenToSize(Width, Height);
+	MapHudScreen(Width, Height);
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_MUSIC_PLAYER, Width, Height);
 	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_MUSIC_PLAYER);
 	const SGameTimerDisplay GameTimer = BuildGameTimerDisplay(GameClient()->m_Snap.m_pGameInfoObj, Client()->GameTick(g_Config.m_ClDummy), Client()->GameTickSpeed(), ForcePreview);
@@ -5439,7 +5487,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 
 	const CUIRect UiScreen = *Ui()->Screen();
 	const vec2 WindowSize(std::max(1.0f, (float)Graphics()->WindowWidth()), std::max(1.0f, (float)Graphics()->WindowHeight()));
-	const float PixelWidth = Width / WindowSize.x;
+	const float PixelWidth = Width / WindowSize.x * PreviewPixelFactor(Height);
 	const vec2 UiMousePos = Ui()->UpdatedMousePos() * vec2(UiScreen.w, UiScreen.h) / WindowSize;
 	const vec2 UiToHudScale(Width / std::max(UiScreen.w, 1.0f), Height / std::max(UiScreen.h, 1.0f));
 	const vec2 MousePos = UiMousePos * UiToHudScale;
@@ -5465,7 +5513,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	SnapRectXToPixelGrid(PixelWidth, View.x, View.w);
 	const float UiFontScale = UiScreen.h / std::max(Height, 1.0f);
 
-	const SMusicPlayerPalette Palette = ForcePreview ?
+	const SMusicPlayerPalette Palette = SampleData ?
 						    BuildPaletteFromAccent(g_Config.m_ScMusicPlayerColorMode == 0 ? color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ScMusicPlayerStaticColor)) : DefaultPreviewAccentForColorMode(g_Config.m_ScMusicPlayerColorMode)) :
 						    m_pImpl->m_Palette;
 	const bool CoverColorMode = IsCoverVisualizerColorMode();
@@ -5549,6 +5597,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	const float ArtRounding = ArtRect.w * 0.5f; // round cover
 	IGraphics::CTextureHandle ArtTexture;
 	if(ArtRect.w > 0.0f &&
+		!(m_RectPreview && SampleData) &&
 		!m_pImpl->m_vArtFrames.empty() &&
 		MediaDecoder::GetCurrentFrameTexture(m_pImpl->m_vArtFrames, m_pImpl->m_ArtAnimated, m_pImpl->m_ArtAnimationStart, ArtTexture) &&
 		ArtTexture.IsValid())
@@ -5603,12 +5652,12 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		ArtistLineH};
 	if(ShowGameTimer)
 	{
-		const float PixelHeight = Height / WindowSize.y;
+		const float PixelHeight = Height / WindowSize.y * PreviewPixelFactor(Height);
 		TitleRect.x += 2.0f * PixelWidth;
 		TitleRect.y -= 1.0f * PixelHeight;
 	}
 
-	const float VisualPositionMs = ForcePreview ? (float)Snapshot.m_PositionMs : m_pImpl->VisualPositionMs(Delta);
+	const float VisualPositionMs = SampleData ? (float)Snapshot.m_PositionMs : m_pImpl->VisualPositionMs(Delta);
 	const float PositionMs = VisualPositionMs;
 
 	if(RenderVisualizer)
@@ -5619,13 +5668,20 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	{
 		// Three waves for bass, mids and treble. The levels run from low to high frequencies, so each
 		// line takes the average of a third of them for its height; it tapers to nothing at both ends.
-		const float ClipXScale = Graphics()->ScreenWidth() / Width;
-		const float ClipYScale = Graphics()->ScreenHeight() / Height;
-		Graphics()->ClipEnable(
-			(int)(View.x * ClipXScale),
-			(int)(TopBandY * ClipYScale),
-			(int)(View.w * ClipXScale) + 1,
-			(int)(TopBandH * ClipYScale) + 1);
+		if(m_RectPreview)
+		{
+			UiClipEnable(HudToUiRect({View.x, TopBandY, View.w, TopBandH}, UiScreen, Width, Height), Height);
+		}
+		else
+		{
+			const float ClipXScale = Graphics()->ScreenWidth() / Width;
+			const float ClipYScale = Graphics()->ScreenHeight() / Height;
+			Graphics()->ClipEnable(
+				(int)(View.x * ClipXScale),
+				(int)(TopBandY * ClipYScale),
+				(int)(View.w * ClipXScale) + 1,
+				(int)(TopBandH * ClipYScale) + 1);
+		}
 
 		const bool UseCoverVisualizerColor = CoverColorMode && (m_pImpl->m_HasCoverTint || m_pImpl->m_HasCoverBarTint);
 		const float ContentAlpha = std::clamp(0.86f + 0.08f * HoverT, 0.0f, 1.0f);
@@ -5701,7 +5757,10 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 			}
 			DrawSmoothPolyline(Graphics(), s_vPoints, s_vHalfWidths, LineColor.WithMultipliedAlpha(Wave.m_Alpha), PixelWidth);
 		}
-		Graphics()->ClipDisable();
+		if(m_RectPreview)
+			Ui()->ClipDisable();
+		else
+			Graphics()->ClipDisable();
 	}
 
 	const float ControlsRenderT = ControlsT;
@@ -5793,7 +5852,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		DrawSmoothRoundedRect(Graphics(), PlayCircle, PlayCircle.h * 0.5f, ColorRGBA(0.95f, 0.96f, 0.97f, (Snapshot.m_CanPlayPause ? 1.0f : 0.5f) * ControlsRenderT * ModuleAlpha), PixelWidth);
 	}
 
-	Ui()->MapScreen();
+	MapUiScreen(Height);
 	const float UiTitleFont = TitleFont * UiFontScale;
 	if(ShowLyricsLine)
 	{
@@ -5813,7 +5872,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 				if(TitleWidth > UiTitleRect.w)
 				{
 					CUIRect ClipRect = UiTitleRect;
-					Ui()->ClipEnable(&ClipRect);
+					UiClipEnable(ClipRect, Height);
 					const float CenteredX = ClipRect.x + (ClipRect.w - TitleWidth) * 0.5f;
 					m_pImpl->m_TitleText.Draw(TextRender(), CenteredX, ClipRect.y + (ClipRect.h - UiTitleFont) * 0.5f, UiTitleFont, Title.c_str());
 					Ui()->ClipDisable();
@@ -5826,7 +5885,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 			else if(TitleWidth > UiTitleRect.w)
 			{
 				CUIRect ClipRect = UiTitleRect;
-				Ui()->ClipEnable(&ClipRect);
+				UiClipEnable(ClipRect, Height);
 				const float RightAlignedX = ClipRect.x + ClipRect.w - TitleWidth;
 				m_pImpl->m_TitleText.Draw(TextRender(), RightAlignedX, ClipRect.y + (ClipRect.h - UiTitleFont) * 0.5f, UiTitleFont, Title.c_str());
 				Ui()->ClipDisable();
@@ -5842,7 +5901,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 			if(TitleWidth > ScrollThreshold)
 			{
 				CUIRect ClipRect = UiTitleRect;
-				Ui()->ClipEnable(&ClipRect);
+				UiClipEnable(ClipRect, Height);
 				const float Overflow = TitleWidth - ClipRect.w;
 				const float PauseTime = 0.65f;
 				const float TravelTime = std::max(1.4f, Overflow / std::max(18.0f * UiFontScale, 1.0f));
@@ -5929,21 +5988,22 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		RenderButtonIcon(UiNextRect, FontIcon::FORWARD_STEP, Snapshot.m_CanNext, NextHovered, false);
 	}
 
-	Graphics()->MapScreenToSize(Width, Height);
+	MapHudScreen(Width, Height);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 	TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 }
 
 void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 {
-	const SNowPlayingSnapshot PreviewSnapshot = ForcePreview ? MusicPlayerPreviewSnapshot() : SNowPlayingSnapshot();
-	const SNowPlayingSnapshot &Snapshot = ForcePreview ? PreviewSnapshot : m_pImpl->m_Snapshot;
+	const bool SampleData = ForcePreview && !(m_RectPreview && m_pImpl->m_Snapshot.m_Valid);
+	const SNowPlayingSnapshot PreviewSnapshot = SampleData ? MusicPlayerPreviewSnapshot() : SNowPlayingSnapshot();
+	const SNowPlayingSnapshot &Snapshot = SampleData ? PreviewSnapshot : m_pImpl->m_Snapshot;
 	if(!Snapshot.m_Valid)
 		return;
 
 	const float Height = HudLayout::CANVAS_HEIGHT;
 	const float Width = Height * Graphics()->ScreenAspect();
-	Graphics()->MapScreenToSize(Width, Height);
+	MapHudScreen(Width, Height);
 	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_MUSIC_PLAYER);
 	const float Delta = std::clamp(Client()->RenderFrameTime(), 0.0f, 0.1f);
 	const CUIRect Card = MusicPlayerCardRect(Width, Height);
@@ -5956,9 +6016,12 @@ void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 
 	const CUIRect ArtRect = {Card.x + Pad, Card.y + Pad, Card.h - Pad * 2.0f, Card.h - Pad * 2.0f};
 	const float ArtRounding = 2.5f * Scale;
-	const SMusicPlayerPalette Palette = ForcePreview ? BuildPaletteFromAccent(DefaultPreviewAccentForColorMode(g_Config.m_ScMusicPlayerColorMode)) : m_pImpl->m_Palette;
+	const SMusicPlayerPalette Palette = SampleData ?
+						    BuildPaletteFromAccent(g_Config.m_ScMusicPlayerColorMode == 0 ? color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ScMusicPlayerStaticColor)) : DefaultPreviewAccentForColorMode(g_Config.m_ScMusicPlayerColorMode)) :
+						    m_pImpl->m_Palette;
 	IGraphics::CTextureHandle ArtTexture;
-	if(!m_pImpl->m_vArtFrames.empty() &&
+	if(!(m_RectPreview && SampleData) &&
+		!m_pImpl->m_vArtFrames.empty() &&
 		MediaDecoder::GetCurrentFrameTexture(m_pImpl->m_vArtFrames, m_pImpl->m_ArtAnimated, m_pImpl->m_ArtAnimationStart, ArtTexture) &&
 		ArtTexture.IsValid())
 	{
@@ -5972,7 +6035,7 @@ void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 	}
 
 	const int NumBars = MusicPlayerVisualizerColumns();
-	const float PositionMs = ForcePreview ? (float)Snapshot.m_PositionMs : m_pImpl->VisualPositionMs(Delta);
+	const float PositionMs = SampleData ? (float)Snapshot.m_PositionMs : m_pImpl->VisualPositionMs(Delta);
 	m_pImpl->SubmitVisualizerLevels(Snapshot, (int64_t)PositionMs, NumBars);
 	const bool UseCoverColor = IsCoverVisualizerColorMode() && (m_pImpl->m_HasCoverTint || m_pImpl->m_HasCoverBarTint);
 	const std::array<ColorRGBA, COVER_BAR_TINT_CELLS> &aBarColors = m_pImpl->UpdateVisualizerBarColors(NumBars, Delta, UseCoverColor);
@@ -6015,7 +6078,7 @@ void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 	const std::string Title = MusicPlayerPrimaryText(Snapshot);
 	const std::string Artist = Snapshot.m_Artist.empty() ? Localize("Unknown artist") : Snapshot.m_Artist;
 
-	Ui()->MapScreen();
+	MapUiScreen(Height);
 	SLabelProperties Props;
 	Props.m_EllipsisAtEnd = true;
 	Props.m_MaxWidth = UiTitleRect.w;
@@ -6027,8 +6090,89 @@ void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 	TextRender()->TextColor(ColorRGBA(0.72f, 0.74f, 0.78f, 0.9f * ModuleAlpha));
 	Ui()->DoLabel(&UiArtistRect, Artist.c_str(), ArtistFont * UiFontScale, TEXTALIGN_ML, Props);
 
-	Graphics()->MapScreenToSize(Width, Height);
+	MapHudScreen(Width, Height);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
+}
+
+void CMusicPlayer::MapHudScreen(float Width, float Height)
+{
+	if(!m_RectPreview)
+	{
+		Graphics()->MapScreenToSize(Width, Height);
+		return;
+	}
+	const CUIRect *pUiScreen = Ui()->Screen();
+	const float Scale = m_RectPreviewScale;
+	Graphics()->MapScreen(CScreenRect(-m_RectPreviewOffset / Scale, (vec2(pUiScreen->w, pUiScreen->h) - m_RectPreviewOffset) / Scale));
+}
+
+// the labels are laid out in UI units of the full-screen HUD, which are HUD units times UiScreen.h / Height
+void CMusicPlayer::MapUiScreen(float Height)
+{
+	if(!m_RectPreview)
+	{
+		Ui()->MapScreen();
+		return;
+	}
+	const CUIRect *pUiScreen = Ui()->Screen();
+	const float Factor = (pUiScreen->h / std::max(Height, 1.0f)) / m_RectPreviewScale;
+	Graphics()->MapScreen(CScreenRect(-m_RectPreviewOffset * Factor, (vec2(pUiScreen->w, pUiScreen->h) - m_RectPreviewOffset) * Factor));
+}
+
+// how many full-screen HUD pixels one screen pixel of the preview covers
+float CMusicPlayer::PreviewPixelFactor(float Height) const
+{
+	if(!m_RectPreview)
+		return 1.0f;
+	return (Ui()->Screen()->h / std::max(Height, 1.0f)) / m_RectPreviewScale;
+}
+
+void CMusicPlayer::UiClipEnable(const CUIRect &UiRect, float Height)
+{
+	if(!m_RectPreview)
+	{
+		Ui()->ClipEnable(&UiRect);
+		return;
+	}
+	const float Factor = m_RectPreviewScale / (Ui()->Screen()->h / std::max(Height, 1.0f));
+	const CUIRect Clip = {m_RectPreviewOffset.x + UiRect.x * Factor, m_RectPreviewOffset.y + UiRect.y * Factor, UiRect.w * Factor, UiRect.h * Factor};
+	Ui()->ClipEnable(&Clip);
+}
+
+void CMusicPlayer::RenderSettingsPreview(const CUIRect &Rect)
+{
+	if(!m_pImpl || Rect.w <= 0.0f || Rect.h <= 0.0f)
+		return;
+	const CUIRect HudRect = GetHudEditorRect(true);
+	if(HudRect.w <= 0.0f || HudRect.h <= 0.0f)
+		return;
+
+	// twice its size on the HUD, smaller when the rect is too small for that
+	const CUIRect *pUiScreen = Ui()->Screen();
+	const float HudToUi = pUiScreen->h / HudLayout::CANVAS_HEIGHT;
+	const float Pad = 6.0f;
+	float Scale = HudToUi * 2.0f;
+	Scale = std::min(Scale, (Rect.h - Pad * 2.0f) / HudRect.h);
+	Scale = std::min(Scale, (Rect.w - Pad * 2.0f) / (HudRect.w * 1.2f)); // room for a longer title
+	Scale = std::max(Scale, 0.1f);
+
+	// on whole screen pixels, so the pill edges stay as crisp as on the HUD
+	const vec2 PixelSize(pUiScreen->w / std::max(1.0f, (float)Graphics()->WindowWidth()), pUiScreen->h / std::max(1.0f, (float)Graphics()->WindowHeight()));
+	vec2 Offset(Rect.x + Rect.w * 0.5f - (HudRect.x + HudRect.w * 0.5f) * Scale, Rect.y + Rect.h * 0.5f - (HudRect.y + HudRect.h * 0.5f) * Scale);
+	Offset.x = std::round(Offset.x / PixelSize.x) * PixelSize.x;
+	Offset.y = std::round(Offset.y / PixelSize.y) * PixelSize.y;
+
+	m_RectPreview = true;
+	m_RectPreviewOffset = Offset;
+	m_RectPreviewScale = Scale;
+	Ui()->ClipEnable(&Rect);
+	RenderMusicPlayer(true);
+	Ui()->ClipDisable();
+	m_RectPreview = false;
+
+	Ui()->MapScreen();
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+	TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 }
 
 float MusicPlayerLegacyHudAnchorOffsetCanvasX(ITextRender *pTextRender, int LayoutScale, float HudWidth, float TextScale, bool *pOutReady)

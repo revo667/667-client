@@ -1724,6 +1724,10 @@ void CChat::OnRender()
 		--m_PendingChatCounter;
 	}
 
+	// 667client: the glass menus are see-through, so chat lines under them would read as text over text
+	if(m_Mode == MODE_NONE && GameClient()->m_Menus.IsActive() && g_Config.m_ScUiStyle == 1 && g_Config.m_ScUiLiquidGlass)
+		return;
+
 	const float Height = 300.0f;
 	const float Width = Height * Graphics()->ScreenAspect();
 	Graphics()->MapScreenToSize(Width, Height);
