@@ -439,6 +439,7 @@ int CUi::DoDropDown(CUIRect *pRect, int CurSelection, const char **pStrs, int Nu
 		return CurSelection > -1 ? pStrs[CurSelection] : "";
 	};
 
+	SixClientUiTheme::SettingsRowDivider(*pRect); // 667client
 	SMenuButtonProperties Props;
 	Props.m_HintRequiresStringCheck = true;
 	Props.m_HintCanChangePositionOrSize = true;

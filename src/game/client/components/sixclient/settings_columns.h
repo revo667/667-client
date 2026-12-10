@@ -5,6 +5,8 @@
 
 #include <game/client/ui_rect.h>
 
+#include <algorithm>
+
 // 667client: the Cecen Client settings pages stack their blocks top to bottom in one wide column;
 // sc_settings_columns 2 brings back two columns of blocks side by side
 namespace SixClientSettingsColumns
@@ -12,6 +14,46 @@ namespace SixClientSettingsColumns
 	inline bool SingleColumn()
 	{
 		return g_Config.m_ScSettingsColumns <= 1;
+	}
+
+	enum
+	{
+		BLOCK_STYLE_SIDE = 0, // the title of a block on its left, the settings in a card
+		BLOCK_STYLE_LAYERED, // the title on top, the settings in a darker card inside the block
+	};
+
+	inline int BlockStyle()
+	{
+		return std::clamp(g_Config.m_ScSettingsBlockStyle, 0, 1);
+	}
+
+	// the strip left of the blocks that holds their titles with side titles in one column; set by
+	// Split while the settings pages draw
+	struct STitleGutter
+	{
+		bool m_Allowed = false;
+		bool m_Active = false;
+		float m_X = 0.0f;
+		float m_W = 0.0f;
+	};
+
+	inline STitleGutter &TitleGutter()
+	{
+		static STitleGutter s_Gutter;
+		return s_Gutter;
+	}
+
+	// the height of a row on the Cecen and TClient settings pages, taller than DDNet's 20 so the rows of
+	// the blocks have room around their labels like in the block designs
+	inline float RowHeight()
+	{
+		return 24.0f;
+	}
+
+	// how far a block's title row and the margin under it reach into its padded background
+	inline float BlockHeaderHeight()
+	{
+		return RowHeight() + 5.0f;
 	}
 
 	// splits a page like VSplitMid; with one column the left view is the whole page, keeping the
@@ -24,6 +66,15 @@ namespace SixClientSettingsColumns
 			return;
 		}
 		MainView.VSplitRight(RightMargin, pLeft, nullptr);
+		STitleGutter &Gutter = TitleGutter();
+		if(Gutter.m_Allowed && BlockStyle() == BLOCK_STYLE_SIDE)
+		{
+			const float Width = std::clamp(MainView.w * 0.26f, 150.0f, 200.0f);
+			Gutter.m_Active = true;
+			Gutter.m_X = MainView.x + 4.0f;
+			Gutter.m_W = Width - 20.0f;
+			pLeft->VSplitLeft(Width, nullptr, pLeft);
+		}
 		*pRight = MainView;
 		pRight->x = MainView.x + MainView.w;
 		pRight->w = 0.0f;

@@ -1103,7 +1103,7 @@ static bool SameColorSplits(const std::vector<STextColorSplit> &vA, const std::v
 	return true;
 }
 
-void CMusicPlayerLyrics::Render(ITextRender *pTextRender, CUi *pUi, const CUIRect &Area, float FontSize, float Delta)
+void CMusicPlayerLyrics::Render(ITextRender *pTextRender, CUi *pUi, const CUIRect &Area, float FontSize, float Delta, const CUIRect *pClipRect)
 {
 	if(pTextRender == nullptr || pUi == nullptr || Area.w <= 0.0f || Area.h <= 0.0f)
 		return;
@@ -1228,7 +1228,7 @@ void CMusicPlayerLyrics::Render(ITextRender *pTextRender, CUi *pUi, const CUIRec
 			TextW = m_BaseLineWidth;
 		}
 
-		CUIRect Clip = Area;
+		CUIRect Clip = pClipRect ? *pClipRect : Area;
 		pUi->ClipEnable(&Clip);
 
 		m_vColorSplits.clear();

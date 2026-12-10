@@ -3602,6 +3602,323 @@ namespace
 		}
 	}
 
+	// 667client: the visualizer styles of the pill and the card
+	enum
+	{
+		VISUALIZER_STYLE_WAVES = 0,
+		VISUALIZER_STYLE_BARS,
+		VISUALIZER_STYLE_SPECTRUM,
+		VISUALIZER_STYLE_DOTS,
+		VISUALIZER_STYLE_PULSE,
+	};
+
+	enum
+	{
+		VISUALIZER_GROW_BOTTOM = 0,
+		VISUALIZER_GROW_CENTER,
+		VISUALIZER_GROW_UP,
+	};
+
+	static int MusicPlayerVisualizerStyle()
+	{
+		return std::clamp(g_Config.m_ScMusicPlayerVisualizerStyle, 0, 4);
+	}
+
+	static int MusicPlayerVisualizerGrow()
+	{
+		return std::clamp(g_Config.m_ScMusicPlayerVisualizerMode, 0, 2);
+	}
+
+	// what a visualizer draws from: the levels from low to high frequencies with a color for each, and
+	// the motion the waves and the pulse keep between frames, one value per band (bass, mids, treble)
+	struct SMusicVisualizerFrame
+	{
+		CUIRect m_Rect;
+		float m_PadX = 0.0f;
+		const float *m_pLevels = nullptr;
+		const ColorRGBA *m_pColors = nullptr;
+		int m_NumBars = 0;
+		ColorRGBA m_LineColor;
+		float m_Alpha = 1.0f;
+		float m_Scale = 1.0f;
+		float m_PixelWidth = 1.0f;
+		float m_Delta = 0.0f;
+		float *m_pBandPhase = nullptr;
+		float *m_pBandAverage = nullptr;
+		float *m_pBandEnergy = nullptr;
+		float *m_pBarHeight = nullptr;
+		float *m_pBarAverage = nullptr;
+	};
+
+	static CUIRect VisualizerLane(const SMusicVisualizerFrame &Frame)
+	{
+		return {Frame.m_Rect.x + Frame.m_PadX, Frame.m_Rect.y, std::max(1.0f, Frame.m_Rect.w - Frame.m_PadX * 2.0f), Frame.m_Rect.h};
+	}
+
+	static float VisualizerLevel(const SMusicVisualizerFrame &Frame, int Index)
+	{
+		return std::clamp(Frame.m_pLevels[std::clamp(Index, 0, Frame.m_NumBars - 1)], 0.0f, 1.0f);
+	}
+
+	// A hit is the band's level rising above its slow average. The energy follows the level and the hits,
+	// rising fast and falling slowly, so quiet parts calm down.
+	static float UpdateBandEnergy(const SMusicVisualizerFrame &Frame, int Band, float &Hit)
+	{
+		const int From = Band * Frame.m_NumBars / 3, To = std::max(From + 1, (Band + 1) * Frame.m_NumBars / 3);
+		float Level = 0.0f;
+		for(int i = From; i < To; i++)
+			Level += VisualizerLevel(Frame, i);
+		Level /= (float)(To - From);
+		float &Average = Frame.m_pBandAverage[Band];
+		float &Energy = Frame.m_pBandEnergy[Band];
+		Average += (Level - Average) * std::min(1.0f, Frame.m_Delta * 2.0f);
+		Hit = std::clamp((Level - Average) * 1.6f, 0.0f, 1.0f);
+		const float EnergyTarget = std::clamp(0.06f + 0.8f * Level + 0.6f * Hit, 0.0f, 1.0f);
+		Energy += (EnergyTarget - Energy) * std::min(1.0f, Frame.m_Delta * (EnergyTarget > Energy ? 12.0f : 4.0f));
+		return Energy;
+	}
+
+	// three waves for bass, mids and treble; they meet at both ends, which never move
+	static void DrawVisualizerWaves(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		struct SWave
+		{
+			int m_Band;
+			float m_Cycles; // across the width
+			float m_Speed; // phase, radians per second
+			float m_AmpShare; // of the lane's half height
+			float m_WidthPx; // line width in pixels at scale 1
+			float m_Alpha;
+		};
+		static constexpr SWave s_aWaves[] = {
+			{2, 4.6f, 4.5f, 0.6f, 1.3f, 0.45f}, // treble
+			{1, 2.4f, 3.0f, 0.8f, 1.8f, 0.7f}, // mids
+			{0, 1.25f, 2.0f, 1.0f, 2.5f, 1.0f}, // bass, drawn last so it is on top
+		};
+		const CUIRect Lane = VisualizerLane(Frame);
+		const float MidY = Lane.y + Lane.h * 0.5f;
+		const float MaxAmp = Lane.h * 0.44f;
+		const int NumPoints = std::clamp((int)(Lane.w / std::max(Frame.m_PixelWidth, 0.0001f) / 2.0f), 16, 64);
+		static std::vector<vec2> s_vPoints;
+		static std::vector<float> s_vHalfWidths;
+		for(const SWave &Wave : s_aWaves)
+		{
+			// the music drives the height and the flow: a hit makes the line jump and pushes it forward
+			const int Band = Wave.m_Band;
+			float Hit;
+			const float Energy = UpdateBandEnergy(Frame, Band, Hit);
+			Frame.m_pBandPhase[Band] = std::fmod(Frame.m_pBandPhase[Band] + Frame.m_Delta * Wave.m_Speed * (0.15f + 1.0f * Energy + 1.0f * Hit), 2.0f * pi * 64.0f);
+			const float Phase = Frame.m_pBandPhase[Band];
+			const float Amp = std::min(MaxAmp * Wave.m_AmpShare * Energy, Lane.h * 0.5f); // hits may not leave the lane
+			const float HalfWidth = 0.5f * Wave.m_WidthPx * Frame.m_PixelWidth * std::max(1.0f, Frame.m_Scale);
+			s_vPoints.resize(NumPoints + 1);
+			s_vHalfWidths.resize(NumPoints + 1);
+			for(int i = 0; i <= NumPoints; i++)
+			{
+				const float U = i / (float)NumPoints;
+				// the envelope stays flat near the ends, so only the middle part waves
+				const float Envelope = std::pow(std::sin(U * pi), 2.2f);
+				const float Y = MidY + std::sin(U * Wave.m_Cycles * 2.0f * pi + Phase) * Amp * Envelope;
+				s_vPoints[i] = vec2(Lane.x + U * Lane.w, Y);
+				s_vHalfWidths[i] = HalfWidth * (0.55f + 0.45f * Envelope);
+			}
+			DrawSmoothPolyline(pGraphics, s_vPoints, s_vHalfWidths, Frame.m_LineColor.WithMultipliedAlpha(Wave.m_Alpha * Frame.m_Alpha), Frame.m_PixelWidth);
+		}
+	}
+
+	// the top, or both edges in the middle, of a bar, column of dots or spectrum point of the given height
+	static void VisualizerSpan(const CUIRect &Lane, float Height, float &Top, float &Bottom)
+	{
+		switch(MusicPlayerVisualizerGrow())
+		{
+		case VISUALIZER_GROW_CENTER:
+			Top = Lane.y + (Lane.h - Height) * 0.5f;
+			break;
+		case VISUALIZER_GROW_UP:
+			Top = Lane.y;
+			break;
+		default:
+			Top = Lane.y + Lane.h - Height;
+			break;
+		}
+		Bottom = Top + Height;
+	}
+
+	// Thin bars as wide as the gaps between them, on whole pixels, fading from the tip to the base. Each
+	// bar pushes its level away from its own slow average, so hits shoot up, quiet parts drop low and a
+	// steady sound does not leave the bars standing still at one height.
+	static void DrawVisualizerBars(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		const CUIRect Lane = VisualizerLane(Frame);
+		const int Num = Frame.m_NumBars;
+		const float Px = std::max(Frame.m_PixelWidth, 0.0001f);
+		const auto Snap = [&](float Value) { return std::round(Value / Px) * Px; };
+		const float BarW = std::max(Px, Snap(Lane.w / (Num * 2 - 1)));
+		const float Gap = std::max(Px, Snap((Lane.w - BarW * Num) / std::max(1, Num - 1)));
+		const float StartX = Snap(Lane.x + (Lane.w - (BarW * Num + Gap * (Num - 1))) * 0.5f);
+		const bool Soft = IsSoftVisualizerRounding();
+		const float Rounding = Soft ? BarW * 0.5f : std::min(Px, BarW * 0.25f);
+		const float MaxH = Lane.h;
+		const float MinH = std::min(MaxH, std::max(Lane.h * 0.08f, Soft ? BarW : Px));
+		const float MidY = Lane.y + Lane.h * 0.5f;
+		const int Grow = MusicPlayerVisualizerGrow();
+
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		for(int i = 0; i < Num; i++)
+		{
+			const float Level = VisualizerLevel(Frame, i);
+			float &Average = Frame.m_pBarAverage[i];
+			Average += (Level - Average) * std::min(1.0f, Frame.m_Delta * 1.5f);
+			const float Target = std::clamp(Level + (Level - Average) * 1.8f, 0.0f, 1.0f);
+			float &Shown = Frame.m_pBarHeight[i];
+			Shown += (Target - Shown) * std::min(1.0f, Frame.m_Delta * (Target > Shown ? 30.0f : 12.0f));
+
+			const float H = std::max(MinH, Snap(MinH + (MaxH - MinH) * Shown));
+			const float X = StartX + i * (BarW + Gap);
+			const ColorRGBA Color = Frame.m_pColors[i];
+			const ColorRGBA Tip = Color.WithMultipliedAlpha(Frame.m_Alpha);
+			const ColorRGBA Base = Color.WithMultipliedAlpha(0.38f * Frame.m_Alpha);
+			if(Grow == VISUALIZER_GROW_CENTER)
+			{
+				const float Half = Snap(H * 0.5f);
+				pGraphics->DrawRectExt4(X, MidY - Half, BarW, Half, Tip, Tip, Base, Base, Rounding, IGraphics::CORNER_T);
+				pGraphics->DrawRectExt4(X, MidY, BarW, Half, Base, Base, Tip, Tip, Rounding, IGraphics::CORNER_B);
+			}
+			else if(Grow == VISUALIZER_GROW_UP)
+				pGraphics->DrawRectExt4(X, Lane.y, BarW, H, Base, Base, Tip, Tip, Rounding, IGraphics::CORNER_ALL);
+			else
+				pGraphics->DrawRectExt4(X, Lane.y + Lane.h - H, BarW, H, Tip, Tip, Base, Base, Rounding, IGraphics::CORNER_ALL);
+		}
+		pGraphics->QuadsEnd();
+	}
+
+	// a filled curve through the levels with a bright line on its edge
+	static void DrawVisualizerSpectrum(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		const CUIRect Lane = VisualizerLane(Frame);
+		const int Num = Frame.m_NumBars;
+		const int NumPoints = std::clamp((int)(Lane.w / std::max(Frame.m_PixelWidth, 0.0001f) / 2.0f), 16, 64);
+		const int Grow = MusicPlayerVisualizerGrow();
+		static std::vector<vec2> s_vTop, s_vBottom;
+		static std::vector<float> s_vHalfWidths;
+		static std::vector<ColorRGBA> s_vColors;
+		s_vTop.resize(NumPoints + 1);
+		s_vBottom.resize(NumPoints + 1);
+		s_vHalfWidths.resize(NumPoints + 1);
+		s_vColors.resize(NumPoints + 1);
+		for(int i = 0; i <= NumPoints; i++)
+		{
+			const float U = i / (float)NumPoints;
+			// smooth between the columns, and down to a sliver at both ends
+			const float Position = U * (Num - 1);
+			const int Index = std::min((int)Position, Num - 2);
+			const float T = Position - Index;
+			const float Smooth = (1.0f - std::cos(T * pi)) * 0.5f;
+			const float Level = mix(VisualizerLevel(Frame, Index), VisualizerLevel(Frame, Index + 1), Smooth);
+			const float Envelope = std::pow(std::sin(U * pi), 0.7f);
+			const float Height = std::max(Frame.m_PixelWidth * 2.0f, Lane.h * (0.08f + 0.92f * Level) * Envelope);
+			float Top, Bottom;
+			VisualizerSpan(Lane, Height, Top, Bottom);
+			const float X = Lane.x + U * Lane.w;
+			s_vTop[i] = vec2(X, Top);
+			s_vBottom[i] = vec2(X, Bottom);
+			s_vHalfWidths[i] = 0.5f * 1.6f * Frame.m_PixelWidth * std::max(1.0f, Frame.m_Scale);
+			s_vColors[i] = Frame.m_pColors[std::clamp((int)std::round(Position), 0, Num - 1)];
+		}
+
+		// the fill fades towards where the curve grows from
+		const float EdgeAlpha = 0.55f * Frame.m_Alpha;
+		const float BaseAlpha = (Grow == VISUALIZER_GROW_CENTER ? 0.55f : 0.06f) * Frame.m_Alpha;
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		for(int i = 0; i < NumPoints; i++)
+		{
+			const ColorRGBA A = s_vColors[i], B = s_vColors[i + 1];
+			const bool FromTop = Grow == VISUALIZER_GROW_UP;
+			const ColorRGBA TopA = A.WithMultipliedAlpha(FromTop ? BaseAlpha : EdgeAlpha), TopB = B.WithMultipliedAlpha(FromTop ? BaseAlpha : EdgeAlpha);
+			const ColorRGBA BottomA = A.WithMultipliedAlpha(FromTop ? EdgeAlpha : BaseAlpha), BottomB = B.WithMultipliedAlpha(FromTop ? EdgeAlpha : BaseAlpha);
+			pGraphics->SetColor4(TopA, TopB, BottomA, BottomB);
+			const IGraphics::CFreeformItem Item(s_vTop[i], s_vTop[i + 1], s_vBottom[i], s_vBottom[i + 1]);
+			pGraphics->QuadsDrawFreeform(&Item, 1);
+		}
+		pGraphics->QuadsEnd();
+		const ColorRGBA LineColor = Frame.m_LineColor.WithMultipliedAlpha(Frame.m_Alpha);
+		if(Grow != VISUALIZER_GROW_UP)
+			DrawSmoothPolyline(pGraphics, s_vTop, s_vHalfWidths, LineColor, Frame.m_PixelWidth);
+		if(Grow != VISUALIZER_GROW_BOTTOM)
+			DrawSmoothPolyline(pGraphics, s_vBottom, s_vHalfWidths, LineColor, Frame.m_PixelWidth);
+	}
+
+	// an LED meter: a column of dots for each level, the lit ones in its color
+	static void DrawVisualizerDots(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		const CUIRect Lane = VisualizerLane(Frame);
+		const int Num = Frame.m_NumBars;
+		const float ColumnW = Lane.w / Num;
+		const int Rows = std::clamp((int)std::round(Lane.h / ColumnW), 3, 7);
+		const float Cell = std::min(ColumnW, Lane.h / Rows);
+		const float Dot = Cell * 0.7f;
+		const float Rounding = IsSoftVisualizerRounding() ? Dot * 0.5f : Dot * 0.18f;
+		const float StartX = Lane.x + (Lane.w - Num * Cell) * 0.5f;
+		const float StartY = Lane.y + (Lane.h - Rows * Cell) * 0.5f;
+		const int Grow = MusicPlayerVisualizerGrow();
+		pGraphics->TextureClear();
+		pGraphics->QuadsBegin();
+		for(int i = 0; i < Num; i++)
+		{
+			const int Lit = std::clamp((int)std::round(VisualizerLevel(Frame, i) * Rows), 1, Rows);
+			for(int Row = 0; Row < Rows; Row++)
+			{
+				bool On;
+				if(Grow == VISUALIZER_GROW_UP)
+					On = Row < Lit;
+				else if(Grow == VISUALIZER_GROW_CENTER)
+					On = std::abs(Row - (Rows - 1) * 0.5f) < Lit * 0.5f;
+				else
+					On = Row >= Rows - Lit;
+				pGraphics->SetColor(Frame.m_pColors[i].WithMultipliedAlpha((On ? 1.0f : 0.16f) * Frame.m_Alpha));
+				pGraphics->DrawRectExt(StartX + i * Cell + (Cell - Dot) * 0.5f, StartY + Row * Cell + (Cell - Dot) * 0.5f, Dot, Dot, Rounding, IGraphics::CORNER_ALL);
+			}
+		}
+		pGraphics->QuadsEnd();
+	}
+
+	// three round lights for bass, mids and treble that swell with their band and glow on hits
+	static void DrawVisualizerPulse(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		const CUIRect Lane = VisualizerLane(Frame);
+		const float Slot = Lane.w / 3.0f;
+		const float MaxSize = std::min(Slot * 0.92f, Lane.h);
+		for(int Band = 0; Band < 3; Band++)
+		{
+			float Hit;
+			const float Energy = UpdateBandEnergy(Frame, Band, Hit);
+			const ColorRGBA Color = Frame.m_pColors[std::clamp(Band * (Frame.m_NumBars - 1) / 2, 0, Frame.m_NumBars - 1)];
+			const vec2 Center(Lane.x + Slot * (Band + 0.5f), Lane.y + Lane.h * 0.5f);
+			const float Size = MaxSize * (0.32f + 0.5f * Energy);
+			const float Glow = std::min(MaxSize, Size * (1.25f + 0.35f * Hit));
+			const CUIRect GlowRect = {Center.x - Glow * 0.5f, Center.y - Glow * 0.5f, Glow, Glow};
+			const CUIRect CoreRect = {Center.x - Size * 0.5f, Center.y - Size * 0.5f, Size, Size};
+			DrawSmoothRoundedRect(pGraphics, GlowRect, Glow * 0.5f, Color.WithMultipliedAlpha((0.14f + 0.3f * Hit) * Frame.m_Alpha), Frame.m_PixelWidth);
+			DrawSmoothRoundedRect(pGraphics, CoreRect, Size * 0.5f, Color.WithMultipliedAlpha(Frame.m_Alpha), Frame.m_PixelWidth);
+		}
+	}
+
+	static void DrawVisualizer(IGraphics *pGraphics, const SMusicVisualizerFrame &Frame)
+	{
+		if(Frame.m_NumBars < 2 || Frame.m_Rect.w <= 0.0f || Frame.m_Rect.h <= 0.0f)
+			return;
+		switch(MusicPlayerVisualizerStyle())
+		{
+		case VISUALIZER_STYLE_BARS: DrawVisualizerBars(pGraphics, Frame); break;
+		case VISUALIZER_STYLE_SPECTRUM: DrawVisualizerSpectrum(pGraphics, Frame); break;
+		case VISUALIZER_STYLE_DOTS: DrawVisualizerDots(pGraphics, Frame); break;
+		case VISUALIZER_STYLE_PULSE: DrawVisualizerPulse(pGraphics, Frame); break;
+		default: DrawVisualizerWaves(pGraphics, Frame); break;
+		}
+	}
+
 } // namespace
 
 class CMusicPlayerArtDecodeJob : public IJob
@@ -3986,6 +4303,9 @@ public:
 	float m_aWavePhase[3] = {};
 	float m_aWaveAverage[3] = {};
 	float m_aWaveEnergy[3] = {};
+	// 667client: the bars visualizer: shown height and slow average level of each column
+	float m_aBarHeight[VISUALIZER_BARS] = {};
+	float m_aBarAverage[VISUALIZER_BARS] = {};
 	float m_LyricsTimerWidthAnim = 0.0f;
 	float m_LyricsTimerHeightAnim = 0.0f;
 	CMusicPlayer::SHudReservation m_HudReservation;
@@ -5666,8 +5986,7 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 
 	if(RenderVisualizer)
 	{
-		// Three waves for bass, mids and treble. The levels run from low to high frequencies, so each
-		// line takes the average of a third of them for its height; it tapers to nothing at both ends.
+		// the visualizer in the right end of the pill, in the style picked in the settings
 		if(m_RectPreview)
 		{
 			UiClipEnable(HudToUiRect({View.x, TopBandY, View.w, TopBandH}, UiScreen, Width, Height), Height);
@@ -5697,66 +6016,25 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 		AccentColor = LineColor.WithAlpha(1.0f);
 
 		const std::array<float, CImpl::VISUALIZER_BARS> aVisualizerLevels = m_pImpl->VisualizerLevels();
-		auto BandLevel = [&](int Band) {
-			const int From = Band * NumBars / 3, To = std::max(From + 1, (Band + 1) * NumBars / 3);
-			float Sum = 0.0f;
-			for(int i = From; i < To; i++)
-				Sum += std::clamp(aVisualizerLevels[i], 0.0f, 1.0f);
-			return Sum / (float)(To - From);
-		};
-
-		struct SWave
-		{
-			int m_Band;
-			float m_Cycles; // across the width
-			float m_Speed; // phase, radians per second
-			float m_AmpShare; // of the lane's half height
-			float m_WidthPx; // line width in pixels at scale 1
-			float m_Alpha;
-		};
-		static constexpr SWave s_aWaves[] = {
-			{2, 4.6f, 4.5f, 0.6f, 1.3f, 0.45f}, // treble
-			{1, 2.4f, 3.0f, 0.8f, 1.8f, 0.7f}, // mids
-			{0, 1.25f, 2.0f, 1.0f, 2.5f, 1.0f}, // bass, drawn last so it is on top
-		};
-		const float InnerPadX = 0.8f * Scale * WidthScale;
-		const float LaneX = VisualRect.x + InnerPadX;
-		const float LaneW = std::max(1.0f, VisualRect.w - InnerPadX * 2.0f);
-		const float MidY = VisualRect.y + VisualRect.h * 0.5f;
-		const float MaxAmp = VisualRect.h * 0.44f;
-		const int NumPoints = std::clamp((int)(LaneW / std::max(PixelWidth, 0.0001f) / 2.0f), 16, 64);
-		static std::vector<vec2> s_vPoints;
-		static std::vector<float> s_vHalfWidths;
-		for(const SWave &Wave : s_aWaves)
-		{
-			// The music drives both the height and the flow: a hit is the level rising above its slow
-			// average, it makes the line jump and pushes the wave forward; quiet parts nearly stop it.
-			const int Band = Wave.m_Band;
-			const float Level = BandLevel(Band);
-			float &Average = m_pImpl->m_aWaveAverage[Band];
-			float &Energy = m_pImpl->m_aWaveEnergy[Band];
-			Average += (Level - Average) * std::min(1.0f, Delta * 2.0f);
-			const float Hit = std::clamp((Level - Average) * 1.6f, 0.0f, 1.0f);
-			const float EnergyTarget = std::clamp(0.06f + 0.8f * Level + 0.6f * Hit, 0.0f, 1.0f);
-			Energy += (EnergyTarget - Energy) * std::min(1.0f, Delta * (EnergyTarget > Energy ? 12.0f : 4.0f));
-			m_pImpl->m_aWavePhase[Band] = std::fmod(m_pImpl->m_aWavePhase[Band] + Delta * Wave.m_Speed * (0.15f + 1.0f * Energy + 1.0f * Hit), 2.0f * pi * 64.0f);
-			const float Phase = m_pImpl->m_aWavePhase[Band];
-			const float Amp = std::min(MaxAmp * Wave.m_AmpShare * Energy, VisualRect.h * 0.5f); // hits may not leave the lane
-			const float HalfWidth = 0.5f * Wave.m_WidthPx * PixelWidth * std::max(1.0f, Scale);
-			s_vPoints.resize(NumPoints + 1);
-			s_vHalfWidths.resize(NumPoints + 1);
-			for(int i = 0; i <= NumPoints; i++)
-			{
-				const float U = i / (float)NumPoints;
-				// all lines meet at the same two ends that never move: the envelope stays flat near
-				// the ends, so only the middle part waves
-				const float Envelope = std::pow(std::sin(U * pi), 2.2f);
-				const float Y = MidY + std::sin(U * Wave.m_Cycles * 2.0f * pi + Phase) * Amp * Envelope;
-				s_vPoints[i] = vec2(LaneX + U * LaneW, Y);
-				s_vHalfWidths[i] = HalfWidth * (0.55f + 0.45f * Envelope);
-			}
-			DrawSmoothPolyline(Graphics(), s_vPoints, s_vHalfWidths, LineColor.WithMultipliedAlpha(Wave.m_Alpha), PixelWidth);
-		}
+		std::array<ColorRGBA, CImpl::VISUALIZER_BARS> aVisualizerColors;
+		for(int i = 0; i < NumBars; i++)
+			aVisualizerColors[i] = ResolveVisualizerBarColor(UseCoverVisualizerColor, StaticVisualizerColorMode, m_pImpl->m_HasCoverBarTint, m_pImpl->m_HasCoverTint, aVisualizerBarColors, i, ContentAlpha);
+		SMusicVisualizerFrame Frame;
+		Frame.m_Rect = VisualRect;
+		Frame.m_PadX = 0.8f * Scale * WidthScale;
+		Frame.m_pLevels = aVisualizerLevels.data();
+		Frame.m_pColors = aVisualizerColors.data();
+		Frame.m_NumBars = NumBars;
+		Frame.m_LineColor = LineColor;
+		Frame.m_Scale = Scale;
+		Frame.m_PixelWidth = PixelWidth;
+		Frame.m_Delta = Delta;
+		Frame.m_pBandPhase = m_pImpl->m_aWavePhase;
+		Frame.m_pBandAverage = m_pImpl->m_aWaveAverage;
+		Frame.m_pBandEnergy = m_pImpl->m_aWaveEnergy;
+		Frame.m_pBarHeight = m_pImpl->m_aBarHeight;
+		Frame.m_pBarAverage = m_pImpl->m_aBarAverage;
+		DrawVisualizer(Graphics(), Frame);
 		if(m_RectPreview)
 			Ui()->ClipDisable();
 		else
@@ -5856,7 +6134,8 @@ void CMusicPlayer::RenderMusicPlayer(bool ForcePreview)
 	const float UiTitleFont = TitleFont * UiFontScale;
 	if(ShowLyricsLine)
 	{
-		m_pImpl->m_Lyrics.Render(TextRender(), Ui(), UiTitleRect, UiTitleFont, Delta);
+		const CUIRect LyricsClip = PreviewClipRect(UiTitleRect, Height);
+		m_pImpl->m_Lyrics.Render(TextRender(), Ui(), UiTitleRect, UiTitleFont, Delta, &LyricsClip);
 	}
 	else if(ShowGameTimer || ShowTitleText)
 	{
@@ -6047,19 +6326,25 @@ void CMusicPlayer::RenderMusicPlayerCard(bool ForcePreview)
 	const float VisualH = 8.0f * Scale;
 	const CUIRect VisualRect = {Card.x + Card.w - Pad - 1.0f * Scale - VisualW, Card.y + Pad + 1.0f * Scale, VisualW, VisualH};
 	const std::array<float, CImpl::VISUALIZER_BARS> aLevels = m_pImpl->VisualizerLevels();
-	const float BarGap = 1.0f * Scale;
-	const float BarW = std::max(0.5f, (VisualRect.w - BarGap * (NumBars - 1)) / std::max(1, NumBars));
-	const float BarRounding = IsSoftVisualizerRounding() ? BarW * 0.5f : 0.0f;
-	Graphics()->TextureClear();
-	Graphics()->QuadsBegin();
-	for(int i = 0; i < NumBars; ++i)
-	{
-		const float Activity = std::clamp(aLevels[i], 0.0f, 1.0f);
-		const float BarH = std::max(BarW, VisualRect.h * (0.18f + 0.82f * Activity));
-		Graphics()->SetColor(BarColor(i).WithMultipliedAlpha(ModuleAlpha));
-		Graphics()->DrawRectExt(VisualRect.x + i * (BarW + BarGap), VisualRect.y + VisualRect.h - BarH, BarW, BarH, BarRounding, IGraphics::CORNER_ALL);
-	}
-	Graphics()->QuadsEnd();
+	std::array<ColorRGBA, CImpl::VISUALIZER_BARS> aColors;
+	for(int i = 0; i < NumBars; i++)
+		aColors[i] = BarColor(i);
+	SMusicVisualizerFrame Frame;
+	Frame.m_Rect = VisualRect;
+	Frame.m_pLevels = aLevels.data();
+	Frame.m_pColors = aColors.data();
+	Frame.m_NumBars = NumBars;
+	Frame.m_LineColor = BarColor(NumBars / 2);
+	Frame.m_Alpha = ModuleAlpha;
+	Frame.m_Scale = Scale;
+	Frame.m_PixelWidth = Width / std::max(1.0f, (float)Graphics()->WindowWidth()) * PreviewPixelFactor(Height);
+	Frame.m_Delta = Delta;
+	Frame.m_pBandPhase = m_pImpl->m_aWavePhase;
+	Frame.m_pBandAverage = m_pImpl->m_aWaveAverage;
+	Frame.m_pBandEnergy = m_pImpl->m_aWaveEnergy;
+	Frame.m_pBarHeight = m_pImpl->m_aBarHeight;
+	Frame.m_pBarAverage = m_pImpl->m_aBarAverage;
+	DrawVisualizer(Graphics(), Frame);
 
 	const float TextX = ArtRect.x + ArtRect.w + 3.0f * Scale;
 	const float ProgressH = 1.3f * Scale;
@@ -6127,15 +6412,18 @@ float CMusicPlayer::PreviewPixelFactor(float Height) const
 	return (Ui()->Screen()->h / std::max(Height, 1.0f)) / m_RectPreviewScale;
 }
 
-void CMusicPlayer::UiClipEnable(const CUIRect &UiRect, float Height)
+// a rect laid out in UI units of the full-screen HUD, where it shows in the UI screen
+CUIRect CMusicPlayer::PreviewClipRect(const CUIRect &UiRect, float Height) const
 {
 	if(!m_RectPreview)
-	{
-		Ui()->ClipEnable(&UiRect);
-		return;
-	}
+		return UiRect;
 	const float Factor = m_RectPreviewScale / (Ui()->Screen()->h / std::max(Height, 1.0f));
-	const CUIRect Clip = {m_RectPreviewOffset.x + UiRect.x * Factor, m_RectPreviewOffset.y + UiRect.y * Factor, UiRect.w * Factor, UiRect.h * Factor};
+	return {m_RectPreviewOffset.x + UiRect.x * Factor, m_RectPreviewOffset.y + UiRect.y * Factor, UiRect.w * Factor, UiRect.h * Factor};
+}
+
+void CMusicPlayer::UiClipEnable(const CUIRect &UiRect, float Height)
+{
+	const CUIRect Clip = PreviewClipRect(UiRect, Height);
 	Ui()->ClipEnable(&Clip);
 }
 

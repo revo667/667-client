@@ -68,7 +68,8 @@ public:
 	void TickDisplay(float Delta);
 	float PreferredTextSlotWidth(ITextRender *pTextRender, float FontSize, float MaxWidth, float Scale, float WidthScale) const;
 
-	void Render(ITextRender *pTextRender, CUi *pUi, const CUIRect &Area, float FontSize, float Delta);
+	// pClipRect is where the line may show on screen when that is not Area, as in the settings preview
+	void Render(ITextRender *pTextRender, CUi *pUi, const CUIRect &Area, float FontSize, float Delta, const CUIRect *pClipRect = nullptr);
 	// Text containers are tied to the glyph atlas; drop them on resize and shutdown
 	void ResetTextCache();
 

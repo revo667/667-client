@@ -114,6 +114,7 @@ private:
 	void MapHudScreen(float Width, float Height);
 	void MapUiScreen(float Height);
 	float PreviewPixelFactor(float Height) const;
+	CUIRect PreviewClipRect(const CUIRect &UiRect, float Height) const;
 	void UiClipEnable(const CUIRect &UiRect, float Height);
 
 	void RenderMusicPlayer(bool ForcePreview);

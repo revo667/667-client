@@ -42,6 +42,18 @@ class CDemoTeeEditor; // 667client
 
 struct SSocialCard; // 667client
 
+// 667client: the live previews at the top of some settings blocks
+enum
+{
+	SETTINGS_PREVIEW_PLAYER_INDICATOR = 0,
+	SETTINGS_PREVIEW_FINISH_PREDICTION,
+	SETTINGS_PREVIEW_CHAT,
+	SETTINGS_PREVIEW_CHAT_MEDIA,
+	SETTINGS_PREVIEW_TEE_TRAILS,
+	SETTINGS_PREVIEW_RUN_ANALYSIS,
+};
+inline constexpr float SETTINGS_PREVIEW_HEIGHT = 84.0f; // 667client
+
 class CMenus : public CComponent
 {
 	friend class CDemoTeeEditor; // 667client
@@ -67,6 +79,17 @@ public:
 	// 667client
 
 	int DoButton_CheckBox_Common(const void *pId, const char *pText, const char *pBoxText, const CUIRect *pRect, unsigned Flags);
+	void DoSettingsBlockTitle(const CUIRect *pRect, const char *pTitle, float FontSize); // 667client
+	// 667client: blocks of the settings pages that collapse with the layered block style. Blocks of a
+	// known height go through BeginSettingsBlock, which gives the height they take now; sections measured
+	// after drawing go between BeginSettingsSection and EndSettingsSection. EndSettingsBlock closes the
+	// last block before the next one is laid out and before the page's scroll region ends.
+	float BeginSettingsBlock(const void *pPage, float Height); // 667client
+	void BeginSettingsSection(const void *pPage); // 667client
+	void EndSettingsSection(CUIRect *pColumn); // 667client
+	void EndSettingsBlock(); // 667client
+	void DoSettingsBlockPreview(CUIRect *pView, int Kind); // 667client
+	void RenderSettingsBlockPreview(const CUIRect &Area, int Kind); // 667client
 	int DoButton_CheckBox(const void *pId, const char *pText, int Checked, const CUIRect *pRect);
 	int DoButton_CheckBoxAutoVMarginAndSet(const void *pId, const char *pText, int *pValue, CUIRect *pRect, float VMargin);
 	int DoButton_CheckBox_Number(const void *pId, const char *pText, int Checked, const CUIRect *pRect);

@@ -1606,6 +1606,8 @@ float CUi::DoScrollbarV(const void *pId, const CUIRect *pRect, float Current)
 float CUi::DoScrollbarH(const void *pId, const CUIRect *pRect, float Current, const ColorRGBA *pColorInner, const char *pValueText)
 {
 	// 667client
+	if(!pColorInner)
+		SixClientUiTheme::SettingsRowDivider(*pRect);
 
 	Current = std::clamp(Current, 0.0f, 1.0f);
 
@@ -1713,7 +1715,7 @@ float CUi::DoScrollbarH(const void *pId, const CUIRect *pRect, float Current, co
 	else
 	{
 		// 667client
-		if(SixClientUiTheme::IsCecenUiScope() && !SixClientUiTheme::IsCustomUiScrollbar())
+		if((SixClientUiTheme::IsCecenUiScope() && !SixClientUiTheme::IsCustomUiScrollbar()) || SixClientUiTheme::SettingsSwitchScopeRef())
 		{
 			const bool Active = CheckActiveItem(pId) || HotItem() == pId;
 			const float Center = Handle.x + Handle.w / 2.0f;
@@ -1786,8 +1788,24 @@ bool CUi::DoScrollbarOption(const void *pId, int *pOption, const CUIRect *pRect,
 	else
 		pRect->VSplitMid(&Label, &ScrollBar, std::min(10.0f, pRect->w * 0.05f));
 
-	const float FontSize = Label.h * CUi::ms_FontmodHeight * 0.8f;
-	DoLabel(&Label, aBuf, FontSize, TEXTALIGN_ML);
+	const float FontSize = (SixClientUiTheme::SettingsSwitchScopeRef() ? std::min(Label.h, 22.0f) : Label.h) * CUi::ms_FontmodHeight * 0.8f;
+	// 667client: on the settings pages the name on the left and the value at the end of the label
+	if(SixClientUiTheme::SettingsSwitchScopeRef() && !MultiLine)
+	{
+		char aValue[128];
+		if(!Infinite || Value != Max)
+			str_format(aValue, sizeof(aValue), "%i%s", Value, pSuffix);
+		else
+			str_copy(aValue, "∞");
+		CUIRect Name = Label;
+		Name.VSplitRight(5.0f, &Name, nullptr);
+		DoLabel(&Name, pStr, FontSize, TEXTALIGN_ML);
+		TextRender()->TextColor(ColorRGBA(0.63f, 0.65f, 0.7f, 1.0f));
+		DoLabel(&Name, aValue, FontSize, TEXTALIGN_MR);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+	else
+		DoLabel(&Label, aBuf, FontSize, TEXTALIGN_ML);
 
 	// 667client
 	SixClientSettingsSearch::DrawItemHighlight(pId, pRect);

@@ -84,7 +84,7 @@ void CMenus::RenderSettingsSixClientSensitivity(CUIRect MainView)
 		CUIRect View = DrawBlock(LeftView, LineSize + 10.0f * (MarginSmall + LineSize));
 		CUIRect Label, Button;
 		View.HSplitTop(LineSize, &Label, &View);
-		Ui()->DoLabel(&Label, ScLocalize("Sensitivity"), HeadlineFontSize, TEXTALIGN_ML);
+		DoSettingsBlockTitle(&Label, ScLocalize("Sensitivity"), HeadlineFontSize);
 
 		static CLineInputNumber s_SensInput, s_DpiInput;
 		static int s_SensSynced = -1, s_DpiSynced = -1;
@@ -129,7 +129,7 @@ void CMenus::RenderSettingsSixClientSensitivity(CUIRect MainView)
 		CUIRect View = DrawBlock(SixClientSettingsColumns::SingleColumn() ? LeftView : RightView, LineSize + 4.0f * (MarginSmall + LineSize));
 		CUIRect Label, Button;
 		View.HSplitTop(LineSize, &Label, &View);
-		Ui()->DoLabel(&Label, ScLocalize("Aim Trainer"), HeadlineFontSize, TEXTALIGN_ML);
+		DoSettingsBlockTitle(&Label, ScLocalize("Aim Trainer"), HeadlineFontSize);
 
 		View.HSplitTop(MarginSmall, nullptr, &View);
 		View.HSplitTop(LineSize, &Button, &View);

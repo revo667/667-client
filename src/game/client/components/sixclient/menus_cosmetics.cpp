@@ -51,7 +51,9 @@ void CMenus::RenderSettingsSixClientCosmetics(CUIRect MainView)
 		if(!s_SectionBoxes.empty())
 			Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
 		s_SectionBoxes.push_back(Column);
+		BeginSettingsSection(&s_SectionBoxes);
 		(this->*pfnRender)(Column);
+		EndSettingsSection(&Column);
 		s_SectionBoxes.back().h = Column.y - s_SectionBoxes.back().y;
 	};
 	Section(&CMenus::RenderTClientPet);

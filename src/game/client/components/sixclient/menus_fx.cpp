@@ -48,7 +48,7 @@ void CMenus::RenderSettingsSixClientFx(CUIRect &Column, bool HookColumn)
 		Value = Ui()->DoDropDown(&Select, Value, pItems, Num, State);
 	};
 	const auto DrawFxTitle = [&](CUIRect Title, const char *pText, CButtonContainer *pAuthor) {
-		Ui()->DoLabel(&Title, pText, HeadlineFontSize, TEXTALIGN_ML);
+		DoSettingsBlockTitle(&Title, pText, HeadlineFontSize);
 	};
 
 	if(HookColumn)

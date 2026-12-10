@@ -69,7 +69,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 		g_Config.m_ScDiscordAllowJoin = DefaultConfig::ScDiscordAllowJoin;
 	}
 	Ui()->DoToolTip(&s_ResetButton, &ResetButton, ScLocalize("Reset to defaults"));
-	Ui()->DoLabel(&Title, ScLocalize("Discord Rich Presence"), HeadlineFontSize, TEXTALIGN_ML);
+	DoSettingsBlockTitle(&Title, ScLocalize("Discord Rich Presence"), HeadlineFontSize);
 
 	CUIRect Line;
 	Block.HSplitTop(MarginSmall, nullptr, &Block);

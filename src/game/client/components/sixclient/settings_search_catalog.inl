@@ -90,6 +90,8 @@
 	{"Show current time", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerShowCurrentTime, &g_Config.m_ScMusicPlayer},
 	{"Open dock on hover", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicDock, &g_Config.m_ScMusicPlayer},
 	{"Text scale", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerTextScale, &g_Config.m_ScMusicPlayer},
+	{"Visualizer", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerVisualizerStyle, &g_Config.m_ScMusicPlayer},
+	{"Visualizer grows from", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerVisualizerMode, &g_Config.m_ScMusicPlayer},
 	{"Columns", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerVisualizerColumns, &g_Config.m_ScMusicPlayer},
 	{"Rounding", SETTINGS_NAV_LEAF_SC_UI, "Music Player", &g_Config.m_ScMusicPlayerVisualizerRounding, &g_Config.m_ScMusicPlayer},
 
@@ -129,6 +131,7 @@
 	{"Cecen UI (settings layout)", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiStyle, &g_Config.m_ScUiStyle},
 	{"ESC menu", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScEscMenuStyle, &g_Config.m_ScUiStyle},
 	{"Settings menu", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScSettingsStyle, &g_Config.m_ScUiStyle},
+	{"Settings blocks", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScSettingsBlockStyle, nullptr},
 	{"Look", SETTINGS_NAV_LEAF_SC_UI, "UI", &g_Config.m_ScUiLiquidGlass, nullptr},
 	{"Liquid glass panels", SETTINGS_NAV_LEAF_SC_UI, "Look", &g_Config.m_ScUiLiquidGlass, &g_Config.m_ScUiLiquidGlass},
 	{"Glass darkness", SETTINGS_NAV_LEAF_SC_UI, "Look", &g_Config.m_ScUiGlassOpacity, &g_Config.m_ScUiLiquidGlass},

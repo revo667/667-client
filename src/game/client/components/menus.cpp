@@ -371,13 +371,25 @@ int CMenus::DoButton_Favorite(const void *pButtonId, const void *pParentId, bool
 int CMenus::DoButton_CheckBox_Common(const void *pId, const char *pText, const char *pBoxText, const CUIRect *pRect, const unsigned Flags)
 {
 	// 667client
-	if(SixClientUiTheme::IsCecenUiScope() && !SixClientUiTheme::IsCustomUiCheckbox() && (pBoxText[0] == '\0' || str_comp(pBoxText, "X") == 0))
+	if(SixClientUiTheme::IsSwitchCheckbox() && (pBoxText[0] == '\0' || str_comp(pBoxText, "X") == 0))
 	{
 		const bool On = pBoxText[0] == 'X';
+		SixClientUiTheme::SettingsRowDivider(*pRect);
 		CUIRect Track, Label;
-		pRect->VSplitLeft(pRect->h * 1.6f, &Track, &Label);
-		Label.VSplitLeft(7.0f, nullptr, &Label);
-		Track.HMargin(pRect->h * 0.18f, &Track);
+		if(SixClientUiTheme::IsSwitchOnRight())
+		{
+			// the settings pages: a switch like the one of the block designs at the end of the row
+			const float TrackH = std::min(pRect->h * 0.72f, 18.0f);
+			pRect->VSplitRight(TrackH * 1.75f, &Label, &Track);
+			Label.VSplitRight(7.0f, &Label, nullptr);
+			Track.HMargin((Track.h - TrackH) / 2.0f, &Track);
+		}
+		else
+		{
+			pRect->VSplitLeft(pRect->h * 1.6f, &Track, &Label);
+			Label.VSplitLeft(7.0f, nullptr, &Label);
+			Track.HMargin(pRect->h * 0.18f, &Track);
+		}
 
 		static std::unordered_map<const void *, float> s_KnobPositions;
 		float &Knob = s_KnobPositions.try_emplace(pId, On ? 1.0f : 0.0f).first->second;
@@ -392,7 +404,8 @@ int CMenus::DoButton_CheckBox_Common(const void *pId, const char *pText, const c
 		const CUIRect KnobRect = {Track.x + 2.0f + Knob * (Track.w - 4.0f - KnobSize), Track.y + 2.0f, KnobSize, KnobSize};
 		KnobRect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.95f), IGraphics::CORNER_ALL, KnobSize / 2.0f);
 
-		Ui()->DoLabel(&Label, pText, (pRect->h - 4.0f) * CUi::ms_FontmodHeight, TEXTALIGN_ML);
+		const float LabelHeight = SixClientUiTheme::IsSwitchOnRight() ? std::min(pRect->h - 4.0f, 17.5f) : pRect->h - 4.0f;
+		Ui()->DoLabel(&Label, pText, LabelHeight * CUi::ms_FontmodHeight, TEXTALIGN_ML);
 		SixClientSettingsSearch::DrawItemHighlight(pId, pRect);
 		return Ui()->DoButtonLogic(pId, 0, pRect, Flags);
 	}
@@ -471,6 +484,7 @@ ColorHSLA CMenus::DoLine_ColorPicker(CButtonContainer *pResetId, const float Lin
 	pMainRect->HSplitTop(BottomMargin, nullptr, pMainRect);
 
 	// 667client
+	SixClientUiTheme::SettingsRowDivider(Section);
 	const bool ShowLineReset = true;
 	if(ShowLineReset)
 	{
@@ -489,7 +503,7 @@ ColorHSLA CMenus::DoLine_ColorPicker(CButtonContainer *pResetId, const float Lin
 	}
 	else if(CheckBoxSpacing)
 	{
-		Label.VSplitLeft(Label.h + 5.0f, nullptr, &Label);
+		Label.VSplitLeft(SixClientUiTheme::CheckboxLabelOffset(Label.h), nullptr, &Label); // 667client
 	}
 	if(pCheckBoxValue == nullptr)
 	{
