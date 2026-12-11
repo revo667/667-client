@@ -15,11 +15,11 @@
 
 void CMenus::RenderSettingsSixClientFx(CUIRect &Column, bool HookColumn)
 {
-	const float LineSize = 20.0f;
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float LineSize = SixClientSettingsColumns::RowHeight();
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 	const float Row = MarginSmall + LineSize;
 
 	const auto RowCheck = [&](CUIRect &View, int *pValue, const char *pText) {

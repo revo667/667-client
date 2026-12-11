@@ -1524,6 +1524,7 @@ set(EXPECTED_DATA
   audio/wp_switch-03.wv
   autoexec_server.cfg
   background_noise.png
+  667Client/audio/171697__nenadsimic__menu-selection-click.wv
   667Client/audio/menu_click.opus
   667Client/client_indicator.png
   667Client/gui_logo.png

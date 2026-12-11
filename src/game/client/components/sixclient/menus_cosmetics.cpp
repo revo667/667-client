@@ -13,10 +13,10 @@
 
 void CMenus::RenderSettingsSixClientCosmetics(CUIRect MainView)
 {
-	const float MarginSmall = 5.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float MarginBetweenSections = 30.0f;
-	const float SectionPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float MarginBetweenViews = 20.0f;
+	const float MarginBetweenSections = 20.0f;
+	const float SectionPadding = MarginBetweenViews * 0.5f;
 
 	static CScrollRegion s_ScrollRegion;
 	CScrollRegionParams ScrollParams;

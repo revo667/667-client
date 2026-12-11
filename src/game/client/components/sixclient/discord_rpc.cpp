@@ -16,6 +16,13 @@
 #include <engine/discord.h>
 #include <engine/shared/config.h>
 
+#if !defined(CONF_DISCORD)
+void SixClientResolveDiscordImage(char *pDst, int DstSize, const char *pConfigured)
+{
+	str_copy(pDst, SIXCLIENT_DISCORD_DEFAULT_LARGE_IMAGE, DstSize);
+}
+#endif
+
 static void AppendDiscordVar(char *pBuf, int BufSize, const char *pName, int NameLength, const SDiscordPresenceVars &Vars)
 {
 	char aNumber[16];

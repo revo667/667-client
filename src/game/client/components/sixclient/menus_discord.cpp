@@ -24,12 +24,12 @@
 
 void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 {
-	const float LineSize = 20.0f;
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float BlockPadding = 20.0f;
-	const float LabelWidth = 120.0f;
-	const float HintFontSize = 11.0f;
+	const float LineSize = SixClientSettingsColumns::RowHeight();
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float BlockPadding = 14.0f;
+	const float LabelWidth = 108.0f;
+	const float HintFontSize = 10.0f;
 	const float PreviewHeight = 92.0f;
 	const float Row = LineSize + MarginSmall;
 

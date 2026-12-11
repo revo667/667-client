@@ -63,6 +63,8 @@ namespace
 		SC_LEGACY_FEATURE(ScUiStyle, "sc_ui_style"),
 		SC_LEGACY_FEATURE(ScEscMenuStyle, "sc_esc_menu_style"),
 		SC_LEGACY_FEATURE(ScSettingsStyle, "sc_settings_style"),
+		SC_LEGACY_FEATURE(ScUiSurfaceStyle, "sc_ui_surface_style"),
+		SC_LEGACY_FEATURE(ScUiSurfaceOpacity, "sc_ui_surface_opacity"),
 		SC_LEGACY_FEATURE(ScUiLiquidGlass, "sc_ui_liquid_glass"),
 		SC_LEGACY_FEATURE(ScUiPillButtons, "sc_ui_pill_buttons"),
 		SC_LEGACY_FEATURE(ScChatMessageActions, "sc_chat_message_actions"),
@@ -82,6 +84,7 @@ namespace
 		SC_LEGACY_FEATURE(ScAssetsMarket, "sc_assets_market"),
 		SC_LEGACY_FEATURE(ScBetterPreview, "sc_better_preview"),
 		SC_LEGACY_FEATURE(ScMenuClickSound, "sc_menu_click_sound"),
+		SC_LEGACY_FEATURE(ScMenuHoverSound, "sc_menu_hover_sound"),
 		SC_LEGACY_FEATURE(ScMenuRainBackground, "sc_menu_rain_background"),
 		SC_LEGACY_FEATURE(ScStartMenuFox, "sc_start_menu_fox"),
 		SC_LEGACY_FEATURE(ScStartMenuIntro, "sc_start_menu_intro"),
@@ -565,12 +568,12 @@ static bool ScUiThemeIsPresetActive(const SScUiThemePreset &Preset)
 void CMenus::RenderSettingsSixClientChatBlock(CUIRect &Column)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
-	const float ColorPickerLineSize = 25.0f;
-	const float ColorPickerSpacing = 5.0f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
+	const float ColorPickerLineSize = 22.0f;
+	const float ColorPickerSpacing = 3.5f;
 
 	const bool ModernExpanded = g_Config.m_ScChatModernStyle != 0;
 	const float ModernExpandedTargetHeight = MarginSmall + LineSize + MarginSmall + LineSize + 7.0f * (ColorPickerSpacing + ColorPickerLineSize);
@@ -694,10 +697,10 @@ void CMenus::RenderSettingsSixClientChatBlock(CUIRect &Column)
 void CMenus::RenderSettingsSixClientChatMediaBlock(CUIRect &Column)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 
 	const bool Expanded = g_Config.m_ScChatMediaPreview != 0;
 	const float DomainsHeight = g_Config.m_ScChatMediaContentFilter ? 2.0f * (MarginSmall + LineSize) : 0.0f;
@@ -1005,10 +1008,10 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 	if(!m_SettingsSidebarTabs)
 	{
 		CUIRect HudButtonRow;
@@ -1111,8 +1114,8 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	const bool CornerIndicatorBlocked = GameClient()->m_AspectRatio.IsBlockedByFng();
 	const bool CornerIndicatorShowSizes = CornerIndicatorEnabled && g_Config.m_ScCornerIndicatorProximity == 0;
 	const bool CornerIndicatorShowCustomColors = CornerIndicatorEnabled && g_Config.m_ScCornerIndicatorCustomColors != 0;
-	const float CornerIndicatorColorPickerLineSize = 25.0f;
-	const float CornerIndicatorColorPickerSpacing = 5.0f;
+	const float CornerIndicatorColorPickerLineSize = 22.0f;
+	const float CornerIndicatorColorPickerSpacing = 3.5f;
 	const float CornerIndicatorExpandedTargetHeight =
 		7.0f * (MarginSmall + LineSize) +
 		(CornerIndicatorShowSizes ? 3.0f * (MarginSmall + LineSize) : 0.0f) +
@@ -1297,8 +1300,8 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 
 	const bool ChatBubblesExpanded = g_Config.m_ScChatBubbles != 0;
 	const bool ChatBubblesShowCustomColors = ChatBubblesExpanded && g_Config.m_ScChatBubbleCustomColors != 0;
-	const float ChatBubbleColorPickerLineSize = 25.0f;
-	const float ChatBubbleColorPickerSpacing = 5.0f;
+	const float ChatBubbleColorPickerLineSize = 22.0f;
+	const float ChatBubbleColorPickerSpacing = 3.5f;
 	const float ChatBubblesExpandedTargetHeight =
 		9.0f * (MarginSmall + LineSize) +
 		(ChatBubblesShowCustomColors ? 3.0f * (ChatBubbleColorPickerSpacing + ChatBubbleColorPickerLineSize) : 0.0f);
@@ -1622,6 +1625,8 @@ enum
 	UI_PREVIEW_SETTINGS_RAIL,
 	UI_PREVIEW_BLOCKS_SIDE,
 	UI_PREVIEW_BLOCKS_LAYERED,
+	UI_PREVIEW_SURFACE_FIRST,
+	UI_PREVIEW_THEME_FIRST = UI_PREVIEW_SURFACE_FIRST + SixClientUiTheme::UI_SURFACE_NUM,
 };
 
 // a small piece of a map: sky, hills, grass tiles and the own tee standing on them
@@ -2172,6 +2177,51 @@ void CMenus::RenderSettingsBlockPreview(const CUIRect &Area, int Kind)
 
 void CMenus::RenderUiStylePreview(const CUIRect &Area, int Kind)
 {
+	if(Kind >= UI_PREVIEW_SURFACE_FIRST && Kind < UI_PREVIEW_THEME_FIRST)
+	{
+		const int SurfaceStyle = Kind - UI_PREVIEW_SURFACE_FIRST;
+		const ColorRGBA Accent = SixClientUiTheme::CecenUiAccent();
+		Area.Draw(ColorRGBA(0.035f, 0.04f, 0.055f, 1.0f), IGraphics::CORNER_ALL, 5.0f);
+		CUIRect Nav = {Area.x + Area.w * 0.04f, Area.y + Area.h * 0.08f, Area.w * 0.25f, Area.h * 0.84f};
+		CUIRect Panel = {Area.x + Area.w * 0.32f, Area.y + Area.h * 0.08f, Area.w * 0.64f, Area.h * 0.84f};
+		SixClientUiTheme::DrawSurfaceBox(Nav, 5.0f, false, true, SurfaceStyle);
+		SixClientUiTheme::DrawSurfaceBox(Panel, 5.0f, false, false, SurfaceStyle);
+		CUIRect NavItem = {Nav.x + Nav.w * 0.12f, Nav.y + Nav.h * 0.22f, Nav.w * 0.76f, Nav.h * 0.16f};
+		NavItem.Draw(Accent.WithAlpha(0.82f), IGraphics::CORNER_ALL, 3.0f);
+		for(int i = 0; i < 3; i++)
+		{
+			CUIRect Row = {Panel.x + Panel.w * 0.08f, Panel.y + Panel.h * (0.18f + i * 0.22f), Panel.w * 0.84f, Panel.h * 0.13f};
+			SixClientUiTheme::DrawSurfaceBox(Row, 3.0f, false, false, SurfaceStyle, IGraphics::CORNER_ALL, 0.75f);
+			CUIRect Control = {Row.x + Row.w * 0.68f, Row.y + Row.h * 0.35f, Row.w * 0.22f, Row.h * 0.3f};
+			Control.Draw(Accent.WithAlpha(0.8f), IGraphics::CORNER_ALL, Control.h * 0.5f);
+		}
+		return;
+	}
+
+	if(Kind >= UI_PREVIEW_THEME_FIRST && Kind < UI_PREVIEW_THEME_FIRST + (int)std::size(gs_aScUiThemePresets))
+	{
+		const SScUiThemePreset &Preset = gs_aScUiThemePresets[Kind - UI_PREVIEW_THEME_FIRST];
+		const ColorRGBA Bg = ScUiThemeRgb(Preset.m_Bg);
+		const ColorRGBA Accent = ScUiThemeRgb(Preset.m_Accent);
+		const ColorRGBA Accent2 = ScUiThemeRgb(Preset.m_Accent2);
+		Area.Draw(ColorRGBA(0.025f, 0.028f, 0.04f, 1.0f), IGraphics::CORNER_ALL, 5.0f);
+		CUIRect Frame = {Area.x + Area.w * 0.06f, Area.y + Area.h * 0.08f, Area.w * 0.88f, Area.h * 0.84f};
+		Frame.Draw4(ScUiThemeMix(Bg, Accent, 0.13f), ScUiThemeMix(Bg, Accent, 0.13f), Bg, Bg, IGraphics::CORNER_ALL, 5.0f);
+		CUIRect Sidebar = {Frame.x + Frame.w * 0.035f, Frame.y + Frame.h * 0.08f, Frame.w * 0.25f, Frame.h * 0.84f};
+		Sidebar.Draw(ScUiThemeMix(Bg, ColorRGBA(0.0f, 0.0f, 0.0f, 1.0f), 0.24f), IGraphics::CORNER_ALL, 3.0f);
+		CUIRect ActiveTab = {Sidebar.x + Sidebar.w * 0.1f, Sidebar.y + Sidebar.h * 0.2f, Sidebar.w * 0.8f, Sidebar.h * 0.15f};
+		ActiveTab.Draw(Accent, IGraphics::CORNER_ALL, 2.0f);
+		CUIRect Content = {Frame.x + Frame.w * 0.34f, Frame.y + Frame.h * 0.14f, Frame.w * 0.61f, Frame.h * 0.72f};
+		for(int i = 0; i < 3; i++)
+		{
+			CUIRect Row = {Content.x, Content.y + i * Content.h * 0.31f, Content.w, Content.h * 0.22f};
+			Row.Draw(ScUiThemeMix(Bg, ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f), 0.12f), IGraphics::CORNER_ALL, 2.0f);
+			CUIRect Control = {Row.x + Row.w * 0.68f, Row.y + Row.h * 0.3f, Row.w * 0.24f, Row.h * 0.4f};
+			Control.Draw4(Accent, Accent2, Accent, Accent2, IGraphics::CORNER_ALL, 2.0f);
+		}
+		return;
+	}
+
 	const ColorRGBA Accent = SixClientUiTheme::CecenUiAccent();
 	const ColorRGBA AccentDark(Accent.r * 0.78f, Accent.g * 0.78f, Accent.b * 0.78f, 1.0f);
 	const ColorRGBA White(1.0f, 1.0f, 1.0f, 0.95f);
@@ -2795,10 +2845,10 @@ void CMenus::RenderUiStylePreview(const CUIRect &Area, int Kind)
 void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 
 	static CScrollRegion s_UiScrollRegion;
 	CScrollRegionParams UiScrollParams;
@@ -2817,7 +2867,12 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		const float CardPreviewHeight = 92.0f;
 		const float CardLabelHeight = 18.0f;
 		const float CardRowHeight = CardPreviewHeight + CardLabelHeight;
-		const float StyleBlockHeight = LineSize + MarginSmall + 3.0f * (LineSize + MarginSmall + CardRowHeight) + MarginSmall * 3.0f;
+		const bool GlassOn = g_Config.m_ScUiSurfaceStyle == SixClientUiTheme::UI_SURFACE_LIQUID_GLASS || g_Config.m_ScUiLiquidGlass != 0;
+		const float GlassExpanded = SC_MODULE_REVEAL(GlassOn, MarginSmall + LineSize, Client()->RenderFrameTime());
+		const float StyleBlockHeight = LineSize +
+			5.0f * (MarginSmall * 3.0f + LineSize + CardRowHeight) +
+			MarginSmall + LineSize +
+			3.0f * (MarginSmall + LineSize) + GlassExpanded;
 
 		MainView.HSplitTop(10.0f, nullptr, &MainView);
 		CUIRect StyleBlock;
@@ -2842,7 +2897,7 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 			int m_Style; // -1: classic layout (sc_ui_style 0)
 		};
 		// a row of cards; Direct rows set *pStyle to the card's style, the others pick the Cecen UI layout
-		const auto DoCardRow = [&](const char *pTitle, const SStyleCard *pCards, int NumCards, int *pStyle, CButtonContainer *pButtons, bool Direct = false) {
+		const auto DoCardRow = [&](const char *pTitle, const SStyleCard *pCards, int NumCards, int *pStyle, CButtonContainer *pButtons, bool Direct = false, bool ThemePresets = false) {
 			StyleBlock.HSplitTop(MarginSmall * 2.0f, nullptr, &StyleBlock);
 			CUIRect RowLabel, Row;
 			StyleBlock.HSplitTop(LineSize, &RowLabel, &StyleBlock);
@@ -2859,11 +2914,14 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 				CUIRect Slot = {Row.x + i * (CardWidth + Gap), Row.y, CardWidth, Row.h};
 				CUIRect Preview, Name;
 				Slot.HSplitTop(CardPreviewHeight, &Preview, &Name);
-				const bool Selected = Direct ? *pStyle == Card.m_Style : (Card.m_Style < 0 ? g_Config.m_ScUiStyle == 0 : (g_Config.m_ScUiStyle == 1 && *pStyle == Card.m_Style));
+				const bool Selected = ThemePresets ? ScUiThemeIsPresetActive(gs_aScUiThemePresets[Card.m_Style]) :
+					Direct ? *pStyle == Card.m_Style : (Card.m_Style < 0 ? g_Config.m_ScUiStyle == 0 : (g_Config.m_ScUiStyle == 1 && *pStyle == Card.m_Style));
 				const bool Hovered = Ui()->HotItem() == &pButtons[i];
 				if(Ui()->DoButtonLogic(&pButtons[i], Selected, &Preview, BUTTONFLAG_LEFT))
 				{
-					if(Direct)
+					if(ThemePresets)
+						ScUiThemeApplyPreset(gs_aScUiThemePresets[Card.m_Style]);
+					else if(Direct)
 						*pStyle = Card.m_Style;
 					else if(Card.m_Style < 0)
 						g_Config.m_ScUiStyle = 0;
@@ -2909,6 +2967,46 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		};
 		static CButtonContainer s_aBlockCardButtons[std::size(aBlockCards)];
 		DoCardRow(ScLocalize("Settings blocks"), aBlockCards, (int)std::size(aBlockCards), &g_Config.m_ScSettingsBlockStyle, s_aBlockCardButtons, true);
+
+		const SStyleCard aSurfaceCards[] = {
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_MATTE, ScLocalize("Carbon Matte"), SixClientUiTheme::UI_SURFACE_MATTE},
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_DUOTONE, ScLocalize("Tinted Duotone"), SixClientUiTheme::UI_SURFACE_DUOTONE},
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_DUALTONE, ScLocalize("Dual-Tone"), SixClientUiTheme::UI_SURFACE_DUALTONE},
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_OUTLINE, ScLocalize("Crisp Outline"), SixClientUiTheme::UI_SURFACE_OUTLINE},
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_SOFT, ScLocalize("Soft Slate"), SixClientUiTheme::UI_SURFACE_SOFT},
+			{UI_PREVIEW_SURFACE_FIRST + (int)SixClientUiTheme::UI_SURFACE_LIQUID_GLASS, ScLocalize("Liquid Glass"), SixClientUiTheme::UI_SURFACE_LIQUID_GLASS},
+		};
+		static CButtonContainer s_aSurfaceCardButtons[std::size(aSurfaceCards)];
+		DoCardRow(ScLocalize("Surface style"), aSurfaceCards, (int)std::size(aSurfaceCards), &g_Config.m_ScUiSurfaceStyle, s_aSurfaceCardButtons, true);
+
+		SStyleCard aThemeCards[std::size(gs_aScUiThemePresets)];
+		for(int i = 0; i < (int)std::size(gs_aScUiThemePresets); i++)
+			aThemeCards[i] = {UI_PREVIEW_THEME_FIRST + i, ScLocalize(gs_aScUiThemePresets[i].m_pName), i};
+		static CButtonContainer s_aThemeCardButtons[std::size(aThemeCards)];
+		DoCardRow(ScLocalize("UI color theme"), aThemeCards, (int)std::size(aThemeCards), &g_Config.m_ScUiThemes, s_aThemeCardButtons, true, true);
+
+		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+		StyleBlock.HSplitTop(LineSize, &Label, &StyleBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("Look"), 16.0f);
+		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+		StyleBlock.HSplitTop(LineSize, &Button, &StyleBlock);
+		Ui()->DoScrollbarOption(&g_Config.m_ScUiSurfaceOpacity, &g_Config.m_ScUiSurfaceOpacity, &Button, ScLocalize("Surface opacity"), 65, 100, &CUi::ms_LinearScrollbarScale, 0u, "%");
+		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+		StyleBlock.HSplitTop(LineSize, &Content, &StyleBlock);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiPillButtons, ScLocalize("Pill buttons"), &g_Config.m_ScUiPillButtons, &Content, LineSize);
+		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+		StyleBlock.HSplitTop(LineSize, &Content, &StyleBlock);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiThemes, ScLocalize("Enable custom UI colors"), &g_Config.m_ScUiThemes, &Content, LineSize);
+		if(GlassExpanded > 0.5f)
+		{
+			CUIRect Visible = StyleBlock;
+			Visible.h = GlassExpanded;
+			Ui()->ClipEnable(&Visible);
+			StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+			StyleBlock.HSplitTop(LineSize, &Button, &StyleBlock);
+			Ui()->DoScrollbarOption(&g_Config.m_ScUiGlassOpacity, &g_Config.m_ScUiGlassOpacity, &Button, ScLocalize("Glass darkness"), 0, 100, &CUi::ms_LinearScrollbarScale, 0u, "%");
+			Ui()->ClipDisable();
+		}
 	}
 
 	MainView.HSplitTop(MarginBetweenViews, nullptr, &MainView);
@@ -2940,42 +3038,6 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		s_UiColumns.Record(VisualsBlockIndex - 1, Shown);
 		return Block;
 	};
-
-	// glass and pill look
-	{
-		const bool GlassOn = g_Config.m_ScUiLiquidGlass != 0;
-		const float GlassExpanded = SC_MODULE_REVEAL(GlassOn, MarginSmall + LineSize, Client()->RenderFrameTime());
-		const float LookBlockHeight = LineSize + MarginSmall + LineSize + GlassExpanded + MarginSmall + LineSize;
-		CUIRect LookBlock = NextVisualsBlock(LookBlockHeight);
-
-		CUIRect LookBlockBg = LookBlock;
-		LookBlockBg.w += BlockPadding;
-		LookBlockBg.h += BlockPadding;
-		LookBlockBg.x -= BlockPadding * 0.5f;
-		LookBlockBg.y -= BlockPadding * 0.5f;
-		SixClientUiTheme::DrawUiBlock(&LookBlockBg, IGraphics::CORNER_ALL, 10.0f);
-		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScUiLiquidGlass, &LookBlockBg);
-
-		CUIRect LookView = LookBlock;
-		LookView.HSplitTop(LineSize, &Label, &LookView);
-		DoSettingsBlockTitle(&Label, ScLocalize("Look"), HeadlineFontSize);
-		LookView.HSplitTop(MarginSmall, nullptr, &LookView);
-		LookView.HSplitTop(LineSize, &Content, &LookView);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiLiquidGlass, ScLocalize("Liquid glass panels"), &g_Config.m_ScUiLiquidGlass, &Content, LineSize);
-		if(GlassExpanded > 0.5f)
-		{
-			CUIRect Visible = LookView;
-			Visible.h = GlassExpanded;
-			Ui()->ClipEnable(&Visible);
-			LookView.HSplitTop(MarginSmall, nullptr, &LookView);
-			LookView.HSplitTop(LineSize, &Button, &LookView);
-			Ui()->DoScrollbarOption(&g_Config.m_ScUiGlassOpacity, &g_Config.m_ScUiGlassOpacity, &Button, ScLocalize("Glass darkness"), 0, 100, &CUi::ms_LinearScrollbarScale, 0u, "%");
-			Ui()->ClipDisable();
-		}
-		LookView = LookBlock;
-		LookView.HSplitBottom(LineSize, nullptr, &Content);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiPillButtons, ScLocalize("Pill buttons"), &g_Config.m_ScUiPillButtons, &Content, LineSize);
-	}
 
 	const float MediaBackgroundBlockHeight = LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize + MarginSmall + LineSize;
 
@@ -3234,14 +3296,10 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
-	const float ColorPickerLineSize = 25.0f;
-	const float ColorPickerSpacing = 5.0f;
+	const float ColorPickerLineSize = 22.0f;
+	const float ColorPickerSpacing = 3.5f;
 
 	const bool UiThemesExpanded = g_Config.m_ScUiThemes != 0;
-	const float ThemeCardHeight = 30.0f;
-	const float ThemeCardLabelHeight = 16.0f;
-	const float ThemeCardRowHeight = ThemeCardHeight + ThemeCardLabelHeight;
-	const float UiThemesHeaderHeight = LineSize + MarginSmall + ThemeCardRowHeight + MarginSmall + LineSize;
 	const float UiThemesBackgroundHeight = MarginSmall + LineSize + (g_Config.m_ScCustomUiBackground ? (ColorPickerSpacing + ColorPickerLineSize) : 0.0f);
 	const float UiThemesExportImportHeight = MarginSmall + LineSize;
 	float UiThemesCustomHeight = 0.0f;
@@ -3275,7 +3333,7 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 	}
 	const float UiThemesExpandedTargetHeight = UiThemesCustomHeight + UiThemesBackgroundHeight + UiThemesExportImportHeight;
 	const float UiThemesExpandedHeight = SC_MODULE_REVEAL(UiThemesExpanded, UiThemesExpandedTargetHeight, Client()->RenderFrameTime());
-	const float UiThemesBlockHeight = UiThemesHeaderHeight + UiThemesExpandedHeight;
+	const float UiThemesBlockHeight = LineSize + UiThemesExpandedHeight;
 	CUIRect UiThemesBlock = NextVisualsBlock(UiThemesBlockHeight);
 
 	CUIRect UiThemesBlockBg = UiThemesBlock;
@@ -3296,52 +3354,7 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 	if(UiThemesResetClicked)
 		ScUiThemeResetDefaults();
 	UiThemesTitleLabel.VSplitRight(MarginSmall, &UiThemesTitleLabel, nullptr);
-	DoSettingsBlockTitle(&UiThemesTitleLabel, ScLocalize("UI Themes"), HeadlineFontSize);
-
-	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-	{
-		CUIRect ThemeRow;
-		MainView.HSplitTop(ThemeCardRowHeight, &ThemeRow, &MainView);
-		constexpr int NumPresets = (int)std::size(gs_aScUiThemePresets);
-		static CButtonContainer s_aThemeCardButtons[NumPresets];
-		const float Gap = 8.0f;
-		const float CardWidth = (ThemeRow.w - Gap * (NumPresets - 1)) / NumPresets;
-		const float Rounding = 7.0f;
-		for(int i = 0; i < NumPresets; i++)
-		{
-			const SScUiThemePreset &Preset = gs_aScUiThemePresets[i];
-			CUIRect Slot = {ThemeRow.x + i * (CardWidth + Gap), ThemeRow.y, CardWidth, ThemeRow.h};
-			CUIRect Card, Name;
-			Slot.HSplitTop(ThemeCardHeight, &Card, &Name);
-
-			const bool Active = ScUiThemeIsPresetActive(Preset);
-			const bool Hovered = Ui()->HotItem() == &s_aThemeCardButtons[i];
-			if(Ui()->DoButtonLogic(&s_aThemeCardButtons[i], Active, &Card, BUTTONFLAG_LEFT))
-				ScUiThemeApplyPreset(Preset);
-
-			const ColorRGBA Bg = ScUiThemeRgb(Preset.m_Bg);
-			const ColorRGBA Accent = ScUiThemeRgb(Preset.m_Accent);
-			const ColorRGBA Accent2 = ScUiThemeRgb(Preset.m_Accent2);
-			const float BorderWidth = Active ? 2.0f : 1.0f;
-			Card.Draw(Active ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.3f : 0.12f), IGraphics::CORNER_ALL, Rounding);
-			CUIRect Inner;
-			Card.Margin(BorderWidth, &Inner);
-			const ColorRGBA Top = ScUiThemeMix(Bg, Accent, Hovered ? 0.16f : 0.1f);
-			const ColorRGBA Bottom = ScUiThemeMix(Bg, ColorRGBA(0.0f, 0.0f, 0.0f, 1.0f), 0.35f);
-			Inner.Draw4(Top, Top, Bottom, Bottom, IGraphics::CORNER_ALL, Rounding - BorderWidth * 0.5f);
-
-			CUIRect Bar = {Inner.x + 7.0f, Inner.y + Inner.h - 8.0f, Inner.w - 14.0f, 3.0f};
-			Bar.Draw4(Accent, Accent2, Accent, Accent2, IGraphics::CORNER_ALL, 1.5f);
-
-			TextRender()->TextColor(Active ? Accent : ColorRGBA(1.0f, 1.0f, 1.0f, Hovered ? 0.85f : 0.6f));
-			Ui()->DoLabel(&Name, ScLocalize(Preset.m_pName), 11.0f, TEXTALIGN_MC);
-			TextRender()->TextColor(TextRender()->DefaultTextColor());
-		}
-	}
-
-	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
-	MainView.HSplitTop(LineSize, &Content, &MainView);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiThemes, ScLocalize("Enable"), &g_Config.m_ScUiThemes, &Content, LineSize);
+	DoSettingsBlockTitle(&UiThemesTitleLabel, ScLocalize("Custom UI colors"), HeadlineFontSize);
 
 	if(UiThemesExpandedHeight > 0.5f)
 	{
@@ -3648,9 +3661,9 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		Ui()->Tooltips()->SetTextColor(pId, ColorRGBA(1.0f, 0.55f, 0.16f, 1.0f));
 	};
 
-	const float MusicPlayerColorPickerLineSize = 25.0f;
-	const float MusicPlayerColorPickerLabelSize = 13.0f;
-	const float MusicPlayerColorPickerSpacing = 5.0f;
+	const float MusicPlayerColorPickerLineSize = 22.0f;
+	const float MusicPlayerColorPickerLabelSize = 12.0f;
+	const float MusicPlayerColorPickerSpacing = 3.5f;
 	const bool MusicPlayerEnabled = g_Config.m_ScMusicPlayer != 0;
 	const bool MusicPlayerShowStaticColor = MusicPlayerEnabled && g_Config.m_ScMusicPlayerColorMode == 0;
 	const bool MusicPlayerShowLyrics = MusicPlayerEnabled && g_Config.m_ScMusicPlayerShowLyrics != 0;
@@ -3943,13 +3956,13 @@ void CMenus::DoDefaultZoomSlider(const void *pId, const CUIRect *pRect, const ch
 void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float FontSize = 14.0f;
-	const float EditBoxFontSize = 12.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
-	const float WheelPreviewHeight = 96.0f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float FontSize = 13.0f;
+	const float EditBoxFontSize = 11.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
+	const float WheelPreviewHeight = 84.0f;
 
 	static CScrollRegion s_GameplayScrollRegion;
 	CScrollRegionParams GameplayScrollParams;
@@ -4500,13 +4513,13 @@ void CMenus::RenderSettingsSixClientGameplay(CUIRect MainView)
 void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 {
 	[[maybe_unused]] const float LineSize = SixClientSettingsColumns::RowHeight();
-	[[maybe_unused]] const float MarginSmall = 5.0f;
-	[[maybe_unused]] const float HeadlineFontSize = 20.0f;
-	[[maybe_unused]] const float FontSize = 14.0f;
-	[[maybe_unused]] const float EditBoxFontSize = 12.0f;
-	[[maybe_unused]] const float MarginBetweenViews = 30.0f;
-	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.6666f;
-	[[maybe_unused]] const float WheelPreviewHeight = 96.0f;
+	[[maybe_unused]] const float MarginSmall = 3.5f;
+	[[maybe_unused]] const float HeadlineFontSize = 18.0f;
+	[[maybe_unused]] const float FontSize = 13.0f;
+	[[maybe_unused]] const float EditBoxFontSize = 11.0f;
+	[[maybe_unused]] const float MarginBetweenViews = 20.0f;
+	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.5f;
+	[[maybe_unused]] const float WheelPreviewHeight = 84.0f;
 
 	static CScrollRegion s_InputsScrollRegion;
 	CScrollRegionParams GameplayScrollParams;
@@ -5129,8 +5142,8 @@ namespace
 void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
 
 	CUIRect Bg = Block;
 	Bg.w += BlockPadding;
@@ -5318,13 +5331,13 @@ void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockP
 void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
 {
 	[[maybe_unused]] const float LineSize = SixClientSettingsColumns::RowHeight();
-	[[maybe_unused]] const float MarginSmall = 5.0f;
-	[[maybe_unused]] const float HeadlineFontSize = 20.0f;
-	[[maybe_unused]] const float FontSize = 14.0f;
-	[[maybe_unused]] const float EditBoxFontSize = 12.0f;
-	[[maybe_unused]] const float MarginBetweenViews = 30.0f;
-	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.6666f;
-	[[maybe_unused]] const float WheelPreviewHeight = 96.0f;
+	[[maybe_unused]] const float MarginSmall = 3.5f;
+	[[maybe_unused]] const float HeadlineFontSize = 18.0f;
+	[[maybe_unused]] const float FontSize = 13.0f;
+	[[maybe_unused]] const float EditBoxFontSize = 11.0f;
+	[[maybe_unused]] const float MarginBetweenViews = 20.0f;
+	[[maybe_unused]] const float BlockPadding = MarginBetweenViews * 0.5f;
+	[[maybe_unused]] const float WheelPreviewHeight = 84.0f;
 
 	static CScrollRegion s_PerformanceScrollRegion;
 	CScrollRegionParams GameplayScrollParams;
@@ -5700,11 +5713,11 @@ void CMenus::RenderSettingsSixClientPlaceholder(CUIRect MainView, const char *pI
 void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float EditBoxFontSize = 12.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float EditBoxFontSize = 11.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 
 	static CScrollRegion s_OthersScrollRegion;
 	CScrollRegionParams OthersScrollParams;
@@ -5926,9 +5939,9 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 {
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float HeadlineFontSize = 20.0f;
+	const float MarginSmall = 3.5f;
+	const float MarginBetweenViews = 20.0f;
+	const float HeadlineFontSize = 18.0f;
 	const float HeadlineHeight = HeadlineFontSize;
 
 	CUIRect LeftView, RightView, Button, Label, LowerLeftView;
@@ -6098,10 +6111,10 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 
 void CMenus::RenderSettingsSixClientConfigPresets(CUIRect MainView)
 {
-	const float FontSize = 14.0f;
-	const float EditBoxFontSize = 12.0f;
+	const float FontSize = 13.0f;
+	const float EditBoxFontSize = 11.0f;
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
+	const float MarginSmall = 3.5f;
 
 	CScConfigPresets &Presets = GameClient()->m_ScConfigPresets;
 	static int s_Selected = -1;
@@ -6219,9 +6232,9 @@ void CMenus::RenderSettingsSixClientConfigPresets(CUIRect MainView)
 
 void CMenus::RenderSettingsSixClientWeaponGlow(CUIRect &Column)
 {
-	constexpr float LineSize = 20.0f;
-	constexpr float MarginSmall = 5.0f;
-	constexpr float PreviewHeight = 106.0f;
+	constexpr float LineSize = 19.0f;
+	constexpr float MarginSmall = 3.5f;
+	constexpr float PreviewHeight = 92.0f;
 	static int s_Weapon = 0;
 	static CButtonContainer s_aWeaponButtons[3];
 	static CButtonContainer s_aModeButtons[4];
@@ -6380,15 +6393,15 @@ void CMenus::RenderSettingsSixClientParticles3D(CUIRect &Column)
 {
 	CUIRect MainView;
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 	CUIRect Content, Label, Button;
 
-	const float Particles3DColorPickerLineSize = 25.0f;
-	const float Particles3DColorPickerLabelSize = 13.0f;
-	const float Particles3DColorPickerSpacing = 5.0f;
+	const float Particles3DColorPickerLineSize = 22.0f;
+	const float Particles3DColorPickerLabelSize = 12.0f;
+	const float Particles3DColorPickerSpacing = 3.5f;
 	const bool Particles3DEnabled = g_Config.m_Bc3dParticles != 0;
 	const bool Particles3DShowCustomColor = Particles3DEnabled && g_Config.m_Bc3dParticlesColorMode == 1;
 	const float Particles3DExpandedTargetHeight =
@@ -6501,10 +6514,10 @@ void CMenus::RenderSettingsSixClientCursorTrail(CUIRect &Column)
 {
 	CUIRect MainView;
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 	CUIRect Content, Label, Button;
 
 	const bool CursorTrailExpanded = g_Config.m_ScCursorTrail != 0;
@@ -6667,10 +6680,10 @@ void CMenus::RenderSettingsSixClientKeystrokes(CUIRect &Column)
 {
 	CUIRect MainView;
 	const float LineSize = SixClientSettingsColumns::RowHeight();
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float MarginBetweenViews = 30.0f;
-	const float BlockPadding = MarginBetweenViews * 0.6666f;
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float MarginBetweenViews = 20.0f;
+	const float BlockPadding = MarginBetweenViews * 0.5f;
 	CUIRect Content, Label, Button;
 	const auto DoHighFpsIntakeTooltip = [&](const void *pId, const CUIRect &Row) {
 		Ui()->DoToolTip(pId, &Row, ScLocalize("high fps intake"));

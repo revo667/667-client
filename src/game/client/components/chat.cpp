@@ -1725,7 +1725,8 @@ void CChat::OnRender()
 	}
 
 	// 667client: the glass menus are see-through, so chat lines under them would read as text over text
-	if(m_Mode == MODE_NONE && GameClient()->m_Menus.IsActive() && g_Config.m_ScUiStyle == 1 && g_Config.m_ScUiLiquidGlass)
+	// surface style 5 is Liquid Glass; sc_ui_liquid_glass is the old switch for it
+	if(m_Mode == MODE_NONE && GameClient()->m_Menus.IsActive() && g_Config.m_ScUiStyle == 1 && (g_Config.m_ScUiSurfaceStyle == 5 || g_Config.m_ScUiLiquidGlass))
 		return;
 
 	const float Height = 300.0f;

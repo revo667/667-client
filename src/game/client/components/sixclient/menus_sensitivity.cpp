@@ -20,10 +20,10 @@
 
 void CMenus::RenderSettingsSixClientSensitivity(CUIRect MainView)
 {
-	const float LineSize = 20.0f;
-	const float MarginSmall = 5.0f;
-	const float HeadlineFontSize = 20.0f;
-	const float FontSize = 14.0f;
+	const float LineSize = SixClientSettingsColumns::RowHeight();
+	const float MarginSmall = 3.5f;
+	const float HeadlineFontSize = 18.0f;
+	const float FontSize = 13.0f;
 	const float BlockPadding = 10.0f;
 
 	CUIRect LeftView, RightView;

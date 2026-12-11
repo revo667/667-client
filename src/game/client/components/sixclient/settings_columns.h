@@ -43,17 +43,16 @@ namespace SixClientSettingsColumns
 		return s_Gutter;
 	}
 
-	// the height of a row on the Cecen and TClient settings pages, taller than DDNet's 20 so the rows of
-	// the blocks have room around their labels like in the block designs
+	// Shared compact row height for Cecen and TClient settings pages.
 	inline float RowHeight()
 	{
-		return 24.0f;
+		return 19.0f;
 	}
 
 	// how far a block's title row and the margin under it reach into its padded background
 	inline float BlockHeaderHeight()
 	{
-		return RowHeight() + 5.0f;
+		return RowHeight() + 3.0f;
 	}
 
 	// splits a page like VSplitMid; with one column the left view is the whole page, keeping the

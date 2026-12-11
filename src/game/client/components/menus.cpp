@@ -381,7 +381,7 @@ int CMenus::DoButton_CheckBox_Common(const void *pId, const char *pText, const c
 			// the settings pages: a switch like the one of the block designs at the end of the row
 			const float TrackH = std::min(pRect->h * 0.72f, 18.0f);
 			pRect->VSplitRight(TrackH * 1.75f, &Label, &Track);
-			Label.VSplitRight(7.0f, &Label, nullptr);
+			Label.VSplitRight(5.0f, &Label, nullptr);
 			Track.HMargin((Track.h - TrackH) / 2.0f, &Track);
 		}
 		else
@@ -404,15 +404,17 @@ int CMenus::DoButton_CheckBox_Common(const void *pId, const char *pText, const c
 		const CUIRect KnobRect = {Track.x + 2.0f + Knob * (Track.w - 4.0f - KnobSize), Track.y + 2.0f, KnobSize, KnobSize};
 		KnobRect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.95f), IGraphics::CORNER_ALL, KnobSize / 2.0f);
 
-		const float LabelHeight = SixClientUiTheme::IsSwitchOnRight() ? std::min(pRect->h - 4.0f, 17.5f) : pRect->h - 4.0f;
-		Ui()->DoLabel(&Label, pText, LabelHeight * CUi::ms_FontmodHeight, TEXTALIGN_ML);
+		const float LabelFontSize = SixClientUiTheme::IsSwitchOnRight() ?
+			std::min(Label.h, 22.0f) * CUi::ms_FontmodHeight * 0.8f :
+			(pRect->h - 4.0f) * CUi::ms_FontmodHeight;
+		Ui()->DoLabel(&Label, pText, LabelFontSize, TEXTALIGN_ML);
 		SixClientSettingsSearch::DrawItemHighlight(pId, pRect);
 		return Ui()->DoButtonLogic(pId, 0, pRect, Flags);
 	}
 
 	CUIRect Box, Label;
 	pRect->VSplitLeft(pRect->h, &Box, &Label);
-	Label.VSplitLeft(5.0f, nullptr, &Label);
+	Label.VSplitLeft(4.0f, nullptr, &Label);
 
 	Box.Margin(2.0f, &Box);
 	const float ColorMul = Ui()->ButtonColorMul(pId);
@@ -434,7 +436,7 @@ int CMenus::DoButton_CheckBox_Common(const void *pId, const char *pText, const c
 	}
 
 	TextRender()->SetRenderFlags(0);
-	Ui()->DoLabel(&Label, pText, Box.h * CUi::ms_FontmodHeight, TEXTALIGN_ML);
+	Ui()->DoLabel(&Label, pText, Box.h * CUi::ms_FontmodHeight * 0.92f, TEXTALIGN_ML);
 
 	// 667client
 	SixClientSettingsSearch::DrawItemHighlight(pId, pRect);
@@ -2705,6 +2707,7 @@ void CMenus::OnRender()
 		else if(Client()->State() != IClient::STATE_DEMOPLAYBACK && !ShowAspectConfirmOverlay)
 		{
 			Ui()->ClearHotkeys();
+			m_pLastHotItem = nullptr;
 			m_ServerMapPreview.Clear();
 			return;
 		}
@@ -2744,6 +2747,13 @@ void CMenus::OnRender()
 		{
 			Ui()->RenderBackButton();
 		}
+
+		// only when the mouse moved onto the item: rows scrolling under a still mouse stay quiet
+		const void *pHotItem = Ui()->HotItem();
+		const bool MouseMoved = Ui()->MouseDelta().x != 0.0f || Ui()->MouseDelta().y != 0.0f;
+		if(IsActive() && pHotItem != nullptr && pHotItem != m_pLastHotItem && MouseMoved && Ui()->ButtonClicks() == 0 && !m_SuppressMenuClickSound)
+			PlayMenuHoverSound();
+		m_pLastHotItem = pHotItem;
 
 		if(Ui()->ButtonClicks() > 0 && !m_SuppressMenuClickSound)
 			PlayMenuClickSound();
@@ -2785,6 +2795,31 @@ void CMenus::PlayMenuClickSound()
 	}
 	if(m_MenuClickSampleId >= 0)
 		GameClient()->m_Sounds.PlaySample(CSounds::CHN_GUI, m_MenuClickSampleId, 0, 1.0f);
+}
+
+void CMenus::PlayMenuHoverSound()
+{
+	if(!g_Config.m_ScMenuHoverSound || !g_Config.m_SndEnable)
+		return;
+	// at most one every 60 ms, so sweeping over a list does not rattle
+	const int64_t Now = time_get();
+	if(Now - m_LastMenuHoverSoundTime < time_freq() * 60 / 1000)
+		return;
+	m_LastMenuHoverSoundTime = Now;
+	if(!m_MenuHoverSoundLoaded)
+	{
+		m_MenuHoverSoundLoaded = true;
+		void *pData;
+		unsigned DataSize;
+		const char *pPath = "667Client/audio/171697__nenadsimic__menu-selection-click.wv";
+		if(Storage()->ReadFile(pPath, IStorage::TYPE_ALL, &pData, &DataSize))
+		{
+			m_MenuHoverSampleId = Sound()->LoadWVFromMem(pData, DataSize, false, pPath);
+			free(pData);
+		}
+	}
+	if(m_MenuHoverSampleId >= 0)
+		GameClient()->m_Sounds.PlaySample(CSounds::CHN_GUI, m_MenuHoverSampleId, 0, 0.7f);
 }
 // 667client
 

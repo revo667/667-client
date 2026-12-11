@@ -837,7 +837,7 @@ public:
 	};
 
 	// 667client
-	bool IsIngameGamePage() const { return m_MenuActive && Client()->State() == IClient::STATE_ONLINE && (m_GamePage == PAGE_GAME || (g_Config.m_ScUiStyle == 1 && !m_IngamePanelExpanded && m_GamePage != PAGE_SETTINGS)); } // 667client
+	bool IsIngameGamePage() const { return m_MenuActive && Client()->State() == IClient::STATE_ONLINE && (m_GamePage == PAGE_GAME || (g_Config.m_ScUiStyle != 0 && g_Config.m_ScEscMenuStyle >= 0 && !m_IngamePanelExpanded && m_GamePage != PAGE_SETTINGS)); } // 667client
 	bool IsServerBrowserPageActive() const
 	{
 		return (Client()->State() == IClient::STATE_OFFLINE && m_MenuPage >= PAGE_INTERNET && m_MenuPage <= PAGE_FAVORITE_COMMUNITY_5) ||
@@ -1121,8 +1121,13 @@ private:
 	float m_MenuTabAlpha = 1.0f;
 	int m_MenuClickSampleId = -1;
 	bool m_MenuClickSoundLoaded = false;
+	int m_MenuHoverSampleId = -1;
+	bool m_MenuHoverSoundLoaded = false;
 	bool m_SuppressMenuClickSound = false; // set for one frame, e.g. by the audio editor while it previews a sound
+	const void *m_pLastHotItem = nullptr;
+	int64_t m_LastMenuHoverSoundTime = 0;
 	void PlayMenuClickSound();
+	void PlayMenuHoverSound();
 	enum
 	{
 		ASSETS_EDITOR_CAT_ENTITIES = 0,
