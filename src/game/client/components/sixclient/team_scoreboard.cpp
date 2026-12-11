@@ -51,11 +51,15 @@ bool CTeamScoreboard::IsFrozen(int ClientId, int CurTick) const
 
 bool CTeamScoreboard::JustHammered(int ClientId, int CurTick) const
 {
-	const CNetObj_Character &Cur = GameClient()->m_aClients[ClientId].m_RenderCur;
-	if(Cur.m_Weapon != WEAPON_HAMMER || Cur.m_AttackTick <= 0)
-		return false;
-	const int Age = CurTick - Cur.m_AttackTick;
-	return Age >= -2 && Age <= SAVE_HAMMER_WINDOW;
+	const auto Recent = [CurTick](const CNetObj_Character &Character) {
+		if(Character.m_Weapon != WEAPON_HAMMER || Character.m_AttackTick <= 0)
+			return false;
+		const int Age = CurTick - Character.m_AttackTick;
+		return Age >= -2 && Age <= SAVE_HAMMER_WINDOW;
+	};
+	// The render state is only updated after the snapshot, and a hit unfreezes at
+	// once, so the snapshot that brings the hit is often the one that ends the freeze.
+	return Recent(GameClient()->m_Snap.m_aCharacters[ClientId].m_Cur) || Recent(GameClient()->m_aClients[ClientId].m_RenderCur);
 }
 
 int CTeamScoreboard::LocalTeam() const
@@ -70,6 +74,7 @@ int CTeamScoreboard::CreditNearestHammerer(int VictimId, int CurTick) const
 {
 	const int Team = GameClient()->m_Teams.Team(VictimId);
 	const vec2 VictimPos = GameClient()->m_aClients[VictimId].m_RenderPos;
+	const CNetObj_Character &VictimPrev = GameClient()->m_Snap.m_aCharacters[VictimId].m_Prev;
 
 	int Best = -1;
 	float BestDist = SAVE_HAMMER_RANGE;
@@ -81,7 +86,11 @@ int CTeamScoreboard::CreditNearestHammerer(int VictimId, int CurTick) const
 			continue;
 		if(!JustHammered(i, CurTick))
 			continue;
-		const float Dist = distance(VictimPos, GameClient()->m_aClients[i].m_RenderPos);
+		// The hit pushes the victim away, so a hit near the hammer's reach is only
+		// in range in the snapshot before it.
+		const CNetObj_Character &Prev = GameClient()->m_Snap.m_aCharacters[i].m_Prev;
+		const float Dist = std::min(distance(VictimPos, GameClient()->m_aClients[i].m_RenderPos),
+			distance(vec2(VictimPrev.m_X, VictimPrev.m_Y), vec2(Prev.m_X, Prev.m_Y)));
 		if(Dist <= BestDist)
 		{
 			BestDist = Dist;
@@ -106,6 +115,18 @@ int CTeamScoreboard::FindHooker(int VictimId) const
 	return -1;
 }
 
+// Judged once, in the snapshot that brings the hit, from where both tees were in
+// the snapshot before it: the hit pushes the victim away, and later positions can
+// put the freeze it left between the two.
+bool CTeamScoreboard::HammeredThroughFreeze(int HelperId, int VictimId) const
+{
+	const auto &Helper = GameClient()->m_Snap.m_aCharacters[HelperId];
+	const auto &Victim = GameClient()->m_Snap.m_aCharacters[VictimId];
+	if(!Helper.m_Active || !Victim.m_Active || Helper.m_Cur.m_Weapon != WEAPON_HAMMER || Helper.m_Cur.m_AttackTick == Helper.m_Prev.m_AttackTick)
+		return false;
+	return GameClient()->m_CecenStats.IsAled(vec2(Helper.m_Prev.m_X, Helper.m_Prev.m_Y), vec2(Victim.m_Prev.m_X, Victim.m_Prev.m_Y));
+}
+
 void CTeamScoreboard::ResetStats()
 {
 	for(SPlayerState &State : m_aState)
@@ -115,14 +136,14 @@ void CTeamScoreboard::ResetStats()
 void CTeamScoreboard::OnReset()
 {
 	ResetStats();
+	for(STrackState &Track : m_aTrack)
+		Track = STrackState();
 	m_LastLocalTeam = -1;
 }
 
 void CTeamScoreboard::OnNewSnapshot()
 {
 	if(Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK)
-		return;
-	if(!g_Config.m_ScTeamScoreboard)
 		return;
 
 	const int CurTick = Client()->GameTick(g_Config.m_ClDummy);
@@ -139,46 +160,57 @@ void CTeamScoreboard::OnNewSnapshot()
 		const bool Active = GameClient()->m_Snap.m_aCharacters[i].m_Active;
 		const bool Frozen = Active && IsFrozen(i, CurTick);
 
-		SPlayerState &State = m_aState[i];
-		if(Frozen && !State.m_WasFrozen)
+		STrackState &Track = m_aTrack[i];
+		if(Frozen && !Track.m_WasFrozen)
 		{
-			if(State.m_LastFrozenTick < 0 || CurTick - State.m_LastFrozenTick > FREEZE_DEBOUNCE_TICKS)
+			if(Track.m_LastFrozenTick < 0 || CurTick - Track.m_LastFrozenTick > FREEZE_DEBOUNCE_TICKS)
 			{
-				State.m_Freezes++;
-				State.m_Helper = -1;
-				State.m_HelperTick = -1;
+				m_aState[i].m_Freezes++;
+				Track.m_Helper = -1;
+				Track.m_HelperTick = -1;
+				Track.m_HelperAled = false;
 			}
 		}
 
-		if(Frozen || (State.m_WasFrozen && Active))
+		if(Frozen || (Track.m_WasFrozen && Active))
 		{
 			int Helper = CreditNearestHammerer(i, CurTick);
+			const bool Hammered = Helper >= 0;
 			if(Helper < 0 && Frozen)
 				Helper = FindHooker(i);
 			if(Helper >= 0)
 			{
-				State.m_Helper = Helper;
-				State.m_HelperTick = CurTick;
+				if(Helper != Track.m_Helper)
+					Track.m_HelperAled = false;
+				if(Hammered && HammeredThroughFreeze(Helper, i))
+					Track.m_HelperAled = true;
+				Track.m_Helper = Helper;
+				Track.m_HelperTick = CurTick;
 			}
 		}
 
-		if(State.m_WasFrozen && !Frozen && Active)
+		if(Track.m_WasFrozen && !Frozen && Active)
 		{
-			const int Saver = State.m_Helper;
-			if(Saver >= 0 && Saver != i && CurTick - State.m_HelperTick <= SAVE_HELPER_WINDOW_SECONDS * Client()->GameTickSpeed() &&
+			const int Saver = Track.m_Helper;
+			if(Saver >= 0 && Saver != i && CurTick - Track.m_HelperTick <= SAVE_HELPER_WINDOW_SECONDS * Client()->GameTickSpeed() &&
 				GameClient()->m_Teams.Team(Saver) == GameClient()->m_Teams.Team(i))
+			{
 				m_aState[Saver].m_Saves++;
-			State.m_Helper = -1;
-			State.m_HelperTick = -1;
+				GameClient()->m_CecenStats.OnPlayerSaved(Saver, Track.m_HelperAled);
+			}
+			Track.m_Helper = -1;
+			Track.m_HelperTick = -1;
+			Track.m_HelperAled = false;
 		}
 		else if(!Active)
 		{
-			State.m_Helper = -1;
-			State.m_HelperTick = -1;
+			Track.m_Helper = -1;
+			Track.m_HelperTick = -1;
+			Track.m_HelperAled = false;
 		}
 		if(Frozen)
-			State.m_LastFrozenTick = CurTick;
-		State.m_WasFrozen = Frozen;
+			Track.m_LastFrozenTick = CurTick;
+		Track.m_WasFrozen = Frozen;
 	}
 }
 

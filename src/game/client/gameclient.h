@@ -133,6 +133,8 @@
 #include "components/touch_controls.h"
 #include "components/voting.h"
 
+#include <game/client/components/sixclient/cecen_stats.h> // 667client
+
 #include <memory>
 #include <vector>
 
@@ -264,6 +266,7 @@ public:
 	CKogPoints m_KogPoints; // 667client
 	CClientIndicator m_ClientIndicator; // 667client
 	CCecenDm m_CecenDm; // 667client
+	CCecenStats m_CecenStats; // 667client
 	CTeamScoreboard m_TeamScoreboard; // 667client
 	CMenuRainBackground m_MenuRainBackground; // 667client
 	CBrowserUtils m_BrowserUtils; // 667client

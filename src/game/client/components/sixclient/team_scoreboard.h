@@ -17,12 +17,17 @@ class CTeamScoreboard : public CComponent
 		int m_Saves = 0;
 		int m_Freezes = 0;
 		int m_Deaths = 0;
+	};
+	struct STrackState
+	{
 		bool m_WasFrozen = false;
 		int m_LastFrozenTick = -1;
 		int m_Helper = -1;
 		int m_HelperTick = -1;
+		bool m_HelperAled = false;
 	};
 	SPlayerState m_aState[MAX_CLIENTS];
+	STrackState m_aTrack[MAX_CLIENTS];
 	int m_LastLocalTeam = -1;
 
 	CCachedText m_HeaderLabel;
@@ -37,9 +42,15 @@ class CTeamScoreboard : public CComponent
 	int LocalTeam() const;
 	int CreditNearestHammerer(int VictimId, int CurTick) const;
 	int FindHooker(int VictimId) const;
+	bool HammeredThroughFreeze(int HelperId, int VictimId) const;
 	void ResetStats();
 
 public:
+	// What the scoreboard counted for a player since you joined your current
+	// team. It counts also while the scoreboard is hidden.
+	int Saves(int ClientId) const { return ClientId >= 0 && ClientId < MAX_CLIENTS ? m_aState[ClientId].m_Saves : 0; }
+	int Deaths(int ClientId) const { return ClientId >= 0 && ClientId < MAX_CLIENTS ? m_aState[ClientId].m_Deaths : 0; }
+
 	int Sizeof() const override { return sizeof(*this); }
 	void OnReset() override;
 	void OnWindowResize() override;

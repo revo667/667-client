@@ -190,6 +190,7 @@ void CGameClient::OnConsoleInit()
 					      &m_KogPoints, // 667client
 					      &m_ClientIndicator, // 667client
 					      &m_CecenDm, // 667client
+					      &m_CecenStats, // 667client
 					      &m_BrowserUtils, // 667client
 					      &m_EgoFinishedMaps, // 667client
 					      &m_AssetsMarket, // 667client
@@ -200,8 +201,8 @@ void CGameClient::OnConsoleInit()
 					      &m_SixClient, // 667client
 					      // 667client
 					      &m_ScConfigPresets,
-		&m_Translate, // 667client
-					      // 667client
+					      &m_Translate, // 667client
+							    // 667client
 					      &m_EgoTilesPrediction, // 667client
 					      &m_QuickBinds, // 667client
 					      &m_Spectator,

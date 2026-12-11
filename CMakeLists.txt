@@ -3320,6 +3320,8 @@ if(CLIENT)
     components/sixclient/assets_market.h
     components/sixclient/cecen_dm.cpp
     components/sixclient/cecen_dm.h
+    components/sixclient/cecen_stats.cpp
+    components/sixclient/cecen_stats.h
     components/sixclient/client_indicator.cpp
     components/sixclient/client_indicator.h
     components/sixclient/menus_assets_market.cpp
