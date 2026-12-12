@@ -307,6 +307,45 @@ void CControls::OnMessage(int Msg, void *pRawMsg)
 	}
 }
 
+// 667client
+int CControls::EarlyInput(int *pData)
+{
+	const int Dummy = g_Config.m_ClDummy;
+	const CNetObj_PlayerInput &Cur = m_aInputData[Dummy];
+	const CNetObj_PlayerInput &Last = m_aLastData[Dummy];
+	if(!(Last.m_PlayerFlags & PLAYERFLAG_PLAYING) || GameClient()->m_Chat.IsActive() || GameClient()->m_Menus.IsActive() || GameClient()->m_Snap.m_SpecInfo.m_Active)
+		return 0;
+	const auto SameActions = [](const CNetObj_PlayerInput &A, const CNetObj_PlayerInput &B) {
+		return A.m_Fire == B.m_Fire && A.m_WantedWeapon == B.m_WantedWeapon && A.m_NextWeapon == B.m_NextWeapon && A.m_PrevWeapon == B.m_PrevWeapon;
+	};
+	CNetObj_PlayerInput &Sent = m_aEarlySent[Dummy];
+	if(SameActions(Cur, Last) || SameActions(Cur, Sent))
+		return 0;
+
+	// the movement stays as last sent, only the shot, the weapon and the aim are new
+	CNetObj_PlayerInput Input = Last;
+	Input.m_Fire = Cur.m_Fire;
+	Input.m_WantedWeapon = Cur.m_WantedWeapon;
+	Input.m_NextWeapon = Cur.m_NextWeapon;
+	Input.m_PrevWeapon = Cur.m_PrevWeapon;
+	vec2 Pos = g_Config.m_ClSubTickAiming && m_aMousePosOnAction[Dummy] != vec2(0.0f, 0.0f) ? m_aMousePosOnAction[Dummy] : m_aMousePos[Dummy];
+	if(g_Config.m_TcScaleMouseDistance)
+	{
+		const int MaxDistance = g_Config.m_ClDyncam ? g_Config.m_ClDyncamMaxDistance : g_Config.m_ClMouseMaxDistance;
+		if(MaxDistance > 5 && MaxDistance < 1000)
+			Pos *= 1000.0f / (float)MaxDistance;
+	}
+	Input.m_TargetX = (int)Pos.x;
+	Input.m_TargetY = (int)Pos.y;
+	if(!Input.m_TargetX && !Input.m_TargetY)
+		Input.m_TargetX = 1;
+
+	Sent = Cur;
+	mem_copy(pData, &Input, sizeof(Input));
+	return sizeof(Input);
+}
+// 667client
+
 int CControls::SnapInput(int *pData)
 {
 	const int UnlatchedJump = m_aInputData[g_Config.m_ClDummy].m_Jump;
@@ -391,7 +430,7 @@ int CControls::SnapInput(int *pData)
 			m_aInputData[g_Config.m_ClDummy].m_TargetX = 1;
 
 		// send once a second just to be sure
-		Send = Send || time_get() > m_LastSendTime + time_freq();
+		Send = Send || (!m_SnapEarly && time_get() > m_LastSendTime + time_freq());
 	}
 	else
 	{
@@ -491,7 +530,7 @@ int CControls::SnapInput(int *pData)
 		Send = Send || m_aInputData[g_Config.m_ClDummy].m_WantedWeapon != m_aLastData[g_Config.m_ClDummy].m_WantedWeapon;
 		Send = Send || m_aInputData[g_Config.m_ClDummy].m_NextWeapon != m_aLastData[g_Config.m_ClDummy].m_NextWeapon;
 		Send = Send || m_aInputData[g_Config.m_ClDummy].m_PrevWeapon != m_aLastData[g_Config.m_ClDummy].m_PrevWeapon;
-		Send = Send || time_get() > m_LastSendTime + time_freq() / 25; // send at least 25 Hz
+		Send = Send || (!m_SnapEarly && time_get() > m_LastSendTime + time_freq() / 25); // send at least 25 Hz
 		Send = Send || (GameClient()->m_Snap.m_pLocalCharacter && GameClient()->m_Snap.m_pLocalCharacter->m_Weapon == WEAPON_NINJA && (m_aInputData[g_Config.m_ClDummy].m_Direction || m_aInputData[g_Config.m_ClDummy].m_Jump || m_aInputData[g_Config.m_ClDummy].m_Hook));
 		// 667client
 		if(GameClient()->m_FastPractice.Enabled())

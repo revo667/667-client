@@ -200,6 +200,7 @@
 	{"Highest margin", SETTINGS_NAV_LEAF_SC_INPUTS, "Auto margin", &g_Config.m_ScAutoMarginMax, &g_Config.m_ScAutoMargin},
 
 	{"Snap Tap", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScSnapTap, nullptr},
+	{"Zero delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScZeroDelay, nullptr},
 	{"Delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Snap Tap", &g_Config.m_ScSnapTapDelay, &g_Config.m_ScSnapTap},
 
 	{"Gores mode", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay", &g_Config.m_ScGoresMode, nullptr},

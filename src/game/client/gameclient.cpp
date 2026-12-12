@@ -704,6 +704,28 @@ void CGameClient::PrepareInputForSend(int *pData, int Size, bool Dummy)
 {
 	m_FastPractice.PrepareInputForSend(pData, Size, Dummy);
 }
+
+bool CGameClient::ZeroDelayActive() const
+{
+	return g_Config.m_ScZeroDelay && !m_FastPractice.Enabled() && !m_SnapTap.IsBlockedByCommunity() && !g_Config.m_ClDummyCopyMoves && !g_Config.m_DbgStress;
+}
+
+int CGameClient::OnSnapInputEarly(int *pData)
+{
+	if(!ZeroDelayActive())
+		return 0;
+	m_Controls.m_SnapEarly = true;
+	const int Size = m_Controls.SnapInput(pData);
+	m_Controls.m_SnapEarly = false;
+	return Size;
+}
+
+int CGameClient::OnEarlyInput(int *pData)
+{
+	if(!ZeroDelayActive())
+		return 0;
+	return m_Controls.EarlyInput(pData);
+}
 // 667client
 
 void CGameClient::OnConnected()

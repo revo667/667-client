@@ -63,6 +63,12 @@ public:
 
 	// 667client
 	void InputDebounce(int Dummy, int Input);
+	// 667client: zero delay, see CClient::SendEarlyInput. Returns the input size when a shot or
+	// weapon switch is waiting for the next tick, 0 otherwise.
+	int EarlyInput(int *pData);
+	CNetObj_PlayerInput m_aEarlySent[NUM_DUMMIES] = {};
+	// set while zero delay snaps the input between ticks: no keep-alive sends then
+	bool m_SnapEarly = false;
 	// debounce is off where Snap Tap is blocked (DDNet community, ddracenet/0xf gametypes)
 	bool IsInputDebounceAllowed() const;
 	bool IsInputDebounceBlocked() const;

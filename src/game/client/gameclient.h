@@ -828,6 +828,9 @@ public:
 	void OnDummySwap() override;
 	int OnSnapInput(int *pData, bool Dummy, bool Force) override;
 	void PrepareInputForSend(int *pData, int Size, bool Dummy) override; // 667client
+	bool ZeroDelayActive() const override; // 667client
+	int OnSnapInputEarly(int *pData) override; // 667client
+	int OnEarlyInput(int *pData) override; // 667client
 	void OnShutdown() override;
 	void OnEnterGame() override;
 	void OnRconType(bool UsernameReq) override;

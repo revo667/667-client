@@ -5001,6 +5001,37 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
+	// 667client: zero delay, off where Snap Tap is forbidden too
+	{
+		CUIRect ZeroDelayBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + LineSize + (SnapTapBlocked ? MarginSmall + LineSize : 0.0f));
+		CUIRect ZeroDelayBg = ZeroDelayBlock;
+		ZeroDelayBg.w += BlockPadding;
+		ZeroDelayBg.h += BlockPadding;
+		ZeroDelayBg.x -= BlockPadding * 0.5f;
+		ZeroDelayBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&ZeroDelayBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScZeroDelay, &ZeroDelayBg);
+
+		ZeroDelayBlock.HSplitTop(LineSize, &Label, &ZeroDelayBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("Zero delay"), HeadlineFontSize);
+		ZeroDelayBlock.HSplitTop(MarginSmall, nullptr, &ZeroDelayBlock);
+		ZeroDelayBlock.HSplitTop(LineSize, &Content, &ZeroDelayBlock);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScZeroDelay, ScLocalize("Enable"), &g_Config.m_ScZeroDelay, &Content, LineSize);
+		ZeroDelayBlock.HSplitTop(MarginSmall, nullptr, &ZeroDelayBlock);
+		ZeroDelayBlock.HSplitTop(LineSize, &Label, &ZeroDelayBlock);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		Ui()->DoLabel(&Label, ScLocalize("Moves, jumps, hooks and shots go to the server the moment you press, not with the next tick"), FontSize * 0.85f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+		if(SnapTapBlocked)
+		{
+			ZeroDelayBlock.HSplitTop(MarginSmall, nullptr, &ZeroDelayBlock);
+			ZeroDelayBlock.HSplitTop(LineSize, &Label, &ZeroDelayBlock);
+			TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
+			Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize, TEXTALIGN_ML);
+			TextRender()->TextColor(TextRender()->DefaultTextColor());
+		}
+	}
+
 	// the TClient anti latency options live here since they are about how inputs are predicted
 	const char *apLatencyTitles[] = {TCLocalize("Anti Latency Tools"), TCLocalize("Anti Ping Smoothing")};
 	const void *apLatencyIds[] = {&g_Config.m_TcRemoveAnti, &g_Config.m_TcAntiPingImproved};

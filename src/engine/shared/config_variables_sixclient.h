@@ -207,6 +207,7 @@ MACRO_CONFIG_INT(ScGoresModeDisableIfWeapons, sc_gores_mode_disable_weapons, 1, 
 MACRO_CONFIG_INT(ScFastActions, sc_fast_actions, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable the Fast Actions quick command selector")
 
 // Snap Tap
+MACRO_CONFIG_INT(ScZeroDelay, sc_zero_delay, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Send inputs to the server the moment they change, not with the next tick's input")
 MACRO_CONFIG_INT(ScSnapTap, sc_snap_tap, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable Snap Tap for opposite left/right inputs")
 MACRO_CONFIG_INT(ScSnapTapDelay, sc_snap_tap_delay, 0, 0, 200, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Snap Tap direction switch delay in milliseconds (0 = off)")
 

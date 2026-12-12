@@ -410,6 +410,7 @@ void CClient::SendInput()
 			if(g_Config.m_TcSmoothPredictionMargin)
 				m_aInputs[i][m_aCurrentInput[i]].m_PredictionMargin = m_PredictedTime.GetMargin(Now);
 			m_aInputs[i][m_aCurrentInput[i]].m_Time = Now;
+			m_aInputs[i][m_aCurrentInput[i]].m_Early = false; // 667client
 
 			// pack it
 			for(int k = 0; k < Size / 4; k++)
@@ -437,6 +438,74 @@ void CClient::SendInput()
 				Force = true;
 		}
 	}
+}
+
+// 667client: zero delay. Input that changes between two ticks goes out right away instead of with
+// the next tick's input. The server moves a tee with the first input it got for a tick, so movement
+// can only take the current tick while nothing was sent for it yet and the input still gets there
+// before the server runs it (inside the prediction margin); then it counts a tick sooner, and the
+// local prediction uses it too. Otherwise movement waits for the next tick as usual, but a shot or
+// weapon switch still goes out at once: the server fires on every input it gets.
+bool CClient::SendEarlyInput()
+{
+	const int Conn = g_Config.m_ClDummy;
+	const int Tick = m_aPredTick[Conn];
+	if(State() != IClient::STATE_ONLINE || Tick <= 0 || !GameClient()->ZeroDelayActive())
+		return false;
+
+	int aData[MAX_INPUT_SIZE];
+	int Size = 0;
+	bool Claim = false;
+	const float IntraMs = m_aPredIntraTick[Conn] * 1000.0f / GameTickSpeed();
+	if(IntraMs + 2.0f < PredictionMargin())
+	{
+		Claim = true;
+		for(const auto &Input : m_aInputs[Conn])
+		{
+			if(Input.m_Tick == Tick)
+			{
+				Claim = false;
+				break;
+			}
+		}
+	}
+	if(Claim)
+		Size = GameClient()->OnSnapInputEarly(aData);
+	if(Size <= 0)
+	{
+		Claim = false;
+		Size = GameClient()->OnEarlyInput(aData);
+	}
+	if(Size <= 0)
+		return false;
+
+	CMsgPacker Msg(NETMSG_INPUT, true);
+	Msg.AddInt(m_aAckGameTick[Conn]);
+	Msg.AddInt(Tick);
+	Msg.AddInt(Size);
+	for(int k = 0; k < Size / 4; k++)
+	{
+		static const int FlagsOffset = offsetof(CNetObj_PlayerInput, m_PlayerFlags) / sizeof(int);
+		if(k == FlagsOffset && IsSixup())
+			Msg.AddInt(PlayerFlags_SixToSeven(aData[k]));
+		else
+			Msg.AddInt(aData[k]);
+	}
+
+	if(Claim)
+	{
+		const int64_t Now = time_get();
+		auto &Input = m_aInputs[Conn][m_aCurrentInput[Conn]];
+		mem_copy(Input.m_aData, aData, (size_t)Size);
+		Input.m_Tick = Tick;
+		Input.m_PredictedTime = m_PredictedTime.Get(Now);
+		Input.m_PredictionMargin = PredictionMargin() * time_freq() / 1000;
+		Input.m_Time = Now;
+		Input.m_Early = true;
+		m_aCurrentInput[Conn] = (m_aCurrentInput[Conn] + 1) % 200;
+	}
+	SendMsg(Conn, &Msg, MSGFLAG_FLUSH);
+	return Claim;
 }
 
 const char *CClient::LatestVersion() const
@@ -515,6 +584,7 @@ void CClient::OnEnterGame(bool Dummy)
 	for(int i = 0; i < 200; i++)
 	{
 		m_aInputs[Dummy][i].m_Tick = -1;
+		m_aInputs[Dummy][i].m_Early = false; // 667client
 	}
 	m_aCurrentInput[Dummy] = 0;
 
@@ -2186,6 +2256,9 @@ void CClient::ProcessServerPacket(CNetChunk *pPacket, int Conn, bool Dummy)
 			{
 				if(m_aInputs[Conn][k].m_Tick == InputPredTick)
 				{
+					// 667client: sent between ticks, it arrives later than the tick's usual input
+					if(m_aInputs[Conn][k].m_Early)
+						break;
 					Target = m_aInputs[Conn][k].m_PredictedTime + (Now - m_aInputs[Conn][k].m_Time);
 					if(g_Config.m_TcSmoothPredictionMargin)
 						Target = Target - (int64_t)((TimeLeft / 1000.0f) * time_freq()) + m_aInputs[Conn][k].m_PredictionMargin;
@@ -3111,6 +3184,8 @@ void CClient::Update()
 				{
 					Repredict = true;
 				}
+				if(SendEarlyInput())
+					Repredict = true;
 				// 667client
 			}
 

@@ -181,6 +181,7 @@ class CClient : public IClient, public CDemoPlayer::IListener
 		int64_t m_PredictedTime; // prediction latency when we sent this input
 		int64_t m_PredictionMargin; // prediction margin when we sent this input
 		int64_t m_Time;
+		bool m_Early; // 667client: sent between ticks by zero delay, its input timing is not used
 	} m_aInputs[NUM_DUMMIES][200];
 
 	int m_aCurrentInput[NUM_DUMMIES] = {0, 0};
@@ -334,6 +335,7 @@ public:
 	IGraphics::CTextureHandle GetDebugFont() const override { return m_DebugFont; }
 
 	void SendInput();
+	bool SendEarlyInput(); // 667client
 
 	// TODO: OPT: do this a lot smarter!
 	int *GetInput(int Tick, int IsDummy) const override;
