@@ -1634,7 +1634,7 @@ void CHud::RenderSpectatorCount(bool ForcePreview)
 	if(Layout.m_BackgroundEnabled && Layout.m_BackgroundColor != 0x66000000U)
 		PillColor = color_cast<ColorRGBA>(ColorHSLA(Layout.m_BackgroundColor, true)).WithMultipliedAlpha(ModuleAlpha);
 
-	const ColorRGBA EyeColor(0.941f, 0.541f, 0.294f, ModuleAlpha);
+	const ColorRGBA EyeColor = color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ScHudAccentColor)).WithAlpha(ModuleAlpha); // 667client: HUD accent
 	const ColorRGBA PrimaryTextColor(0.953f, 0.957f, 0.965f, ModuleAlpha);
 	const ColorRGBA MutedTextColor(0.612f, 0.639f, 0.686f, ModuleAlpha);
 
@@ -2689,6 +2689,7 @@ void CHud::OnRender()
 #endif
 	{
 		// 667client
+		const bool WeaponPanelReplacesDefault = g_Config.m_ScWeaponPanel && g_Config.m_ScWeaponPanelHideDefault && HudLayout::IsEnabled(HudLayout::MODULE_WEAPON_PANEL);
 		const bool FocusModeActive = g_Config.m_ClFocusMode;
 		const bool HideHudInFocusMode = g_Config.m_ClFocusModeHideHud;
 		const bool HideUIInFocusMode = g_Config.m_ClFocusModeHideUI;
@@ -2706,7 +2707,7 @@ void CHud::OnRender()
 			{
 				RenderAmmoHealthAndArmor(GameClient()->m_Snap.m_pLocalCharacter);
 			}
-			if(GameClient()->m_Snap.m_aCharacters[GameClient()->m_Snap.m_LocalClientId].m_HasExtendedData && g_Config.m_ClShowhudDDRace && GameClient()->m_GameInfo.m_HudDDRace)
+			if(GameClient()->m_Snap.m_aCharacters[GameClient()->m_Snap.m_LocalClientId].m_HasExtendedData && g_Config.m_ClShowhudDDRace && GameClient()->m_GameInfo.m_HudDDRace && !WeaponPanelReplacesDefault) // 667client
 			{
 				RenderPlayerState(GameClient()->m_Snap.m_LocalClientId);
 			}
@@ -2729,7 +2730,7 @@ void CHud::OnRender()
 				GameClient()->m_Snap.m_aCharacters[SpectatorId].m_HasExtendedData &&
 				g_Config.m_ClShowhudDDRace &&
 				(!GameClient()->m_MultiViewActivated || GameClient()->m_MultiViewShowHud) &&
-				GameClient()->m_GameInfo.m_HudDDRace)
+				GameClient()->m_GameInfo.m_HudDDRace && !WeaponPanelReplacesDefault) // 667client
 			{
 				RenderPlayerState(SpectatorId);
 			}
@@ -2752,6 +2753,8 @@ void CHud::OnRender()
 				RenderDummyActions();
 			RenderFrozenHud();
 			RenderNotifyLast();
+			RenderWeaponPanel();
+			Graphics()->MapScreenToSize(m_Width, m_Height);
 			if(!(FocusModeActive && HideUIInFocusMode))
 				RenderLocalTime();
 			GameClient()->m_Voting.Render();
@@ -2964,4 +2967,205 @@ void CHud::RenderRecord()
 			TextRender()->Text(53, 82, 6, aBuf, -1.0f);
 		}
 	}
+}
+
+// 667client: weapon panel. The weapon in hand, the weapons you have, the jumps left and the freeze,
+// in one box that the HUD editor can move.
+bool CHud::GetWeaponPanelState(SWeaponPanelState &State, bool ForcePreview)
+{
+	State = SWeaponPanelState();
+	int ClientId = -1;
+	if(GameClient()->m_Snap.m_SpecInfo.m_Active)
+		ClientId = GameClient()->m_Snap.m_SpecInfo.m_SpectatorId;
+	else if(GameClient()->m_Snap.m_pLocalCharacter)
+		ClientId = GameClient()->m_Snap.m_LocalClientId;
+	if(ClientId < 0 || ClientId >= MAX_CLIENTS || !GameClient()->m_Snap.m_aCharacters[ClientId].m_Active || !GameClient()->m_Snap.m_aCharacters[ClientId].m_HasExtendedData)
+	{
+		if(!ForcePreview)
+			return false;
+		State.m_Weapon = WEAPON_GUN;
+		State.m_aGot[WEAPON_HAMMER] = true;
+		State.m_aGot[WEAPON_GUN] = true;
+		State.m_Jumps = 2;
+		State.m_JumpsLeft = 2;
+		State.m_Frozen = true;
+		State.m_FreezeSeconds = 3.0f;
+		State.m_FreezeProgress = 1.0f;
+		return true;
+	}
+
+	const CCharacterCore *pCharacter = &GameClient()->m_aClients[ClientId].m_Predicted;
+	const CNetObj_Character *pPlayer = &GameClient()->m_aClients[ClientId].m_RenderCur;
+	State.m_Weapon = std::clamp(pPlayer->m_Weapon, 0, NUM_WEAPONS - 1);
+	for(int Weapon = 0; Weapon < NUM_WEAPONS; ++Weapon)
+		State.m_aGot[Weapon] = pCharacter->m_aWeapons[Weapon].m_Got;
+	State.m_aGot[State.m_Weapon] = true;
+
+	// the same count as the DDNet HUD
+	if(GameClient()->m_Snap.m_aCharacters[ClientId].m_HasExtendedDisplayInfo)
+	{
+		const bool Grounded = Collision()->IsOnGround(vec2(pPlayer->m_X, pPlayer->m_Y), CCharacterCore::PhysicalSize());
+		int UsedJumps = pCharacter->m_JumpedTotal;
+		if(pCharacter->m_Jumps > 1)
+			UsedJumps += !Grounded;
+		else if(pCharacter->m_Jumps == 1)
+			UsedJumps = pPlayer->m_Jumped & 2;
+		else if(pCharacter->m_Jumps == -1)
+			UsedJumps = !Grounded;
+		if(pCharacter->m_EndlessJump && UsedJumps >= absolute(pCharacter->m_Jumps))
+			UsedJumps = absolute(pCharacter->m_Jumps) - 1;
+		int UnusedJumps = absolute(pCharacter->m_Jumps) - UsedJumps;
+		if(!(pPlayer->m_Jumped & 2) && UnusedJumps <= 0)
+			UnusedJumps = 1;
+		State.m_Jumps = std::clamp(absolute(pCharacter->m_Jumps), 0, 10);
+		State.m_JumpsLeft = std::clamp(UnusedJumps, 0, State.m_Jumps);
+	}
+	else
+	{
+		State.m_Jumps = State.m_JumpsLeft = std::clamp(absolute(GameClient()->m_Snap.m_aCharacters[ClientId].m_ExtendedData.m_Jumps), 0, 10);
+	}
+
+	State.m_Deep = pCharacter->m_DeepFrozen;
+	State.m_Live = pCharacter->m_LiveFrozen;
+	State.m_Frozen = State.m_Deep || State.m_Live || pCharacter->m_FreezeEnd != 0;
+	if(pCharacter->m_FreezeEnd > 0)
+	{
+		const int Tick = Client()->GameTick(g_Config.m_ClDummy);
+		State.m_FreezeSeconds = std::max(0, pCharacter->m_FreezeEnd - Tick) / (float)Client()->GameTickSpeed();
+		const int64_t Max = (int64_t)pCharacter->m_FreezeEnd - pCharacter->m_FreezeStart;
+		if(pCharacter->m_FreezeStart > 0 && Max > 0)
+			State.m_FreezeProgress = std::clamp<int64_t>(Max - ((int64_t)Tick - pCharacter->m_FreezeStart), 0, Max) / (float)Max;
+	}
+	else if(State.m_Frozen)
+	{
+		State.m_FreezeProgress = 1.0f;
+	}
+	return true;
+}
+
+CUIRect CHud::GetWeaponPanelRect(bool ForcePreview)
+{
+	if(!ForcePreview && (!g_Config.m_ScWeaponPanel || !HudLayout::IsEnabled(HudLayout::MODULE_WEAPON_PANEL)))
+		return {};
+	const float HudHeight = HudLayout::CANVAS_HEIGHT;
+	const float HudWidth = HudHeight * Graphics()->ScreenAspect();
+	const auto Layout = HudLayout::Get(HudLayout::MODULE_WEAPON_PANEL, HudWidth, HudHeight);
+	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
+	const float Width = 66.0f * Scale;
+	const float Height = (4.0f + 8.0f + 2.0f + 15.0f + 2.5f + 1.6f + 8.0f + 1.5f + 8.0f + 2.5f + 1.6f + 4.0f) * Scale;
+	CUIRect Rect = {Layout.m_X, Layout.m_Y, Width, Height};
+	Rect.x = std::clamp(Rect.x, 0.0f, std::max(0.0f, HudWidth - Rect.w));
+	Rect.y = std::clamp(Rect.y, 0.0f, std::max(0.0f, HudHeight - Rect.h));
+	return Rect;
+}
+
+void CHud::RenderWeaponPanel(bool ForcePreview)
+{
+	if(!ForcePreview && (!g_Config.m_ScWeaponPanel || !HudLayout::IsEnabled(HudLayout::MODULE_WEAPON_PANEL)))
+		return;
+	SWeaponPanelState State;
+	if(!GetWeaponPanelState(State, ForcePreview))
+		return;
+	const CUIRect Rect = GetWeaponPanelRect(ForcePreview);
+	if(Rect.w <= 0.0f || Rect.h <= 0.0f)
+		return;
+
+	const float HudHeight = HudLayout::CANVAS_HEIGHT;
+	const float HudWidth = HudHeight * Graphics()->ScreenAspect();
+	const auto Layout = HudLayout::Get(HudLayout::MODULE_WEAPON_PANEL, HudWidth, HudHeight);
+	const float S = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
+	const float Alpha = HudLayout::AlphaFactor(HudLayout::MODULE_WEAPON_PANEL);
+	Graphics()->MapScreenToSize(HudWidth, HudHeight);
+
+	if(Layout.m_BackgroundEnabled)
+	{
+		const ColorRGBA Background = color_cast<ColorRGBA>(ColorHSLA(Layout.m_BackgroundColor, true)).WithMultipliedAlpha(Alpha);
+		const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, Rect.x, Rect.y, Rect.w, Rect.h, HudWidth, HudHeight);
+		Graphics()->DrawRect(Rect.x, Rect.y, Rect.w, Rect.h, Background, Corners, 4.0f * S);
+	}
+
+	const ColorRGBA Accent = color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ScHudAccentColor));
+	const float Pad = 4.0f * S;
+	const float X = Rect.x + Pad;
+	const float W = Rect.w - Pad * 2.0f;
+	float Y = Rect.y + Pad;
+
+	// the weapon in hand
+	const char *apWeaponNames[NUM_WEAPONS] = {Localize("Hammer"), Localize("Pistol"), Localize("Shotgun"), Localize("Grenade"), Localize("Laser"), Localize("Ninja")};
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, Alpha);
+	TextRender()->Text(X, Y, 6.5f * S, apWeaponNames[State.m_Weapon], W);
+	Y += 8.0f * S + 2.0f * S;
+
+	// the weapons you have, the one in hand on a light tile
+	const float Cell = 15.0f * S;
+	float CellX = X;
+	for(int Weapon = 0; Weapon < NUM_WEAPONS; ++Weapon)
+	{
+		if(!State.m_aGot[Weapon] || CellX + Cell > X + W + 0.5f)
+			continue;
+		const bool Active = Weapon == State.m_Weapon;
+		// the weapon in hand gets a short line under it
+		if(Active)
+			Graphics()->DrawRect(CellX + Cell * 0.2f, Y + Cell + 0.4f * S, Cell * 0.6f, 1.2f * S, Accent.WithAlpha(Alpha), IGraphics::CORNER_ALL, 0.6f * S);
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, (Active ? 1.0f : 0.4f) * Alpha);
+		Graphics()->QuadsSetRotation(pi * 7 / 4);
+		// the weapons of the game asset that is picked, as drawn in the hand
+		Graphics()->TextureSet(GameClient()->m_GameSkin.m_aSpriteWeapons[Weapon]);
+		const float IconScale = 0.8f * S;
+		Graphics()->RenderQuadContainerAsSprite(m_HudQuadContainerIndex, m_aWeaponOffset[Weapon], CellX + Cell * 0.5f, Y + Cell * 0.5f, IconScale, IconScale);
+		Graphics()->QuadsSetRotation(0);
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+		CellX += Cell + 2.0f * S;
+	}
+	Y += Cell + 2.5f * S + 1.6f * S;
+
+	const auto DrawIcon = [&](IGraphics::CTextureHandle Texture, float IconX, float IconY, float Size, float IconAlpha) {
+		Graphics()->TextureSet(Texture);
+		Graphics()->QuadsBegin();
+		Graphics()->QuadsSetSubset(0.0f, 0.0f, 1.0f, 1.0f);
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, IconAlpha);
+		const IGraphics::CQuadItem Quad(IconX, IconY, Size, Size);
+		Graphics()->QuadsDrawTL(&Quad, 1);
+		Graphics()->QuadsEnd();
+	};
+
+	// jumps left
+	const float RowH = 8.0f * S;
+	const float FontSize = 5.0f * S;
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.85f * Alpha);
+	TextRender()->Text(X, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, Localize("Jumps"), -1.0f);
+	const float JumpSize = 6.0f * S;
+	float JumpX = X + 21.0f * S;
+	for(int i = 0; i < State.m_Jumps && JumpX + JumpSize <= X + W + 0.5f; ++i)
+	{
+		const bool Left = i < State.m_JumpsLeft;
+		DrawIcon(Left ? GameClient()->m_HudSkin.m_SpriteHudAirjump : GameClient()->m_HudSkin.m_SpriteHudAirjumpEmpty, JumpX, Y + (RowH - JumpSize) * 0.5f, JumpSize, Alpha);
+		JumpX += JumpSize + 1.0f * S;
+	}
+	Y += RowH + 1.5f * S;
+
+	// freeze
+	const float FrozenAlpha = (State.m_Frozen ? 1.0f : 0.4f) * Alpha;
+	DrawIcon(GameClient()->m_ExtrasSkin.m_SpriteParticleSnowflake, X, Y + (RowH - 6.5f * S) * 0.5f, 6.5f * S, FrozenAlpha);
+	const char *pFreezeText = !State.m_Frozen ? Localize("Not frozen") : State.m_Deep ? Localize("Deep frozen") :
+								     State.m_Live         ? Localize("Live frozen") :
+											    Localize("Frozen");
+	TextRender()->TextColor(1.0f, 1.0f, 1.0f, (State.m_Frozen ? 0.95f : 0.5f) * Alpha);
+	TextRender()->Text(X + 8.5f * S, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pFreezeText, -1.0f);
+	if(State.m_Frozen && !State.m_Deep && !State.m_Live)
+	{
+		char aTime[16];
+		str_format(aTime, sizeof(aTime), "%.1f s", State.m_FreezeSeconds);
+		const float TimeW = TextRender()->TextWidth(FontSize, aTime, -1, -1.0f);
+		TextRender()->Text(X + W - TimeW, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, aTime, -1.0f);
+	}
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+	Y += RowH + 2.5f * S;
+
+	// the part of the freeze that is left
+	const float BarH = 1.6f * S;
+	if(State.m_Frozen)
+		Graphics()->DrawRect(X, Y, W, BarH, ColorRGBA(1.0f, 1.0f, 1.0f, 0.12f * Alpha), IGraphics::CORNER_ALL, BarH * 0.5f);
+	if(State.m_Frozen && State.m_FreezeProgress > 0.0f)
+		Graphics()->DrawRect(X, Y, W * State.m_FreezeProgress, BarH, Accent.WithAlpha(0.95f * Alpha), IGraphics::CORNER_ALL, BarH * 0.5f);
 }

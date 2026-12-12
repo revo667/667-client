@@ -338,6 +338,9 @@
 	{"Show your cursor when in free spectate", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcRenderCursorSpec, nullptr},
 	{"Show when you are the last alive", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcNotifyWhenLast, nullptr},
 	{"Show screen center lines", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcShowCenter, nullptr},
+	{"HUD accent color", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_ScHudAccentColor, nullptr},
+	{"Weapon panel", SETTINGS_NAV_LEAF_TC_SETTINGS, "Visual & HUD", &g_Config.m_ScWeaponPanel, nullptr},
+	{"Hide the default weapons and jumps", SETTINGS_NAV_LEAF_TC_SETTINGS, "Weapon panel", &g_Config.m_ScWeaponPanelHideDefault, &g_Config.m_ScWeaponPanel},
 
 	{"Status Bar", SETTINGS_NAV_LEAF_TC_STATUS_BAR, "TClient", &g_Config.m_TcStatusBar, nullptr},
 	{"Status bar height", SETTINGS_NAV_LEAF_TC_STATUS_BAR, "Status Bar", &g_Config.m_TcStatusBarHeight, nullptr},

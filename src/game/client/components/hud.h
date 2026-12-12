@@ -99,6 +99,20 @@ class CHud : public CComponent
 	int m_FpsShown = 0;
 	float m_FpsShownMs = 0.0f;
 	void RenderModernFps(); // 667client
+	// 667client: weapon panel
+	struct SWeaponPanelState
+	{
+		int m_Weapon = 0;
+		bool m_aGot[NUM_WEAPONS] = {};
+		int m_Jumps = 0;
+		int m_JumpsLeft = 0;
+		bool m_Frozen = false;
+		bool m_Deep = false;
+		bool m_Live = false;
+		float m_FreezeSeconds = 0.0f;
+		float m_FreezeProgress = 0.0f;
+	};
+	bool GetWeaponPanelState(SWeaponPanelState &State, bool ForcePreview);
 	void RenderSpectatorCount(bool ForcePreview = false); // 667client
 	void RenderDummyActions(bool ForcePreview = false); // 667client
 	void RenderMovementInformation(bool ForcePreview = false); // 667client
@@ -167,6 +181,9 @@ public:
 	void RenderLocalTimePreview() { RenderLocalTime(true); }
 	CUIRect GetFrozenHudEditorRect() const { return GetFrozenHudRect(true); }
 	void RenderFrozenHudPreview() { RenderFrozenHud(true); }
+	void RenderWeaponPanel(bool ForcePreview = false); // 667client
+	void RenderWeaponPanelPreview() { RenderWeaponPanel(true); } // 667client
+	CUIRect GetWeaponPanelRect(bool ForcePreview); // 667client
 	CUIRect GetNotifyLastHudEditorRect() const { return GetNotifyLastRect(true); }
 	void RenderNotifyLastPreview() { RenderNotifyLast(true); }
 	// 667client

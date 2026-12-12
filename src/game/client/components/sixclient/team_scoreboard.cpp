@@ -39,7 +39,6 @@ namespace
 	const ColorRGBA COLOR_SAVE(0.42f, 1.0f, 0.42f, 1.0f);
 	const ColorRGBA COLOR_DEATH(1.0f, 0.42f, 0.5f, 1.0f);
 	const ColorRGBA COLOR_HEADER(0.68f, 0.68f, 0.74f, 1.0f);
-	const ColorRGBA COLOR_LOCAL_BAR(0.62f, 0.42f, 1.0f, 1.0f);
 	const ColorRGBA COLOR_FRIEND(1.0f, 0.32f, 0.38f, 1.0f);
 } // namespace
 
@@ -298,7 +297,7 @@ void CTeamScoreboard::OnRender()
 
 		Graphics()->DrawRect(StartX + Pad * 0.5f, y + RowH - 0.35f * Scale, PanelW - Pad, 0.35f * Scale, ColorRGBA(1.0f, 1.0f, 1.0f, 0.06f), IGraphics::CORNER_NONE, 0.0f);
 		if(ClientId == LocalId)
-			Graphics()->DrawRect(StartX + Pad * 0.5f, y + 1.5f * Scale, AccentW, RowH - 3.0f * Scale, COLOR_LOCAL_BAR, IGraphics::CORNER_ALL, AccentW * 0.5f);
+			Graphics()->DrawRect(StartX + Pad * 0.5f, y + 1.5f * Scale, AccentW, RowH - 3.0f * Scale, color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ScHudAccentColor)), IGraphics::CORNER_ALL, AccentW * 0.5f); // 667client: HUD accent
 
 		CTeeRenderInfo TeeInfo = Data.m_RenderInfo;
 		TeeInfo.m_Size = TeeSize;

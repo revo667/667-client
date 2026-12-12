@@ -530,6 +530,11 @@ MACRO_CONFIG_INT(ScGatheredEnergyAmount, sc_gathered_energy_amount, 100, 25, 300
 MACRO_CONFIG_INT(ScGatheredEnergyAura, sc_gathered_energy_aura, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Draw the aura and the ground ring of the gathered energy")
 MACRO_CONFIG_INT(ScGatheredEnergyBurst, sc_gathered_energy_burst, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Blow the gathered energy apart when the hook comes off the other tee")
 
+// HUD accent: the team scoreboard bar, the spectator eye and the weapon panel
+MACRO_CONFIG_COL(ScHudAccentColor, sc_hud_accent_color, 0xB9FFB5U, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Accent color of the HUD: your bar in the team scoreboard, the spectator eye and the weapon panel")
+// Weapon panel
+MACRO_CONFIG_INT(ScWeaponPanel, sc_weapon_panel, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the weapon panel: the weapon in hand, your weapons, jumps left and the freeze")
+MACRO_CONFIG_INT(ScWeaponPanelHideDefault, sc_weapon_panel_hide_default, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Hide the default weapon and jump display while the weapon panel is on")
 // FPS counter
 MACRO_CONFIG_INT(ScFpsStyle, sc_fps_style, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "FPS counter style (0 = plain number, 1 = FPS with the frame time in ms)")
 

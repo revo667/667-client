@@ -528,6 +528,10 @@ CHudEditor::SModuleVisual CHudEditor::GetModuleVisual(HudLayout::EModule Module)
 		Visual.m_Rect = GameClient()->m_ClientIndicator.GetListenHudRect(true);
 		Visual.m_Rounding = 4.0f;
 		break;
+	case HudLayout::MODULE_WEAPON_PANEL:
+		Visual.m_Rect = GameClient()->m_Hud.GetWeaponPanelRect(true);
+		Visual.m_Rounding = 4.0f;
+		break;
 	default:
 		Visual.m_Rect = GetFallbackModuleRect(Module);
 		Visual.m_Rounding = 4.0f;
@@ -573,6 +577,8 @@ void CHudEditor::CollectModuleVisuals(SModuleVisual *pOut, int &Count) const
 	if(g_Config.m_ScKeystrokesStyle != 1)
 		AddModule(HudLayout::MODULE_KEYSTROKES_MOUSE);
 	AddModule(HudLayout::MODULE_LISTEN_ALONG);
+	if(g_Config.m_ScWeaponPanel)
+		AddModule(HudLayout::MODULE_WEAPON_PANEL);
 }
 
 HudLayout::EModule CHudEditor::HitTestModule(vec2 MousePos) const
@@ -1170,6 +1176,8 @@ void CHudEditor::RenderOverlay(vec2 MousePos)
 	GameClient()->m_Keystrokes.RenderKeyboardPreview();
 	GameClient()->m_Keystrokes.RenderMousePreview();
 	GameClient()->m_ClientIndicator.RenderListenHud(true);
+	if(g_Config.m_ScWeaponPanel)
+		GameClient()->m_Hud.RenderWeaponPanelPreview();
 
 	Graphics()->MapScreenToSize(Width, Height);
 

@@ -973,10 +973,42 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 			Column.HSplitTop(RowSize, nullptr, &Column);
 		}
 
+		// 667client
+		Column.HSplitTop(RowSize + MarginSmall, &Button, &Column);
+		static CButtonContainer s_HudAccentColor;
+		DoLine_ColorPicker(&s_HudAccentColor, ColorPickerLineSize, ColorPickerLabelSize, ColorPickerLineSpacing, &Button, ScLocalize("HUD accent color"), &g_Config.m_ScHudAccentColor, color_cast<ColorRGBA>(ColorHSLA(0xB9FFB5U)), false);
+		// 667client
+
 		Column.HSplitTop(MarginExtraSmall, nullptr, &Column);
 		EndSettingsSection(&Column);
 		PartSectionBoxes.back().h = Column.y - PartSectionBoxes.back().y;
 	}
+
+	// 667client
+	if(ShowPart(TCLIENT_PART_VISUAL))
+	{
+		// ***** Weapon Panel ***** //
+		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		PartSectionBoxes.push_back(Column);
+		BeginSettingsSection(&PartSectionBoxes);
+		Column.HSplitTop(TitleHeight, &Label, &Column);
+		DoSettingsBlockTitle(&Label, ScLocalize("Weapon panel"), HeadlineFontSize);
+		Column.HSplitTop(MarginSmall, nullptr, &Column);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScWeaponPanel, ScLocalize("Show the weapon panel"), &g_Config.m_ScWeaponPanel, &Column, RowSize);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScWeaponPanelHideDefault, ScLocalize("Hide the default weapons and jumps"), &g_Config.m_ScWeaponPanelHideDefault, &Column, RowSize);
+		Column.HSplitTop(RowSize, &Button, &Column);
+		static CButtonContainer s_WeaponPanelHudEditorButton;
+		const bool WeaponPanelCanOpenHudEditor = g_Config.m_ScWeaponPanel && (Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK);
+		if(DoButton_Menu(&s_WeaponPanelHudEditorButton, TCLocalize("Open in HUD editor"), WeaponPanelCanOpenHudEditor ? 0 : 1, &Button) && WeaponPanelCanOpenHudEditor)
+		{
+			SetActive(false);
+			GameClient()->m_HudEditor.Activate();
+		}
+		Column.HSplitTop(MarginExtraSmall, nullptr, &Column);
+		EndSettingsSection(&Column);
+		PartSectionBoxes.back().h = Column.y - PartSectionBoxes.back().y;
+	}
+	// 667client
 
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{

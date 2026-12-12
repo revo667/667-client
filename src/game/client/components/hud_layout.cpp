@@ -46,6 +46,7 @@ static const SModuleLayout gs_aModuleLayouts[MODULE_COUNT] = {
 	{484.0f, 172.0f, 100, 0, true, true, 0x66000000U, 100},
 	{250.0f, 258.0f, 100, 0, true, true, 0x66000000U, 100},
 	{5.0f, 200.0f, 100, 0, true, true, 0x66000000U, 100},
+	{5.0f, 44.0f, 100, 0, true, false, 0x8C000000U, 100}, // 667client: weapon panel, no background by default
 };
 
 static const char *gs_apModuleIds[MODULE_COUNT] = {
@@ -71,6 +72,7 @@ static const char *gs_apModuleIds[MODULE_COUNT] = {
 	"dummy_actions",
 	"swap_timer",
 	"listen_along",
+	"weapon_panel", // 667client
 };
 
 static const char *gs_apModuleNames[MODULE_COUNT] = {
@@ -96,6 +98,7 @@ static const char *gs_apModuleNames[MODULE_COUNT] = {
 	"Dummy Actions",
 	"Swap timer",
 	"Listen Along",
+	"Weapon Panel", // 667client
 };
 
 static SModuleLayout gs_aRuntimeModuleLayouts[MODULE_COUNT];
@@ -463,6 +466,7 @@ bool IsEditorModule(EModule Module)
 	case MODULE_KEYSTROKES_KEYBOARD:
 	case MODULE_KEYSTROKES_MOUSE:
 	case MODULE_LISTEN_ALONG:
+	case MODULE_WEAPON_PANEL:
 	// 667client
 		return true;
 	default:
