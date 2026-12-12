@@ -1061,6 +1061,7 @@ private:
 	void RenderSettingsSixClientInputs(CUIRect MainView); // 667client
 	void RenderSettingsSixClientPerformance(CUIRect MainView); // 667client
 	void RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight); // 667client
+	void SamplePerformanceStats(); // 667client
 	void RenderSettingsSixClientPlaceholder(CUIRect MainView, const char *pIcon, const char *pTitle, const char *pDescription); // 667client
 	void RenderSettingsCecenAnalysis(CUIRect MainView); // 667client
 	void RenderSettingsSixClientUserCustomization(CUIRect MainView); // 667client

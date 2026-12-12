@@ -5035,7 +5035,8 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 
 namespace
 {
-	// live frame statistics of the performance page; sampled only while the page is drawn, nothing is kept
+	// live frame statistics of the performance page, in memory only. In game they come from the frames
+	// played with the menu closed, so the menu's own frame rate does not show up in them.
 	class CPerformanceStats
 	{
 	public:
@@ -5137,6 +5138,18 @@ namespace
 	}
 }
 
+// 667client: in game every frame drawn with the menu closed is sampled
+static bool PerformanceStatsInGame(IClient *pClient)
+{
+	return pClient->State() == IClient::STATE_ONLINE || pClient->State() == IClient::STATE_DEMOPLAYBACK;
+}
+
+void CMenus::SamplePerformanceStats()
+{
+	if(!IsActive() && PerformanceStatsInGame(Client()) && !GameClient()->m_AimTrainer.IsActive())
+		gs_PerformanceStats.Sample(Client()->RenderFrameTime());
+}
+
 // 667client: live frame rate, frame time, ping and latency, with the presets under them
 void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight)
 {
@@ -5154,10 +5167,11 @@ void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockP
 
 	CUIRect Header, Note;
 	Block.HSplitTop(LineSize, &Header, &Block);
-	Header.VSplitRight(260.0f, &Header, &Note);
+	Header.VSplitRight(340.0f, &Header, &Note);
 	DoSettingsBlockTitle(&Header, ScLocalize("Live stats"), HeadlineFontSize);
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f);
-	Ui()->DoLabel(&Note, ScLocalize("Average, max and min over the last 5 seconds"), 11.0f, TEXTALIGN_MR);
+	const bool InGame = PerformanceStatsInGame(Client());
+	Ui()->DoLabel(&Note, InGame ? ScLocalize("In game, the last 5 seconds before the menu opened") : ScLocalize("Menu frames; join a server for the in-game numbers"), 11.0f, TEXTALIGN_MR);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 
 	const CPerformanceStats &Stats = gs_PerformanceStats;
@@ -5351,8 +5365,9 @@ void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
 	[[maybe_unused]] CUIRect Content, Label, Button;
 	CUIRect LeftView, RightView;
 
-	// live stats over the whole width
-	gs_PerformanceStats.Sample(Client()->RenderFrameTime());
+	// live stats over the whole width; in game they stay at the frames played before the menu opened
+	if(!PerformanceStatsInGame(Client()) || gs_PerformanceStats.NumFrames() == 0)
+		gs_PerformanceStats.Sample(Client()->RenderFrameTime());
 	const float StatsTileHeight = 50.0f;
 	const float StatsGraphHeight = 50.0f;
 	const float StatsBlockHeight = LineSize + MarginSmall * 2.0f + StatsTileHeight + MarginSmall * 2.0f + StatsGraphHeight + MarginSmall * 2.0f + LineSize;

@@ -2674,6 +2674,8 @@ void CMenus::OnWindowResize()
 
 void CMenus::OnRender()
 {
+	SamplePerformanceStats(); // 667client
+
 	if(GameClient()->m_AimTrainer.IsActive())
 		return;
 
