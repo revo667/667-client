@@ -19,6 +19,8 @@ MACRO_CONFIG_INT(ScSilentTyping, sc_silent_typing, 0, 0, 1, CFGFLAG_CLIENT | CFG
 MACRO_CONFIG_INT(ScChatAltCommandLayout, sc_chat_alt_command_layout, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interpret slash chat commands typed in the Russian keyboard layout")
 MACRO_CONFIG_INT(ScChatMessageActions, sc_chat_message_actions, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable reply/copy message menu on chat messages")
 MACRO_CONFIG_STR(ScTitlesUnlocked, sc_titles_unlocked, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Titles earned in Cecen Challenges, comma separated")
+MACRO_CONFIG_INT(ScClipOnFinish, sc_clip_on_finish, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Save a clip a moment after you finish a race (needs cl_replays)")
+MACRO_CONFIG_INT(ScClipFinishDelay, sc_clip_finish_delay, 2, 0, 10, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Seconds after the finish the clip keeps going")
 MACRO_CONFIG_STR(ScTitlesCustomSeen, sc_titles_custom_seen, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom titles an admin gave you that you were told about, comma separated")
 MACRO_CONFIG_STR(ScLookTitle, sc_look_title, 24, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "The earned title shown under your name in tab for other Cecen Client players")
 MACRO_CONFIG_COL(ScLookTitleColor, sc_look_title_color, 0xB0D9BFU, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Color of your title")

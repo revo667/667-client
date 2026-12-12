@@ -866,10 +866,11 @@ public:
 		SETTINGS_CREDITS,
 		SETTINGS_ANALYSIS, // 667client
 		SETTINGS_CHALLENGES, // 667client
+		SETTINGS_CLIPS, // 667client
 		SETTINGS_LENGTH,
 	};
 	// 667client: the Cecen Social pages, which share one entry in the settings navigation
-	static bool IsSocialPage(int Page) { return Page == SETTINGS_SOCIAL || Page == SETTINGS_DM || Page == SETTINGS_ANALYSIS || Page == SETTINGS_CHALLENGES; }
+	static bool IsSocialPage(int Page) { return Page == SETTINGS_SOCIAL || Page == SETTINGS_DM || Page == SETTINGS_ANALYSIS || Page == SETTINGS_CHALLENGES || Page == SETTINGS_CLIPS; }
 
 	enum
 	{
@@ -1066,6 +1067,7 @@ private:
 	void RenderSettingsCecenAnalysis(CUIRect MainView); // 667client
 	void RenderSettingsSixClientUserCustomization(CUIRect MainView); // 667client
 	void RenderSettingsCecenChallenges(CUIRect MainView); // 667client
+	void RenderSettingsCecenClips(CUIRect MainView); // 667client: saved clips, their settings and MP4 export
 	void RenderSettingsSixClientOthers(CUIRect MainView);
 	// 667client
 	void RenderSettingsSixClientFun(CUIRect MainView);

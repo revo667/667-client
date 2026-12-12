@@ -47,6 +47,7 @@ static const SModuleLayout gs_aModuleLayouts[MODULE_COUNT] = {
 	{250.0f, 258.0f, 100, 0, true, true, 0x66000000U, 100},
 	{5.0f, 200.0f, 100, 0, true, true, 0x66000000U, 100},
 	{5.0f, 44.0f, 100, 0, true, false, 0x8C000000U, 100}, // 667client: weapon panel, no background by default
+	{0.0f, 0.0f, 100, 0, true, false, 0x66000000U, 100}, // 667client: team scoreboard, top left like before
 };
 
 static const char *gs_apModuleIds[MODULE_COUNT] = {
@@ -73,6 +74,7 @@ static const char *gs_apModuleIds[MODULE_COUNT] = {
 	"swap_timer",
 	"listen_along",
 	"weapon_panel", // 667client
+	"team_scoreboard", // 667client
 };
 
 static const char *gs_apModuleNames[MODULE_COUNT] = {
@@ -99,6 +101,7 @@ static const char *gs_apModuleNames[MODULE_COUNT] = {
 	"Swap timer",
 	"Listen Along",
 	"Weapon Panel", // 667client
+	"Team Scoreboard", // 667client
 };
 
 static SModuleLayout gs_aRuntimeModuleLayouts[MODULE_COUNT];
@@ -467,6 +470,8 @@ bool IsEditorModule(EModule Module)
 	case MODULE_KEYSTROKES_MOUSE:
 	case MODULE_LISTEN_ALONG:
 	case MODULE_WEAPON_PANEL:
+	case MODULE_TEAM_SCOREBOARD:
+	case MODULE_FPS:
 	// 667client
 		return true;
 	default:

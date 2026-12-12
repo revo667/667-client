@@ -3334,6 +3334,7 @@ if(CLIENT)
     components/sixclient/menus_assets_market.cpp
     components/sixclient/menus_cecen_pages.cpp
     components/sixclient/menus_cecen_ui.cpp
+    components/sixclient/menus_clips.cpp
     components/sixclient/menus_friends.cpp
     components/sixclient/menus_ingame_panel.cpp
     components/sixclient/menus_ingame_styles.cpp
