@@ -549,10 +549,10 @@ int CHud::FramesPerSecond()
 // 667client
 void CHud::RenderModernFps()
 {
-	// ten times a second: live, but still readable
+	// 30 times a second
 	const int Fps = FramesPerSecond();
 	const int64_t Now = time_get();
-	if(m_FpsShownTime == 0 || Now - m_FpsShownTime > time_freq() / 10)
+	if(m_FpsShownTime == 0 || Now - m_FpsShownTime >= time_freq() / 30)
 	{
 		m_FpsShownTime = Now;
 		m_FpsShown = Fps;
