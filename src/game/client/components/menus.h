@@ -1115,6 +1115,7 @@ private:
 	void RenderSettingsRestartBar(CUIRect RestartBar); // 667client
 	void OpenSocialProfile(const char *pName); // 667client
 	void ShowCecenProfile(const char *pName); // 667client: opens Cecen Social on this player's profile
+	void RenderCecenAdmin(CUIRect MainView); // 667client: the admin tab of Cecen Social
 	float RenderSocialCard(CUIRect View, const struct SSocialCard &Card, bool Own, bool Measure); // 667client
 	void RenderSettingsSixClientAssetsEditor(CUIRect MainView);
 	void RenderSettingsSixClientSensitivity(CUIRect MainView);
