@@ -864,8 +864,12 @@ public:
 		SETTINGS_PROFILES, // TClient
 		SETTINGS_CONFIGS, // TClient
 		SETTINGS_CREDITS,
+		SETTINGS_ANALYSIS, // 667client
+		SETTINGS_CHALLENGES, // 667client
 		SETTINGS_LENGTH,
 	};
+	// 667client: the Cecen Social pages, which share one entry in the settings navigation
+	static bool IsSocialPage(int Page) { return Page == SETTINGS_SOCIAL || Page == SETTINGS_DM || Page == SETTINGS_ANALYSIS || Page == SETTINGS_CHALLENGES; }
 
 	enum
 	{
@@ -1058,6 +1062,9 @@ private:
 	void RenderSettingsSixClientPerformance(CUIRect MainView); // 667client
 	void RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockPadding, float TileHeight, float GraphHeight); // 667client
 	void RenderSettingsSixClientPlaceholder(CUIRect MainView, const char *pIcon, const char *pTitle, const char *pDescription); // 667client
+	void RenderSettingsCecenAnalysis(CUIRect MainView); // 667client
+	void RenderSettingsSixClientUserCustomization(CUIRect MainView); // 667client
+	void RenderSettingsCecenChallenges(CUIRect MainView); // 667client
 	void RenderSettingsSixClientOthers(CUIRect MainView);
 	// 667client
 	void RenderSettingsSixClientFun(CUIRect MainView);
@@ -1095,6 +1102,8 @@ private:
 	void RenderIngameSide(const CUIRect &Screen);
 	bool IngameMusicCardVisible() const;
 	void RenderIngameMusicCard(const CUIRect &Card);
+	// 667client: friends who play right now, with an invite for Cecen Client friends; returns the height used
+	float RenderIngameFriendsCard(float X, float Y, float Width, float MaxHeight);
 	void RenderSettingsWindow(const CUIRect &Screen);
 	bool m_SettingsSidebarTabs = false;
 	int m_AppearanceTab = 0;

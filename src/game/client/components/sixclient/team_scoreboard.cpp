@@ -16,31 +16,31 @@
 
 #include <generated/protocol.h>
 
-#include <game/teamscore.h>
-
 #include <game/client/animstate.h>
 #include <game/client/gameclient.h>
 #include <game/client/render.h>
+#include <game/teamscore.h>
 
 #include <algorithm>
 
-namespace {
-constexpr int SAVE_HAMMER_WINDOW = 12;
-constexpr float SAVE_HAMMER_RANGE = 64.0f;
-constexpr int FREEZE_DEBOUNCE_TICKS = 5;
-constexpr int SAVE_HELPER_WINDOW_SECONDS = 5;
+namespace
+{
+	constexpr int SAVE_HAMMER_WINDOW = 12;
+	constexpr float SAVE_HAMMER_RANGE = 64.0f;
+	constexpr int FREEZE_DEBOUNCE_TICKS = 5;
+	constexpr int SAVE_HELPER_WINDOW_SECONDS = 5;
 
-constexpr const char *ICON_SNOWFLAKE = "";
-constexpr const char *ICON_HAMMER = "";
-constexpr const char *ICON_SKULL = "";
-constexpr const char *ICON_HEART = "";
+	constexpr const char *ICON_SNOWFLAKE = "";
+	constexpr const char *ICON_HAMMER = "";
+	constexpr const char *ICON_SKULL = "";
+	constexpr const char *ICON_HEART = "";
 
-const ColorRGBA COLOR_FREEZE(0.36f, 0.84f, 1.0f, 1.0f);
-const ColorRGBA COLOR_SAVE(0.42f, 1.0f, 0.42f, 1.0f);
-const ColorRGBA COLOR_DEATH(1.0f, 0.42f, 0.5f, 1.0f);
-const ColorRGBA COLOR_HEADER(0.68f, 0.68f, 0.74f, 1.0f);
-const ColorRGBA COLOR_LOCAL_BAR(0.62f, 0.42f, 1.0f, 1.0f);
-const ColorRGBA COLOR_FRIEND(1.0f, 0.32f, 0.38f, 1.0f);
+	const ColorRGBA COLOR_FREEZE(0.36f, 0.84f, 1.0f, 1.0f);
+	const ColorRGBA COLOR_SAVE(0.42f, 1.0f, 0.42f, 1.0f);
+	const ColorRGBA COLOR_DEATH(1.0f, 0.42f, 0.5f, 1.0f);
+	const ColorRGBA COLOR_HEADER(0.68f, 0.68f, 0.74f, 1.0f);
+	const ColorRGBA COLOR_LOCAL_BAR(0.62f, 0.42f, 1.0f, 1.0f);
+	const ColorRGBA COLOR_FRIEND(1.0f, 0.32f, 0.38f, 1.0f);
 } // namespace
 
 bool CTeamScoreboard::IsFrozen(int ClientId, int CurTick) const
@@ -115,18 +115,6 @@ int CTeamScoreboard::FindHooker(int VictimId) const
 	return -1;
 }
 
-// Judged once, in the snapshot that brings the hit, from where both tees were in
-// the snapshot before it: the hit pushes the victim away, and later positions can
-// put the freeze it left between the two.
-bool CTeamScoreboard::HammeredThroughFreeze(int HelperId, int VictimId) const
-{
-	const auto &Helper = GameClient()->m_Snap.m_aCharacters[HelperId];
-	const auto &Victim = GameClient()->m_Snap.m_aCharacters[VictimId];
-	if(!Helper.m_Active || !Victim.m_Active || Helper.m_Cur.m_Weapon != WEAPON_HAMMER || Helper.m_Cur.m_AttackTick == Helper.m_Prev.m_AttackTick)
-		return false;
-	return GameClient()->m_CecenStats.IsAled(vec2(Helper.m_Prev.m_X, Helper.m_Prev.m_Y), vec2(Victim.m_Prev.m_X, Victim.m_Prev.m_Y));
-}
-
 void CTeamScoreboard::ResetStats()
 {
 	for(SPlayerState &State : m_aState)
@@ -168,22 +156,16 @@ void CTeamScoreboard::OnNewSnapshot()
 				m_aState[i].m_Freezes++;
 				Track.m_Helper = -1;
 				Track.m_HelperTick = -1;
-				Track.m_HelperAled = false;
 			}
 		}
 
 		if(Frozen || (Track.m_WasFrozen && Active))
 		{
 			int Helper = CreditNearestHammerer(i, CurTick);
-			const bool Hammered = Helper >= 0;
 			if(Helper < 0 && Frozen)
 				Helper = FindHooker(i);
 			if(Helper >= 0)
 			{
-				if(Helper != Track.m_Helper)
-					Track.m_HelperAled = false;
-				if(Hammered && HammeredThroughFreeze(Helper, i))
-					Track.m_HelperAled = true;
 				Track.m_Helper = Helper;
 				Track.m_HelperTick = CurTick;
 			}
@@ -196,17 +178,15 @@ void CTeamScoreboard::OnNewSnapshot()
 				GameClient()->m_Teams.Team(Saver) == GameClient()->m_Teams.Team(i))
 			{
 				m_aState[Saver].m_Saves++;
-				GameClient()->m_CecenStats.OnPlayerSaved(Saver, Track.m_HelperAled);
+				GameClient()->m_CecenStats.OnPlayerSaved(Saver);
 			}
 			Track.m_Helper = -1;
 			Track.m_HelperTick = -1;
-			Track.m_HelperAled = false;
 		}
 		else if(!Active)
 		{
 			Track.m_Helper = -1;
 			Track.m_HelperTick = -1;
-			Track.m_HelperAled = false;
 		}
 		if(Frozen)
 			Track.m_LastFrozenTick = CurTick;

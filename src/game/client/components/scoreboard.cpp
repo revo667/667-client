@@ -5,8 +5,6 @@
 #include <base/dbg.h>
 #include <base/time.h>
 
-#include <cmath>
-
 #include <engine/console.h>
 #include <engine/demo.h>
 #include <engine/font_icons.h>
@@ -16,20 +14,22 @@
 #include <engine/shared/config.h>
 #include <engine/textrender.h>
 
-#include <game/client/components/sixclient/sixclient.h> // sixclient
-#include <game/client/components/sixclient/social_card.h> // 667client
 #include <generated/client_data7.h>
 #include <generated/protocol.h>
 
 #include <game/client/animstate.h>
 #include <game/client/components/countryflags.h>
 #include <game/client/components/motd.h>
+#include <game/client/components/sixclient/sixclient.h> // sixclient
+#include <game/client/components/sixclient/social_card.h> // 667client
 #include <game/client/components/statboard.h>
 #include <game/client/gameclient.h>
 #include <game/client/ui.h>
 #include <game/localization.h>
 
-static constexpr float POPUP_WIDTH = 230.0f; // 667client
+#include <cmath>
+
+static constexpr float POPUP_WIDTH = 280.0f; // 667client
 
 // Horizontal spacing of the scoreboard contents, both to its edges and between columns
 static constexpr float MARGIN = 10.0f;
@@ -908,9 +908,20 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 				}
 				const float NameMaxWidth = std::max(NameLength - (NameTextOffset - NameOffset) - FriendRoom - (pMusic ? SpotifySize + SpotifyGap : 0.0f), 0.0f);
 				Player.m_Name.Update(TextRender(), aBuf, FontSize, NameMaxWidth, TEXTFLAG_RENDER | TEXTFLAG_ELLIPSIS_AT_END);
-				Player.m_Name.Render(TextRender(), vec2(NameTextOffset, TextY), NameColor);
+				// 667client: a Cecen Client player's title sits under the name in a smaller line
+				const SCecenLook *pLook = g_Config.m_ScShowTitles ? GameClient()->m_ClientIndicator.LookInGame(pInfo->m_ClientId) : nullptr;
+				const char *pTitleLabel = pLook && !pLook->m_Title.empty() ? CecenLook::TitleLabel(pLook->m_Title.c_str()) : nullptr;
+				const float TitleSize = FontSize * 0.55f;
+				const float NameShift = pTitleLabel && Row.h >= FontSize * 1.3f ? -TitleSize * 0.5f : 0.0f;
+				if(NameShift == 0.0f)
+					pTitleLabel = nullptr;
+				Player.m_Name.Render(TextRender(), vec2(NameTextOffset, TextY + NameShift), NameColor);
+				if(pTitleLabel)
+				{
+					CecenLook::RenderTitle(Graphics(), TextRender(), pLook->m_Title.c_str(), pLook->m_TitleColor, NameTextOffset, TextY + NameShift + FontSize * 0.98f, TitleSize, 0.9f * TextColor.a, Client()->LocalTime(), NameMaxWidth);
+				}
 				if(Friend)
-					Player.m_FriendMark.Render(TextRender(), vec2(NameTextOffset + Player.m_Name.Width() + HeartGap, TextY + (FontSize - HeartSize) * 0.5f), ColorRGBA(1.0f, 0.3f, 0.35f, TextColor.a));
+					Player.m_FriendMark.Render(TextRender(), vec2(NameTextOffset + Player.m_Name.Width() + HeartGap, TextY + NameShift + (FontSize - HeartSize) * 0.5f), ColorRGBA(1.0f, 0.3f, 0.35f, TextColor.a));
 				if(pMusic)
 				{
 					const bool Listening = GameClient()->m_ClientIndicator.IsListeningTo(ClientData.m_aName);
@@ -1333,12 +1344,15 @@ float CScoreboard::CScoreboardPopupContext::Height(CGameClient *pGameClient, boo
 }
 
 // 667client
-static constexpr float CARD_BANNER = 42.0f;
-static constexpr float CARD_AVATAR = 52.0f;
-static constexpr float CARD_RING = CARD_AVATAR + 6.0f;
+static constexpr float CARD_HEADER = 64.0f;
+static constexpr float CARD_AVATAR = 42.0f;
 static constexpr float CARD_PADDING = 8.0f;
 static constexpr float CARD_ROW = 20.0f;
 static constexpr float CARD_BIO_FONT = 10.0f;
+static constexpr float CARD_CHIP = 16.0f;
+static constexpr float CARD_SECTION = 15.0f;
+static constexpr float CARD_TILE = 34.0f;
+static constexpr float CARD_GAP = 7.0f;
 
 static const SSocialCard *PopupProfile(CGameClient *pGameClient, int ClientId)
 {
@@ -1351,20 +1365,23 @@ static float CardBioHeight(CGameClient *pGameClient, const SSocialCard &Card)
 {
 	if(Card.m_Bio.empty())
 		return 0.0f;
-	const float Width = POPUP_WIDTH - 2.0f * CARD_PADDING;
+	const float Width = POPUP_WIDTH - 2.0f * POPUP_MARGIN;
 	return std::min(3.0f * CARD_BIO_FONT * 1.25f, pGameClient->TextRender()->TextBoundingBox(CARD_BIO_FONT, Card.m_Bio.c_str(), -1, Width).m_H) + 2.0f;
 }
 
-float CScoreboard::CScoreboardPopupContext::CardHeight(CGameClient *pGameClient, int ClientId)
+float CScoreboard::CScoreboardPopupContext::CardHeaderHeight()
 {
-	const CGameClient::CClientData &Client = pGameClient->m_aClients[ClientId];
+	return CARD_HEADER;
+}
+
+float CScoreboard::CScoreboardPopupContext::CardDetailsHeight(CGameClient *pGameClient, int ClientId)
+{
+	float Height = CARD_GAP + CARD_CHIP + CARD_GAP + CARD_SECTION + CARD_TILE;
 	const SSocialCard *pCard = PopupProfile(pGameClient, ClientId);
-	float Height = CARD_BANNER + CARD_RING / 2.0f + 4.0f;
-	Height += 17.0f; // name
-	if(Client.m_aClan[0])
-		Height += 13.0f;
-	Height += 16.0f;
-	if(pCard && !pCard->m_Private)
+	if(pCard && pCard->m_Private)
+		return Height + CARD_GAP + 12.0f;
+	Height += CARD_GAP + 14.0f;
+	if(pCard)
 	{
 		const float Bio = CardBioHeight(pGameClient, *pCard);
 		if(Bio > 0.0f)
@@ -1375,6 +1392,12 @@ float CScoreboard::CScoreboardPopupContext::CardHeight(CGameClient *pGameClient,
 	return Height + 2.0f;
 }
 
+float CScoreboard::CScoreboardPopupContext::CardHeight(CGameClient *pGameClient, int ClientId)
+{
+	return CardHeaderHeight() + CardDetailsHeight(pGameClient, ClientId);
+}
+
+// the head of the player popup: the tee, the name with the worn title, the client and the ping
 void CScoreboard::CScoreboardPopupContext::RenderCard(CUIRect Card)
 {
 	CScoreboard *pScoreboard = m_pScoreboard;
@@ -1385,13 +1408,128 @@ void CScoreboard::CScoreboardPopupContext::RenderCard(CUIRect Card)
 	const CGameClient::CClientData &Client = pGameClient->m_aClients[m_ClientId];
 	const SSocialCard *pCard = PopupProfile(pGameClient, m_ClientId);
 
-	auto &&Label = [&](float X, float Y, float W, float H, const char *pText, float Size, ColorRGBA Color) {
+	auto &&Label = [&](float X, float Y, float W, float H, const char *pText, float Size, ColorRGBA Color, int Align = TEXTALIGN_ML) {
 		CUIRect Rect = {X, Y, W, H};
 		SLabelProperties Props;
 		Props.m_MaxWidth = W;
 		Props.m_EllipsisAtEnd = true;
 		pTextRender->TextColor(Color);
-		pUi->DoLabel(&Rect, pText, Size, TEXTALIGN_ML, Props);
+		pUi->DoLabel(&Rect, pText, Size, Align, Props);
+		pTextRender->TextColor(pTextRender->DefaultTextColor());
+	};
+
+	// the profile color runs across the head and fades out to the right
+	const ColorRGBA Banner = CecenSocial::BannerColor(Client.m_aName);
+	Card.Draw4(Banner.WithAlpha(0.55f), Banner.WithAlpha(0.12f), Banner.WithAlpha(0.35f), Banner.WithAlpha(0.06f), IGraphics::CORNER_T, 3.0f);
+	CUIRect Line = {Card.x, Card.y + Card.h - 1.0f, Card.w, 1.0f};
+	Line.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.08f), IGraphics::CORNER_NONE, 0.0f);
+
+	// avatar, or the tee when there is none
+	CUIRect Ring = {Card.x + CARD_PADDING, Card.y + (Card.h - CARD_AVATAR - 6.0f) / 2.0f, CARD_AVATAR + 6.0f, CARD_AVATAR + 6.0f};
+	Ring.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.35f), IGraphics::CORNER_ALL, Ring.w / 2.0f);
+	CUIRect Avatar = {Ring.x + 3.0f, Ring.y + 3.0f, CARD_AVATAR, CARD_AVATAR};
+	const IGraphics::CTextureHandle AvatarTexture = pCard && pCard->m_AvatarVersion > 0 ? CecenSocial::AvatarTexture(pGameClient->Http(), pGraphics, pCard->m_Name, pCard->m_AvatarVersion) : IGraphics::CTextureHandle();
+	if(AvatarTexture.IsValid())
+	{
+		pGraphics->TextureSet(AvatarTexture);
+		pGraphics->QuadsBegin();
+		pGraphics->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
+		const IGraphics::CQuadItem Quad(Avatar.x, Avatar.y, Avatar.w, Avatar.h);
+		pGraphics->QuadsDrawTL(&Quad, 1);
+		pGraphics->QuadsEnd();
+	}
+	else
+	{
+		CTeeRenderInfo TeeInfo = Client.m_RenderInfo;
+		TeeInfo.m_Size = CARD_AVATAR * 0.85f;
+		vec2 OffsetToMid;
+		CRenderTools::GetRenderTeeOffsetToRenderedTee(CAnimState::GetIdle(), &TeeInfo, OffsetToMid);
+		pScoreboard->RenderTools()->RenderTee(CAnimState::GetIdle(), &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), vec2(Avatar.x + Avatar.w / 2.0f, Avatar.y + Avatar.h / 2.0f + OffsetToMid.y));
+	}
+
+	// ping and flag at the top right
+	const float Right = Card.x + Card.w - CARD_PADDING;
+	float RightW = 0.0f;
+	const CNetObj_PlayerInfo *pInfo = pGameClient->m_Snap.m_apPlayerInfos[m_ClientId];
+	if(pInfo)
+	{
+		char aPing[16];
+		str_format(aPing, sizeof(aPing), "%d ms", pInfo->m_Latency);
+		const ColorRGBA PingColor = pInfo->m_Latency < 80 ? ColorRGBA(0.45f, 0.9f, 0.55f, 1.0f) : (pInfo->m_Latency < 150 ? ColorRGBA(1.0f, 0.8f, 0.35f, 1.0f) : ColorRGBA(1.0f, 0.45f, 0.45f, 1.0f));
+		const float PingW = pTextRender->TextWidth(10.0f, aPing);
+		Label(Right - PingW, Card.y + 7.0f, PingW, 14.0f, aPing, 10.0f, PingColor);
+		RightW = PingW;
+	}
+	if(Client.m_Country != -1)
+	{
+		const float FlagW = 18.0f, FlagH = 9.0f;
+		pGameClient->m_CountryFlags.Render(Client.m_Country, ColorRGBA(1.0f, 1.0f, 1.0f, 0.9f), Right - RightW - 6.0f - FlagW, Card.y + 7.0f + (14.0f - FlagH) / 2.0f, FlagW, FlagH);
+		RightW += 6.0f + FlagW;
+	}
+
+	const float X = Ring.x + Ring.w + 9.0f;
+	const float Width = Right - X;
+	float Y = Card.y + 7.0f;
+	{
+		const unsigned Badges = pCard ? pCard->m_Badges : 0;
+		const float BadgesW = CecenSocial::RenderBadges(pGameClient->Ui(), Badges, 0.0f, 0.0f, 14.0f, true);
+		const float NameRoom = Width - RightW - 6.0f - (BadgesW > 0.0f ? BadgesW + 5.0f : 0.0f);
+		Label(X, Y, NameRoom, 14.0f, Client.m_aName, 13.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f));
+		if(BadgesW > 0.0f)
+		{
+			const float NameW = std::min(NameRoom, pTextRender->TextWidth(13.5f, Client.m_aName));
+			CecenSocial::RenderBadges(pGameClient->Ui(), Badges, X + NameW + 5.0f, Y, 14.0f);
+		}
+	}
+	Y += 17.0f;
+
+	// the worn title, else the clan
+	const SCecenLook *pLook = g_Config.m_ScShowTitles ? pGameClient->m_ClientIndicator.LookInGame(m_ClientId) : nullptr;
+	bool ClanShown = false;
+	if(pLook && !pLook->m_Title.empty())
+		CecenLook::RenderTitle(pGraphics, pTextRender, pLook->m_Title.c_str(), pLook->m_TitleColor, X, Y, 10.0f, 1.0f, pScoreboard->Client()->LocalTime(), Width);
+	else if(Client.m_aClan[0])
+	{
+		Label(X, Y, Width, 12.0f, Client.m_aClan, 10.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.65f));
+		ClanShown = true;
+	}
+	Y += 15.0f;
+
+	// the client, with the song when one plays
+	float CX = X;
+	if(pGameClient->m_ClientIndicator.IsUserInGame(m_ClientId))
+	{
+		const float IconH = 10.0f;
+		pGameClient->m_ClientIndicator.RenderIcon(CX, Y + 1.0f, IconH);
+		CX += pGameClient->m_ClientIndicator.IconWidth(IconH) + 4.0f;
+		Label(CX, Y, Width, 12.0f, "Cecen Client", 9.5f, ColorRGBA(0.82f, 0.72f, 1.0f, 0.95f));
+		CX += pTextRender->TextWidth(9.5f, "Cecen Client") + 8.0f;
+		const CClientIndicator::SMusic *pMusic = pGameClient->m_ClientIndicator.MusicInGame(m_ClientId);
+		if(pMusic)
+			pGameClient->m_ClientIndicator.RenderSpotifyIcon(CX, Y + 1.0f, IconH, pMusic->m_Playing ? 1.0f : 0.5f);
+	}
+	else if(!ClanShown && Client.m_aClan[0])
+		Label(X, Y, Width, 12.0f, Client.m_aClan, 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.55f));
+}
+
+// under the actions: chips, what the team scoreboard counted and the profile
+void CScoreboard::CScoreboardPopupContext::RenderCardDetails(CUIRect Details)
+{
+	CScoreboard *pScoreboard = m_pScoreboard;
+	CGameClient *pGameClient = pScoreboard->GameClient();
+	CUi *pUi = pScoreboard->Ui();
+	IGraphics *pGraphics = pScoreboard->Graphics();
+	ITextRender *pTextRender = pScoreboard->TextRender();
+	const CGameClient::CClientData &Client = pGameClient->m_aClients[m_ClientId];
+	const SSocialCard *pCard = PopupProfile(pGameClient, m_ClientId);
+
+	auto &&Label = [&](float X, float Y, float W, float H, const char *pText, float Size, ColorRGBA Color, int Align = TEXTALIGN_ML) {
+		CUIRect Rect = {X, Y, W, H};
+		SLabelProperties Props;
+		Props.m_MaxWidth = W;
+		Props.m_EllipsisAtEnd = true;
+		pTextRender->TextColor(Color);
+		pUi->DoLabel(&Rect, pText, Size, Align, Props);
 		pTextRender->TextColor(pTextRender->DefaultTextColor());
 	};
 	auto &&DrawTexture = [&](IGraphics::CTextureHandle Texture, float X, float Y, float Size, float Alpha) {
@@ -1403,72 +1541,103 @@ void CScoreboard::CScoreboardPopupContext::RenderCard(CUIRect Card)
 		pGraphics->QuadsEnd();
 	};
 
-	CUIRect Banner;
-	Card.HSplitTop(CARD_BANNER, &Banner, nullptr);
-	Banner.Draw(CecenSocial::BannerColor(Client.m_aName), IGraphics::CORNER_T, 3.0f);
+	const float X = Details.x;
+	const float Width = Details.w;
+	float Y = Details.y + CARD_GAP;
 
-	const float RingX = Card.x + CARD_PADDING;
-	const float RingY = Banner.y + Banner.h - CARD_RING / 2.0f;
-	CUIRect Ring = {RingX, RingY, CARD_RING, CARD_RING};
-	Ring.Draw(ColorRGBA(0.08f, 0.08f, 0.1f, 1.0f), IGraphics::CORNER_ALL, CARD_RING / 2.0f);
-	CUIRect Avatar = {RingX + 3.0f, RingY + 3.0f, CARD_AVATAR, CARD_AVATAR};
-	const IGraphics::CTextureHandle AvatarTexture = pCard && pCard->m_AvatarVersion > 0 ? CecenSocial::AvatarTexture(pGameClient->Http(), pGraphics, pCard->m_Name, pCard->m_AvatarVersion) : IGraphics::CTextureHandle();
-	if(AvatarTexture.IsValid())
-		DrawTexture(AvatarTexture, Avatar.x, Avatar.y, Avatar.w, 1.0f);
-	else
+	// chips: team, best time, skin
 	{
-		Avatar.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.08f), IGraphics::CORNER_ALL, CARD_AVATAR / 2.0f);
-		CTeeRenderInfo TeeInfo = Client.m_RenderInfo;
-		TeeInfo.m_Size = CARD_AVATAR * 0.8f;
-		vec2 OffsetToMid;
-		CRenderTools::GetRenderTeeOffsetToRenderedTee(CAnimState::GetIdle(), &TeeInfo, OffsetToMid);
-		pScoreboard->RenderTools()->RenderTee(CAnimState::GetIdle(), &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), vec2(Avatar.x + Avatar.w / 2.0f, Avatar.y + Avatar.h / 2.0f + OffsetToMid.y));
-	}
-
-	{
-		float BadgeX = Card.x + Card.w - CARD_PADDING;
-		const float BadgeY = Banner.y + Banner.h + 3.0f;
-		const float BadgeH = 12.0f;
-		const CClientIndicator::SMusic *pMusic = pGameClient->m_ClientIndicator.MusicInGame(m_ClientId);
-		if(pMusic)
+		float CX = X;
+		auto &&Chip = [&](const char *pText, ColorRGBA Fill, ColorRGBA TextColor, float MaxW) {
+			const float W = std::min(MaxW, pTextRender->TextWidth(9.5f, pText) + 14.0f);
+			if(W < 24.0f)
+				return;
+			CUIRect Rect = {CX, Y, W, CARD_CHIP};
+			Rect.Draw(Fill, IGraphics::CORNER_ALL, CARD_CHIP / 2.0f);
+			Label(CX + 7.0f, Y, W - 14.0f, CARD_CHIP, pText, 9.5f, TextColor);
+			CX += W + 4.0f;
+		};
+		char aBuf[64];
+		const int Team = pGameClient->m_Teams.Team(m_ClientId);
+		if(Team == TEAM_SUPER)
+			Chip(Localize("Super"), ColorRGBA(1.0f, 0.8f, 0.3f, 0.25f), ColorRGBA(1.0f, 0.88f, 0.55f, 1.0f), Width);
+		else if(Team != TEAM_FLOCK)
 		{
-			BadgeX -= BadgeH;
-			pGameClient->m_ClientIndicator.RenderSpotifyIcon(BadgeX, BadgeY, BadgeH, pMusic->m_Playing ? 1.0f : 0.5f);
-			BadgeX -= 5.0f;
+			str_format(aBuf, sizeof(aBuf), "%s %d", Localize("Team"), Team);
+			const ColorRGBA TeamColor = pGameClient->GetDDTeamColor(Team, 0.6f);
+			Chip(aBuf, TeamColor.WithAlpha(0.28f), ColorRGBA(1.0f, 1.0f, 1.0f, 0.95f), Width);
 		}
-		if(pGameClient->m_ClientIndicator.IsUserInGame(m_ClientId))
-		{
-			BadgeX -= pGameClient->m_ClientIndicator.IconWidth(BadgeH);
-			pGameClient->m_ClientIndicator.RenderIcon(BadgeX, BadgeY, BadgeH);
-		}
-	}
+		else
+			Chip(Localize("No team"), ColorRGBA(1.0f, 1.0f, 1.0f, 0.06f), ColorRGBA(1.0f, 1.0f, 1.0f, 0.6f), Width);
 
-	const float X = Card.x + CARD_PADDING;
-	const float Width = Card.w - 2.0f * CARD_PADDING;
-	float Y = Banner.y + Banner.h + CARD_RING / 2.0f + 4.0f;
-	{
-		const unsigned Badges = pCard ? pCard->m_Badges : 0;
-		const float BadgesW = CecenSocial::RenderBadges(pGameClient->Ui(), Badges, 0.0f, 0.0f, 15.0f, true);
-		const float NameRoom = Width - (BadgesW > 0.0f ? BadgesW + 6.0f : 0.0f);
-		Label(X, Y, NameRoom, 16.0f, Client.m_aName, 14.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f));
-		if(BadgesW > 0.0f)
+		char aTime[32] = "";
+		const CNetObj_PlayerInfo *pInfo = pGameClient->m_Snap.m_apPlayerInfos[m_ClientId];
+		if(pGameClient->m_ReceivedDDNetPlayerFinishTimes && Client.m_FinishTimeSeconds >= 0)
+			str_time((int64_t)Client.m_FinishTimeSeconds * 100 + Client.m_FinishTimeMillis / 10, Client.m_FinishTimeSeconds >= 3600 ? ETimeFormat::HOURS_CENTISECS : ETimeFormat::MINS_CENTISECS, aTime, sizeof(aTime));
+		else if(pGameClient->m_GameInfo.m_TimeScore && pInfo && pInfo->m_Score != FinishTime::NOT_FINISHED_TIMESCORE)
+			str_time((int64_t)std::abs(pInfo->m_Score) * 100, std::abs(pInfo->m_Score) >= 3600 ? ETimeFormat::HOURS : ETimeFormat::MINS, aTime, sizeof(aTime));
+		if(aTime[0])
+			Chip(aTime, ColorRGBA(0.3f, 0.8f, 0.45f, 0.2f), ColorRGBA(0.55f, 0.95f, 0.65f, 1.0f), X + Width - CX);
+
+		if(Client.m_aSkinName[0])
 		{
-			const float NameW = std::min(NameRoom, pGameClient->TextRender()->TextWidth(14.0f, Client.m_aName));
-			CecenSocial::RenderBadges(pGameClient->Ui(), Badges, X + NameW + 6.0f, Y + 0.5f, 15.0f);
+			str_format(aBuf, sizeof(aBuf), "%s: %s", Localize("Skin"), Client.m_aSkinName);
+			Chip(aBuf, ColorRGBA(1.0f, 1.0f, 1.0f, 0.06f), ColorRGBA(1.0f, 1.0f, 1.0f, 0.8f), X + Width - CX);
 		}
 	}
-	Y += 17.0f;
-	if(Client.m_aClan[0])
+	Y += CARD_CHIP + CARD_GAP;
+
+	// what the team scoreboard counted since you joined your team
 	{
-		Label(X, Y, Width, 12.0f, Client.m_aClan, 10.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.6f));
-		Y += 13.0f;
+		const CTeamScoreboard &Board = pGameClient->m_TeamScoreboard;
+		Label(X, Y, Width, CARD_SECTION - 3.0f, Localize("Team stats"), 10.0f, ColorRGBA(0.8f, 0.7f, 1.0f, 1.0f));
+		Label(X, Y, Width, CARD_SECTION - 3.0f, Localize("since you joined your team"), 8.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.4f), TEXTALIGN_MR);
+		Y += CARD_SECTION;
+		const int Saves = Board.Saves(m_ClientId), Deaths = Board.Deaths(m_ClientId);
+		char aRatio[16];
+		if(Deaths > 0)
+			str_format(aRatio, sizeof(aRatio), "%.1f", Saves / (float)Deaths);
+		else
+			str_copy(aRatio, Saves > 0 ? "∞" : "–");
+		struct STile
+		{
+			const char *m_pName;
+			int m_Value;
+			const char *m_pText;
+			ColorRGBA m_Color;
+		};
+		const STile aTiles[] = {
+			{Localize("Freezes"), Board.Freezes(m_ClientId), nullptr, ColorRGBA(0.5f, 0.75f, 1.0f, 1.0f)},
+			{Localize("Saves"), Saves, nullptr, ColorRGBA(0.45f, 0.9f, 0.55f, 1.0f)},
+			{Localize("Deaths"), Deaths, nullptr, ColorRGBA(1.0f, 0.45f, 0.45f, 1.0f)},
+			{Localize("Saves/death"), 0, aRatio, ColorRGBA(1.0f, 0.8f, 0.35f, 1.0f)},
+		};
+		const int NumTiles = std::size(aTiles);
+		const float Gap = 4.0f;
+		const float TileW = (Width - Gap * (NumTiles - 1)) / NumTiles;
+		for(int i = 0; i < NumTiles; i++)
+		{
+			const STile &Tile = aTiles[i];
+			CUIRect Rect = {X + i * (TileW + Gap), Y, TileW, CARD_TILE};
+			Rect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.045f), IGraphics::CORNER_ALL, 5.0f);
+			Label(Rect.x + 2.0f, Rect.y + 3.0f, Rect.w - 4.0f, 11.0f, Tile.m_pName, 7.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.5f), TEXTALIGN_MC);
+			char aValue[16];
+			if(Tile.m_pText)
+				str_copy(aValue, Tile.m_pText);
+			else
+				str_format(aValue, sizeof(aValue), "%d", Tile.m_Value);
+			const bool Zero = !Tile.m_pText && Tile.m_Value == 0;
+			Label(Rect.x + 2.0f, Rect.y + 14.0f, Rect.w - 4.0f, 17.0f, aValue, 12.5f, Zero ? Tile.m_Color.WithMultipliedAlpha(0.55f) : Tile.m_Color, TEXTALIGN_MC);
+		}
+		Y += CARD_TILE;
 	}
+
 	if(pCard && pCard->m_Private)
 	{
-		Label(X, Y + 2.0f, Width, 12.0f, Localize("Private profile"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.45f));
+		Label(X, Y + CARD_GAP, Width, 12.0f, Localize("Private profile"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.45f));
 		return;
 	}
-
+	Y += CARD_GAP;
 	{
 		const SSocialStats *pStats = CecenSocial::PlayerStats(pGameClient->Http(), Client.m_aName);
 		CKogPoints &KogPoints = pGameClient->m_KogPoints;
@@ -1511,7 +1680,7 @@ void CScoreboard::CScoreboardPopupContext::RenderCard(CUIRect Card)
 				str_copy(aLine, aPoints);
 			Label(X, RowY, Width, 12.0f, aLine, 10.0f, ColorRGBA(1.0f, 0.86f, 0.45f, 0.95f));
 		}
-		Y += 16.0f;
+		Y += 14.0f;
 	}
 	if(!pCard)
 		return;
@@ -1597,7 +1766,7 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 		pUi->SetPopupMenuHeight(pPopupContext, WantedHeight);
 	}
 	CUIRect CardRect;
-	View.HSplitTop(CardHeight(pGameClient, pPopupContext->m_ClientId), &CardRect, &View);
+	View.HSplitTop(CardHeaderHeight(), &CardRect, &View);
 	pPopupContext->RenderCard(CardRect);
 
 	View.Margin(POPUP_MARGIN, &View);
@@ -1623,6 +1792,10 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 		View.HSplitTop(POPUP_ITEM_SPACING * 2, nullptr, &View);
 		View.HSplitTop(POPUP_ACTION_SIZE, &Container, &View);
 		Container.VSplitLeft(std::max(0.0f, (Container.w - RowWidth) / 2.0f), nullptr, &Container);
+		// each action has its own color, stronger when hovered or on
+		auto &&Tint = [&](ColorRGBA Color, const CButtonContainer *pButton, bool On) {
+			return Color.WithAlpha(On ? 0.6f : (pUi->HotItem() == pButton ? 0.5f : 0.28f));
+		};
 		auto &&NextAction = [&]() {
 			Container.VSplitLeft(POPUP_ACTION_SIZE, &Action, &Container);
 			Container.VSplitLeft(Gap, nullptr, &Container);
@@ -1654,7 +1827,7 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 
 		NextAction();
 		const bool IsSpectating = pGameClient->m_Snap.m_SpecInfo.m_Active && pGameClient->m_Snap.m_SpecInfo.m_SpectatorId == pPopupContext->m_ClientId;
-		if(pUi->DoButton_FontIcon(&pPopupContext->m_SpectateButton, IsSpectating ? FontIcon::EYE_SLASH : FontIcon::EYE, IsSpectating, &Action, BUTTONFLAG_LEFT, ActionCorners))
+		if(pUi->DoButton_FontIcon(&pPopupContext->m_SpectateButton, IsSpectating ? FontIcon::EYE_SLASH : FontIcon::EYE, IsSpectating, &Action, BUTTONFLAG_LEFT, ActionCorners, true, Tint(ColorRGBA(0.6f, 0.45f, 1.0f, 1.0f), &pPopupContext->m_SpectateButton, IsSpectating)))
 		{
 			if(IsSpectating)
 			{
@@ -1689,7 +1862,7 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 		pGameClient->Ui()->DoToolTip(&pPopupContext->m_TeamAction, &Action, IsInTeamList ? Localize("Remove from teammates") : Localize("Add to teammates"));
 
 		NextAction();
-		if(pUi->DoButton_FontIcon(&pPopupContext->m_aQuickActions[0], FontIcon::PAPER_PLANE, 0, &Action, BUTTONFLAG_LEFT, ActionCorners))
+		if(pUi->DoButton_FontIcon(&pPopupContext->m_aQuickActions[0], FontIcon::PAPER_PLANE, 0, &Action, BUTTONFLAG_LEFT, ActionCorners, true, Tint(ColorRGBA(0.35f, 0.65f, 1.0f, 1.0f), &pPopupContext->m_aQuickActions[0], false)))
 		{
 			char aCommand[256];
 			EscapeConsoleString(aCommand, sizeof(aCommand), "chat all \"/w ", Client.m_aName, " \"");
@@ -1699,7 +1872,7 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 		pGameClient->Ui()->DoToolTip(&pPopupContext->m_aQuickActions[0], &Action, Localize("Whisper"));
 
 		NextAction();
-		if(pUi->DoButton_FontIcon(&pPopupContext->m_aQuickActions[1], FontIcon::SHIRT, 0, &Action, BUTTONFLAG_LEFT, ActionCorners))
+		if(pUi->DoButton_FontIcon(&pPopupContext->m_aQuickActions[1], FontIcon::SHIRT, 0, &Action, BUTTONFLAG_LEFT, ActionCorners, true, Tint(ColorRGBA(1.0f, 0.75f, 0.3f, 1.0f), &pPopupContext->m_aQuickActions[1], false)))
 			pGameClient->m_SixClient.CopyPlayerSkin(pPopupContext->m_ClientId);
 		pGameClient->Ui()->DoToolTip(&pPopupContext->m_aQuickActions[1], &Action, Localize("Copy Skin"));
 
@@ -1712,6 +1885,11 @@ CUi::EPopupMenuFunctionResult CScoreboard::CScoreboardPopupContext::Render(void 
 	View.HSplitTop(POPUP_ITEM_SPACING * 2, nullptr, &View);
 
 	// 667client
+	{
+		CUIRect Details;
+		View.HSplitTop(CardDetailsHeight(pGameClient, pPopupContext->m_ClientId), &Details, &View);
+		pPopupContext->RenderCardDetails(Details);
+	}
 	const CClientIndicator::SMusic *pMusic = pGameClient->m_ClientIndicator.MusicInGame(pPopupContext->m_ClientId);
 	if(!pPopupContext->m_IsLocal && pMusic)
 	{

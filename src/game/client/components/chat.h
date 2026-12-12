@@ -13,8 +13,8 @@
 #include <generated/protocol7.h>
 
 #include <game/client/component.h>
-#include <game/client/components/sixclient/chat_media.h> // sixclient
 #include <game/client/components/hud_layout.h> // sixclient
+#include <game/client/components/sixclient/chat_media.h> // sixclient
 #include <game/client/lineinput.h>
 #include <game/client/render.h>
 #include <game/client/ui.h> // sixclient
@@ -22,8 +22,9 @@
 
 #include <algorithm> // sixclient
 #include <array> // 667client
-
 #include <vector>
+
+struct SCecenLook; // 667client
 
 class CTranslateResponse
 {
@@ -70,6 +71,8 @@ class CChat : public CComponent
 		// 667client
 		bool m_ScCopyAsLoad = false;
 		bool m_ScSavesChat = false;
+		bool m_CecenStyleAnimated = false; // 667client: redrawn often for an animated Cecen chat style
+		std::shared_ptr<const SCecenLook> m_pCecenNotice; // 667client: a Cecen join notice drawn in its own style
 		// 667client
 
 		STextContainerIndex m_TextContainerIndex;
@@ -95,6 +98,7 @@ class CChat : public CComponent
 	int m_PrevHudLayoutScale = -1;
 	bool m_PrevHudLayoutEnabled = true;
 	bool m_PrevModeActive = false;
+	int64_t m_LastStyleFrame = 0; // 667client
 	bool m_PrevModernStyle = false;
 	std::array<unsigned, 7> m_aPrevModernStyleConfig = {};
 	// 667client
@@ -245,6 +249,9 @@ public:
 
 	bool IsActive() const { return m_Mode != MODE_NONE; }
 	void AddLine(int ClientId, int Team, const char *pLine);
+	// 667client: a system line only this client shows, drawn in a Cecen style, like a join notice
+	void AddCecenNotice(const SCecenLook &Look, const char *pLine);
+	std::shared_ptr<const SCecenLook> m_pNextCecenNotice; // 667client
 	void EnableMode(int Team);
 	void DisableMode();
 	void RegisterCommand(const char *pName, const char *pParams, const char *pHelpText);

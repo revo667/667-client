@@ -10,6 +10,7 @@
 #include <engine/shared/config.h>
 // 667client
 #include <engine/updater.h>
+
 #include <SDL.h>
 // 667client
 
@@ -18,9 +19,9 @@
 #include <game/client/ui.h>
 #include <game/client/ui_listbox.h> // sixclient
 // 667client
+#include <game/client/components/sixclient/settings_search.h>
 #include <game/client/components/sixclient/ui_theme/settings_nav.h>
 #include <game/client/components/sixclient/ui_theme/style.h>
-#include <game/client/components/sixclient/settings_search.h>
 // 667client
 #include <game/localization.h>
 
@@ -150,7 +151,9 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("Cecen DMs"), // 667client
 		Localize("Profiles"), // TClient
 		Localize("Configs"), // TClient
-		Localize("Credits")};
+		Localize("Credits"),
+		Localize("Analysis"), // 667client
+		Localize("Challenges")}; // 667client
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 	const int TabCorners = IGraphics::CORNER_R;
 
@@ -163,28 +166,30 @@ void CMenus::RenderSettings(CUIRect MainView)
 		// 667client
 		const bool ExploreLock = m_AssetsEditorState.m_Open && m_AssetsEditorState.m_ExploreSide >= 0;
 		const bool AssetsTab = i == SETTINGS_ASSETS;
-		const bool Checked = g_Config.m_UiSettingsPage == i || (i == SETTINGS_SOCIAL && g_Config.m_UiSettingsPage == SETTINGS_DM);
+		const bool Checked = g_Config.m_UiSettingsPage == i || (i == SETTINGS_SOCIAL && IsSocialPage(g_Config.m_UiSettingsPage));
 		if(DoButton_MenuTab(&s_aTabButtons[i], apTabs[i], Checked, &Button, TabCorners, &m_aAnimatorsSettingsTab[i], nullptr, nullptr, nullptr, 10.0f, nullptr, true, IGraphics::CORNER_NONE, -1.0f, ExploreLock && !AssetsTab ? 0.35f : 1.0f) && (!ExploreLock || AssetsTab))
-		// 667client
+			// 667client
 			g_Config.m_UiSettingsPage = i;
 	}
 
 	// 667client
 	if(m_AssetsEditorState.m_Open && m_AssetsEditorState.m_ExploreSide >= 0 && g_Config.m_UiSettingsPage != SETTINGS_ASSETS)
 		m_AssetsEditorState.m_ExploreSide = -1;
-	if(g_Config.m_UiSettingsPage == SETTINGS_SOCIAL || g_Config.m_UiSettingsPage == SETTINGS_DM)
+	if(IsSocialPage(g_Config.m_UiSettingsPage))
 	{
 		CUIRect SocialTabs;
 		MainView.HSplitTop(24.0f, &SocialTabs, &MainView);
 		MainView.HSplitTop(10.0f, nullptr, &MainView);
-		SocialTabs.VSplitLeft(std::min(320.0f, SocialTabs.w), &SocialTabs, nullptr);
-		static CButtonContainer s_aSocialTabButtons[2];
-		const int aSocialPages[] = {SETTINGS_SOCIAL, SETTINGS_DM};
+		SocialTabs.VSplitLeft(std::min(560.0f, SocialTabs.w), &SocialTabs, nullptr);
+		static CButtonContainer s_aSocialTabButtons[4];
+		const int aSocialPages[] = {SETTINGS_SOCIAL, SETTINGS_DM, SETTINGS_ANALYSIS, SETTINGS_CHALLENGES};
 		const float SocialTabWidth = SocialTabs.w / std::size(aSocialPages);
 		for(int Tab = 0; Tab < (int)std::size(aSocialPages); ++Tab)
 		{
 			SocialTabs.VSplitLeft(SocialTabWidth, &Button, &SocialTabs);
-			if(DoButton_MenuTab(&s_aSocialTabButtons[Tab], apTabs[aSocialPages[Tab]], g_Config.m_UiSettingsPage == aSocialPages[Tab], &Button, Tab == 0 ? IGraphics::CORNER_L : IGraphics::CORNER_R, nullptr, nullptr, nullptr, nullptr, 4.0f))
+			if(DoButton_MenuTab(&s_aSocialTabButtons[Tab], apTabs[aSocialPages[Tab]], g_Config.m_UiSettingsPage == aSocialPages[Tab], &Button, Tab == 0 ? IGraphics::CORNER_L : Tab == (int)std::size(aSocialPages) - 1 ? IGraphics::CORNER_R :
+																												      IGraphics::CORNER_NONE,
+				   nullptr, nullptr, nullptr, nullptr, 4.0f))
 				g_Config.m_UiSettingsPage = aSocialPages[Tab];
 		}
 	}
@@ -226,7 +231,7 @@ void CMenus::RenderSettingsRestartBar(CUIRect RestartBar)
 		else
 		// 667client
 #endif
-		if(Client()->State() == IClient::STATE_ONLINE || GameClient()->Editor()->HasUnsavedData())
+			if(Client()->State() == IClient::STATE_ONLINE || GameClient()->Editor()->HasUnsavedData())
 		{
 			m_Popup = POPUP_RESTART;
 		}

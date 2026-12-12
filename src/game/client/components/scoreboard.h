@@ -73,7 +73,10 @@ class CScoreboard : public CComponent
 		static float Height(CGameClient *pGameClient, bool IsLocal, bool IsSpectatorRow, int ClientId);
 		// 667client
 		static float CardHeight(CGameClient *pGameClient, int ClientId);
+		static float CardHeaderHeight();
+		static float CardDetailsHeight(CGameClient *pGameClient, int ClientId);
 		void RenderCard(CUIRect Card);
+		void RenderCardDetails(CUIRect Details);
 		static CUi::EPopupMenuFunctionResult Render(void *pContext, CUIRect View, bool Active);
 	} m_ScoreboardPopupContext;
 

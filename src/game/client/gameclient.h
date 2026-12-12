@@ -39,6 +39,7 @@
 #include "components/sixclient/optimizer.h" // sixclient
 #include "components/sixclient/system_tuning.h" // sixclient
 #include <game/client/components/sixclient/cecen_dm.h> // sixclient
+#include <game/client/components/sixclient/cecen_events.h> // sixclient
 #include <game/client/components/sixclient/client_indicator.h> // sixclient
 #include "components/sixclient/kog_points.h" // sixclient
 #include "components/sixclient/music_dock.h" // sixclient
@@ -265,6 +266,7 @@ public:
 	CMusicDock m_MusicDock; // 667client
 	CKogPoints m_KogPoints; // 667client
 	CClientIndicator m_ClientIndicator; // 667client
+	CCecenEvents m_CecenEvents; // 667client
 	CCecenDm m_CecenDm; // 667client
 	CCecenStats m_CecenStats; // 667client
 	CTeamScoreboard m_TeamScoreboard; // 667client

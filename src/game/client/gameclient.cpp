@@ -4,7 +4,6 @@
 #include "gameclient.h"
 
 #include "components/background.h"
-#include "components/sixclient/inputs.h" // sixclient
 #include "components/binds.h"
 #include "components/broadcast.h"
 #include "components/camera.h"
@@ -32,6 +31,7 @@
 #include "components/players.h"
 #include "components/race_demo.h"
 #include "components/scoreboard.h"
+#include "components/sixclient/inputs.h" // sixclient
 #include "components/skins.h"
 #include "components/skins7.h"
 #include "components/sounds.h"
@@ -64,8 +64,8 @@
 #include <engine/graphics.h>
 #include <engine/map.h>
 #include <engine/serverbrowser.h>
-#include <engine/shared/config.h>
 #include <engine/shared/beta_probe.h>
+#include <engine/shared/config.h>
 #include <engine/shared/csv.h>
 #include <engine/sound.h>
 #include <engine/storage.h>
@@ -230,6 +230,7 @@ void CGameClient::OnConsoleInit()
 					      &m_AdminPanel, // 667client
 					      &m_AspectRatio, // 667client
 					      &m_Menus,
+					      &m_CecenEvents, // 667client: invites and notices draw over the menus and the HUD
 					      &m_Scripting, // TClient
 					      &m_KeyBinder,
 					      &m_GameConsole,
@@ -253,6 +254,7 @@ void CGameClient::OnConsoleInit()
 						  &m_Emoticon,
 						  &m_ImportantAlert,
 						  &m_CecenDm, // 667client
+						  &m_CecenEvents, // 667client
 						  &m_AdminPanel, // 667client
 						  &m_Menus,
 						  &m_Controls,
@@ -3233,7 +3235,8 @@ void CGameClient::OnPredict()
 		}
 		else if(FastInputTicks > 0 && Tick > FinalTickRegular)
 		{
-			pInputData = CloudInputMode ? &m_CloudInput.Input(LocalTee) : MeowInputMode ? &m_MeowInput.Input(LocalTee) : &m_Controls.m_aFastInput[LocalTee];
+			pInputData = CloudInputMode ? &m_CloudInput.Input(LocalTee) : MeowInputMode ? &m_MeowInput.Input(LocalTee) :
+												      &m_Controls.m_aFastInput[LocalTee];
 			if(g_Config.m_ScInputs != SC_INPUTS_SAIKO && GetDummyFastInput(DummyFastInput, pDummyInputData, pDummyChar, LocalTee, DummyTee))
 				pDummyInputData = &DummyFastInput;
 		}

@@ -162,7 +162,7 @@ enum
 	SIXCLIENT_TAB_INPUTS,
 	SIXCLIENT_TAB_PERFORMANCE,
 	SIXCLIENT_TAB_BADGES,
-	SIXCLIENT_TAB_INGAME_CUSTOMIZE,
+	SIXCLIENT_TAB_USER_CUSTOMIZATION,
 	// the TClient pages, which live here since TClient has no settings page of its own
 	SIXCLIENT_TAB_TC_VISUAL,
 	SIXCLIENT_TAB_TC_LATENCY,
@@ -818,8 +818,8 @@ void CMenus::RenderSettingsSixClientTab(int Tab, CUIRect MainView)
 		RenderSettingsSixClientPerformance(MainView);
 	else if(Tab == SIXCLIENT_TAB_BADGES)
 		RenderSettingsSixClientPlaceholder(MainView, "\xEF\x95\x99", ScLocalize("Badges"), ScLocalize("Your Cecen Client badges and how they show next to names. This page is being built."));
-	else if(Tab == SIXCLIENT_TAB_INGAME_CUSTOMIZE)
-		RenderSettingsSixClientPlaceholder(MainView, "\xEF\x87\x9E", ScLocalize("Ingame Customize"), ScLocalize("Change how the game looks while you play. This page is being built."));
+	else if(Tab == SIXCLIENT_TAB_USER_CUSTOMIZATION)
+		RenderSettingsSixClientUserCustomization(MainView);
 	else if(Tab == SIXCLIENT_TAB_TC_VISUAL)
 		RenderSettingsTClientSection(0, TCLIENT_PART_VISUAL, MainView);
 	else if(Tab == SIXCLIENT_TAB_TC_AUTOMATION)
@@ -875,7 +875,7 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 		ScLocalize("Inputs"),
 		ScLocalize("Performance"),
 		ScLocalize("Badges"),
-		ScLocalize("Ingame Customize"),
+		ScLocalize("User Customization"),
 		ScLocalize("Visual & HUD"),
 		ScLocalize("Anti Latency"),
 		ScLocalize("Automation"),
@@ -888,7 +888,6 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 	const int aTabOrder[NUM_SIXCLIENT_TABS] = {
 		SIXCLIENT_TAB_VISUALS,
 		SIXCLIENT_TAB_UI,
-		SIXCLIENT_TAB_INGAME_CUSTOMIZE,
 		SIXCLIENT_TAB_COSMETICS,
 		SIXCLIENT_TAB_TC_VISUAL,
 		SIXCLIENT_TAB_TC_STATUSBAR,
@@ -900,6 +899,7 @@ void CMenus::RenderSettingsSixClient(CUIRect MainView)
 		SIXCLIENT_TAB_PERFORMANCE,
 		SIXCLIENT_TAB_TC_AUTOMATION,
 		SIXCLIENT_TAB_BADGES,
+		SIXCLIENT_TAB_USER_CUSTOMIZATION,
 		SIXCLIENT_TAB_TC_WARLIST,
 		SIXCLIENT_TAB_ASSETS,
 		SIXCLIENT_TAB_ASSETS_MARKET,
@@ -1109,7 +1109,6 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 	VisualsQoLBlock.HSplitTop(LineSize, &Button, &VisualsQoLBlock);
 	Ui()->DoScrollbarOption(&g_Config.m_UiScale, &g_Config.m_UiScale, &Button, ScLocalize("UI scale"), 50, 110, &CUi::ms_LinearScrollbarScale, CUi::SCROLLBAR_OPTION_DELAYUPDATE, "%");
 
-
 	const bool CornerIndicatorEnabled = g_Config.m_ScCornerIndicator != 0;
 	const bool CornerIndicatorBlocked = GameClient()->m_AspectRatio.IsBlockedByFng();
 	const bool CornerIndicatorShowSizes = CornerIndicatorEnabled && g_Config.m_ScCornerIndicatorProximity == 0;
@@ -1237,7 +1236,6 @@ void CMenus::RenderSettingsSixClientVisuals(CUIRect MainView)
 		Ui()->DoLabel(&HintRow, ScLocalize("Looks like you're on a server where this feature is forbidden"), 14.0f, TEXTALIGN_ML);
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
-
 
 	{
 		const bool TsEnabled = g_Config.m_ScTeamScoreboard != 0;
@@ -2870,9 +2868,9 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		const bool GlassOn = g_Config.m_ScUiSurfaceStyle == SixClientUiTheme::UI_SURFACE_LIQUID_GLASS || g_Config.m_ScUiLiquidGlass != 0;
 		const float GlassExpanded = SC_MODULE_REVEAL(GlassOn, MarginSmall + LineSize, Client()->RenderFrameTime());
 		const float StyleBlockHeight = LineSize +
-			5.0f * (MarginSmall * 3.0f + LineSize + CardRowHeight) +
-			MarginSmall + LineSize +
-			3.0f * (MarginSmall + LineSize) + GlassExpanded;
+					       5.0f * (MarginSmall * 3.0f + LineSize + CardRowHeight) +
+					       MarginSmall + LineSize +
+					       3.0f * (MarginSmall + LineSize) + GlassExpanded;
 
 		MainView.HSplitTop(10.0f, nullptr, &MainView);
 		CUIRect StyleBlock;
@@ -2915,7 +2913,8 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 				CUIRect Preview, Name;
 				Slot.HSplitTop(CardPreviewHeight, &Preview, &Name);
 				const bool Selected = ThemePresets ? ScUiThemeIsPresetActive(gs_aScUiThemePresets[Card.m_Style]) :
-					Direct ? *pStyle == Card.m_Style : (Card.m_Style < 0 ? g_Config.m_ScUiStyle == 0 : (g_Config.m_ScUiStyle == 1 && *pStyle == Card.m_Style));
+						      Direct       ? *pStyle == Card.m_Style :
+								     (Card.m_Style < 0 ? g_Config.m_ScUiStyle == 0 : (g_Config.m_ScUiStyle == 1 && *pStyle == Card.m_Style));
 				const bool Hovered = Ui()->HotItem() == &pButtons[i];
 				if(Ui()->DoButtonLogic(&pButtons[i], Selected, &Preview, BUTTONFLAG_LEFT))
 				{
@@ -5555,7 +5554,7 @@ void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
 	}
 
 	// rendering: frame and update rates and how frames are presented
-	CUIRect RenderingBlock = NextGameplayBlock(LineSize + 7.0f * (MarginSmall + LineSize));
+	CUIRect RenderingBlock = NextGameplayBlock(LineSize + 8.0f * (MarginSmall + LineSize));
 	DrawBlockBg(RenderingBlock, &g_Config.m_GfxRefreshRate);
 	RenderingBlock.HSplitTop(LineSize, &Label, &RenderingBlock);
 	DoSettingsBlockTitle(&Label, ScLocalize("Rendering"), HeadlineFontSize);
@@ -5574,6 +5573,8 @@ void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_GfxBackgroundRender, ScLocalize("Render while the window is in the background"), &g_Config.m_GfxBackgroundRender, &Button, LineSize);
 	Button = NextRow(RenderingBlock);
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ClShowfps, ScLocalize("Show FPS counter in game"), &g_Config.m_ClShowfps, &Button, LineSize);
+	Button = NextRow(RenderingBlock);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScFpsStyle, ScLocalize("Show frame time next to the FPS"), &g_Config.m_ScFpsStyle, &Button, LineSize);
 
 #if defined(CONF_FAMILY_WINDOWS)
 	const float PerformanceOptionRows = 4.0f;
@@ -5810,7 +5811,6 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScNotifySavesOnMap, ScLocalize("Notify about saves on map"), &g_Config.m_ScNotifySavesOnMap, &NotifySavesRow, LineSize);
 	}
 
-
 	const float BrowserUtilsBlockHeight = 5.0f * LineSize + 4.0f * MarginSmall;
 
 	CUIRect BrowserUtilsBlock = NextOthersBlock(BrowserUtilsBlockHeight);
@@ -5841,7 +5841,6 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 	BrowserUtilsBlock.HSplitTop(MarginSmall, nullptr, &BrowserUtilsBlock);
 	BrowserUtilsBlock.HSplitTop(LineSize, &Content, &BrowserUtilsBlock);
 	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScShowFinishedMapOnEgo, ScLocalize("Show finished map on EGO"), &g_Config.m_ScShowFinishedMapOnEgo, &Content, LineSize);
-
 
 	const bool FocusModeEnabled = g_Config.m_ClFocusMode != 0;
 	const bool FocusModeAutoReplyEnabled = g_Config.m_ClFocusModeAutoReply != 0;
@@ -6054,7 +6053,7 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 		ScLocalize("Inputs"),
 		ScLocalize("Performance"),
 		ScLocalize("Badges"),
-		ScLocalize("Ingame Customize"),
+		ScLocalize("User Customization"),
 		ScLocalize("Visual & HUD"),
 		ScLocalize("Anti Latency"),
 		ScLocalize("Automation"),
@@ -6067,7 +6066,6 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 	const int aTabOrder[NUM_SIXCLIENT_TABS] = {
 		SIXCLIENT_TAB_VISUALS,
 		SIXCLIENT_TAB_UI,
-		SIXCLIENT_TAB_INGAME_CUSTOMIZE,
 		SIXCLIENT_TAB_COSMETICS,
 		SIXCLIENT_TAB_TC_VISUAL,
 		SIXCLIENT_TAB_TC_STATUSBAR,
@@ -6079,6 +6077,7 @@ void CMenus::RenderSettingsSixClientInfo(CUIRect MainView)
 		SIXCLIENT_TAB_PERFORMANCE,
 		SIXCLIENT_TAB_TC_AUTOMATION,
 		SIXCLIENT_TAB_BADGES,
+		SIXCLIENT_TAB_USER_CUSTOMIZATION,
 		SIXCLIENT_TAB_TC_WARLIST,
 		SIXCLIENT_TAB_ASSETS,
 		SIXCLIENT_TAB_ASSETS_MARKET,
@@ -6507,7 +6506,6 @@ void CMenus::RenderSettingsSixClientParticles3D(CUIRect &Column)
 
 		Ui()->ClipDisable();
 	}
-
 }
 
 void CMenus::RenderSettingsSixClientCursorTrail(CUIRect &Column)
@@ -6893,5 +6891,4 @@ void CMenus::RenderSettingsSixClientKeystrokes(CUIRect &Column)
 			Ui()->ClipDisable();
 		}
 	}
-
 }

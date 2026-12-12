@@ -20,11 +20,11 @@
 #include <generated/protocol.h>
 
 #include <game/client/animstate.h>
-#include <game/client/components/sixclient/hud_extras.h> // sixclient
-#include <game/client/components/sixclient/music_player.h> // sixclient
+#include <game/client/components/scoreboard.h>
 #include <game/client/components/sixclient/corner_indicator.h> // sixclient
 #include <game/client/components/sixclient/cursor_trail.h> // sixclient
-#include <game/client/components/scoreboard.h>
+#include <game/client/components/sixclient/hud_extras.h> // sixclient
+#include <game/client/components/sixclient/music_player.h> // sixclient
 #include <game/client/components/skins.h>
 #include <game/client/gameclient.h>
 #include <game/client/prediction/entities/character.h>
@@ -546,6 +546,51 @@ int CHud::FramesPerSecond()
 	return m_MaxFps;
 }
 
+// 667client
+void CHud::RenderModernFps()
+{
+	// ten times a second: live, but still readable
+	const int Fps = FramesPerSecond();
+	const int64_t Now = time_get();
+	if(m_FpsShownTime == 0 || Now - m_FpsShownTime > time_freq() / 10)
+	{
+		m_FpsShownTime = Now;
+		m_FpsShown = Fps;
+		m_FpsShownMs = Client()->FrameTimeAverage() * 1000.0f;
+	}
+
+	// two plain columns with no background: the value, a short line, and what it is
+	char aFps[16], aMs[32];
+	str_format(aFps, sizeof(aFps), "%d", m_FpsShown);
+	str_format(aMs, sizeof(aMs), "%.1f", m_FpsShownMs);
+	const char *apValues[2] = {aMs, aFps};
+	const char *apNames[2] = {"ms", "FPS"};
+	const float ValueSize = 10.0f, NameSize = 5.5f, Gap = 9.0f, Y = 4.0f;
+	const float LineY = Y + ValueSize + 2.0f;
+	const float NameY = LineY + 2.5f;
+	float Right = m_Width - 10.0f;
+	// right to left, so the FPS column stays at the edge
+	for(int i = 1; i >= 0; i--)
+	{
+		const float ValueW = TextRender()->TextWidth(ValueSize, apValues[i]);
+		const float ColumnW = std::max({ValueW, TextRender()->TextWidth(NameSize, apNames[i]), TextRender()->TextWidth(ValueSize, i == 1 ? "000" : "0.0")});
+		const float X = Right - ColumnW;
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, i == 1 ? 1.0f : 0.8f);
+		TextRender()->Text(X + ColumnW - ValueW, Y, ValueSize, apValues[i], -1.0f);
+		Graphics()->TextureClear();
+		Graphics()->QuadsBegin();
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.3f);
+		const IGraphics::CQuadItem Line(X, LineY, ColumnW, 0.6f);
+		Graphics()->QuadsDrawTL(&Line, 1);
+		Graphics()->QuadsEnd();
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f);
+		TextRender()->Text(X + ColumnW - TextRender()->TextWidth(NameSize, apNames[i]), NameY, NameSize, apNames[i], -1.0f);
+		Right = X - Gap;
+	}
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+}
+// 667client
+
 void CHud::RenderTextInfo()
 {
 	int Showfps = g_Config.m_ClShowfps;
@@ -553,7 +598,9 @@ void CHud::RenderTextInfo()
 	if(IVideo::Current())
 		Showfps = 0;
 #endif
-	if(Showfps)
+	if(Showfps && g_Config.m_ScFpsStyle == 1)
+		RenderModernFps(); // 667client
+	else if(Showfps)
 	{
 		char aBuf[16];
 		const int FramesPerSecond = this->FramesPerSecond();
@@ -583,7 +630,7 @@ void CHud::RenderTextInfo()
 	{
 		char aBuf[64];
 		str_format(aBuf, sizeof(aBuf), "%d", Client()->GetPredictionTime());
-		TextRender()->Text(m_Width - 10 - TextRender()->TextWidth(12, aBuf, -1, -1.0f), Showfps ? 20 : 5, 12, aBuf, -1.0f);
+		TextRender()->Text(m_Width - 10 - TextRender()->TextWidth(12, aBuf, -1, -1.0f), Showfps ? (g_Config.m_ScFpsStyle == 1 ? 26 : 20) : 5, 12, aBuf, -1.0f);
 	}
 
 	if(g_Config.m_TcMiniDebug)
@@ -2432,7 +2479,7 @@ CUIRect CHud::GetFrozenHudRect(bool ForcePreview) const
 	if(ForcePreview && NumInTeam <= 0)
 		NumInTeam = 3;
 	if(!ForcePreview && (NumInTeam <= 0 || !GameClient()->m_GameInfo.m_EntitiesDDRace || g_Config.m_TcShowFrozenHud <= 0 ||
-				 GameClient()->m_Scoreboard.IsShown() || (LocalTeamId == 0 && g_Config.m_TcFrozenHudTeamOnly)))
+				    GameClient()->m_Scoreboard.IsShown() || (LocalTeamId == 0 && g_Config.m_TcFrozenHudTeamOnly)))
 		return {0.0f, 0.0f, 0.0f, 0.0f};
 
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_FROZEN_HUD, m_Width, m_Height);
@@ -2474,7 +2521,7 @@ void CHud::RenderFrozenHud(bool ForcePreview)
 		NumFrozen = 1;
 	}
 	if(!ForcePreview && (NumInTeam <= 0 || !GameClient()->m_GameInfo.m_EntitiesDDRace || g_Config.m_TcShowFrozenHud <= 0 ||
-				 GameClient()->m_Scoreboard.IsShown() || (LocalTeamId == 0 && g_Config.m_TcFrozenHudTeamOnly)))
+				    GameClient()->m_Scoreboard.IsShown() || (LocalTeamId == 0 && g_Config.m_TcFrozenHudTeamOnly)))
 		return;
 
 	const CUIRect Rect = GetFrozenHudRect(ForcePreview);

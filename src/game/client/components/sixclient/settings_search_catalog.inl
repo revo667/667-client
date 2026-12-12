@@ -232,6 +232,8 @@
 	{"Default visuals", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Live stats", &g_Config.m_ClShowfps, nullptr},
 	{"Rendering", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Performance", &g_Config.m_GfxRefreshRate, nullptr},
 	{"FPS limit", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_GfxRefreshRate, nullptr},
+	{"Modern FPS counter", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_ScFpsStyle, nullptr},
+	{"FPS counter style", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_ScFpsStyle, nullptr},
 	{"Game update rate", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_GfxRefreshRate, nullptr},
 	{"Tabbed out", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_GfxRefreshRate, nullptr},
 	{"V-Sync (adds input delay)", SETTINGS_NAV_LEAF_SC_PERFORMANCE, "Rendering", &g_Config.m_GfxRefreshRate, nullptr},

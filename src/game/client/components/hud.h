@@ -94,6 +94,11 @@ class CHud : public CComponent
 	// FPS text is rebuilt only when the number or the HUD width changes
 	int m_LastFps = -1;
 	float m_LastFpsWidth = -1.0f;
+	// 667client: what the modern FPS counter shows
+	int64_t m_FpsShownTime = 0;
+	int m_FpsShown = 0;
+	float m_FpsShownMs = 0.0f;
+	void RenderModernFps(); // 667client
 	void RenderSpectatorCount(bool ForcePreview = false); // 667client
 	void RenderDummyActions(bool ForcePreview = false); // 667client
 	void RenderMovementInformation(bool ForcePreview = false); // 667client

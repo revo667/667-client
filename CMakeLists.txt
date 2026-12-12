@@ -3318,13 +3318,21 @@ if(CLIENT)
   set_src(GAME_CLIENT_PRIVATE GLOB_RECURSE private/src/game/client
     components/sixclient/assets_market.cpp
     components/sixclient/assets_market.h
+    components/sixclient/cecen_challenges.cpp
+    components/sixclient/cecen_challenges.h
     components/sixclient/cecen_dm.cpp
     components/sixclient/cecen_dm.h
+    components/sixclient/cecen_events.cpp
+    components/sixclient/cecen_events.h
+    components/sixclient/cecen_look.cpp
+    components/sixclient/cecen_look.h
+    components/sixclient/cecen_page_ui.h
     components/sixclient/cecen_stats.cpp
     components/sixclient/cecen_stats.h
     components/sixclient/client_indicator.cpp
     components/sixclient/client_indicator.h
     components/sixclient/menus_assets_market.cpp
+    components/sixclient/menus_cecen_pages.cpp
     components/sixclient/menus_cecen_ui.cpp
     components/sixclient/menus_friends.cpp
     components/sixclient/menus_ingame_panel.cpp
