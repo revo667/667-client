@@ -3035,6 +3035,24 @@ bool CHud::GetWeaponPanelState(SWeaponPanelState &State, bool ForcePreview)
 		const int64_t Max = (int64_t)pCharacter->m_FreezeEnd - pCharacter->m_FreezeStart;
 		if(pCharacter->m_FreezeStart > 0 && Max > 0)
 			State.m_FreezeProgress = std::clamp<int64_t>(Max - ((int64_t)Tick - pCharacter->m_FreezeStart), 0, Max) / (float)Max;
+		// a freeze tile refreshes the freeze once a second, so while the tee stands in one the
+		// time stays full instead of counting down and jumping back. The tee's body is checked, as a
+		// tee resting on others in freeze bounces in and out of it with its center; the next refresh
+		// must also still be due, so a tee that only touches the freeze still counts down.
+		const auto IsFreezeAt = [&](vec2 Pos) {
+			const int MapIndex = Collision()->GetPureMapIndex(Pos);
+			return MapIndex >= 0 && (Collision()->GetTileIndex(MapIndex) == TILE_FREEZE || Collision()->GetFrontTileIndex(MapIndex) == TILE_FREEZE);
+		};
+		const vec2 Pos = pCharacter->m_Pos;
+		const float R = CCharacterCore::PhysicalSize() * 0.5f;
+		const bool TouchesFreeze = IsFreezeAt(Pos) || IsFreezeAt(Pos + vec2(-R, -R)) || IsFreezeAt(Pos + vec2(R, -R)) || IsFreezeAt(Pos + vec2(-R, R)) || IsFreezeAt(Pos + vec2(R, R));
+		const bool RefreshDue = pCharacter->m_FreezeStart > 0 && Tick - pCharacter->m_FreezeStart <= Client()->GameTickSpeed() + 2;
+		if(TouchesFreeze && RefreshDue)
+		{
+			if(pCharacter->m_FreezeStart > 0 && Max > 0)
+				State.m_FreezeSeconds = Max / (float)Client()->GameTickSpeed();
+			State.m_FreezeProgress = 1.0f;
+		}
 	}
 	else if(State.m_Frozen)
 	{
