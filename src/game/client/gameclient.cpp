@@ -31,6 +31,7 @@
 #include "components/players.h"
 #include "components/race_demo.h"
 #include "components/scoreboard.h"
+#include <game/client/components/sixclient/responsive_input.h> // 667client
 #include "components/sixclient/inputs.h" // sixclient
 #include "components/skins.h"
 #include "components/skins7.h"
@@ -556,6 +557,7 @@ void CGameClient::OnInit()
 void CGameClient::OnUpdate()
 {
 	HandleLanguageChanged();
+	ResponsiveInput::Update(); // 667client
 
 	CUIElementBase::Init(Ui()); // update static pointer because game and editor use separate UI
 
@@ -2554,6 +2556,35 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
 	if(Client()->State() == IClient::STATE_ONLINE)
 	{
 		m_pDiscord->UpdatePlayerCount(m_Snap.m_NumPlayers);
+
+		const int LocalId = m_Snap.m_LocalClientId;
+		const int MainId = m_aLocalIds[0];
+		const int DummyId = Client()->DummyConnected() ? m_aLocalIds[1] : -1;
+		const int LocalTeam = (LocalId >= 0 && LocalId < MAX_CLIENTS && m_Snap.m_apPlayerInfos[LocalId]) ? m_Teams.Team(LocalId) : TEAM_FLOCK;
+		// the whole team for {teammates}: your own name first, then the others (the dummy too) by name
+		const char *apTeammates[MAX_CLIENTS];
+		int NumTeammates = 0;
+		if(LocalTeam > TEAM_FLOCK && LocalTeam < TEAM_SUPER)
+		{
+			if(m_aClients[LocalId].m_aName[0] != '\0')
+				apTeammates[NumTeammates++] = m_aClients[LocalId].m_aName;
+			const int FirstOther = NumTeammates;
+			for(int i = 0; i < MAX_CLIENTS; ++i)
+			{
+				if(i == LocalId)
+					continue;
+				if(!m_Snap.m_apPlayerInfos[i] || m_Teams.Team(i) != LocalTeam || m_aClients[i].m_aName[0] == '\0')
+					continue;
+				apTeammates[NumTeammates++] = m_aClients[i].m_aName;
+			}
+			std::sort(apTeammates + FirstOther, apTeammates + NumTeammates, [](const char *pA, const char *pB) {
+				return str_comp_nocase(pA, pB) < 0;
+			});
+		}
+		(void)MainId;
+		(void)DummyId;
+		const int ActiveTeam = (LocalTeam > TEAM_FLOCK && LocalTeam < TEAM_SUPER) ? LocalTeam : 0;
+		m_pDiscord->UpdateTeamInfo(ActiveTeam, ActiveTeam > 0 ? std::max(1, NumTeammates) : 1, apTeammates, NumTeammates);
 	}
 
 	for(int i = 0; i < MAX_CLIENTS; ++i)
@@ -3399,6 +3430,9 @@ void CGameClient::OnPredict()
 
 	// 667client
 	const bool LocalRespawning = CorrectionTick < m_aBetaIgnoreCorrectionsUntil[m_Snap.m_LocalClientId];
+	// 667client: the Responsive input profile fades small corrections out (667 input has its own)
+	if(ResponsiveInput::SmoothActive() && !SixMode && HadPredictionBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
+		ResponsiveInput::OnCorrection(PredictedBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[CorrectionSlot]);
 	if(HadPredictionBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
 	{
 		const float Correction = distance(PredictedBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[CorrectionSlot]);
@@ -5001,6 +5035,8 @@ void CGameClient::UpdateRenderedCharacters()
 			const vec2 RawPos = Pos;
 			if(m_SixInput.Active())
 				Pos = m_SixInput.Smooth(Pos, time_get(), Client()->GameTickSpeed());
+			else if(ResponsiveInput::SmoothActive())
+				Pos = ResponsiveInput::Smooth(Pos, time_get()); // 667client
 			if(m_FastInputLog.Active())
 			{
 				const int RegularTick = Client()->PredGameTick(g_Config.m_ClDummy);

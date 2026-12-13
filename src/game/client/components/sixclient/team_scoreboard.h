@@ -42,6 +42,13 @@ class CTeamScoreboard : public CComponent
 	int CreditNearestHammerer(int VictimId, int CurTick) const;
 	int FindHooker(int VictimId) const;
 	void ResetStats();
+	int CollectRows(int *pRows, bool ForcePreview) const;
+	struct SGeometry
+	{
+		float m_Scale, m_X, m_Y, m_W, m_H, m_Pad, m_RowH;
+	};
+	SGeometry Geometry(int NumRows) const;
+	void Render(bool ForcePreview);
 
 public:
 	// What the scoreboard counted for a player since you joined your current
@@ -57,6 +64,10 @@ public:
 	void OnNewSnapshot() override;
 	void OnMessage(int MsgType, void *pRawMsg) override;
 	void OnRender() override;
+
+	// 667client: for the HUD editor
+	CUIRect GetHudRect(bool ForcePreview);
+	void RenderPreview() { Render(true); }
 };
 
 #endif

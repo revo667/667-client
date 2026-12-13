@@ -392,9 +392,36 @@ bool CHudEditor::IsEditableModule(HudLayout::EModule Module) const
 	return HudLayout::IsEditorModule(Module);
 }
 
+// 667client: modules that also have their own on/off setting outside the HUD editor
+static int *ModuleSwitch(HudLayout::EModule Module)
+{
+	switch(Module)
+	{
+	case HudLayout::MODULE_FPS: return &g_Config.m_ClShowfps;
+	case HudLayout::MODULE_WEAPON_PANEL: return &g_Config.m_ScWeaponPanel;
+	case HudLayout::MODULE_TEAM_SCOREBOARD: return &g_Config.m_ScTeamScoreboard;
+	default: return nullptr;
+	}
+}
+
 bool CHudEditor::IsModuleEnabled(HudLayout::EModule Module) const
 {
-	return HudLayout::IsEnabled(Module);
+	const int *pSwitch = ModuleSwitch(Module);
+	return HudLayout::IsEnabled(Module) && (!pSwitch || *pSwitch);
+}
+
+// turning one on in the editor turns on its own setting too, turning it off turns that off
+static void SetModuleEnabled(HudLayout::EModule Module, bool Enabled)
+{
+	int *pSwitch = ModuleSwitch(Module);
+	if(pSwitch)
+	{
+		*pSwitch = Enabled ? 1 : 0;
+		if(Enabled)
+			HudLayout::SetEnabled(Module, true);
+	}
+	else
+		HudLayout::SetEnabled(Module, Enabled);
 }
 
 CUIRect CHudEditor::GetFallbackModuleRect(HudLayout::EModule Module) const
@@ -532,6 +559,14 @@ CHudEditor::SModuleVisual CHudEditor::GetModuleVisual(HudLayout::EModule Module)
 		Visual.m_Rect = GameClient()->m_Hud.GetWeaponPanelRect(true);
 		Visual.m_Rounding = 4.0f;
 		break;
+	case HudLayout::MODULE_TEAM_SCOREBOARD:
+		Visual.m_Rect = GameClient()->m_TeamScoreboard.GetHudRect(true);
+		Visual.m_Rounding = 4.0f;
+		break;
+	case HudLayout::MODULE_FPS:
+		Visual.m_Rect = GameClient()->m_Hud.GetFpsRect();
+		Visual.m_Rounding = 2.0f;
+		break;
 	default:
 		Visual.m_Rect = GetFallbackModuleRect(Module);
 		Visual.m_Rounding = 4.0f;
@@ -577,8 +612,9 @@ void CHudEditor::CollectModuleVisuals(SModuleVisual *pOut, int &Count) const
 	if(g_Config.m_ScKeystrokesStyle != 1)
 		AddModule(HudLayout::MODULE_KEYSTROKES_MOUSE);
 	AddModule(HudLayout::MODULE_LISTEN_ALONG);
-	if(g_Config.m_ScWeaponPanel)
-		AddModule(HudLayout::MODULE_WEAPON_PANEL);
+	AddModule(HudLayout::MODULE_WEAPON_PANEL);
+	AddModule(HudLayout::MODULE_TEAM_SCOREBOARD);
+	AddModule(HudLayout::MODULE_FPS);
 }
 
 HudLayout::EModule CHudEditor::HitTestModule(vec2 MousePos) const
@@ -929,7 +965,7 @@ CUi::EPopupMenuFunctionResult CHudEditor::PopupModuleSettings(void *pContext, CU
 	DrawPopupFrame(AnimRect, Phase);
 	pThis->Ui()->ClipEnable(&AnimRect);
 
-	const bool Enabled = HudLayout::IsEnabled(pThis->m_SelectedModule);
+	const bool Enabled = pThis->IsModuleEnabled(pThis->m_SelectedModule);
 	const auto SelectedLayout = HudLayout::Get(pThis->m_SelectedModule, pThis->HudWidth(), pThis->HudHeight());
 	CUIRect Title, ToggleButton, ScaleLabel, ScaleSlider, OpacityLabel, OpacitySlider, ResetScaleButton, ResetPositionButton, ResetAllButton;
 	View.HSplitTop(16.0f, &Title, &View);
@@ -937,7 +973,7 @@ CUi::EPopupMenuFunctionResult CHudEditor::PopupModuleSettings(void *pContext, CU
 	View.HSplitTop(4.0f, nullptr, &View);
 	View.HSplitTop(16.0f, &ToggleButton, &View);
 	if(pThis->GameClient()->m_Menus.DoButton_CheckBox(&pThis->m_ToggleModuleButton, ScLocalize("Enabled"), Enabled ? 1 : 0, &ToggleButton))
-		HudLayout::SetEnabled(pThis->m_SelectedModule, !Enabled);
+		SetModuleEnabled(pThis->m_SelectedModule, !Enabled);
 
 	View.HSplitTop(4.0f, nullptr, &View);
 	View.HSplitTop(12.0f, &ScaleLabel, &View);
@@ -1176,8 +1212,10 @@ void CHudEditor::RenderOverlay(vec2 MousePos)
 	GameClient()->m_Keystrokes.RenderKeyboardPreview();
 	GameClient()->m_Keystrokes.RenderMousePreview();
 	GameClient()->m_ClientIndicator.RenderListenHud(true);
-	if(g_Config.m_ScWeaponPanel)
-		GameClient()->m_Hud.RenderWeaponPanelPreview();
+	GameClient()->m_Hud.RenderWeaponPanelPreview();
+	GameClient()->m_TeamScoreboard.RenderPreview();
+	Graphics()->MapScreenToSize(Width, Height);
+	GameClient()->m_Hud.RenderFpsPreview();
 
 	Graphics()->MapScreenToSize(Width, Height);
 

@@ -17,6 +17,7 @@
 #include <generated/protocol.h>
 
 #include <game/client/animstate.h>
+#include <game/client/components/hud_layout.h>
 #include <game/client/gameclient.h>
 #include <game/client/render.h>
 #include <game/teamscore.h>
@@ -203,44 +204,90 @@ void CTeamScoreboard::OnMessage(int MsgType, void *pRawMsg)
 		m_aState[pMsg->m_Victim].m_Deaths++;
 }
 
+int CTeamScoreboard::CollectRows(int *pRows, bool ForcePreview) const
+{
+	int Num = 0;
+	const int LocalTeamId = LocalTeam();
+	const bool Live = g_Config.m_ScTeamScoreboard && HudLayout::IsEnabled(HudLayout::MODULE_TEAM_SCOREBOARD) &&
+			  (Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK) &&
+			  LocalTeamId >= 0 && LocalTeamId < TEAM_SUPER && !(g_Config.m_ScTeamScoreboardOnlyInTeam && LocalTeamId <= TEAM_FLOCK);
+	if(Live)
+	{
+		for(int i = 0; i < MAX_CLIENTS; i++)
+			if(GameClient()->m_Snap.m_apPlayerInfos[i] && GameClient()->m_Teams.Team(i) == LocalTeamId)
+				pRows[Num++] = i;
+		std::sort(pRows, pRows + Num, [this](int a, int b) {
+			const SPlayerState &A = m_aState[a];
+			const SPlayerState &B = m_aState[b];
+			if(A.m_Saves != B.m_Saves)
+				return A.m_Saves > B.m_Saves;
+			if(A.m_Freezes != B.m_Freezes)
+				return A.m_Freezes < B.m_Freezes;
+			return a < b;
+		});
+	}
+	// the HUD editor shows it even when you're not in a team: you first, then whoever is around
+	if(Num == 0 && ForcePreview)
+	{
+		const int LocalId = GameClient()->m_Snap.m_LocalClientId;
+		pRows[Num++] = LocalId >= 0 ? LocalId : 0;
+		for(int i = 0; i < MAX_CLIENTS && Num < 3; i++)
+			if(i != pRows[0] && GameClient()->m_Snap.m_apPlayerInfos[i])
+				pRows[Num++] = i;
+	}
+	return Num;
+}
+
+// Where the panel goes. Until it is moved or resized in the HUD editor the old settings place it.
+CTeamScoreboard::SGeometry CTeamScoreboard::Geometry(int NumRows) const
+{
+	const float Width = 300.0f * Graphics()->ScreenAspect();
+	const float Height = 300.0f;
+	const auto Layout = HudLayout::Get(HudLayout::MODULE_TEAM_SCOREBOARD, Width, Height);
+	const bool Edited = HudLayout::HasRuntimeOverride(HudLayout::MODULE_TEAM_SCOREBOARD);
+	SGeometry G;
+	G.m_Scale = Edited ? std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f) : std::clamp(g_Config.m_ScTeamScoreboardSize, 50, 300) / 100.0f;
+	G.m_Pad = 3.0f * G.m_Scale;
+	G.m_RowH = 10.0f * G.m_Scale;
+	const float TeeSize = G.m_RowH * 1.05f;
+	const float AccentW = 1.5f * G.m_Scale;
+	const float NameW = 48.0f * G.m_Scale;
+	const float ColW = 14.0f * G.m_Scale;
+	G.m_W = G.m_Pad + AccentW + TeeSize + 1.5f * G.m_Scale + NameW + 3 * ColW + G.m_Pad;
+	G.m_H = G.m_Pad + G.m_RowH + NumRows * G.m_RowH + G.m_Pad;
+	G.m_X = Edited ? Layout.m_X : 0.0f;
+	G.m_Y = Edited ? Layout.m_Y : (float)g_Config.m_ScTeamScoreboardY;
+	G.m_X = std::clamp(G.m_X, 0.0f, std::max(0.0f, Width - G.m_W));
+	G.m_Y = std::clamp(G.m_Y, 0.0f, std::max(0.0f, Height - G.m_H));
+	return G;
+}
+
+CUIRect CTeamScoreboard::GetHudRect(bool ForcePreview)
+{
+	int aRows[MAX_CLIENTS];
+	const int Num = CollectRows(aRows, ForcePreview);
+	if(Num == 0)
+		return {0.0f, 0.0f, 0.0f, 0.0f};
+	const SGeometry G = Geometry(Num);
+	return {G.m_X, G.m_Y, G.m_W, G.m_H};
+}
+
 void CTeamScoreboard::OnRender()
 {
-	if(!g_Config.m_ScTeamScoreboard)
-		return;
-	if(Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK)
-		return;
+	Render(false);
+}
 
-	const int LocalTeamId = LocalTeam();
-	if(LocalTeamId < 0 || LocalTeamId >= TEAM_SUPER)
-		return;
-	if(g_Config.m_ScTeamScoreboardOnlyInTeam && LocalTeamId <= TEAM_FLOCK)
-		return;
-
+void CTeamScoreboard::Render(bool ForcePreview)
+{
 	int aRows[MAX_CLIENTS];
-	int Num = 0;
-	for(int i = 0; i < MAX_CLIENTS; i++)
-	{
-		if(!GameClient()->m_Snap.m_apPlayerInfos[i])
-			continue;
-		if(GameClient()->m_Teams.Team(i) != LocalTeamId)
-			continue;
-		aRows[Num++] = i;
-	}
+	const int Num = CollectRows(aRows, ForcePreview);
 	if(Num == 0)
 		return;
-
-	std::sort(aRows, aRows + Num, [this](int a, int b) {
-		const SPlayerState &A = m_aState[a];
-		const SPlayerState &B = m_aState[b];
-		if(A.m_Saves != B.m_Saves)
-			return A.m_Saves > B.m_Saves;
-		if(A.m_Freezes != B.m_Freezes)
-			return A.m_Freezes < B.m_Freezes;
-		return a < b;
-	});
+	const SGeometry G = Geometry(Num);
+	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_TEAM_SCOREBOARD);
 
 	const int LocalId = GameClient()->m_Snap.m_LocalClientId;
-	const float Scale = std::clamp(g_Config.m_ScTeamScoreboardSize, 50, 300) / 100.0f;
+	const float Scale = G.m_Scale;
 
 	const float Width = 300.0f * Graphics()->ScreenAspect();
 	const float Height = 300.0f;
@@ -258,22 +305,22 @@ void CTeamScoreboard::OnRender()
 	const float ColW = 14.0f * Scale;
 	const int NumCols = 3;
 
-	const float StartX = 0.0f;
-	const float StartY = std::clamp((float)g_Config.m_ScTeamScoreboardY, 0.0f, Height - RowH * 2.0f);
+	const float StartX = G.m_X;
+	const float StartY = G.m_Y;
 	const float TeeX = StartX + Pad + AccentW + TeeSize * 0.5f;
 	const float NameX = StartX + Pad + AccentW + TeeSize + 1.5f * Scale;
 	const float ColStart = NameX + NameW;
 	const float PanelW = ColStart + NumCols * ColW + Pad - StartX;
 	const float PanelH = Pad + RowH + Num * RowH + Pad;
 
-	const int Corners = StartY <= 0.0f ? IGraphics::CORNER_BR : IGraphics::CORNER_R;
-	Graphics()->DrawRect(StartX, StartY, PanelW, PanelH, ColorRGBA(0.04f, 0.04f, 0.06f, 0.72f), Corners, 4.0f * Scale);
+	const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, StartX, StartY, PanelW, PanelH, Width, Height);
+	Graphics()->DrawRect(StartX, StartY, PanelW, PanelH, ColorRGBA(0.04f, 0.04f, 0.06f, 0.72f * ModuleAlpha), Corners, 4.0f * Scale);
 
 	const auto ColCenter = [&](int Col) { return ColStart + ColW * (Col + 0.5f); };
 
 	float y = StartY + Pad;
 	m_HeaderLabel.Update(TextRender(), "Player", HeadSize);
-	m_HeaderLabel.Render(TextRender(), vec2(StartX + Pad + AccentW, y + (RowH - HeadSize) * 0.5f), COLOR_HEADER);
+	m_HeaderLabel.Render(TextRender(), vec2(StartX + Pad + AccentW, y + (RowH - HeadSize) * 0.5f), COLOR_HEADER.WithMultipliedAlpha(ModuleAlpha));
 
 	const char *apIcons[NumCols] = {ICON_SNOWFLAKE, ICON_HAMMER, ICON_SKULL};
 	const ColorRGBA aColors[NumCols] = {COLOR_FREEZE, COLOR_SAVE, COLOR_DEATH};
@@ -281,7 +328,7 @@ void CTeamScoreboard::OnRender()
 	for(int c = 0; c < NumCols; c++)
 	{
 		m_aHeaderIcons[c].Update(TextRender(), apIcons[c], IconSize);
-		m_aHeaderIcons[c].Render(TextRender(), vec2(ColCenter(c) - m_aHeaderIcons[c].Width() * 0.5f, y + (RowH - IconSize) * 0.5f), aColors[c]);
+		m_aHeaderIcons[c].Render(TextRender(), vec2(ColCenter(c) - m_aHeaderIcons[c].Width() * 0.5f, y + (RowH - IconSize) * 0.5f), aColors[c].WithMultipliedAlpha(ModuleAlpha));
 	}
 	const float HeartSize = FontSize * 0.85f;
 	m_Heart.Update(TextRender(), ICON_HEART, HeartSize);
@@ -304,18 +351,18 @@ void CTeamScoreboard::OnRender()
 		const CAnimState *pIdleState = CAnimState::GetIdle();
 		vec2 OffsetToMid;
 		CRenderTools::GetRenderTeeOffsetToRenderedTee(pIdleState, &TeeInfo, OffsetToMid);
-		RenderTools()->RenderTee(pIdleState, &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), vec2(TeeX, y + RowH * 0.5f + OffsetToMid.y), 1.0f);
+		RenderTools()->RenderTee(pIdleState, &TeeInfo, EMOTE_NORMAL, vec2(1.0f, 0.0f), vec2(TeeX, y + RowH * 0.5f + OffsetToMid.y), ModuleAlpha);
 
 		float NameCursor = NameX;
 		if(Data.m_Friend)
 		{
-			m_Heart.Render(TextRender(), vec2(NameCursor, y + (RowH - HeartSize) * 0.5f), COLOR_FRIEND);
+			m_Heart.Render(TextRender(), vec2(NameCursor, y + (RowH - HeartSize) * 0.5f), COLOR_FRIEND.WithMultipliedAlpha(ModuleAlpha));
 			NameCursor += m_Heart.Width() + 1.5f * Scale;
 		}
 
 		CCachedText &Name = m_aNames[ClientId];
 		Name.Update(TextRender(), Data.m_aName, FontSize, ColStart - NameCursor - 1.5f * Scale, TEXTFLAG_RENDER | TEXTFLAG_STOP_AT_END);
-		Name.Render(TextRender(), vec2(NameCursor, TextY), ColorRGBA(1.0f, 1.0f, 1.0f, 1.0f));
+		Name.Render(TextRender(), vec2(NameCursor, TextY), ColorRGBA(1.0f, 1.0f, 1.0f, ModuleAlpha));
 
 		const int aValues[NumCols] = {State.m_Freezes, State.m_Saves, State.m_Deaths};
 		for(int c = 0; c < NumCols; c++)
@@ -324,7 +371,7 @@ void CTeamScoreboard::OnRender()
 			str_format(aNum, sizeof(aNum), "%d", aValues[c]);
 			CCachedText &Value = m_aaValues[ClientId][c];
 			Value.Update(TextRender(), aNum, FontSize);
-			Value.Render(TextRender(), vec2(ColCenter(c) - Value.Width() * 0.5f, TextY), aColors[c]);
+			Value.Render(TextRender(), vec2(ColCenter(c) - Value.Width() * 0.5f, TextY), aColors[c].WithMultipliedAlpha(ModuleAlpha));
 		}
 
 		y += RowH;

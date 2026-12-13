@@ -110,6 +110,7 @@ public:
 			"demos/auto/race",
 			"demos/auto/server",
 			"demos/replays",
+			"demos/Cecen Instant Clips", // 667client: saved replays, the Clips page
 			"editor",
 			"editor/automap",
 			"ghosts",

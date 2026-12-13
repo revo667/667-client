@@ -1077,10 +1077,43 @@ void CChat::AddCecenNotice(const SCecenLook &Look, const char *pLine)
 	m_pNextCecenNotice = nullptr;
 }
 
+// 667client: a server line saying that a player on sc_hide_join_names joined or left
+static bool IsHiddenJoinLine(const char *pLine)
+{
+	if(g_Config.m_ScHideJoinNames[0] == '\0' || pLine[0] != '\'')
+		return false;
+	static const char *const s_apEndings[] = {"' entered and joined the game", "' has left the game"};
+	const char *pNameEnd = nullptr;
+	for(const char *pEnding : s_apEndings)
+	{
+		// the name may hold the ending's first characters, so take the last match
+		for(const char *pFound = str_find(pLine + 1, pEnding); pFound; pFound = str_find(pFound + 1, pEnding))
+			pNameEnd = pFound;
+		if(pNameEnd)
+			break;
+	}
+	if(!pNameEnd)
+		return false;
+	char aName[MAX_NAME_LENGTH * 2];
+	str_truncate(aName, sizeof(aName), pLine + 1, pNameEnd - (pLine + 1));
+	const char *pList = g_Config.m_ScHideJoinNames;
+	char aEntry[MAX_NAME_LENGTH * 2];
+	while((pList = str_next_token(pList, ",", aEntry, sizeof(aEntry))))
+	{
+		const char *pEntry = str_utf8_skip_whitespaces(aEntry);
+		str_utf8_trim_right(aEntry);
+		if(pEntry[0] != '\0' && str_comp_nocase(pEntry, aName) == 0)
+			return true;
+	}
+	return false;
+}
+
 void CChat::AddLine(int ClientId, int Team, const char *pLine)
 {
 	// 667client
 	if(ClientId == SERVER_MSG && GameClient()->m_KogPoints.ConsumeServerLine(pLine))
+		return;
+	if(ClientId == SERVER_MSG && IsHiddenJoinLine(pLine))
 		return;
 	// 667client
 	if(*pLine == 0 ||

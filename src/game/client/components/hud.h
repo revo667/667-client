@@ -98,7 +98,8 @@ class CHud : public CComponent
 	int64_t m_FpsShownTime = 0;
 	int m_FpsShown = 0;
 	float m_FpsShownMs = 0.0f;
-	void RenderModernFps(); // 667client
+	void RenderModernFps(const CUIRect &Rect, float Scale, float Alpha); // 667client
+	void RenderFps(bool ForcePreview); // 667client: the FPS counter where the HUD editor put it
 	// 667client: weapon panel
 	struct SWeaponPanelState
 	{
@@ -184,6 +185,8 @@ public:
 	void RenderWeaponPanel(bool ForcePreview = false); // 667client
 	void RenderWeaponPanelPreview() { RenderWeaponPanel(true); } // 667client
 	CUIRect GetWeaponPanelRect(bool ForcePreview); // 667client
+	CUIRect GetFpsRect(); // 667client
+	void RenderFpsPreview() { RenderFps(true); } // 667client
 	CUIRect GetNotifyLastHudEditorRect() const { return GetNotifyLastRect(true); }
 	void RenderNotifyLastPreview() { RenderNotifyLast(true); }
 	// 667client

@@ -879,6 +879,11 @@ void CMenus::RenderServerInfoMotd(CUIRect Motd)
 
 bool CMenus::RenderServerControlServer(CUIRect MainView, bool UpdateScroll)
 {
+	// 667client: the vote options grouped and read by their shape, with sortable maps
+	if(g_Config.m_ScModernVoteMenu)
+		return RenderCecenVoteOptions(MainView, UpdateScroll);
+	// 667client
+
 	CUIRect List = MainView;
 	int NumVoteOptions = 0;
 	int aIndices[MAX_VOTE_OPTIONS];
@@ -1024,6 +1029,10 @@ void CMenus::RenderServerControl(CUIRect MainView)
 		m_FilterInput.SelectAll();
 	}
 	bool Searching = Ui()->DoEditBox_Search(&m_FilterInput, &QuickSearch, 14.0f, !Ui()->IsPopupOpen() && !GameClient()->m_GameConsole.IsActive());
+
+	// 667client: the Cecen vote list puts a hint here when the selected vote asks for a reason
+	m_CallvoteReasonInput.SetEmptyText("");
+	// 667client
 
 	// vote menu
 	bool Call = false;
@@ -1178,6 +1187,9 @@ void CMenus::RenderServerControl(CUIRect MainView)
 
 void CMenus::RenderInGameNetwork(CUIRect MainView)
 {
+	// 667client: the friends card and the friends page fill the list from the Internet tab while
+	// you play; opening the browser on a community tab (KoG) showed those DDNet servers under it
+	RefreshBrowserTab(false);
 	MainView.Draw(ms_ColorTabbarActive, IGraphics::CORNER_B, 10.0f);
 
 	CUIRect TabBar, Button;

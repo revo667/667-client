@@ -19,8 +19,11 @@
 #include <game/client/sc_ui_animations.h>
 #include <game/client/ui.h>
 #include <game/localization.h>
+#include <game/teamscore.h>
 
+#include <algorithm>
 #include <memory>
+#include <vector>
 
 void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 {
@@ -35,7 +38,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 
 	const bool Enabled = g_Config.m_ScDiscordRPC != 0;
 	const bool CecenApp = g_Config.m_ScDiscordApp == 1;
-	const float ExpandedTarget = CecenApp ? 15.0f * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall : Row + MarginSmall + 2.0f * (HintFontSize + 2.0f);
+	const float ExpandedTarget = CecenApp ? 16.0f * Row + 2.0f * (HintFontSize + 2.0f) + MarginSmall + PreviewHeight + MarginSmall : 2.0f * Row + MarginSmall + 2.0f * (HintFontSize + 2.0f);
 	const float ExpandedHeight = SC_MODULE_REVEAL(Enabled, ExpandedTarget, Client()->RenderFrameTime());
 
 	CUIRect Block;
@@ -67,6 +70,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 		g_Config.m_ScDiscordShowTime = DefaultConfig::ScDiscordShowTime;
 		g_Config.m_ScDiscordShowParty = DefaultConfig::ScDiscordShowParty;
 		g_Config.m_ScDiscordAllowJoin = DefaultConfig::ScDiscordAllowJoin;
+		g_Config.m_ScDiscordShowTeammates = DefaultConfig::ScDiscordShowTeammates;
 	}
 	Ui()->DoToolTip(&s_ResetButton, &ResetButton, ScLocalize("Reset to defaults"));
 	DoSettingsBlockTitle(&Title, ScLocalize("Discord Rich Presence"), HeadlineFontSize);
@@ -126,6 +130,7 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 		Ui()->DoToolTip(&s_CecenAppButton, &CecenButton, ScLocalize("Shows as Cecen Client or your own Discord app, with your own text and image"));
 		SixClientSettingsSearch::DrawItemHighlight(&g_Config.m_ScDiscordApp, &AppLine);
 	}
+	RowCheck(&g_Config.m_ScDiscordShowTeammates, ScLocalize("Show teammates (rotates when more than 3)"));
 	if(!CecenApp)
 	{
 		CUIRect OfficialHint;
@@ -141,8 +146,8 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 	}
 	RowInput(&s_ClientIdInput, g_Config.m_ScDiscordClientId, sizeof(g_Config.m_ScDiscordClientId), ScLocalize("Client ID"), "Cecen Client");
 	RowSection(ScLocalize("While playing"));
-	RowInput(&s_DetailsInput, g_Config.m_ScDiscordDetails, sizeof(g_Config.m_ScDiscordDetails), ScLocalize("First line"), "{map}");
-	RowInput(&s_StateInput, g_Config.m_ScDiscordState, sizeof(g_Config.m_ScDiscordState), ScLocalize("Second line"), "{server}");
+	RowInput(&s_DetailsInput, g_Config.m_ScDiscordDetails, sizeof(g_Config.m_ScDiscordDetails), ScLocalize("First line"), "{team} - {teammates}");
+	RowInput(&s_StateInput, g_Config.m_ScDiscordState, sizeof(g_Config.m_ScDiscordState), ScLocalize("Second line"), "{map} - {gametype}");
 	RowSection(ScLocalize("In menus"));
 	RowInput(&s_MenuDetailsInput, g_Config.m_ScDiscordMenuDetails, sizeof(g_Config.m_ScDiscordMenuDetails), ScLocalize("First line"), "In menus");
 	RowInput(&s_MenuStateInput, g_Config.m_ScDiscordMenuState, sizeof(g_Config.m_ScDiscordMenuState), ScLocalize("Second line"), "");
@@ -199,28 +204,96 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 		Ui()->DoLabel(&Hint, ScLocalize("Images accept a https URL or an asset key of the Discord app."), HintFontSize, TEXTALIGN_ML);
 	}
 	Block.HSplitTop(HintFontSize + 2.0f, &Hint, &Block);
-	char aVariables[160];
+	char aVariables[192];
 	str_format(aVariables, sizeof(aVariables), "%s %s", ScLocalize("Variables:"), DISCORD_PRESENCE_VARIABLES);
-	Ui()->DoLabel(&Hint, aVariables, HintFontSize, TEXTALIGN_ML);
+	SLabelProperties VarProps;
+	VarProps.m_MaxWidth = Hint.w;
+	VarProps.m_EllipsisAtEnd = true;
+	Ui()->DoLabel(&Hint, aVariables, HintFontSize, TEXTALIGN_ML, VarProps);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 
 	const bool Online = Client()->State() == IClient::STATE_ONLINE;
 	const CServerInfo &ServerInfo = Client()->ServerInfo();
+	int PreviewTeam = 0;
+	std::vector<const char *> vpPreviewTeammates;
+	if(Online)
+	{
+		const int LocalId = GameClient()->m_Snap.m_LocalClientId;
+		const int MainId = GameClient()->m_aLocalIds[0];
+		const int DummyId = Client()->DummyConnected() ? GameClient()->m_aLocalIds[1] : -1;
+		const int Team = (LocalId >= 0 && LocalId < MAX_CLIENTS && GameClient()->m_Snap.m_apPlayerInfos[LocalId]) ? GameClient()->m_Teams.Team(LocalId) : TEAM_FLOCK;
+		(void)MainId;
+		(void)DummyId;
+		if(Team > TEAM_FLOCK && Team < TEAM_SUPER)
+		{
+			// the whole team, your own name first, as Discord gets it
+			PreviewTeam = Team;
+			vpPreviewTeammates.push_back(GameClient()->m_aClients[LocalId].m_aName);
+			for(int i = 0; i < MAX_CLIENTS; ++i)
+			{
+				if(i == LocalId)
+					continue;
+				if(!GameClient()->m_Snap.m_apPlayerInfos[i] || GameClient()->m_Teams.Team(i) != Team || GameClient()->m_aClients[i].m_aName[0] == '\0')
+					continue;
+				vpPreviewTeammates.push_back(GameClient()->m_aClients[i].m_aName);
+			}
+			std::sort(vpPreviewTeammates.begin() + 1, vpPreviewTeammates.end(), [](const char *pA, const char *pB) {
+				return str_comp_nocase(pA, pB) < 0;
+			});
+		}
+	}
+	else if(g_Config.m_ScDiscordShowTeammates || str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr)
+	{
+		static const char *const s_apSampleTeammates[] = {"r4she", "cylose", "kayanora"};
+		PreviewTeam = 4;
+		vpPreviewTeammates.push_back(Client()->PlayerName());
+		vpPreviewTeammates.insert(vpPreviewTeammates.end(), std::begin(s_apSampleTeammates), std::end(s_apSampleTeammates));
+	}
+	// alone in a team is solo
+	const bool PreviewRealTeam = PreviewTeam > 0 && vpPreviewTeammates.size() > 1;
+	const int PreviewPlayers = Online ? GameClient()->m_Snap.m_NumPlayers : 12;
+
+	const int PreviewPage = (int)((time_get() / (time_freq() * 8)) % std::max(1, SixClientCountDiscordTeammatePages(vpPreviewTeammates.data(), (int)vpPreviewTeammates.size())));
+	char aPreviewTeamLabel[32] = "";
+	if(PreviewRealTeam)
+		str_format(aPreviewTeamLabel, sizeof(aPreviewTeamLabel), "Team %d", PreviewTeam);
+	else if(PreviewTeam > 0)
+		str_copy(aPreviewTeamLabel, "Solo");
+	else if(PreviewPlayers > 3)
+		str_copy(aPreviewTeamLabel, "Team 0");
+	char aPreviewTeammates[128] = "";
+	if(PreviewRealTeam)
+		SixClientFormatDiscordTeammatePage(aPreviewTeammates, sizeof(aPreviewTeammates), PreviewTeam, vpPreviewTeammates.data(), (int)vpPreviewTeammates.size(), PreviewPage, false);
+
 	SDiscordPresenceVars Vars;
 	Vars.m_pPlayer = Client()->PlayerName();
 	Vars.m_pClan = g_Config.m_PlayerClan;
 	Vars.m_pSkin = g_Config.m_ClPlayerSkin;
 	Vars.m_pMap = Online ? ServerInfo.m_aMap : "Sunny Side Up";
-	Vars.m_pServer = Online ? ServerInfo.m_aName : "DDNet GER - Novice";
-	Vars.m_pGameType = Online ? ServerInfo.m_aGameType : "DDraceNetwork";
+	Vars.m_pServer = Online ? ServerInfo.m_aName : "KoG [GER] Insane Gores";
+	char aPreviewGameType[48];
+	SixClientDiscordGameType(aPreviewGameType, sizeof(aPreviewGameType), Online ? ServerInfo.m_aGameType : "Gores", Online ? ServerInfo.m_aName : "KoG [GER] Insane Gores");
+	Vars.m_pGameType = aPreviewGameType;
+	Vars.m_pTeam = aPreviewTeamLabel;
+	Vars.m_pTeammates = aPreviewTeammates;
 	Vars.m_Players = Online ? GameClient()->m_Snap.m_NumPlayers : 12;
 	Vars.m_MaxPlayers = Online ? ServerInfo.m_MaxClients : 64;
+	Vars.m_TeamSize = PreviewTeam > 0 ? std::max<int>(1, vpPreviewTeammates.size()) : 1;
 
 	static bool s_PreviewInGame = true;
 	char aDetails[128];
 	char aState[128];
 	SixClientFormatDiscordText(aDetails, sizeof(aDetails), s_PreviewInGame ? g_Config.m_ScDiscordDetails : g_Config.m_ScDiscordMenuDetails, Vars);
 	SixClientFormatDiscordText(aState, sizeof(aState), s_PreviewInGame ? g_Config.m_ScDiscordState : g_Config.m_ScDiscordMenuState, Vars);
+	const bool PreviewHasTeam = s_PreviewInGame && g_Config.m_ScDiscordShowTeammates && PreviewRealTeam;
+	const bool TemplateUsesTeammates = str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr;
+	if(PreviewHasTeam && !TemplateUsesTeammates)
+	{
+		char aCombined[128];
+		SixClientCombineDiscordLines(aCombined, sizeof(aCombined), aDetails, aState);
+		str_copy(aDetails, aCombined);
+		SixClientFormatDiscordTeammatePage(aState, sizeof(aState), PreviewTeam, vpPreviewTeammates.data(), (int)vpPreviewTeammates.size(), PreviewPage, true);
+	}
 	if(s_PreviewInGame && g_Config.m_ScDiscordShowParty && aState[0] != '\0')
 	{
 		char aParty[32];

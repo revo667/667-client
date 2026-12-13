@@ -2261,3 +2261,3995 @@ Friend heart
 [667Client]
 watching
 == смотрят
+
+# --- Cecen Client settings translations ---
+
+[667Client]
+  ·  has its own profile
+==   ·  имеет свой профиль
+
+[667Client]
+ · paused
+==  · на паузе
+
+%d days ago
+== %d дн. назад
+
+[667Client]
+%d finishes together
+== %d финишей вместе
+
+[667Client]
+%d h ago
+== %d ч назад
+
+%d hours ago
+== %d ч. назад
+
+[667Client]
+%d hr %d min
+== %d ч %d мин
+
+[667Client]
+%d maps
+== %d карт
+
+%d messages are already in %s
+== %d сообщений уже в %s
+
+[667Client]
+%d min
+== %d мин
+
+[667Client]
+%d min ago
+== %d мин назад
+
+%d minutes ago
+== %d мин. назад
+
+%d months ago
+== %d мес. назад
+
+%d no
+== %d нет
+
+%d not voted
+== %d не голосовали
+
+[667Client]
+%d of %d done
+== %d из %d готово
+
+[667Client]
+%d of %d titles earned. More are earned in Challenges.
+== Получено титулов: %d из %d. Остальные — в испытаниях.
+
+[667Client]
+%d saved
+== %d сохранений
+
+[667Client]
+%d songs
+== %d песен
+
+[667Client]
+%d tries
+== %d попыток
+
+[667Client]
+%d try
+== %d попытка
+
+%d years ago
+== %d г. назад
+
+%d yes
+== %d да
+
+%s and %d others are listening with you
+== %s и ещё %d слушают вместе с вами
+
+%s can't come right now
+== %s сейчас не может прийти
+
+%s from %s
+== %s из %s
+
+%s is listening with you
+== %s слушает вместе с вами
+
+%s is not sharing a Spotify song
+== %s не делится песней Spotify
+
+%s joined from your invite
+== %s зашёл по вашему приглашению
+
+%s not found
+== %s не найден
+
+%s saw your invite
+== %s увидел ваше приглашение
+
+%s stopped sharing their song
+== %s перестал делиться песней
+
+[667Client]
+%s username or link
+== %s: имя пользователя или ссылка
+
+[667Client]
++ Add connection
+== + Добавить привязку
+
+[667Client]
+, A+D overlap (Snap Tap)
+== , наложение A+D (Snap Tap)
+
+0.7 demos: preview only, export of tee edits is not supported.
+== Демо 0.7: только просмотр, экспорт правок tee не поддерживается.
+
+[667Client]
+00:42 elapsed
+== 00:42 прошло
+
+1 hour ago
+== 1 час назад
+
+1. Open a demo and keep the demo menu open.
+== 1. Откройте демо и не закрывайте меню демо.
+
+2. Click a tee to open the editor popup.
+== 2. Нажмите на tee, чтобы открыть редактор.
+
+3. Save a cut to export the edited demo (0.6 demos).
+== 3. Сохраните отрезок, чтобы экспортировать демо (демо 0.6).
+
+[667Client]
+30 days
+== 30 дней
+
+45 deg bind
+== Бинд 45°
+
+45° off
+== 45° выкл.
+
+45° on
+== 45° вкл.
+
+[667Client]
+667 input others
+== 667 input для других
+
+[667Client]
+667 input: predicts your own tee ahead by an amount that follows your connection, up to the max offset. Inputs are sent the moment they change and server corrections are blended out.
+== 667 input: предсказывает вашего tee вперёд на величину, зависящую от соединения, не больше макс. смещения. Ввод отправляется сразу при изменении, а исправления сервера сглаживаются.
+
+[667Client]
+7 days
+== 7 дней
+
+_ or ' ' = Space
+== _ или ' ' = пробел
+
+A chosen custom sound is no longer available. Pick another one.
+== Выбранный звук больше недоступен. Выберите другой.
+
+[667Client]
+A clip with that name already exists.
+== Клип с таким названием уже существует.
+
+[667Client]
+ABOUT ME
+== ОБО МНЕ
+
+Activating mod weapon on %d: %s\n
+== Активация мод-оружия на %d: %s\n
+
+
+[667Client]
+active
+== активно
+
+[667Client]
+Active offset: %.2f ticks · avg correction: %.1f
+== Текущее смещение: %.2f тиков · ср. исправление: %.1f
+
+[667Client]
+Adaptive offset
+== Адаптивное смещение
+
+Add to teammates
+== Добавить в тиммейты
+
+[667Client]
+AFK on %s
+== AFK на %s
+
+[667Client]
+after a reinstall or on a new PC, enter it below to get your profile, title and connections back.
+== после переустановки или на новом ПК введите его ниже, чтобы вернуть профиль, титул и привязки.
+
+[667Client]
+After load
+== После загрузки
+
+[667Client]
+Aim moves the same distance on both axes, aspect ratio does not change it.
+== Прицел двигается одинаково по обеим осям, соотношение сторон на это не влияет.
+
+[667Client]
+Aim Trainer
+== Тренировка прицела
+
+Air jump
+== Прыжок в воздухе
+
+[667Client]
+All in Analysis
+== Всё в анализе
+
+[667Client]
+All particles are off in the optimizer
+== В оптимизаторе все частицы выключены
+
+[667Client]
+All settings (Esc)
+== Все настройки (Esc)
+
+[667Client]
+All time
+== За всё время
+
+[667Client]
+Already on your server
+== Уже на вашем сервере
+
+[667Client]
+Also predicts other players ahead by the same amount.
+== Также предсказывает других игроков вперёд на ту же величину.
+
+[667Client]
+Also predicts other players ahead with Best input.
+== Также предсказывает других игроков вперёд с Best input.
+
+[667Client]
+Also predicts other players ahead with F input.
+== Также предсказывает других игроков вперёд с F input.
+
+[667Client]
+Also predicts other players ahead with Meow input.
+== Также предсказывает других игроков вперёд с Meow input.
+
+[667Client]
+Also predicts other players ahead with Next input.
+== Также предсказывает других игроков вперёд с Next input.
+
+[667Client]
+Also predicts other players ahead with Saiko input.
+== Также предсказывает других игроков вперёд с Saiko input.
+
+[667Client]
+Also shows other players one tick ahead.
+== Также показывает других игроков на тик вперёд.
+
+[667Client]
+Also shows other players predicted ahead with 667 input.
+== Также показывает других игроков, предсказанных вперёд с 667 input.
+
+[667Client]
+Also turns on antiping (cl_antiping), which it needs.
+== Также включает нужный для этого антипинг (cl_antiping).
+
+Analysis
+== Анализ
+
+and %d more
+== и ещё %d
+
+and crash your game
+== и уронит вашу игру
+
+[667Client]
+Anti Latency
+== Анти-задержка
+
+[667Client]
+AntiPing smoothing
+== Сглаживание антипинга
+
+[667Client]
+Any server
+== Любой сервер
+
+API key
+== API-ключ
+
+[667Client]
+Application
+== Приложение
+
+[667Client]
+Apply also fixes: %d lost presses, %.1f° aim drift%s
+== Применение также исправит: %d потерянных нажатий, %.1f° дрейфа прицела%s
+
+Apply Changes
+== Применить изменения
+
+[667Client]
+Apply low latency preset
+== Применить пресет низкой задержки
+
+Arrow
+== Стрелка
+
+Ask for your friends' KoG points on the first KoG server after starting the game (one /points chat command per friend)
+== Запрашивать KoG-очки друзей на первом KoG-сервере после запуска игры (одна команда /points в чате на друга)
+
+[667Client]
+Asset keys only work if uploaded in Discord Developer Portal. For a custom logo, paste a direct https:// image URL.
+== Ключи ассетов работают, только если загружены в Discord Developer Portal. Для своего логотипа вставьте прямую ссылку https:// на изображение.
+
+Asset with this name already exists.
+== Ассет с таким названием уже существует.
+
+Assets (%d)
+== Ассеты (%d)
+
+[667Client]
+Assets by their authors on teedata.net, licensed CC BY 4.0
+== Ассеты авторов с teedata.net, лицензия CC BY 4.0
+
+[667Client]
+Assets Editor
+== Редактор ассетов
+
+Assets editor
+== Редактор ассетов
+
+[667Client]
+Assets Market
+== Маркет ассетов
+
+[667Client]
+Attempts
+== Попытки
+
+Audio
+== Аудио
+
+Auto camera
+== Автокамера
+
+Auto demos
+== Автодемо
+
+Auto execute
+== Автовыполнение
+
+Auto KoG points
+== Авто KoG-очки
+
+[667Client]
+Auto margin never goes above this, even when the connection is very unstable.
+== Автозапас никогда не превышает это значение, даже при очень нестабильном соединении.
+
+[667Client]
+Auto margin never goes below this. Lower adds less delay on a clean connection.
+== Автозапас никогда не опускается ниже этого. Меньшее значение добавляет меньше задержки на чистом соединении.
+
+Auto statboard
+== Автостатистика
+
+[667Client]
+Automation
+== Автоматизация
+
+[667Client]
+Average FPS
+== Средний FPS
+
+[667Client]
+A–Z
+== А–Я
+
+Back
+== Назад
+
+Back (Esc)
+== Назад (Esc)
+
+[667Client]
+Backend
+== Бэкенд
+
+Background color
+== Цвет фона
+
+Background map
+== Фоновая карта
+
+[667Client]
+Badges
+== Значки
+
+[667Client]
+Balanced
+== Сбалансированный
+
+[667Client]
+Bar: the hook you see, line: where it really is
+== Полоса: крюк, который вы видите, линия: где он на самом деле
+
+[667Client]
+Bars
+== Полосы
+
+Base entities
+== Базовые entities
+
+Base pack
+== Базовый пакет
+
+base pack
+== базовый пакет
+
+Base skin
+== Базовый скин
+
+[667Client]
+Best flick: %s per target  ·  Best timed: %s hits
+== Лучший флик: %s на цель  ·  Лучший на время: %s попаданий
+
+[667Client]
+Best for you: offset %.2f · smoothing %d ms · adaptive %s · smooth jump %s
+== Лучшее для вас: смещение %.2f · сглаживание %d мс · адаптивно %s · плавный прыжок %s
+
+[667Client]
+Best input (BestClient): predicts your tee ahead by the offset, with smoothing, latency compensation and a choice of how positions are interpolated.
+== Best input (BestClient): предсказывает вашего tee вперёд на смещение, со сглаживанием, компенсацией задержки и выбором интерполяции позиций.
+
+[667Client]
+Beta
+== Бета
+
+[667Client]
+Black and white menu images
+== Чёрно-белые картинки меню
+
+Blend mode
+== Режим смешивания
+
+Blue
+== Синий
+
+[667Client]
+Blur
+== Размытие
+
+Both
+== Оба
+
+Brightness
+== Яркость
+
+[667Client]
+Bring back the features Legacy mode turned off
+== Вернуть функции, отключённые режимом Legacy
+
+called a vote
+== начал голосование
+
+Camera drift
+== Дрейф камеры
+
+Can't listen along (no track link)
+== Нельзя слушать вместе (нет ссылки на трек)
+
+[667Client]
+Carbon Matte
+== Матовый карбон
+
+[667Client]
+Cecen chat
+== Cecen чат
+
+Cecen Client %s is out!
+== Вышел Cecen Client %s!
+
+[667Client]
+Cecen Client player
+== Игрок Cecen Client
+
+[667Client]
+Cecen Client players
+== Игроки Cecen Client
+
+Cecen Client Practice
+== Практика Cecen Client
+
+[667Client]
+Cecen Client since %s
+== В Cecen Client с %s
+
+[667Client]
+Cecen Client text logo
+== Текстовый логотип Cecen Client
+
+Cecen Client update downloaded! Restart to apply.
+== Обновление Cecen Client загружено! Перезапустите, чтобы применить.
+
+Cecen Client updated!
+== Cecen Client обновлён!
+
+[667Client]
+Cecen Client user since %s
+== Пользователь Cecen Client с %s
+
+Cecen DMs
+== Cecen ЛС
+
+[667Client]
+Cecen panel
+== Панель Cecen
+
+[667Client]
+Cecen UI (settings layout)
+== Cecen UI (вид настроек)
+
+[667Client]
+Cecen window
+== Окно Cecen
+
+Center
+== По центру
+
+Challenges
+== Испытания
+
+Change map
+== Сменить карту
+
+Change map to Kobra 3
+== Сменить карту на Kobra 3
+
+[667Client]
+Change picture
+== Сменить картинку
+
+Changes: %d
+== Изменения: %d
+
+[667Client]
+Chat lines in rounded backgrounds with a colored accent bar
+== Строки чата на скруглённом фоне с цветной полосой
+
+Chat message
+== Сообщение чата
+
+Chat translate settings
+== Настройки перевода чата
+
+checking…
+== проверка…
+
+Checkpoint:
+== Чекпоинт:
+
+[667Client]
+Choose a profile picture
+== Выберите аватар
+
+Choose a skin
+== Выберите скин
+
+Choose country flag
+== Выберите флаг страны
+
+[667Client]
+Choosing…
+== Выбор…
+
+Clear
+== Очистить
+
+Clear Changes
+== Сбросить изменения
+
+[667Client]
+Click again to delete
+== Нажмите ещё раз, чтобы удалить
+
+[667Client]
+Click again to overwrite
+== Нажмите ещё раз, чтобы перезаписать
+
+Click to add this item to your favorites.
+== Нажмите, чтобы добавить в избранное.
+
+Click to listen along
+== Нажмите, чтобы слушать вместе
+
+Click to remove this item from your favorites.
+== Нажмите, чтобы убрать из избранного.
+
+Click to select server. Double click to connect.
+== Нажмите, чтобы выбрать сервер. Двойной клик — подключиться.
+
+Click to stop listening along
+== Нажмите, чтобы перестать слушать вместе
+
+Client ID
+== ID клиента
+
+[667Client]
+Clip length
+== Длина клипа
+
+Clips
+== Клипы
+
+[667Client]
+Clips folder
+== Папка клипов
+
+Clips settings: Cecen Social → Clips
+== Настройки клипов: Cecen Social → Клипы
+
+[667Client]
+Cloud input: keeps its own copy of your input and repredicts every frame from it. Other players are shown at most one tick ahead.
+== Cloud input: хранит свою копию вашего ввода и каждый кадр пересчитывает предсказание по ней. Другие игроки показываются не более чем на тик вперёд.
+
+Colored frozen tee skins
+== Цветные скины замороженных tee
+
+[667Client]
+Coming soon
+== Скоро
+
+[667Client]
+Common
+== Обычный
+
+Compact List
+== Компактный список
+
+Configs
+== Конфиги
+
+Configure demo camera effects
+== Настроить эффекты камеры в демо
+
+[667Client]
+Connect
+== Подключиться
+
+Connect dummy
+== Подключить дамми
+
+[667Client]
+Connect Spotify
+== Подключить Spotify
+
+[667Client]
+Connect Spotify to see your playlists and start them from here
+== Подключите Spotify, чтобы видеть свои плейлисты и запускать их отсюда
+
+[667Client]
+Connecting to Spotify...
+== Подключение к Spotify...
+
+[667Client]
+CONNECTIONS
+== ПРИВЯЗКИ
+
+Connections
+== Привязки
+
+Continue
+== Продолжить
+
+Control Spotify through Spotify Connect (never takes focus)
+== Управлять Spotify через Spotify Connect (не забирает фокус)
+
+Copied skin from %s
+== Скин скопирован у %s
+
+[667Client]
+Copied. Paste it somewhere only you can read.
+== Скопировано. Вставьте туда, где прочитать сможете только вы.
+
+[667Client]
+Copy code
+== Скопировать код
+
+Copy Skin
+== Скопировать скин
+
+[667Client]
+Correction smoothing
+== Сглаживание исправлений
+
+[667Client]
+Cosmetics
+== Косметика
+
+[667Client]
+Could not delete the clip.
+== Не удалось удалить клип.
+
+Could not download %s.
+== Не удалось скачать %s.
+
+Could not load the custom sounds list.
+== Не удалось загрузить список звуков.
+
+[667Client]
+Could not reach teedata.net. Check your connection and try again.
+== Не удалось связаться с teedata.net. Проверьте соединение и повторите.
+
+[667Client]
+Could not rename the clip.
+== Не удалось переименовать клип.
+
+[667Client]
+Could not send the invite
+== Не удалось отправить приглашение
+
+[667Client]
+Counted on this computer and never uploaded. The difficulty comes from the server's name, the stars from its vote menu.
+== Считается на этом компьютере и никуда не отправляется. Сложность берётся из названия сервера, звёзды — из меню голосования.
+
+[667Client]
+Crisp Outline
+== Чёткий контур
+
+Cursor
+== Курсор
+
+Cursors
+== Курсоры
+
+Custom color
+== Свой цвет
+
+[667Client]
+Custom response profile; turning it off restores your saved base settings.
+== Свой профиль отклика; выключение возвращает сохранённые базовые настройки.
+
+Custom sounds
+== Свои звуки
+
+Custom sounds are not available right now.
+== Свои звуки сейчас недоступны.
+
+[667Client]
+Custom titles
+== Свои титулы
+
+[667Client]
+Custom UI colors
+== Свои цвета интерфейса
+
+[667Client]
+Dark
+== Тёмная
+
+Darken
+== Затемнить
+
+[667Client]
+DDNet players
+== Игроки DDNet
+
+[667Client]
+DDNet since %s
+== В DDNet с %s
+
+[667Client]
+DDNet stats are not available right now
+== Статистика DDNet сейчас недоступна
+
+Death
+== Смерть
+
+Deep frozen
+== Глубокая заморозка
+
+Deepfly off
+== Deepfly выкл.
+
+Deepfly on
+== Deepfly вкл.
+
+Deepfly toggle
+== Переключить Deepfly
+
+[667Client]
+Default
+== По умолчанию
+
+[667Client]
+Default visuals
+== Визуал по умолчанию
+
+Delete asset
+== Удалить ассет
+
+Delete this asset from your assets directory.
+== Удалить этот ассет из папки ассетов.
+
+Demo camera effects
+== Эффекты камеры в демо
+
+Demo Tee
+== Демо-tee
+
+Demo tee editor
+== Редактор демо-tee
+
+Demo Tee Editor
+== Редактор демо-tee
+
+Direct messages between Cecen Client users
+== Личные сообщения между пользователями Cecen Client
+
+Discord application: Official or Cecen
+== Приложение Discord: Official или Cecen
+
+[667Client]
+Discord attachment links expire and show as ?. Use a direct i.imgur.com / GitHub / jsDelivr image URL.
+== Ссылки на вложения Discord истекают и показываются как ?. Используйте прямую ссылку на изображение i.imgur.com / GitHub / jsDelivr.
+
+[667Client]
+Dismiss
+== Закрыть
+
+Done
+== Готово
+
+Donor
+== Донатер
+
+Downloading %d sound(s), save again in a moment.
+== Скачивается звуков: %d, сохраните ещё раз чуть позже.
+
+Downloading %d%%
+== Загрузка %d%%
+
+[667Client]
+Downloads
+== Загрузки
+
+Drag (hook a player)
+== Перетаскивание (захватить игрока)
+
+Drag from left to right. Left-click colors, right-click resets.
+== Тяните слева направо. ЛКМ красит, ПКМ сбрасывает.
+
+Draggers & door
+== Драггеры и двери
+
+[667Client]
+Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input.
+== Рисует вашего tee с прямым смешиванием между тиками, без кривых сглаживания 667 input (плавный прыжок) и Best input.
+
+Drift amount
+== Сила дрейфа
+
+Drift smoothness
+== Плавность дрейфа
+
+Drop on the right to replace one part.
+== Перетащите вправо, чтобы заменить одну часть.
+
+[667Client]
+Dual-Tone
+== Двухцветный
+
+Dummy pseudo
+== Ник дамми
+
+Dynamic camera
+== Динамическая камера
+
+Dynamic FOV
+== Динамический FOV
+
+[667Client]
+Dyncam is on, so the dyncam sensitivity is used.
+== Dyncam включена, поэтому используется её чувствительность.
+
+[667Client]
+Dyncam sensitivity
+== Чувствительность dyncam
+
+[667Client]
+Earn every other title
+== Получите все остальные титулы
+
+[667Client]
+Earned
+== Получено
+
+[667Client]
+Edit profile
+== Изменить профиль
+
+Edit tee name, clan, skin and colors while watching a demo.
+== Меняйте ник, клан, скин и цвета tee во время просмотра демо.
+
+Edited names are marked with *...* when exported.
+== Изменённые ники при экспорте помечаются как *...*.
+
+Editor preview
+== Превью редактора
+
+[667Client]
+eDPI %d  (DPI × sensitivity)
+== eDPI %d  (DPI × чувствительность)
+
+[667Client]
+Effect color
+== Цвет эффекта
+
+[667Client]
+Elite
+== Элитный
+
+Emote
+== Эмоция
+
+[667Client]
+Enable custom UI colors
+== Включить свои цвета интерфейса
+
+Enable Deleting
+== Разрешить удаление
+
+[667Client]
+Enable Discord Rich Presence
+== Включить Discord Rich Presence
+
+[667Client]
+Enable team scoreboard
+== Включить таблицу команд
+
+[667Client]
+Encoding
+== Кодирование
+
+Endpoint
+== Эндпоинт
+
+[667Client]
+Enter it at spotify.com/pair on your phone
+== Введите его на spotify.com/pair на телефоне
+
+[667Client]
+Epic
+== Эпический
+
+Erase where mouse is
+== Стирать под мышью
+
+Eraser size
+== Размер ластика
+
+[667Client]
+ESC menu
+== Меню ESC
+
+[667Client]
+Every particle, high detail layers and background quads back on
+== Все частицы, детальные слои и фоновые квады снова включены
+
+Every sound starts from this pack. Pick one under Installed packs.
+== Каждый звук берётся из этого пакета. Выберите пакет в разделе «Установленные пакеты».
+
+Execute before connect
+== Выполнить перед подключением
+
+Execute on join
+== Выполнить при входе
+
+Exit
+== Выход
+
+Expand direction
+== Направление раскрытия
+
+Explore
+== Обзор
+
+Explosion
+== Взрыв
+
+Export
+== Экспорт
+
+[667Client]
+Export MP4
+== Экспорт MP4
+
+Export name contains invalid characters.
+== Имя экспорта содержит недопустимые символы.
+
+Exported to %s
+== Экспортировано в %s
+
+Exporting tee edits from 0.7 demos is not supported
+== Экспорт правок tee из демо 0.7 не поддерживается
+
+[667Client]
+F input (BestClient): predicts up to two ticks ahead and carries the rest of the offset on with your tee's speed, smoothed so it doesn't jitter.
+== F input (BestClient): предсказывает до двух тиков вперёд, а остаток смещения переносит по скорости вашего tee, со сглаживанием против дрожания.
+
+[667Client]
+Failed to create video texture.
+== Не удалось создать видеотекстуру.
+
+Failed to load asset.
+== Не удалось загрузить ассет.
+
+Failed to load the base entities.
+== Не удалось загрузить базовые entities.
+
+Failed to load the base game skin.
+== Не удалось загрузить базовый скин игры.
+
+Failed to write PNG export.
+== Не удалось записать PNG.
+
+Failed to write the PNG file.
+== Не удалось записать PNG-файл.
+
+Fake CTF flags
+== Фейковые флаги CTF
+
+[667Client]
+Fast input (TClient): predicts your movement a fixed number of milliseconds ahead so it feels more instant.
+== Fast input (TClient): предсказывает движение на фиксированное число миллисекунд вперёд, чтобы оно ощущалось мгновенным.
+
+[667Client]
+Fast input mode
+== Режим Fast input
+
+[667Client]
+Fast Practice
+== Быстрая практика
+
+Fast practice
+== Быстрая практика
+
+[667Client]
+Favorite partners
+== Любимые напарники
+
+[667Client]
+Favorite server
+== Любимый сервер
+
+Find finish
+== Найти финиш
+
+Find hours failed
+== Не удалось найти часы
+
+[667Client]
+Find my sensitivity (PSA)
+== Подобрать чувствительность (PSA)
+
+[667Client]
+Find players
+== Найти игроков
+
+Find teleport
+== Найти телепорт
+
+[667Client]
+Find your best input
+== Подобрать лучший ввод
+
+[667Client]
+Finding your best input… %d%% (click to cancel)
+== Подбор лучшего ввода… %d%% (нажмите для отмены)
+
+Finish
+== Финиш
+
+[667Client]
+Finish 1 000 runs
+== Завершите 1 000 забегов
+
+[667Client]
+Finish 10 maps without a team on a server with 40 or more players
+== Пройдите 10 карт без команды на сервере с 40+ игроками
+
+[667Client]
+Finish 10 runs
+== Завершите 10 забегов
+
+[667Client]
+Finish 10 runs that took over 2 hours
+== Завершите 10 забегов дольше 2 часов
+
+[667Client]
+Finish 10 runs that took over 30 minutes
+== Завершите 10 забегов дольше 30 минут
+
+[667Client]
+Finish 10 team runs where nobody froze
+== Завершите 10 командных забегов, где никто не замёрз
+
+[667Client]
+Finish 10 team runs with 4 or more tees in the team
+== Завершите 10 командных забегов с 4+ tee в команде
+
+[667Client]
+Finish 100 different maps
+== Пройдите 100 разных карт
+
+[667Client]
+Finish 100 runs
+== Завершите 100 забегов
+
+[667Client]
+Finish 100 runs without freezing once
+== Завершите 100 забегов, ни разу не замёрзнув
+
+[667Client]
+Finish 125 runs
+== Завершите 125 забегов
+
+[667Client]
+Finish 150 runs
+== Завершите 150 забегов
+
+[667Client]
+Finish 20 runs
+== Завершите 20 забегов
+
+[667Client]
+Finish 20 runs in one day
+== Завершите 20 забегов за один день
+
+[667Client]
+Finish 200 runs
+== Завершите 200 забегов
+
+[667Client]
+Finish 25 different maps in under 3 minutes
+== Пройдите 25 разных карт быстрее 3 минут
+
+[667Client]
+Finish 25 Insane runs
+== Завершите 25 забегов Insane
+
+[667Client]
+Finish 25 runs between 6 and 9 am
+== Завершите 25 забегов между 6 и 9 утра
+
+[667Client]
+Finish 25 runs between midnight and 6 am
+== Завершите 25 забегов между полуночью и 6 утра
+
+[667Client]
+Finish 25 team runs where every tee in the team saved someone
+== Завершите 25 командных забегов, где каждый tee кого-то спас
+
+[667Client]
+Finish 25 team runs with the same teammate
+== Завершите 25 командных забегов с одним и тем же напарником
+
+[667Client]
+Finish 25 team runs without freezing while your teammates froze
+== Завершите 25 командных забегов, не замёрзнув, пока напарники мёрзли
+
+[667Client]
+Finish 30 runs
+== Завершите 30 забегов
+
+[667Client]
+Finish 30 runs with a team
+== Завершите 30 забегов в команде
+
+[667Client]
+Finish 300 runs
+== Завершите 300 забегов
+
+[667Client]
+Finish 5 different maps in under 1:20
+== Пройдите 5 разных карт быстрее 1:20
+
+[667Client]
+Finish 5 runs where you froze 50 times or more
+== Завершите 5 забегов, где вы замёрзли 50 раз или больше
+
+[667Client]
+Finish 50 different maps
+== Пройдите 50 разных карт
+
+[667Client]
+Finish 50 runs
+== Завершите 50 забегов
+
+[667Client]
+Finish 50 runs on a Saturday or Sunday
+== Завершите 50 забегов в субботу или воскресенье
+
+[667Client]
+Finish 500 runs
+== Завершите 500 забегов
+
+[667Client]
+Finish 75 runs
+== Завершите 75 забегов
+
+[667Client]
+Finish a Hard map alone in a team
+== Пройдите Hard карту в одиночку в команде
+
+[667Client]
+Finish a Main map alone in a team
+== Пройдите Main карту в одиночку в команде
+
+[667Client]
+Finish a map you started 100 times or more
+== Пройдите карту, которую начинали 100 раз или больше
+
+[667Client]
+Finish a run on 30 days in a row
+== Завершайте забег 30 дней подряд
+
+[667Client]
+Finish a run on 7 days in a row
+== Завершайте забег 7 дней подряд
+
+[667Client]
+Finish a run where you froze 150 times or more
+== Завершите забег, где вы замёрзли 150 раз или больше
+
+[667Client]
+Finish an Easy, a Main, a Hard and an Insane map
+== Пройдите карты Easy, Main, Hard и Insane
+
+[667Client]
+Finish an Extreme map
+== Пройдите карту Extreme
+
+[667Client]
+Finish an Insane map alone in a team
+== Пройдите Insane карту в одиночку в команде
+
+[667Client]
+Finish runs on 30 different days
+== Завершайте забеги в 30 разных дней
+
+[667Client]
+Finish team runs with 50 different teammates
+== Завершите командные забеги с 50 разными напарниками
+
+[667Client]
+Finish the same map 25 times
+== Пройдите одну карту 25 раз
+
+[667Client]
+Finish within 3 minutes of joining a map, 25 times
+== Финишируйте в течение 3 минут после захода на карту, 25 раз
+
+[667Client]
+Finish your first run
+== Завершите свой первый забег
+
+[667Client]
+Finished runs
+== Завершённые забеги
+
+[667Client]
+Finishes
+== Финиши
+
+[667Client]
+First color
+== Первый цвет
+
+[667Client]
+First finish
+== Первый финиш
+
+First line
+== Первая строка
+
+Flags
+== Флаги
+
+[667Client]
+Flick (30 targets)
+== Флик (30 целей)
+
+[667Client]
+Fonts
+== Шрифты
+
+[667Client]
+For a plain client: turns off the features Cecen Client turns on by default. Settings you changed yourself stay as they are.
+== Для простого клиента: выключает функции, которые Cecen Client включает по умолчанию. Настройки, которые вы меняли сами, остаются как есть.
+
+Found %d saves on %s. Type !saves to see them
+== Найдено сохранений: %d на %s. Введите !saves, чтобы увидеть
+
+FOV amount
+== Сила FOV
+
+FOV smoothness
+== Плавность FOV
+
+[667Client]
+FPS counter style
+== Стиль счётчика FPS
+
+[667Client]
+FPS limit
+== Ограничение FPS
+
+[667Client]
+Frame rate
+== Частота кадров
+
+[667Client]
+Frame time
+== Время кадра
+
+Freeview smoothness
+== Плавность свободной камеры
+
+Freeview speed
+== Скорость свободной камеры
+
+Freeze
+== Заморозка
+
+Freeze & deep
+== Заморозка и глубокая
+
+Freezes
+== Заморозки
+
+[667Client]
+friend
+== друг
+
+Friend
+== Друг
+
+Friends (%d online / %d)
+== Друзья (%d в сети / %d)
+
+[667Client]
+Friends listening
+== Друзья слушают
+
+Friends online
+== Друзья в сети
+
+Frozen
+== Заморожен
+
+Frozen skin
+== Скин заморозки
+
+[667Client]
+Full aim range (%.0f units each side): %.1f cm of mouse travel
+== Полный диапазон прицела (%.0f единиц в каждую сторону): %.1f см хода мыши
+
+[667Client]
+Fullscreen: macOS Game Mode can turn on automatically
+== Полный экран: игровой режим macOS может включиться сам
+
+[667Client]
+Game skin
+== Скин игры
+
+Game Skin
+== Скин игры
+
+[667Client]
+Game skin, emoticons, particles
+== Скин игры, эмоции, частицы
+
+Game skins
+== Скины игры
+
+[667Client]
+Game thread scheduling (MMCSS)
+== Планирование игрового потока (MMCSS)
+
+[667Client]
+Game update rate
+== Частота обновления игры
+
+[667Client]
+Game, interface and automation
+== Игра, интерфейс и автоматизация
+
+[667Client]
+Give a new title
+== Выдать новый титул
+
+[667Client]
+Give title
+== Выдать титул
+
+[667Client]
+Glass darkness
+== Затемнение стекла
+
+[667Client]
+Glass dock
+== Стеклянный док
+
+[667Client]
+Glass sidebar
+== Стеклянная боковая панель
+
+[667Client]
+Grows from
+== Растёт от
+
+Hammer hit
+== Удар молотом
+
+Hammer swing
+== Взмах молотом
+
+Health & Armor
+== Здоровье и броня
+
+Here
+== Здесь
+
+[667Client]
+Hidden: others can't find you
+== Скрыт: другие не могут вас найти
+
+[667Client]
+Hide
+== Скрыть
+
+[667Client]
+Hide explosion smoke
+== Скрыть дым от взрывов
+
+[667Client]
+Hide freeze snowflakes
+== Скрыть снежинки заморозки
+
+[667Client]
+Hide grenade and bullet trails
+== Скрыть следы гранат и пуль
+
+Hide hookline
+== Скрыть линию крюка
+
+[667Client]
+Hide KoG power effect
+== Скрыть эффект силы KoG
+
+Hide the default weapons and jumps
+== Скрыть стандартные оружия и прыжки
+
+[667Client]
+High
+== Высокий
+
+[667Client]
+High ping makes remote tees arrive in delayed position updates. Their movement can look like short jumps, which makes close touches and precise positioning harder to read.
+== Высокий пинг заставляет чужих tee приходить с запоздалыми обновлениями позиции. Их движение может выглядеть как короткие рывки, из-за чего сложнее читать близкие касания и точное положение.
+
+[667Client]
+High process priority
+== Высокий приоритет процесса
+
+high skin quality may exhaust VRAM
+== высокое качество скинов может исчерпать VRAM
+
+[667Client]
+Highest margin
+== Наибольший запас
+
+Highlight
+== Выделение
+
+Hit
+== Попадание
+
+Hook (ground)
+== Крюк (земля)
+
+Hook miss
+== Промах крюка
+
+Hook through
+== Крюк насквозь
+
+[667Client]
+Hook visual response
+== Визуальный отклик крюка
+
+Hookable
+== Цепляемый
+
+[667Client]
+How far ahead your movement is predicted, in ms. Higher feels faster, but the tee jumps back more when the server corrects it.
+== Насколько вперёд предсказывается движение, в мс. Больше — ощущается быстрее, но tee сильнее откатывается при исправлении сервером.
+
+[667Client]
+How the tee moves between ticks: linear, cubic (eases in and out), or smooth (cubic only when moving fast).
+== Как tee движется между тиками: линейно, кубически (плавный разгон и торможение) или плавно (кубически только на большой скорости).
+
+HUD accent color
+== Акцентный цвет HUD
+
+[667Client]
+Ignore
+== Игнорировать
+
+[667Client]
+Images accept a https URL or an asset key of the Discord app.
+== Изображения: ссылка https или ключ ассета приложения Discord.
+
+[667Client]
+In game, the last 5 seconds before the menu opened
+== В игре — последние 5 секунд перед открытием меню
+
+[667Client]
+In menus
+== В меню
+
+[667Client]
+In use
+== Используется
+
+[667Client]
+inactive
+== неактивно
+
+Install
+== Установить
+
+[667Client]
+Installed
+== Установлено
+
+Installed packs
+== Установленные пакеты
+
+[667Client]
+Installing…
+== Установка…
+
+Invalid translate backend
+== Неверный бэкенд перевода
+
+Invite
+== Пригласить
+
+[667Client]
+Invite here
+== Пригласить сюда
+
+[667Client]
+Invite sent
+== Приглашение отправлено
+
+Invite sent to %s
+== Приглашение отправлено %s
+
+Join a server first
+== Сначала зайдите на сервер
+
+[667Client]
+Join a server first, the trainer runs on top of the game.
+== Сначала зайдите на сервер, тренировка работает поверх игры.
+
+[667Client]
+Join a server to appear in search
+== Зайдите на сервер, чтобы появиться в поиске
+
+[667Client]
+Join notice
+== Уведомление о входе
+
+Jumps
+== Прыжки
+
+just now
+== только что
+
+[667Client]
+Keep going after the finish
+== Продолжать после финиша
+
+[667Client]
+Keep the last seconds recorded
+== Хранить запись последних секунд
+
+Keep this aspect ratio? Reverting in %d...
+== Оставить это соотношение сторон? Откат через %d...
+
+[667Client]
+Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost.
+== Сохраняет нажатия короче одного игрового тика (20 мс), поэтому очень быстрые нажатия A, D, прыжка или крюка не теряются.
+
+[667Client]
+Key binds and mouse
+== Бинды и мышь
+
+Kick
+== Кик
+
+[667Client]
+KoG points
+== KoG-очки
+
+Land
+== Приземление
+
+Large image
+== Большое изображение
+
+[667Client]
+Large image text
+== Текст большого изображения
+
+Laser blocker
+== Лазерный блокер
+
+Laser bounce
+== Отскок лазера
+
+Lasers & plasma
+== Лазеры и плазма
+
+last active
+== был активен
+
+[667Client]
+Last month
+== Прошлый месяц
+
+[667Client]
+Last seen
+== Был в сети
+
+[667Client]
+Late inputs
+== Поздний ввод
+
+[667Client]
+Latency
+== Задержка
+
+[667Client]
+Layered
+== Многослойный
+
+Left
+== Слева
+
+Left jump
+== Прыжок влево
+
+[667Client]
+Legacy mode
+== Режим Legacy
+
+[667Client]
+Legacy mode is on: the features Cecen Client turns on by default are off, only the settings you changed yourself are used. Revert brings them back.
+== Режим Legacy включён: функции, которые Cecen Client включает по умолчанию, выключены, используются только ваши собственные настройки. «Вернуть» включит их обратно.
+
+[667Client]
+Legendary
+== Легендарный
+
+Let friends join your server
+== Разрешить друзьям заходить на ваш сервер
+
+Let others see that I use Cecen Client
+== Показывать другим, что я играю в Cecen Client
+
+[667Client]
+Liked Songs
+== Любимые треки
+
+[667Client]
+Linear visual interpolation
+== Линейная визуальная интерполяция
+
+[667Client]
+Link, e.g. 667.wtf
+== Ссылка, напр. 667.wtf
+
+[667Client]
+Liquid glass
+== Жидкое стекло
+
+[667Client]
+Liquid Glass
+== Жидкое стекло
+
+Listen
+== Слушать
+
+Listen along
+== Слушать вместе
+
+Listen along couldn't switch to "%s"; it continues with the next song
+== Совместное прослушивание не смогло переключиться на «%s»; продолжаем со следующей песни
+
+[667Client]
+Listen along needs Spotify: connect it here
+== Для совместного прослушивания нужен Spotify: подключите его здесь
+
+[667Client]
+Listening
+== Слушает
+
+Listening along with %s
+== Слушаете вместе с %s
+
+Listening with %s
+== Слушаете с %s
+
+[667Client]
+Live
+== Вживую
+
+Live frozen
+== Заморожен сейчас
+
+[667Client]
+Live hook and jump timing vs PB
+== Тайминг крюка и прыжков вживую против PB
+
+[667Client]
+Live stats
+== Статистика вживую
+
+[667Client]
+Load from teedata.net
+== Загрузить с teedata.net
+
+Loaded %s.
+== Загружено: %s.
+
+[667Client]
+Loading assets…
+== Загрузка ассетов…
+
+Loading custom sounds...
+== Загрузка своих звуков...
+
+Loading lyrics…
+== Загрузка текста…
+
+Loading stats…
+== Загрузка статистики…
+
+[667Client]
+Loading the songs...
+== Загрузка песен...
+
+[667Client]
+Loading your playlists...
+== Загрузка ваших плейлистов...
+
+Lock
+== Закрыть
+
+[667Client]
+Log in to Spotify under Sharing to finish linking it
+== Войдите в Spotify в разделе «Общий доступ», чтобы завершить привязку
+
+[667Client]
+Look
+== Внешний вид
+
+[667Client]
+Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD
+== Пресет низкой задержки плюс без лимита FPS, без FSAA, без деталей, без частиц и без HUD замороженных tee
+
+[667Client]
+Low latency preset, the map as it is and fewer small particles
+== Пресет низкой задержки, карта как есть и меньше мелких частиц
+
+[667Client]
+Low latency timers
+== Таймеры с низкой задержкой
+
+[667Client]
+Low latency timers (1 ms, no power throttling)
+== Таймеры с низкой задержкой (1 мс, без троттлинга)
+
+[667Client]
+Low latency timers (no App Nap or timer coalescing)
+== Таймеры с низкой задержкой (без App Nap и объединения таймеров)
+
+[667Client]
+Lower Discord process priority
+== Понизить приоритет процесса Discord
+
+[667Client]
+Lowers the offset automatically while the server keeps correcting your predictions, and raises it again once the connection is stable.
+== Автоматически снижает смещение, пока сервер исправляет предсказания, и снова повышает, когда соединение стабильно.
+
+[667Client]
+Lowers the offset for a calmer tee: 100% halves it.
+== Снижает смещение для более спокойного tee: 100% уменьшает вдвое.
+
+[667Client]
+Lowest margin
+== Наименьший запас
+
+Lyrics appear here while a song is playing
+== Текст появится здесь во время песни
+
+Lyrics are disabled in the music player settings
+== Текст песен выключен в настройках плеера
+
+Lyrics are offline
+== Тексты недоступны
+
+manual
+== вручную
+
+[667Client]
+Maps
+== Карты
+
+[667Client]
+Maps finished
+== Пройдено карт
+
+[667Client]
+Maps played
+== Сыграно карт
+
+[667Client]
+Margin
+== Запас
+
+[667Client]
+Matcha
+== Матча
+
+[667Client]
+Max FPS
+== Макс. FPS
+
+[667Client]
+Max FPS preset
+== Пресет макс. FPS
+
+[667Client]
+Max prediction offset
+== Макс. смещение предсказания
+
+Maximum skin texture size. Lower this if VRAM runs out with many high-resolution skins.
+== Максимальный размер текстуры скина. Уменьшите, если не хватает VRAM при множестве скинов высокого разрешения.
+
+[667Client]
+Measuring your connection...
+== Измеряем соединение...
+
+Menu
+== Меню
+
+[667Client]
+Menu frames; join a server for the in-game numbers
+== Кадры меню; зайдите на сервер, чтобы увидеть игровые цифры
+
+[667Client]
+Menu style
+== Стиль меню
+
+[667Client]
+Menu style, glass and animations
+== Стиль меню, стекло и анимации
+
+[667Client]
+Menus
+== Меню
+
+[667Client]
+Meow input (MeowClient): keeps its own copy of your input, repredicts as soon as it changes and shows your tee ahead by the offset.
+== Meow input (MeowClient): хранит свою копию ввода, пересчитывает предсказание сразу при изменении и показывает tee вперёд на смещение.
+
+Message
+== Сообщение
+
+Message button
+== Кнопка сообщения
+
+[667Client]
+Message could not be sent
+== Не удалось отправить сообщение
+
+[667Client]
+Messages are turned off in Cecen Social
+== Сообщения выключены в Cecen Social
+
+[667Client]
+Min FPS
+== Мин. FPS
+
+[667Client]
+Modern FPS counter
+== Современный счётчик FPS
+
+[667Client]
+Modern Vote Menu
+== Современное меню голосования
+
+More
+== Ещё
+
+[667Client]
+Mouse DPI
+== DPI мыши
+
+Mouse max distance
+== Макс. дальность мыши
+
+[667Client]
+Mouse sensitivity
+== Чувствительность мыши
+
+[667Client]
+Move profile
+== Перенести профиль
+
+[667Client]
+Moves, jumps, hooks and shots go to the server the moment you press, not with the next tick
+== Движение, прыжки, крюк и выстрелы уходят на сервер сразу при нажатии, а не со следующим тиком
+
+[667Client]
+MP4 export
+== Экспорт MP4
+
+Multiply
+== Умножение
+
+[667Client]
+Music
+== Музыка
+
+Mute double jump sounds of other players
+== Заглушить звуки двойного прыжка других игроков
+
+Mute hammer sounds of other players
+== Заглушить звуки молота других игроков
+
+Mute hook sounds of other players
+== Заглушить звуки крюка других игроков
+
+[667Client]
+Mythic
+== Мифический
+
+[667Client]
+Name to show (optional)
+== Отображаемое имя (необязательно)
+
+[667Client]
+Needs race ghosts enabled. Type sc_run_stats for your map stats.
+== Нужны включённые гоночные призраки. Введите sc_run_stats для статистики карты.
+
+[667Client]
+Neon
+== Неон
+
+New map for you
+== Новая карта для вас
+
+[667Client]
+Newest
+== Новые
+
+Next
+== Далее
+
+[667Client]
+Next input (NovaClient): shows your tee ahead by the offset and predicts one tick further, so the hook is shown a tick ahead of the tee.
+== Next input (NovaClient): показывает tee вперёд на смещение и предсказывает ещё на тик дальше, поэтому крюк виден на тик раньше tee.
+
+Ninja
+== Ниндзя
+
+No assets available for composition.
+== Нет ассетов для композиции.
+
+[667Client]
+No assets found
+== Ассеты не найдены
+
+[667Client]
+No bio yet.
+== Пока нет описания.
+
+[667Client]
+No bio yet. Use Edit profile to add one.
+== Пока нет описания. Добавьте его через «Изменить профиль».
+
+[667Client]
+No Cecen players online
+== Нет игроков Cecen в сети
+
+[667Client]
+No Cecen profile yet: badges and titles show once they make one
+== Пока нет профиля Cecen: значки и титулы появятся, когда он его создаст
+
+[667Client]
+No clips yet. Press your save clip key in game, or finish a race with the finish clip on.
+== Клипов пока нет. Нажмите клавишу сохранения клипа в игре или финишируйте с включённым клипом финиша.
+
+[667Client]
+No clips yet. Turn on recording on the left to start saving clips.
+== Клипов пока нет. Включите запись слева, чтобы сохранять клипы.
+
+[667Client]
+No connections yet.
+== Пока нет привязок.
+
+No DDNet activity
+== Нет активности в DDNet
+
+[667Client]
+No DDNet finishes yet
+== Пока нет финишей в DDNet
+
+[667Client]
+No delay adding graphics options are active
+== Нет активных графических опций, добавляющих задержку
+
+[667Client]
+No finished runs in this range.
+== Нет завершённых забегов в этом диапазоне.
+
+[667Client]
+No finished runs yet. Every finish from now on shows up here.
+== Пока нет завершённых забегов. Каждый следующий финиш появится здесь.
+
+[667Client]
+No finished runs yet. Your finishes show up here.
+== Пока нет завершённых забегов. Ваши финиши появятся здесь.
+
+No friends online
+== Нет друзей в сети
+
+[667Client]
+No friends online. Add friends in the server browser.
+== Нет друзей в сети. Добавьте друзей в браузере серверов.
+
+No friends yet. Add friends from the scoreboard or the server browser.
+== Пока нет друзей. Добавьте их из таблицы очков или браузера серверов.
+
+[667Client]
+No lost presses, no aim drift, %d server mismatches.
+== Нет потерянных нажатий, нет дрейфа прицела, расхождений с сервером: %d.
+
+No media
+== Нет медиа
+
+No message from that player to translate
+== Нет сообщения от этого игрока для перевода
+
+No message to translate
+== Нет сообщения для перевода
+
+[667Client]
+No messages yet
+== Сообщений пока нет
+
+No old bind in memory. Binding +fire
+== Старого бинда в памяти нет. Назначаем +fire
+
+No player name
+== Нет ника игрока
+
+[667Client]
+No player named "%s" was found
+== Игрок «%s» не найден
+
+[667Client]
+No players found
+== Игроки не найдены
+
+[667Client]
+No players found. Press Enter to open this exact name.
+== Игроки не найдены. Нажмите Enter, чтобы открыть именно это имя.
+
+No preview
+== Нет превью
+
+[667Client]
+No profiles match your search
+== Профили по запросу не найдены
+
+[667Client]
+No requests
+== Нет запросов
+
+No saves for this map
+== Нет сохранений для этой карты
+
+No skin found
+== Скин не найден
+
+No synced lyrics for this song
+== Нет синхронизированного текста для этой песни
+
+No team
+== Без команды
+
+[667Client]
+No votes match the search
+== Нет голосований по запросу
+
+[667Client]
+Nobody is sharing a song right now
+== Сейчас никто не делится песней
+
+None
+== Нет
+
+[667Client]
+None yet
+== Пока нет
+
+Normal
+== Обычный
+
+Not finished yet · %d tries
+== Ещё не пройдена · попыток: %d
+
+Not frozen
+== Не заморожен
+
+[667Client]
+Not on Cecen Client
+== Не в Cecen Client
+
+[667Client]
+Not sent to chat. Only Cecen Client players on the server see it, as a system line.
+== Не отправляется в чат. Только игроки Cecen Client на сервере видят это как системную строку.
+
+[667Client]
+Nothing is playing
+== Ничего не играет
+
+Nothing playing
+== Ничего не играет
+
+Nothing to save.
+== Нечего сохранять.
+
+[667Client]
+Now
+== Сейчас
+
+Numpad move (2/4/6/8)
+== Движение цифровым блоком (2/4/6/8)
+
+[667Client]
+Ocean
+== Океан
+
+[667Client]
+off
+== выкл.
+
+[667Client]
+Official
+== Официальное
+
+Offline
+== Не в сети
+
+[667Client]
+Offline · last seen %s · Cecen Client %s
+== Не в сети · был %s · Cecen Client %s
+
+[667Client]
+omw, invite pls
+== уже иду, кинь инвайт
+
+[667Client]
+on
+== вкл.
+
+[667Client]
+One tile of aim movement: %.2f cm
+== Одна клетка движения прицела: %.2f см
+
+Online
+== В сети
+
+[667Client]
+Online Cecen
+== Cecen в сети
+
+[667Client]
+Online · Cecen Client %s
+== В сети · Cecen Client %s
+
+[667Client]
+Online: 
+== В сети: 
+
+[667Client]
+Only %.0f s of movement was recorded, this is a rough guess.
+== Записано всего %.0f с движения, это грубая оценка.
+
+[667Client]
+Only Cecen Client players can be invited
+== Пригласить можно только игроков Cecen Client
+
+[667Client]
+Only Cecen Client players can get messages
+== Сообщения могут получать только игроки Cecen Client
+
+[667Client]
+Only Cecen Client players see the style. Everyone else sees normal chat.
+== Стиль видят только игроки Cecen Client. Остальные видят обычный чат.
+
+Only modified
+== Только изменённые
+
+[667Client]
+Only on
+== Только при включении
+
+[667Client]
+Open a profile and press Message
+== Откройте профиль и нажмите «Сообщение»
+
+[667Client]
+Open Challenges
+== Открыть испытания
+
+[667Client]
+Open Discord and turn on Discord Rich Presence, then try again
+== Откройте Discord и включите Discord Rich Presence, затем повторите
+
+[667Client]
+Open dock on hover
+== Открывать док при наведении
+
+[667Client]
+Open dock on hover (player, lyrics, quick actions)
+== Открывать док при наведении (плеер, текст, быстрые действия)
+
+Open in HUD editor
+== Открыть в редакторе HUD
+
+[667Client]
+Open MP4
+== Открыть MP4
+
+[667Client]
+Open page
+== Открыть страницу
+
+Open profiles file
+== Открыть файл профилей
+
+Open Spotify on this computer or your phone to listen along
+== Откройте Spotify на этом компьютере или телефоне, чтобы слушать вместе
+
+[667Client]
+Open the MP4 folder
+== Открыть папку MP4
+
+[667Client]
+Open the profile card
+== Открыть карточку профиля
+
+Optimistic prediction in stable direction
+== Оптимистичное предсказание в стабильном направлении
+
+[667Client]
+Order
+== Порядок
+
+[667Client]
+Other teams
+== Другие команды
+
+Others
+== Другие
+
+Others can see what I listen to on Spotify
+== Другие видят, что я слушаю в Spotify
+
+[667Client]
+Others only see your picture and name
+== Другие видят только вашу картинку и имя
+
+Overlay
+== Наложение
+
+[667Client]
+Overlay size
+== Размер наложения
+
+[667Client]
+Overview
+== Обзор
+
+Overwrite
+== Перезаписать
+
+[667Client]
+Overwrite with your current look
+== Перезаписать текущим видом
+
+Own
+== Свой
+
+[667Client]
+Own team
+== Своя команда
+
+[667Client]
+Page %d / %d
+== Страница %d / %d
+
+Pain
+== Боль
+
+Part reset.
+== Часть сброшена.
+
+Part updated.
+== Часть обновлена.
+
+[667Client]
+Particle workload
+== Нагрузка частиц
+
+[667Client]
+Paste a recovery code
+== Вставьте код восстановления
+
+Pick a custom sound or a pack's version of this sound. Every file of the sound uses it.
+== Выберите свой звук или версию этого звука из пакета. Все файлы звука будут его использовать.
+
+[667Client]
+Pick a player on the left.
+== Выберите игрока слева.
+
+[667Client]
+Pick someone on the left to chat
+== Выберите собеседника слева
+
+Pick the entities every group starts from. Select a group on the left or a tile in the preview to take it from other entities.
+== Выберите entities, с которых начинается каждая группа. Выберите группу слева или клетку в превью, чтобы взять её из других entities.
+
+Pick the skin every part starts from. Select a part on the left or in the preview to mix it from another skin.
+== Выберите скин, с которого начинается каждая часть. Выберите часть слева или в превью, чтобы взять её из другого скина.
+
+Pickups
+== Подбираемое
+
+[667Client]
+Pill buttons
+== Кнопки-таблетки
+
+[667Client]
+Pill tabs
+== Вкладки-таблетки
+
+[667Client]
+Ping %.0f ms, jitter %.1f ms · worst input jump %.1f units · %.2f corrections/s
+== Пинг %.0f мс, джиттер %.1f мс · худший скачок ввода %.1f ед. · %.2f исправлений/с
+
+Play
+== Играть
+
+[667Client]
+Play & controls
+== Игра и управление
+
+[667Client]
+Play 150 different maps
+== Сыграйте на 150 разных картах
+
+Play a sound with DM notifications
+== Звук при уведомлениях о ЛС
+
+[667Client]
+Play normally for two minutes of movement. Cecen Client measures your inputs and connection and suggests the most stable 667 input settings for you.
+== Играйте как обычно две минуты движения. Cecen Client измерит ввод и соединение и предложит самые стабильные настройки 667 input.
+
+Player %s has %d hours and %d points
+== У игрока %s %d часов и %d очков
+
+[667Client]
+Players on a new device whose name has a profile. Move it only when you know it is them.
+== Игроки на новом устройстве, у ника которых есть профиль. Переносите, только если уверены, что это они.
+
+[667Client]
+Players · %d (%d online)
+== Игроки · %d (%d в сети)
+
+[667Client]
+Playing
+== Играет
+
+[667Client]
+Playing %s
+== Играет %s
+
+[667Client]
+Playlist
+== Плейлист
+
+[667Client]
+PLAYLIST
+== ПЛЕЙЛИСТ
+
+[667Client]
+Plays 7 rounds with your real sensitivity changed between a lower and a higher value.
+== 7 раундов с вашей реальной чувствительностью, изменённой между меньшим и большим значением.
+
+[667Client]
+Playtime
+== Время в игре
+
+Points
+== Очки
+
+[667Client]
+Practice binds (shown in-game while practice is on)
+== Бинды практики (видны в игре при включённой практике)
+
+practice local: %s
+== локальная практика: %s
+
+[667Client]
+Prediction offset in ticks (1.00 = 20 ms).
+== Смещение предсказания в тиках (1.00 = 20 мс).
+
+Preparing update...
+== Подготовка обновления...
+
+[667Client]
+Preserve short button presses
+== Сохранять короткие нажатия
+
+Preview built with %d skipped slot(s).
+== Превью собрано, пропущено слотов: %d.
+
+Preview unavailable
+== Превью недоступно
+
+Previous
+== Назад
+
+Privacy
+== Приватность
+
+[667Client]
+Private
+== Приватный
+
+Private profile
+== Скрытый профиль
+
+Profile
+== Профиль
+
+[667Client]
+Profile requests
+== Запросы профиля
+
+[667Client]
+Profile, DMs, analysis, challenges, clips
+== Профиль, ЛС, анализ, испытания, клипы
+
+[667Client]
+Profiles, configs, credits
+== Профили, конфиги, авторы
+
+pts
+== оч.
+
+[667Client]
+Quality
+== Качество
+
+[667Client]
+Race, HUD and game settings
+== Гонка, HUD и настройки игры
+
+[667Client]
+Rain and spotlight in main menu
+== Дождь и прожектор в главном меню
+
+[667Client]
+Raises the offset by this much to make up for a slow connection.
+== Повышает смещение на эту величину, чтобы компенсировать медленное соединение.
+
+[667Client]
+Rank points
+== Рейтинговые очки
+
+[667Client]
+Reach 10 000 KoG points
+== Наберите 10 000 KoG-очков
+
+[667Client]
+Reach 20 000 KoG points
+== Наберите 20 000 KoG-очков
+
+[667Client]
+Reach 5 000 KoG points
+== Наберите 5 000 KoG-очков
+
+[667Client]
+Reach the top 10 of KoG points
+== Войдите в топ-10 по KoG-очкам
+
+[667Client]
+Recent finishes
+== Последние финиши
+
+[667Client]
+Recent runs
+== Последние забеги
+
+Reconnect
+== Переподключиться
+
+[667Client]
+Record the sound
+== Записать звук
+
+[667Client]
+Recording
+== Запись
+
+[667Client]
+Recovery code
+== Код восстановления
+
+Red
+== Красный
+
+[667Client]
+Red tone
+== Красный тон
+
+[667Client]
+Reduce jump, hit, spawn and death particles
+== Меньше частиц прыжков, ударов, появления и смерти
+
+[667Client]
+Reduce keeps every second particle
+== «Меньше» оставляет каждую вторую частицу
+
+[667Client]
+Reduce sparkle trails
+== Меньше искрящихся следов
+
+Refresh
+== Обновить
+
+Refreshing…
+== Обновление…
+
+Reload
+== Перезагрузить
+
+Reloaded images.
+== Изображения перезагружены.
+
+Remember instability for longer
+== Дольше помнить нестабильность
+
+Remove apostrophes
+== Убрать апострофы
+
+Remove from teammates
+== Убрать из тиммейтов
+
+[667Client]
+Remove picture
+== Удалить картинку
+
+Remove war clan:
+== Удалить вражеский клан:
+
+[667Client]
+Rename
+== Переименовать
+
+Render weapons as the gun sprite
+== Рисовать оружие спрайтом пистолета
+
+[667Client]
+Render while the window is in the background
+== Рендер, когда окно в фоне
+
+[667Client]
+Rendering
+== Рендеринг
+
+[667Client]
+Repeat
+== Повтор
+
+[667Client]
+Repeating the playlist
+== Повтор плейлиста
+
+[667Client]
+Repeating the song
+== Повтор песни
+
+[667Client]
+Report after every run
+== Отчёт после каждого забега
+
+[667Client]
+Report duration
+== Длительность отчёта
+
+[667Client]
+Repredicts when you change the hook direction in the middle of a tick. Hooks are more accurate, but it can cost FPS.
+== Пересчитывает предсказание, когда вы меняете направление крюка посреди тика. Крюк точнее, но может стоить FPS.
+
+Request already in progress
+== Запрос уже выполняется
+
+Reset all
+== Сбросить всё
+
+Reset All
+== Сбросить всё
+
+Reset part
+== Сбросить часть
+
+[667Client]
+Responsive input profile
+== Профиль отзывчивого ввода
+
+[667Client]
+Restore
+== Восстановить
+
+[667Client]
+Restored. Your profile is loading on this computer.
+== Восстановлено. Профиль загружается на этом компьютере.
+
+Result
+== Результат
+
+[667Client]
+Retry
+== Повторить
+
+Reverse drift direction
+== Обратное направление дрейфа
+
+Revert
+== Вернуть
+
+Right
+== Справа
+
+Right jump
+== Прыжок вправо
+
+[667Client]
+Right rail
+== Правая панель
+
+Run a console command before connect
+== Выполнить консольную команду перед подключением
+
+Run a console command on join
+== Выполнить консольную команду при входе
+
+[667Client]
+Run Analysis
+== Анализ забега
+
+[667Client]
+Runs on top of the game. Esc stops it.
+== Работает поверх игры. Esc — остановить.
+
+[667Client]
+Saiko input: sends your input as soon as a key changes instead of waiting for the next tick, and predicts your tee ahead by the offset.
+== Saiko input: отправляет ввод сразу при смене клавиши, не дожидаясь тика, и предсказывает tee вперёд на смещение.
+
+[667Client]
+Sakura
+== Сакура
+
+[667Client]
+Same as the official DDNet client: shows as DDNet with the server and map,
+== Как в официальном клиенте DDNet: показывается как DDNet с сервером и картой,
+
+[667Client]
+Same server
+== Тот же сервер
+
+Saturation
+== Насыщенность
+
+Save & Apply
+== Сохранить и применить
+
+[667Client]
+Save a clip when I finish
+== Сохранять клип при финише
+
+[667Client]
+Save and load
+== Сохранение и загрузка
+
+Save asset before closing?
+== Сохранить ассет перед закрытием?
+
+[667Client]
+Save attempt statistics per map
+== Сохранять статистику попыток по картам
+
+[667Client]
+Save clip key
+== Клавиша сохранения клипа
+
+[667Client]
+Save current
+== Сохранить текущий
+
+Save replay
+== Сохранить повтор
+
+[667Client]
+Save teammates 1 000 times
+== Спасите тиммейтов 1 000 раз
+
+[667Client]
+Save teammates 10 000 times
+== Спасите тиммейтов 10 000 раз
+
+[667Client]
+Save teammates 100 times
+== Спасите тиммейтов 100 раз
+
+[667Client]
+Save teammates 2 500 times
+== Спасите тиммейтов 2 500 раз
+
+[667Client]
+Save teammates 250 times
+== Спасите тиммейтов 250 раз
+
+[667Client]
+Save teammates 5 000 times
+== Спасите тиммейтов 5 000 раз
+
+[667Client]
+Save teammates 50 times
+== Спасите тиммейтов 50 раз
+
+[667Client]
+Save teammates 500 times
+== Спасите тиммейтов 500 раз
+
+[667Client]
+Save your team the most in 10 finished team runs
+== Спасайте команду больше всех в 10 завершённых командных забегах
+
+[667Client]
+Save your teammates 100 times in one finished team run
+== Спасите тиммейтов 100 раз за один завершённый командный забег
+
+[667Client]
+Save your teammates 30 times in one finished team run
+== Спасите тиммейтов 30 раз за один завершённый командный забег
+
+Save/Load Assets
+== Сохранение/загрузка ассетов
+
+[667Client]
+Saved
+== Сохранено
+
+Saved %d files to %s
+== Сохранено файлов: %d в %s
+
+Saved and applied %s
+== Сохранено и применено: %s
+
+Saved to %s
+== Сохранено в %s
+
+Saved with %d missing file(s).
+== Сохранено, не хватает файлов: %d.
+
+[667Client]
+Saved: %d
+== Сохранено: %d
+
+Saves
+== Спасения
+
+Saves on %s: %d
+== Сохранения на %s: %d
+
+Saves/death
+== Спасения/смерть
+
+[667Client]
+Say hello
+== Поздороваться
+
+[667Client]
+sc_assets_market_url is not a valid https:// address
+== sc_assets_market_url — недопустимый адрес https://
+
+sc_custom_sounds_url is not a valid https:// address
+== sc_custom_sounds_url — недопустимый адрес https://
+
+[667Client]
+Scene
+== Сцена
+
+[667Client]
+Scoreboard size
+== Размер таблицы очков
+
+[667Client]
+Screen, performance, quality
+== Экран, производительность, качество
+
+Screenshots
+== Скриншоты
+
+[667Client]
+Search a name
+== Найти по имени
+
+[667Client]
+Search players…
+== Поиск игроков…
+
+Searching…
+== Поиск…
+
+[667Client]
+Second color
+== Второй цвет
+
+Second line
+== Вторая строка
+
+Seconds
+== Секунды
+
+[667Client]
+Select a profile to see it here
+== Выберите профиль, чтобы увидеть его здесь
+
+Select a random asset
+== Выбрать случайный ассет
+
+Select a sound on the left first.
+== Сначала выберите звук слева.
+
+[667Client]
+Send
+== Отправить
+
+[667Client]
+Send crash, freeze and stutter reports
+== Отправлять отчёты о вылетах, зависаниях и подтормаживаниях
+
+[667Client]
+Sends your exact mouse position between ticks, so hook and fire aim where the cursor was when you clicked.
+== Отправляет точное положение мыши между тиками, поэтому крюк и выстрел летят туда, где был курсор при клике.
+
+[667Client]
+Sensitivity
+== Чувствительность
+
+[667Client]
+Server
+== Сервер
+
+Server message
+== Сообщение сервера
+
+[667Client]
+Set up your Cecen profile first
+== Сначала создайте профиль Cecen
+
+[667Client]
+Set your mouse DPI to see eDPI and mouse travel in cm.
+== Укажите DPI мыши, чтобы видеть eDPI и ход мыши в см.
+
+[667Client]
+Sets the DDNet prediction margin from your connection: the server tells the client how early each input arrived, and the margin follows how much that changes. It rises at once when your connection gets worse and comes down slowly when it is stable again. Your old margin comes back when you turn it off.
+== Задаёт запас предсказания DDNet по вашему соединению: сервер сообщает клиенту, насколько рано пришёл каждый ввод, и запас следует за изменениями. Сразу растёт при ухудшении связи и медленно снижается, когда она снова стабильна. При выключении возвращается старый запас.
+
+[667Client]
+Settings blocks
+== Блоки настроек
+
+[667Client]
+Settings menu
+== Меню настроек
+
+[667Client]
+Shadows
+== Тени
+
+Sharing
+== Общий доступ
+
+Shift+click
+== Shift+клик
+
+[667Client]
+Show
+== Показать
+
+[667Client]
+Show a notice to Cecen Client players when I join
+== Показывать уведомление игрокам Cecen Client, когда я захожу
+
+[667Client]
+Show binds on overlay
+== Показывать бинды в оверлее
+
+Show Cecen Client badge next to players
+== Показывать значок Cecen Client рядом с игроками
+
+Show country flags in nameplates
+== Показывать флаги стран у ников
+
+Show DM notifications (7 seconds)
+== Показывать уведомления о ЛС (7 секунд)
+
+Show dummy position
+== Показывать позицию дамми
+
+Show dummy speed
+== Показывать скорость дамми
+
+Show dummy target angle
+== Показывать угол прицела дамми
+
+Show elapsed time
+== Показывать прошедшее время
+
+[667Client]
+Show FPS counter in game
+== Показывать счётчик FPS в игре
+
+[667Client]
+Show frame time next to the FPS
+== Показывать время кадра рядом с FPS
+
+[667Client]
+Show hook lines of other players
+== Показывать линии крюка других игроков
+
+Show hookline
+== Показывать линию крюка
+
+Show max FPS
+== Показывать макс. FPS
+
+Show moving tiles in entities
+== Показывать движущиеся тайлы в entities
+
+[667Client]
+Show numbers on entity tiles
+== Показывать числа на тайлах entities
+
+Show only tags and private messages
+== Показывать только упоминания и личные сообщения
+
+[667Client]
+Show other players' chat styles
+== Показывать стили чата других игроков
+
+[667Client]
+Show other players' join notices
+== Показывать уведомления о входе других игроков
+
+[667Client]
+Show other players' styles without animation
+== Показывать стили других игроков без анимации
+
+Show ping colored circle in nameplates
+== Показывать цветной кружок пинга у ников
+
+Show player count
+== Показывать число игроков
+
+[667Client]
+Show practice overlay
+== Показывать оверлей практики
+
+Show Spotify badge on nameplates
+== Показывать значок Spotify у ников
+
+[667Client]
+Show the chat
+== Показывать чат
+
+[667Client]
+Show the HUD
+== Показывать HUD
+
+[667Client]
+Show the weapon panel
+== Показывать панель оружия
+
+Show what other Cecen players listen to on Spotify
+== Показывать, что слушают другие игроки Cecen в Spotify
+
+[667Client]
+Shows as Cecen Client or your own Discord app, with your own text and image
+== Показывается как Cecen Client или ваше приложение Discord, с вашим текстом и картинкой
+
+Shows the fastest frame of every half second instead of the average frame rate
+== Показывает самый быстрый кадр за каждые полсекунды вместо средней частоты
+
+[667Client]
+Shuffle
+== Перемешать
+
+[667Client]
+Side panel
+== Боковая панель
+
+[667Client]
+Side title
+== Боковой заголовок
+
+since you joined your team
+== с момента входа в команду
+
+Skid
+== Занос
+
+Skin
+== Скин
+
+Skin quality
+== Качество скинов
+
+Skin to show on frozen players, empty keeps the default behavior
+== Скин для замороженных игроков; пусто — поведение по умолчанию
+
+[667Client]
+Skip a frame instead of waiting for the GPU
+== Пропускать кадр вместо ожидания GPU
+
+Slot %d is empty
+== Слот %d пуст
+
+[667Client]
+Slowest frame
+== Самый медленный кадр
+
+[667Client]
+Small file
+== Маленький файл
+
+Small image
+== Маленькое изображение
+
+[667Client]
+Small image text
+== Текст маленького изображения
+
+Small sens bind
+== Бинд малой чувствительности
+
+small sens off
+== малая чувствительность выкл.
+
+small sens on
+== малая чувствительность вкл.
+
+[667Client]
+Smallest
+== Наименьший
+
+[667Client]
+Smooth jump start
+== Плавное начало прыжка
+
+[667Client]
+Smooth small prediction corrections (experimental)
+== Сглаживать мелкие исправления предсказания (экспериментально)
+
+[667Client]
+Social
+== Социальное
+
+[667Client]
+Soft Slate
+== Мягкий сланец
+
+sound pack
+== звуковой пакет
+
+Source
+== Источник
+
+Spawn
+== Появление
+
+Spawns & flags
+== Спавны и флаги
+
+[667Client]
+Special
+== Особые
+
+[667Client]
+Spectrum
+== Спектр
+
+Speedup
+== Ускорители
+
+[667Client]
+Spend 1 000 hours on servers
+== Проведите на серверах 1 000 часов
+
+[667Client]
+Spend 100 hours on servers
+== Проведите на серверах 100 часов
+
+[667Client]
+Spend 500 hours in Cecen Client
+== Проведите в Cecen Client 500 часов
+
+[667Client]
+Spotify code:
+== Код Spotify:
+
+[667Client]
+Spotify Connect is not available in this build
+== Spotify Connect недоступен в этой сборке
+
+[667Client]
+Spotify didn't send the songs, open the playlist again
+== Spotify не прислал песни, откройте плейлист ещё раз
+
+[667Client]
+Spotify didn't send your playlists, try Refresh
+== Spotify не прислал плейлисты, нажмите «Обновить»
+
+[667Client]
+Spotify: Connect control is off
+== Spotify: управление через Connect выключено
+
+[667Client]
+Spotify: connected
+== Spotify: подключён
+
+[667Client]
+Spotify: connecting...
+== Spotify: подключение...
+
+[667Client]
+Spotify: not connected
+== Spotify: не подключён
+
+[667Client]
+Spreads the position change of a jump over one tick instead of showing it as a single jump.
+== Растягивает изменение позиции при прыжке на один тик, а не показывает его одним скачком.
+
+Stars
+== Звёзды
+
+Start & finish
+== Старт и финиш
+
+[667Client]
+Start 1 000 runs
+== Начните 1 000 забегов
+
+Start music in Spotify, Apple Music or your browser
+== Включите музыку в Spotify, Apple Music или браузере
+
+[667Client]
+Started DDNet
+== Начал DDNet
+
+[667Client]
+Started DDNet on %s
+== Начал DDNet %s
+
+[667Client]
+Starts measuring once you join a server
+== Измерение начнётся, когда вы зайдёте на сервер
+
+[667Client]
+Starts the response from the exact moment inside the tick the key was pressed, instead of from the start of the next tick.
+== Начинает отклик с точного момента нажатия внутри тика, а не с начала следующего тика.
+
+Stats unavailable
+== Статистика недоступна
+
+Stop
+== Стоп
+
+Stop listening along
+== Перестать слушать вместе
+
+Stop practice
+== Остановить практику
+
+Stop spectating
+== Перестать наблюдать
+
+Stopped listening along
+== Совместное прослушивание остановлено
+
+Stopped listening along because you changed the song
+== Совместное прослушивание остановлено: вы сменили песню
+
+Stoppers
+== Стопперы
+
+[667Client]
+Style my name too
+== Стилизовать и мой ник
+
+[667Client]
+Sub-tick input timing
+== Тайминг ввода внутри тика
+
+[667Client]
+Sure?
+== Уверены?
+
+[667Client]
+Surface opacity
+== Прозрачность поверхности
+
+[667Client]
+Surface style
+== Стиль поверхности
+
+Switch dummy
+== Переключить дамми
+
+Switches
+== Переключатели
+
+[667Client]
+Tabbed out
+== Свёрнуто
+
+[667Client]
+Team points
+== Командные очки
+
+[667Client]
+Team rank points
+== Командные рейтинговые очки
+
+[667Client]
+Team runs
+== Командные забеги
+
+[667Client]
+Team scoreboard
+== Таблица команд
+
+Team stats
+== Статистика команды
+
+[667Client]
+teedata.net answered with HTTP %d
+== teedata.net ответил HTTP %d
+
+[667Client]
+teedata.net is receiving too many requests, try again in a minute
+== teedata.net получает слишком много запросов, попробуйте через минуту
+
+[667Client]
+teedata.net sent a response that could not be read
+== teedata.net прислал нечитаемый ответ
+
+Tele
+== Телепорт
+
+Teleporters
+== Телепорты
+
+[667Client]
+Tell others about yourself
+== Расскажите о себе
+
+[667Client]
+That device already has a profile of its own
+== У этого устройства уже есть свой профиль
+
+[667Client]
+That file is not an image
+== Этот файл не изображение
+
+[667Client]
+That is not a recovery code: it has 64 letters and digits.
+== Это не код восстановления: в нём 64 буквы и цифры.
+
+That message is already in %s
+== Это сообщение уже в %s
+
+[667Client]
+That username is not valid
+== Недопустимое имя пользователя
+
+[667Client]
+The Assets Market is turned off. Enable "Load from teedata.net" to browse assets.
+== Маркет ассетов выключен. Включите «Загрузить с teedata.net», чтобы смотреть ассеты.
+
+[667Client]
+The Cecen service is not reachable right now
+== Сервис Cecen сейчас недоступен
+
+The command is ran in console not chat
+== Команда выполняется в консоли, а не в чате
+
+[667Client]
+The game's classic chat
+== Классический чат игры
+
+[667Client]
+The highest prediction offset 667 input may use, in ticks (1.00 = 20 ms). Higher feels more instant, but on a bad connection the tee gets corrected back more often.
+== Наибольшее смещение предсказания для 667 input, в тиках (1.00 = 20 мс). Больше — ощущается мгновеннее, но при плохом соединении tee чаще откатывается.
+
+[667Client]
+The picture is too large (max 8 MB)
+== Картинка слишком большая (макс. 8 МБ)
+
+[667Client]
+the same app ID and image. Pick Cecen to customize it.
+== с тем же ID приложения и картинкой. Выберите Cecen, чтобы настроить.
+
+The song switches once you leave the game. Connect Spotify in the Cecen settings to switch songs without leaving the game
+== Песня сменится, когда вы выйдете из игры. Подключите Spotify в настройках Cecen, чтобы менять песни не выходя из игры
+
+[667Client]
+The text needs {name} where your name goes.
+== В тексте должно быть {name} там, где ваше имя.
+
+These entities could not be loaded.
+== Не удалось загрузить эти entities.
+
+[667Client]
+This build can't make MP4s.
+== Эта сборка не умеет делать MP4.
+
+This game skin could not be loaded.
+== Не удалось загрузить этот скин игры.
+
+[667Client]
+This month
+== Этот месяц
+
+[667Client]
+This name's profile belongs to another device. Enter its recovery code under Edit profile, or ask an admin to move it here.
+== Профиль с этим ником принадлежит другому устройству. Введите код восстановления в «Изменить профиль» или попросите админа перенести его сюда.
+
+[667Client]
+This player doesn't use Cecen Client
+== Этот игрок не использует Cecen Client
+
+[667Client]
+This player has no Cecen profile
+== У этого игрока нет профиля Cecen
+
+[667Client]
+This player has no Cecen profile yet
+== У этого игрока пока нет профиля Cecen
+
+This player's Spotify doesn't share the exact track, so you can't listen along
+== Spotify этого игрока не передаёт точный трек, поэтому слушать вместе нельзя
+
+[667Client]
+This playlist is empty
+== Этот плейлист пуст
+
+[667Client]
+This profile is private
+== Этот профиль скрыт
+
+[667Client]
+This server has no votes
+== На этом сервере нет голосований
+
+[667Client]
+This server uses a fixed 10 ms margin
+== Этот сервер использует фиксированный запас 10 мс
+
+this year
+== в этом году
+
+[667Client]
+Tilt
+== Наклон
+
+[667Client]
+TIME
+== ВРЕМЯ
+
+Time checkpoints
+== Чекпоинты времени
+
+[667Client]
+Time in Cecen Client
+== Время в Cecen Client
+
+[667Client]
+Time on the maps
+== Время на картах
+
+Time until strokes disappear
+== Время до исчезновения штрихов
+
+[667Client]
+Timed (30 seconds)
+== На время (30 секунд)
+
+[667Client]
+Tinted Duotone
+== Тонированный дуотон
+
+[667Client]
+Title
+== Титул
+
+[667Client]
+TITLE
+== ТИТУЛ
+
+[667Client]
+Title color
+== Цвет титула
+
+[667Client]
+Title text, up to 24 letters
+== Текст титула, до 24 букв
+
+[667Client]
+Titles
+== Титулы
+
+[667Client]
+Titles are earned in Challenges. Only Cecen Client players see yours, under your name in tab.
+== Титулы получаются в испытаниях. Ваш видят только игроки Cecen Client — под вашим ником в табе.
+
+[667Client]
+Today
+== Сегодня
+
+today
+== сегодня
+
+Toggle between composed preview and raw texture
+== Переключить между собранным превью и исходной текстурой
+
+[667Client]
+Toggle practice
+== Вкл./выкл. практику
+
+Toggles
+== Переключатели
+
+[667Client]
+Too many messages, wait a minute
+== Слишком много сообщений, подождите минуту
+
+Tools
+== Инструменты
+
+[667Client]
+Top
+== Сверху
+
+Translated %s's last %d messages
+== Переведены последние сообщения %s: %d
+
+Translated %s's last message
+== Переведено последнее сообщение %s
+
+Translated the last %d messages
+== Переведены последние сообщения: %d
+
+Translated the last message
+== Последнее сообщение переведено
+
+Translation failed: %s
+== Ошибка перевода: %s
+
+Translation failed; message was not sent
+== Ошибка перевода; сообщение не отправлено
+
+Translation failed; message was not sent: %s
+== Ошибка перевода; сообщение не отправлено: %s
+
+Translation queue is busy; message was not sent
+== Очередь перевода занята; сообщение не отправлено
+
+Translation queue is full
+== Очередь перевода заполнена
+
+Translation timed out
+== Время перевода истекло
+
+Translation timed out; message was not sent
+== Время перевода истекло; сообщение не отправлено
+
+[667Client]
+Trending
+== В тренде
+
+Tune zone
+== Зона тюнинга
+
+[667Client]
+Turn it on to save clips with a key or on finish.
+== Включите, чтобы сохранять клипы по клавише или при финише.
+
+[667Client]
+Turn off the Cecen Client features that are on by default
+== Выключить функции Cecen Client, включённые по умолчанию
+
+[667Client]
+Turn on direct messages above to use your inbox
+== Включите личные сообщения выше, чтобы пользоваться входящими
+
+[667Client]
+Turns off V-Sync, removes the update rate limit and enables the low latency options above
+== Выключает V-Sync, снимает ограничение частоты обновления и включает опции низкой задержки выше
+
+[667Client]
+Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server.
+== Включает Input Debounce: нажатия короче одного тика (20 мс) всё равно доходят до сервера.
+
+[667Client]
+Type a name first.
+== Сначала введите имя.
+
+[667Client]
+UI
+== Интерфейс
+
+[667Client]
+UI color theme
+== Цветовая тема интерфейса
+
+Unable to delete the asset '%s'
+== Не удалось удалить ассет «%s»
+
+Unable to save demo
+== Не удалось сохранить демо
+
+Unfreeze
+== Разморозка
+
+Unfreeze & undeep
+== Разморозка и снятие глубокой
+
+Unfriend
+== Удалить из друзей
+
+Unhook & hook
+== Отцепить и зацепить
+
+Unhookable
+== Нецепляемый
+
+Unknown artist
+== Неизвестный исполнитель
+
+[667Client]
+unlimited
+== без ограничений
+
+Update downloaded
+== Обновление загружено
+
+Update failed
+== Ошибка обновления
+
+[667Client]
+Update rate
+== Частота обновления
+
+[667Client]
+Use
+== Использовать
+
+[667Client]
+Use a direct image link ending in .png or .jpg, like https://i.imgur.com/abc.png
+== Используйте прямую ссылку на изображение .png или .jpg, например https://i.imgur.com/abc.png
+
+Use only letters, numbers, spaces, - and _ in the name.
+== Используйте в названии только буквы, цифры, пробелы, - и _.
+
+Use translate_to_language TR or translate_to_language EN
+== Используйте translate_to_language TR или translate_to_language EN
+
+[667Client]
+User Customization
+== Настройка пользователя
+
+[667Client]
+V-Sync (adds input delay)
+== V-Sync (добавляет задержку ввода)
+
+[667Client]
+V-Sync and FSAA add input delay
+== V-Sync и FSAA добавляют задержку ввода
+
+[667Client]
+Variables:
+== Переменные:
+
+[667Client]
+Vertical offset
+== Вертикальное смещение
+
+Virtual joystick which only aims and moves the mouse pointer relatively.
+== Виртуальный джойстик, который только целится и двигает указатель относительно.
+
+Visual & HUD
+== Визуал и HUD
+
+[667Client]
+Visualizer
+== Визуализатор
+
+[667Client]
+Visualizer grows from
+== Визуализатор растёт от
+
+Visuals
+== Визуал
+
+[667Client]
+Visuals, gameplay, cosmetics
+== Визуал, геймплей, косметика
+
+[667Client]
+Volume and audio device
+== Громкость и аудиоустройство
+
+Volume is not available
+== Громкость недоступна
+
+Vote
+== Голосовать
+
+Vote in progress
+== Идёт голосование
+
+Wait %d s before the next invite
+== Подождите %d с до следующего приглашения
+
+wants you on
+== зовёт вас на
+
+warning
+== предупреждение
+
+[667Client]
+Waves
+== Волны
+
+Weapon panel
+== Панель оружия
+
+Weapon switch
+== Смена оружия
+
+[667Client]
+Wear it right away
+== Надеть сразу
+
+[667Client]
+Wear title
+== Надеть титул
+
+[667Client]
+Wearing
+== Надет
+
+[667Client]
+Wears
+== Носит
+
+[667Client]
+Wears no title
+== Без титула
+
+[667Client]
+When the server disagrees with the prediction, the difference is faded out over this many milliseconds instead of snapping. 0 snaps instantly.
+== Когда сервер не согласен с предсказанием, разница сглаживается за столько миллисекунд вместо рывка. 0 — сразу.
+
+[667Client]
+When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing.
+== Когда сервер немного сдвигает tee против предсказания, разница сглаживается примерно за 45 мс вместо рывка. Большие исправления по-прежнему мгновенные. 667 input использует своё сглаживание исправлений.
+
+[667Client]
+While Cecen Client is in beta, crashes, freezes, stutters and lag are sent to the Cecen team with your name, the server, the map, your system and a few settings, so they can be fixed
+== Пока Cecen Client в бете, вылеты, зависания, подтормаживания и лаги отправляются команде Cecen с вашим ником, сервером, картой, системой и несколькими настройками, чтобы их исправить
+
+[667Client]
+While playing
+== Во время игры
+
+Whisper
+== Шёпот
+
+White feet
+== Белые ноги
+
+[667Client]
+Windowed: switch to fullscreen to allow macOS Game Mode
+== Оконный режим: включите полный экран для игрового режима macOS
+
+[667Client]
+Worked out from your stats on this computer. A title once earned stays yours; wear it here or in User Customization.
+== Считается по вашей статистике на этом компьютере. Полученный титул остаётся вашим; надевайте его здесь или в «Настройке пользователя».
+
+[667Client]
+Works like the official DDNet client: shows as DDNet with the server and map
+== Работает как официальный клиент DDNet: показывается как DDNet с сервером и картой
+
+[667Client]
+Write a message…
+== Напишите сообщение…
+
+yesterday
+== вчера
+
+[667Client]
+You
+== Вы
+
+You earned a new title. Wear it in User Customization.
+== Вы получили новый титул. Наденьте его в «Настройке пользователя».
+
+You earned new titles. Wear them in User Customization.
+== Вы получили новые титулы. Наденьте их в «Настройке пользователя».
+
+You finished it %d×
+== Вы прошли её %d×
+
+You finished it %d× · best %s
+== Вы прошли её %d× · лучшее %s
+
+You got the %s badge, it shows next to your name
+== Вы получили значок %s, он виден рядом с вашим ником
+
+You got the title %s, it is on you now
+== Вы получили титул %s, он уже на вас
+
+You got the title %s. Wear it in User Customization.
+== Вы получили титул %s. Наденьте его в «Настройке пользователя».
+
+[667Client]
+You have no titles yet. Earn them by finishing challenges.
+== У вас пока нет титулов. Получайте их, выполняя испытания.
+
+You have unsaved changes.
+== Есть несохранённые изменения.
+
+You voted no
+== Вы проголосовали против
+
+You voted yes
+== Вы проголосовали за
+
+[667Client]
+Your Cecen Client badges and how they show next to names. This page is being built.
+== Ваши значки Cecen Client и как они видны рядом с никами. Страница в разработке.
+
+[667Client]
+Your Cecen profile
+== Ваш профиль Cecen
+
+[667Client]
+Your clips
+== Ваши клипы
+
+[667Client]
+Your current sensitivity is saved and restored if you stop the test.
+== Текущая чувствительность сохраняется и вернётся, если вы остановите тест.
+
+[667Client]
+Your flying hook is drawn this much further along its way, never past the first wall. Only what you see changes: the hook still grabs when the server says so. 100% is off.
+== Летящий крюк рисуется на столько дальше по пути, но никогда не за первой стеной. Меняется только картинка: крюк цепляется, когда так решит сервер. 100 % — выключено.
+
+[667Client]
+Your playlists
+== Ваши плейлисты
+
+[667Client]
+Your profile belongs to this computer. Keep this code somewhere safe and never share it:
+== Ваш профиль привязан к этому компьютеру. Храните этот код в надёжном месте и никому не показывайте:
+
+[667Client]
+Your tee, skin and colors
+== Ваш tee, скин и цвета
+
+Yours
+== Ваш
+
+[667Client]
+Zero delay
+== Нулевая задержка
+
+— join a KoG server
+== — зайдите на KoG-сервер
+
+[Outlines]
+Width
+== Ширина
+
+[bgdraw]
+No changes since last save
+== Нет изменений с последнего сохранения
+
+[bgdraw]
+No items to write
+== Нечего записывать
+
+[data_version.h]
+You have probably only installed the TClient DDNet.exe which is not supported, please use the entire TClient folder
+== Похоже, вы установили только TClient DDNet.exe, это не поддерживается — используйте всю папку TClient
+
+[667Client]
+Crown
+== Корона
+
+[667Client]
+Developer
+== Разработчик
+
+[667Client]
+Lightning
+== Молния
+
+[667Client]
+Knife
+== Нож
+
+[667Client]
+King
+== Король
+
+[667Client]
+Demon
+== Демон
+
+[667Client]
+Fire
+== Огонь
+
+[667Client]
+Diamond
+== Алмаз
+
+
+[667Client]
+Show teammates
+== Показывать сокомандников
+
+[667Client]
+Show teammates (rotates when more than 3)
+== Показывать сокомандников (листает, если больше 3)
+
+[667Client]
+Disabled
+== Выключено
+
+[667Client]
+%d of %d unlocked
+== Открыто %d из %d
+
+[667Client]
+%d worn
+== Надето: %d
+
+[667Client]
+Unlocked
+== Открыто
+
+[667Client]
+Default badge
+== Стандартный значок
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== Этот значок есть у каждого игрока Cecen Client: две буквы C, продетые одна в другую.
+
+[667Client]
+Everyone
+== Все
+
+[667Client]
+VIP badges
+== VIP-значки
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== Выдаёт команда Cecen. Носите сколько угодно своих значков.
+
+[667Client]
+Take off
+== Снять
+
+[667Client]
+Wear
+== Надеть
+
+[667Client]
+Only VIP
+== Только VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== Надетые значки видны всем игрокам Cecen Client рядом с вашим именем в таблице счёта и на карточке Cecen Social.
+
+[667Client]
+Live, with the menu's own frames
+== В реальном времени, с кадрами меню
+
+[667Client]
+Join messages
+== Сообщения о входе
+
+[667Client]
+Hide join messages of
+== Скрывать сообщения о входе
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== Разделяйте имена запятыми. Строки об их входе и выходе не показываются в чате.
+
+[667Client]
+name1, name2
+== имя1, имя2
+
+[667Client]
+Modern Vote Pop-up
+== Современное окно голосования
+
+[667Client]
+Modern Weapon Panel
+== Современная панель оружия
+
+[667Client]
+Modern Vote Panel
+== Современная панель голосования

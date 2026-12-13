@@ -162,7 +162,7 @@ void CMenus::RenderSettingsSixClientFx(CUIRect &Column, bool HookColumn)
 			WeatherBlock.HSplitTop(MarginSmall, nullptr, &WeatherBlock);
 			CUIRect Enable;
 			WeatherBlock.HSplitTop(LineSize, &Enable, &WeatherBlock);
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAtmosphere, ScLocalize("Enable"), &g_Config.m_ScAtmosphere, &Enable, LineSize);
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAtmosphere, (g_Config.m_ScAtmosphere ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScAtmosphere, &Enable, LineSize);
 			if(ExpandedHeight > 0.5f)
 			{
 				CUIRect WeatherVisible = WeatherBlock;

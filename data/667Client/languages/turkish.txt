@@ -1,0 +1,6037 @@
+# --- Cecen Client settings translations ---
+
+[667Client]
+  ·  has its own profile
+==   ·  kendi profili var
+
+ seconds
+==  saniye
+
+ seconds (never)
+==  saniye (asla)
+
+[667Client]
+ · paused
+==  · duraklatıldı
+
+%d days ago
+== %d gün önce
+
+[667Client]
+%d finishes together
+== birlikte %d bitiriş
+
+[667Client]
+%d h ago
+== %d sa önce
+
+%d hours ago
+== %d saat önce
+
+[667Client]
+%d hr %d min
+== %d sa %d dk
+
+[667Client]
+%d maps
+== %d harita
+
+%d messages are already in %s
+== %d mesaj zaten %s içinde
+
+[667Client]
+%d min
+== %d dk
+
+[667Client]
+%d min ago
+== %d dk önce
+
+%d minutes ago
+== %d dakika önce
+
+%d months ago
+== %d ay önce
+
+%d no
+== %d hayır
+
+%d not voted
+== %d oy vermedi
+
+[667Client]
+%d of %d done
+== %d / %d tamamlandı
+
+[667Client]
+%d of %d titles earned. More are earned in Challenges.
+== %d / %d unvan kazanıldı. Daha fazlası Görevler'de kazanılır.
+
+[667Client]
+%d saved
+== %d kayıt
+
+[667Client]
+%d songs
+== %d şarkı
+
+[667Client]
+%d tries
+== %d deneme
+
+[667Client]
+%d try
+== %d deneme
+
+%d years ago
+== %d yıl önce
+
+%d yes
+== %d evet
+
+%s can't come right now
+== %s şu an gelemiyor
+
+%s from %s
+== %s, %s üzerinden
+
+%s joined from your invite
+== %s davetinle katıldı
+
+%s not found
+== %s bulunamadı
+
+%s saw your invite
+== %s davetini gördü
+
+[667Client]
+%s username or link
+== %s kullanıcı adı veya bağlantı
+
+[667Client]
++ Add connection
+== + Bağlantı ekle
+
+[667Client]
+, A+D overlap (Snap Tap)
+== , A+D çakışması (Snap Tap)
+
+[667Client]
+0 keeps the image fixed to the screen. Higher values add camera parallax. Move the camera to see the effect.
+== 0 görüntüyü ekrana sabitler. Daha yüksek değerler kamera paralaksı ekler. Etkiyi görmek için kamerayı hareket ettir.
+
+0.7 demos: preview only, export of tee edits is not supported.
+== 0.7 demoları: yalnızca önizleme, tee düzenlemelerini dışa aktarma desteklenmez.
+
+[667Client]
+00:42 elapsed
+== 00:42 geçti
+
+1 hour ago
+== 1 saat önce
+
+1. Open a demo and keep the demo menu open.
+== 1. Bir demo aç ve demo menüsünü açık tut.
+
+2. Click a tee to open the editor popup.
+== 2. Düzenleyiciyi açmak için bir tee'ye tıkla.
+
+3. Save a cut to export the edited demo (0.6 demos).
+== 3. Düzenlenen demoyu dışa aktarmak için bir kesit kaydet (0.6 demoları).
+
+[667Client]
+30 days
+== 30 gün
+
+[667Client]
+3D Particles
+== 3D Parçacıklar
+
+45 deg bind
+== 45 derece tuşu
+
+45° off
+== 45° kapalı
+
+45° on
+== 45° açık
+
+[667Client]
+667 input others
+== Diğerleri için 667 input
+
+[667Client]
+667 input: predicts your own tee ahead by an amount that follows your connection, up to the max offset. Inputs are sent the moment they change and server corrections are blended out.
+== 667 input: kendi tee'ni bağlantına göre değişen bir miktar kadar ileride tahmin eder, en fazla maksimum ofsete kadar. Girdiler değiştiği anda gönderilir ve sunucu düzeltmeleri yumuşatılır.
+
+[667Client]
+7 days
+== 7 gün
+
+_ or ' ' = Space
+== _ veya ' ' = Boşluk
+
+a = Angle
+== a = Açı
+
+[667Client]
+A card with the cover, title, artist and progress in the top right corner
+== Sağ üst köşede kapak, şarkı adı, sanatçı ve ilerleme gösteren bir kart
+
+A chosen custom sound is no longer available. Pick another one.
+== Seçilen özel ses artık mevcut değil. Başka birini seç.
+
+[667Client]
+A clip with that name already exists.
+== Bu isimde bir klip zaten var.
+
+[667Client]
+ABOUT ME
+== HAKKIMDA
+
+[667Client]
+Accent
+== Vurgu
+
+Activating mod weapon on %d: %s\n
+== %d üzerinde mod silahı etkinleştiriliyor: %s\n
+
+
+[667Client]
+active
+== aktif
+
+[667Client]
+Active offset: %.2f ticks · avg correction: %.1f
+== Etkin ofset: %.2f tick · ort. düzeltme: %.1f
+
+[667Client]
+Adaptive offset
+== Uyarlanabilir ofset
+
+Add [group] [clan] [reason]:
+== Ekle [grup] [klan] [sebep]:
+
+Add [group] [name] [reason]:
+== Ekle [grup] [isim] [sebep]:
+
+Add Bind
+== Tuş Ekle
+
+Add Entry
+== Girdi Ekle
+
+Add Group
+== Grup Ekle
+
+Add Item
+== Öğe Ekle
+
+Add team clan:
+== Takım klanı ekle:
+
+Add team name:
+== Takım ismi ekle:
+
+Add to teammates
+== Takım arkadaşlarına ekle
+
+Add war clan:
+== Savaş klanı ekle:
+
+Add war name:
+== Savaş ismi ekle:
+
+Adjust your prediction margin while frozen
+== Donmuşken tahmin payını ayarla
+
+[667Client]
+AFK on %s
+== %s üzerinde AFK
+
+[667Client]
+after a reinstall or on a new PC, enter it below to get your profile, title and connections back.
+== yeniden kurulumdan sonra veya yeni bir PC'de, profilini, unvanını ve bağlantılarını geri almak için aşağıya gir.
+
+[667Client]
+After load
+== Yüklemeden sonra
+
+After Load
+== Yüklemeden Sonra
+
+[667Client]
+Aim moves the same distance on both axes, aspect ratio does not change it.
+== Nişan iki eksende de aynı mesafeyi gider, en-boy oranı bunu değiştirmez.
+
+[667Client]
+Aim Trainer
+== Nişan Antrenmanı
+
+Air jump
+== Havada zıplama
+
+[667Client]
+Air jump ring
+== Havada zıplama halkası
+
+[667Client]
+Alive color
+== Canlı rengi
+
+[667Client]
+Alive size
+== Canlı boyutu
+
+[667Client]
+All bricks cleared
+== Tüm tuğlalar temizlendi
+
+[667Client]
+All in Analysis
+== Tümü Analiz'de
+
+[667Client]
+All pairs found
+== Tüm çiftler bulundu
+
+[667Client]
+All particles are off in the optimizer
+== Optimizerda tüm parçacıklar kapalı
+
+[667Client]
+All settings (Esc)
+== Tüm ayarlar (Esc)
+
+[667Client]
+All time
+== Tüm zamanlar
+
+Allow Duplicate Entries
+== Tekrarlanan Girdilere İzin Ver
+
+[667Client]
+Allowed media domains
+== İzin verilen medya alan adları
+
+[667Client]
+Already on your server
+== Zaten sunucunda
+
+[667Client]
+Also predicts other players ahead by the same amount.
+== Diğer oyuncuları da aynı miktarda ileride tahmin eder.
+
+[667Client]
+Also predicts other players ahead with Best input.
+== Best input ile diğer oyuncuları da ileride tahmin eder.
+
+[667Client]
+Also predicts other players ahead with F input.
+== F input ile diğer oyuncuları da ileride tahmin eder.
+
+[667Client]
+Also predicts other players ahead with Meow input.
+== Meow input ile diğer oyuncuları da ileride tahmin eder.
+
+[667Client]
+Also predicts other players ahead with Next input.
+== Next input ile diğer oyuncuları da ileride tahmin eder.
+
+[667Client]
+Also predicts other players ahead with Saiko input.
+== Saiko input ile diğer oyuncuları da ileride tahmin eder.
+
+[667Client]
+Also shows other players one tick ahead.
+== Diğer oyuncuları da bir tick ileride gösterir.
+
+[667Client]
+Also shows other players predicted ahead with 667 input.
+== 667 input ile ileride tahmin edilen diğer oyuncuları da gösterir.
+
+[667Client]
+Also turns on antiping (cl_antiping), which it needs.
+== İhtiyaç duyduğu antiping'i (cl_antiping) de açar.
+
+Always predict frozen players
+== Donmuş oyuncuları her zaman tahmin et
+
+Amount
+== Miktar
+
+Analysis
+== Analiz
+
+and %d more
+== ve %d tane daha
+
+and crash your game
+== ve oyununu çökertir
+
+[667Client]
+Animate speed
+== Hareket hızı
+
+[667Client]
+Animations
+== Animasyonlar
+
+[667Client]
+Anti Latency
+== Gecikme Önleme
+
+Anti Latency Tools
+== Gecikme Önleme Araçları
+
+Anti Ping Smoothing
+== Anti Ping Yumuşatma
+
+[667Client]
+AntiPing smoothing
+== AntiPing yumuşatma
+
+[667Client]
+Any server
+== Herhangi bir sunucu
+
+API key
+== API anahtarı
+
+[667Client]
+Application
+== Uygulama
+
+Apply
+== Uygula
+
+[667Client]
+Apply also fixes: %d lost presses, %.1f° aim drift%s
+== Uygula şunları da düzeltir: %d kayıp basış, %.1f° nişan kayması%s
+
+Apply Changes
+== Değişiklikleri Uygula
+
+[667Client]
+Apply low latency preset
+== Düşük gecikme ön ayarını uygula
+
+Are you sure that you want to remove '%s' from your war groups?
+== '%s' öğesini savaş gruplarından kaldırmak istediğine emin misin?
+
+Arrow
+== Ok
+
+[667Client]
+Arrows/WASD, Space restart
+== Oklar/WASD, Boşluk yeniden başlat
+
+Ask for your friends' KoG points on the first KoG server after starting the game (one /points chat command per friend)
+== Oyunu başlattıktan sonraki ilk KoG sunucusunda arkadaşlarının KoG puanlarını sor (arkadaş başına bir /points sohbet komutu)
+
+[667Client]
+Aspect Ratio
+== En-Boy Oranı
+
+[667Client]
+Asset keys only work if uploaded in Discord Developer Portal. For a custom logo, paste a direct https:// image URL.
+== Asset anahtarları yalnızca Discord Developer Portal'a yüklendiyse çalışır. Özel logo için doğrudan bir https:// resim URL'si yapıştır.
+
+Asset with this name already exists.
+== Bu isimde bir asset zaten var.
+
+Assets (%d)
+== Assetler (%d)
+
+[667Client]
+Assets by their authors on teedata.net, licensed CC BY 4.0
+== teedata.net'teki yazarlarına ait assetler, CC BY 4.0 lisanslı
+
+[667Client]
+Assets Editor
+== Asset Düzenleyici
+
+Assets editor
+== Asset düzenleyici
+
+[667Client]
+Assets Market
+== Asset Pazarı
+
+Attempt to change your name when near finish
+== Bitişe yakınken ismini değiştirmeyi dene
+
+[667Client]
+Attempts
+== Denemeler
+
+Audio
+== Ses
+
+Auto camera
+== Otomatik kamera
+
+Auto demos
+== Otomatik demolar
+
+Auto execute
+== Otomatik çalıştır
+
+Auto KoG points
+== Otomatik KoG puanları
+
+[667Client]
+Auto lock delay
+== Otomatik kilit gecikmesi
+
+[667Client]
+Auto margin
+== Otomatik pay
+
+[667Client]
+Auto margin never goes above this, even when the connection is very unstable.
+== Bağlantı çok dengesiz olsa bile otomatik pay bunun üstüne çıkmaz.
+
+[667Client]
+Auto margin never goes below this. Lower adds less delay on a clean connection.
+== Otomatik pay bunun altına inmez. Düşük değer temiz bağlantıda daha az gecikme ekler.
+
+Auto Reply
+== Otomatik Yanıt
+
+Auto reply to muted players
+== Susturulan oyunculara otomatik yanıt ver
+
+[667Client]
+Auto reply when chat is hidden
+== Sohbet gizliyken otomatik yanıt ver
+
+Auto reply when tabbed out
+== Oyundan çıkılmışken otomatik yanıt ver
+
+[667Client]
+Auto server list refresh
+== Sunucu listesini otomatik yenile
+
+Auto statboard
+== Otomatik istatistik tablosu
+
+Auto vote no to map changes when far
+== Uzaktayken harita değişimlerine otomatik hayır oyu ver
+
+[667Client]
+Automatic update
+== Otomatik güncelleme
+
+[667Client]
+Automation
+== Otomasyon
+
+[667Client]
+Average FPS
+== Ortalama FPS
+
+Back
+== Geri
+
+Back (Esc)
+== Geri (Esc)
+
+[667Client]
+Back to Info
+== Bilgi'ye dön
+
+[667Client]
+Backend
+== Arka uç
+
+Background color
+== Arka plan rengi
+
+Background Draw
+== Arka Plan Çizimi
+
+Background map
+== Arka plan haritası
+
+[667Client]
+Badge
+== Rozet
+
+[667Client]
+Badges
+== Rozetler
+
+[667Client]
+Balanced
+== Dengeli
+
+[667Client]
+Bar: the hook you see, line: where it really is
+== Çubuk: gördüğün kanca, çizgi: gerçekte olduğu yer
+
+[667Client]
+Bars
+== Çubuklar
+
+Base entities
+== Temel entities
+
+Base pack
+== Temel paket
+
+base pack
+== temel paket
+
+Base skin
+== Temel skin
+
+[667Client]
+Best flick: %s per target  ·  Best timed: %s hits
+== En iyi flick: hedef başına %s  ·  En iyi zamanlı: %s isabet
+
+[667Client]
+Best for you: offset %.2f · smoothing %d ms · adaptive %s · smooth jump %s
+== Sana en uygun: ofset %.2f · yumuşatma %d ms · uyarlanabilir %s · yumuşak zıplama %s
+
+[667Client]
+Best input (BestClient): predicts your tee ahead by the offset, with smoothing, latency compensation and a choice of how positions are interpolated.
+== Best input (BestClient): tee'ni ofset kadar ileride tahmin eder; yumuşatma, gecikme telafisi ve konumların nasıl ara değerleneceğine dair seçenek sunar.
+
+[667Client]
+Best input others
+== Diğerleri için Best input
+
+[667Client]
+Better spectate
+== Daha iyi izleme
+
+Bind Wheel
+== Tuş Çarkı
+
+Bind Wheel Key
+== Tuş Çarkı Tuşu
+
+[667Client]
+Bind/Emote wheel scale
+== Tuş/İfade çarkı ölçeği
+
+[667Client]
+Binds
+== Tuşlar
+
+Black
+== Siyah
+
+[667Client]
+Black and white menu images
+== Siyah beyaz menü resimleri
+
+[667Client]
+Black Wins
+== Siyah Kazandı
+
+Blend mode
+== Karışım modu
+
+Blue
+== Mavi
+
+[667Client]
+Blur
+== Bulanıklık
+
+[667Client]
+Bot Wins
+== Bot Kazandı
+
+Both
+== İkisi de
+
+[667Client]
+Bottom
+== Alt
+
+[667Client]
+Break all bricks with the ball
+== Topla tüm tuğlaları kır
+
+[667Client]
+Brick Breaker
+== Tuğla Kırma
+
+Brightness
+== Parlaklık
+
+[667Client]
+Bring back the features Legacy mode turned off
+== Eski modun kapattığı özellikleri geri getir
+
+[667Client]
+Browser Utils
+== Tarayıcı Araçları
+
+[667Client]
+Button
+== Buton
+
+c = Position
+== c = Konum
+
+called a vote
+== oylama başlattı
+
+Camera drift
+== Kamera kayması
+
+[667Client]
+Carbon Matte
+== Mat Karbon
+
+[667Client]
+Card
+== Kart
+
+[667Client]
+Casino
+== Kumarhane
+
+[667Client]
+Cecen chat
+== Cecen sohbeti
+
+Cecen Client %s is out!
+== Cecen Client %s çıktı!
+
+[667Client]
+Cecen Client Developers
+== Cecen Client Geliştiricileri
+
+[667Client]
+Cecen Client Links
+== Cecen Client Bağlantıları
+
+[667Client]
+Cecen Client player
+== Cecen Client oyuncusu
+
+[667Client]
+Cecen Client players
+== Cecen Client oyuncuları
+
+Cecen Client Practice
+== Cecen Client Antrenman
+
+[667Client]
+Cecen Client Settings
+== Cecen Client Ayarları
+
+[667Client]
+Cecen Client since %s
+== %s tarihinden beri Cecen Client'ta
+
+[667Client]
+Cecen Client text logo
+== Cecen Client yazı logosu
+
+Cecen Client update downloaded! Restart to apply.
+== Cecen Client güncellemesi indirildi! Uygulamak için yeniden başlat.
+
+Cecen Client updated!
+== Cecen Client güncellendi!
+
+[667Client]
+Cecen Client user since %s
+== %s tarihinden beri Cecen Client kullanıcısı
+
+Cecen DMs
+== Cecen Mesajları
+
+[667Client]
+Cecen panel
+== Cecen paneli
+
+Cecen Social
+== Cecen Sosyal
+
+[667Client]
+Cecen UI (settings layout)
+== Cecen UI (ayar düzeni)
+
+[667Client]
+Cecen window
+== Cecen penceresi
+
+Center
+== Orta
+
+Challenges
+== Görevler
+
+Change indicator offset based on distance to other tees
+== Diğer tee'lere uzaklığa göre gösterge ofsetini değiştir
+
+Change map
+== Harita değiştir
+
+Change map to Kobra 3
+== Haritayı Kobra 3 yap
+
+[667Client]
+Change picture
+== Resmi değiştir
+
+Changes: %d
+== Değişiklikler: %d
+
+Changing name to %s near finish
+== Bitişe yakın isim %s olarak değiştiriliyor
+
+Chat Binds
+== Sohbet Tuşları
+
+[667Client]
+Chat bubble size
+== Sohbet balonu boyutu
+
+[667Client]
+Chat Bubbles
+== Sohbet Balonları
+
+[667Client]
+Chat lines in rounded backgrounds with a colored accent bar
+== Renkli vurgu çubuğuyla yuvarlak arka planlı sohbet satırları
+
+[667Client]
+Chat Media
+== Sohbet Medyası
+
+Chat message
+== Sohbet mesajı
+
+[667Client]
+Chat message (ms)
+== Sohbet mesajı (ms)
+
+[667Client]
+Chat message animations
+== Sohbet mesajı animasyonları
+
+[667Client]
+Chat open (ms)
+== Sohbet açılışı (ms)
+
+[667Client]
+Chat open animation
+== Sohbet açılış animasyonu
+
+[667Client]
+Chat QoL
+== Sohbet Kolaylıkları
+
+[667Client]
+Chat style
+== Sohbet stili
+
+Chat translate settings
+== Sohbet çeviri ayarları
+
+[667Client]
+Chat typing (ms)
+== Sohbet yazma (ms)
+
+[667Client]
+Chat typing animation
+== Sohbet yazma animasyonu
+
+[667Client]
+Check update
+== Güncellemeyi denetle
+
+[667Client]
+Checkbox
+== Onay kutusu
+
+checking…
+== denetleniyor…
+
+Checkpoint:
+== Kontrol noktası:
+
+[667Client]
+Chess
+== Satranç
+
+[667Client]
+Choose a profile picture
+== Bir profil resmi seç
+
+Choose a skin
+== Bir skin seç
+
+Choose country flag
+== Ülke bayrağı seç
+
+[667Client]
+Choosing…
+== Seçiliyor…
+
+[667Client]
+Cinematic camera
+== Sinematik kamera
+
+Clan: %s
+== Klan: %s
+
+[667Client]
+Classic
+== Klasik
+
+Clear
+== Temizle
+
+Clear Changes
+== Değişiklikleri Temizle
+
+[667Client]
+Clear command
+== Komutu temizle
+
+[667Client]
+Click again to delete
+== Silmek için tekrar tıkla
+
+[667Client]
+Click again to overwrite
+== Üzerine yazmak için tekrar tıkla
+
+[667Client]
+Click cell, 1-9 place, 0/Del clear
+== Hücreye tıkla, 1-9 yerleştir, 0/Del temizle
+
+Click to add this item to your favorites.
+== Bu öğeyi favorilerine eklemek için tıkla.
+
+Click to remove this item from your favorites.
+== Bu öğeyi favorilerinden kaldırmak için tıkla.
+
+Click to select server. Double click to connect.
+== Sunucuyu seçmek için tıkla. Bağlanmak için çift tıkla.
+
+Client ID
+== İstemci kimliği
+
+[667Client]
+Clip length
+== Klip uzunluğu
+
+Clips
+== Klipler
+
+[667Client]
+Clips folder
+== Klip klasörü
+
+Clips settings: Cecen Social → Clips
+== Klip ayarları: Cecen Sosyal → Klipler
+
+[667Client]
+Cloud input others
+== Diğerleri için Cloud input
+
+[667Client]
+Cloud input: keeps its own copy of your input and repredicts every frame from it. Other players are shown at most one tick ahead.
+== Cloud input: girdinin kendi kopyasını tutar ve her karede ondan yeniden tahmin yapar. Diğer oyuncular en fazla bir tick ileride gösterilir.
+
+Color
+== Renk
+
+[667Client]
+Color mode
+== Renk modu
+
+Colored frozen tee skins
+== Renkli donmuş tee skinleri
+
+Colors
+== Renkler
+
+Colors in chat
+== Sohbette renkler
+
+Colors in scoreboard
+== Skor tablosunda renkler
+
+Colors in spectate select
+== İzleyici seçiminde renkler
+
+[667Client]
+Columns
+== Sütunlar
+
+[667Client]
+Coming soon
+== Yakında
+
+Command:
+== Komut:
+
+[667Client]
+Commands in other layout
+== Diğer klavye düzenindeki komutlar
+
+[667Client]
+Common
+== Sıradan
+
+Compact List
+== Sıkı Liste
+
+Config Files
+== Yapılandırma Dosyaları
+
+Configs
+== Yapılandırmalar
+
+Configure demo camera effects
+== Demo kamera efektlerini ayarla
+
+[667Client]
+Confirm before quitting
+== Çıkmadan önce onayla
+
+[667Client]
+Connect
+== Bağlan
+
+Connect dummy
+== Dummy bağla
+
+[667Client]
+Connect Spotify
+== Spotify'ı bağla
+
+[667Client]
+Connect Spotify to see your playlists and start them from here
+== Çalma listelerini görmek ve buradan başlatmak için Spotify'ı bağla
+
+[667Client]
+Connecting to Spotify...
+== Spotify'a bağlanılıyor...
+
+[667Client]
+CONNECTIONS
+== BAĞLANTILAR
+
+Connections
+== Bağlantılar
+
+[667Client]
+Consider freeze walls
+== Donma duvarlarını hesaba kat
+
+[667Client]
+Content filtering
+== İçerik filtreleme
+
+Continue
+== Devam
+
+Control Spotify through Spotify Connect (never takes focus)
+== Spotify'ı Spotify Connect ile kontrol et (odağı asla çalmaz)
+
+Copied skin from %s
+== Skin %s oyuncusundan kopyalandı
+
+[667Client]
+Copied. Paste it somewhere only you can read.
+== Kopyalandı. Sadece senin okuyabileceğin bir yere yapıştır.
+
+[667Client]
+Copy code
+== Kodu kopyala
+
+Copy Skin
+== Skini Kopyala
+
+[667Client]
+Copy theme to clipboard
+== Temayı panoya kopyala
+
+[667Client]
+Corner indicator
+== Köşe göstergesi
+
+[667Client]
+Corner rounding
+== Köşe yuvarlaklığı
+
+[667Client]
+Correction smoothing
+== Düzeltme yumuşatma
+
+[667Client]
+Cosmetics
+== Kozmetikler
+
+[667Client]
+Could not delete the clip.
+== Klip silinemedi.
+
+Could not download %s.
+== %s indirilemedi.
+
+Could not load the custom sounds list.
+== Özel ses listesi yüklenemedi.
+
+[667Client]
+Could not reach teedata.net. Check your connection and try again.
+== teedata.net'e ulaşılamadı. Bağlantını kontrol edip tekrar dene.
+
+[667Client]
+Could not rename the clip.
+== Klip yeniden adlandırılamadı.
+
+[667Client]
+Could not send the invite
+== Davet gönderilemedi
+
+Count frozen tees
+== Donmuş tee'leri say
+
+[667Client]
+Counted on this computer and never uploaded. The difficulty comes from the server's name, the stars from its vote menu.
+== Bu bilgisayarda sayılır ve asla yüklenmez. Zorluk sunucunun adından, yıldızlar oylama menüsünden gelir.
+
+[667Client]
+Cover
+== Kapak
+
+Credits
+== Emeği Geçenler
+
+[667Client]
+Crisp Outline
+== Keskin Kontur
+
+[667Client]
+Crystal
+== Kristal
+
+[667Client]
+Cube
+== Küp
+
+[667Client]
+Cubic
+== Kübik
+
+[667Client]
+Cull map tiles outside FPS fog
+== FPS sisinin dışındaki harita karolarını atla
+
+Cursor
+== İmleç
+
+[667Client]
+Cursor Trail
+== İmleç İzi
+
+Cursors
+== İmleçler
+
+Custom color
+== Özel renk
+
+Custom Font: 
+== Özel Yazı Tipi: 
+
+[667Client]
+Custom response profile; turning it off restores your saved base settings.
+== Özel tepki profili; kapatmak kayıtlı temel ayarlarını geri yükler.
+
+[667Client]
+Custom size
+== Özel boyut
+
+Custom sounds
+== Özel sesler
+
+Custom sounds are not available right now.
+== Özel sesler şu an kullanılamıyor.
+
+[667Client]
+Custom titles
+== Özel unvanlar
+
+[667Client]
+Custom UI colors
+== Özel arayüz renkleri
+
+Cute:
+== Sevimli:
+
+d = Prediction
+== d = Tahmin
+
+[667Client]
+Dark
+== Koyu
+
+Darken
+== Koyulaştır
+
+[667Client]
+DDNet players
+== DDNet oyuncuları
+
+[667Client]
+DDNet since %s
+== %s tarihinden beri DDNet'te
+
+[667Client]
+DDNet stats are not available right now
+== DDNet istatistikleri şu an kullanılamıyor
+
+Death
+== Ölüm
+
+Deep frozen
+== Derin donma
+
+Deepfly off
+== Deepfly kapalı
+
+Deepfly on
+== Deepfly açık
+
+Deepfly toggle
+== Deepfly aç/kapat
+
+[667Client]
+Default
+== Varsayılan
+
+[667Client]
+Default visuals
+== Varsayılan görseller
+
+Delay
+== Gecikme
+
+Delete asset
+== Asset'i sil
+
+Delete this asset from your assets directory.
+== Bu asset'i asset klasöründen sil.
+
+Demo camera effects
+== Demo kamera efektleri
+
+Demo tee editor
+== Demo tee düzenleyici
+
+Demo Tee Editor
+== Demo Tee Düzenleyici
+
+[667Client]
+Density
+== Yoğunluk
+
+Direct messages between Cecen Client users
+== Cecen Client kullanıcıları arasında özel mesajlar
+
+[667Client]
+Disable all particles render
+== Tüm parçacık çizimini kapat
+
+[667Client]
+Disable hammer particles
+== Çekiç parçacıklarını kapat
+
+[667Client]
+Disable high detail
+== Yüksek detayı kapat
+
+[667Client]
+Disable if you have shotgun, grenade or laser
+== Pompalı, el bombası veya lazerin varsa kapat
+
+[667Client]
+Disable jump particles
+== Zıplama parçacıklarını kapat
+
+[667Client]
+Disable map quads render
+== Harita quad çizimini kapat
+
+[667Client]
+Disable movement
+== Hareketi kapat
+
+[667Client]
+disabled
+== kapalı
+
+[667Client]
+Disabled.
+== Kapalı.
+
+Discord application: Official or Cecen
+== Discord uygulaması: Resmi veya Cecen
+
+[667Client]
+Discord attachment links expire and show as ?. Use a direct i.imgur.com / GitHub / jsDelivr image URL.
+== Discord ek bağlantılarının süresi dolar ve ? olarak görünür. Doğrudan i.imgur.com / GitHub / jsDelivr resim URL'si kullan.
+
+[667Client]
+Dismiss
+== Kapat
+
+Done
+== Bitti
+
+Donor
+== Bağışçı
+
+Dont predict other players if you are frozen
+== Donmuşken diğer oyuncuları tahmin etme
+
+[667Client]
+Dot Dot
+== Nokta Nokta
+
+[667Client]
+Dots
+== Noktalar
+
+Downloading %d sound(s), save again in a moment.
+== %d ses indiriliyor, birazdan tekrar kaydet.
+
+Downloading %d%%
+== %%%d indiriliyor
+
+[667Client]
+Downloads
+== İndirmeler
+
+Drag (hook a player)
+== Sürükleme (bir oyuncuyu kancala)
+
+Drag from left to right. Left-click colors, right-click resets.
+== Soldan sağa sürükle. Sol tık boyar, sağ tık sıfırlar.
+
+Draggers & door
+== Sürükleyiciler ve kapı
+
+[667Client]
+Draw - Fifty move rule
+== Berabere - Elli hamle kuralı
+
+[667Client]
+Draw - Stalemate
+== Berabere - Pat
+
+[667Client]
+Draw - Threefold repetition
+== Berabere - Üç kez tekrar
+
+Draw where mouse is
+== Fare neredeyse orada çiz
+
+[667Client]
+Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input.
+== Tee'ni tickler arasında düz geçişle çizer; 667 input (zıplama yumuşatma) ve Best input'un yumuşatma eğrileri olmadan.
+
+Drift amount
+== Kayma miktarı
+
+Drift smoothness
+== Kayma yumuşaklığı
+
+Drop on the right to replace one part.
+== Bir parçayı değiştirmek için sağa bırak.
+
+[667Client]
+Droplist
+== Açılır liste
+
+[667Client]
+Dual-Tone
+== Çift Ton
+
+Dummy is not connected
+== Dummy bağlı değil
+
+Dummy pseudo
+== Dummy takma adı
+
+[667Client]
+Dust
+== Toz
+
+[667Client]
+Dust color
+== Toz rengi
+
+Dynamic camera
+== Dinamik kamera
+
+Dynamic FOV
+== Dinamik FOV
+
+[667Client]
+Dyncam is on, so the dyncam sensitivity is used.
+== Dyncam açık, bu yüzden dyncam hassasiyeti kullanılıyor.
+
+[667Client]
+Dyncam sensitivity
+== Dyncam hassasiyeti
+
+[667Client]
+Earn every other title
+== Diğer tüm unvanları kazan
+
+[667Client]
+Earned
+== Kazanıldı
+
+[667Client]
+Easy
+== Kolay
+
+Edit Entry
+== Girdiyi Düzenle
+
+[667Client]
+Edit profile
+== Profili düzenle
+
+Edit tee name, clan, skin and colors while watching a demo.
+== Demo izlerken tee adını, klanını, skinini ve renklerini düzenle.
+
+Edited names are marked with *...* when exported.
+== Düzenlenen isimler dışa aktarılınca *...* ile işaretlenir.
+
+Editor preview
+== Düzenleyici önizlemesi
+
+[667Client]
+eDPI %d  (DPI × sensitivity)
+== eDPI %d  (DPI × hassasiyet)
+
+[667Client]
+Effect color
+== Efekt rengi
+
+[667Client]
+Element
+== Öğe
+
+[667Client]
+Elite
+== Seçkin
+
+Emote
+== İfade
+
+[667Client]
+Enable
+== Etkinleştir
+
+[667Client]
+Enable 3D Particles
+== 3D Parçacıkları etkinleştir
+
+[667Client]
+Enable animations
+== Animasyonları etkinleştir
+
+[667Client]
+Enable colorable background
+== Renklendirilebilir arka planı etkinleştir
+
+[667Client]
+Enable corner indicator
+== Köşe göstergesini etkinleştir
+
+[667Client]
+Enable custom UI colors
+== Özel arayüz renklerini etkinleştir
+
+Enable Deleting
+== Silmeyi Etkinleştir
+
+[667Client]
+Enable Discord Rich Presence
+== Discord Rich Presence'ı etkinleştir
+
+[667Client]
+Enable Fast Actions
+== Hızlı Eylemleri etkinleştir
+
+[667Client]
+Enable finish prediction
+== Bitiş tahminini etkinleştir
+
+[667Client]
+Enable Focus Mode
+== Odak Modunu etkinleştir
+
+[667Client]
+Enable gores mode
+== Gores modunu etkinleştir
+
+[667Client]
+Enable Inputs
+== Girdileri etkinleştir
+
+[667Client]
+Enable keyboard
+== Klavyeyi etkinleştir
+
+[667Client]
+Enable LMB
+== Sol tıkı etkinleştir
+
+[667Client]
+Enable mouse
+== Fareyi etkinleştir
+
+[667Client]
+Enable music player
+== Müzik çaları etkinleştir
+
+[667Client]
+Enable Nuke effects
+== Nuke efektlerini etkinleştir
+
+[667Client]
+Enable optimizer
+== Optimizer'ı etkinleştir
+
+[667Client]
+Enable RMB
+== Sağ tıkı etkinleştir
+
+[667Client]
+Enable Space
+== Boşluk tuşunu etkinleştir
+
+[667Client]
+Enable team scoreboard
+== Takım skor tablosunu etkinleştir
+
+Enable tee trails
+== Tee izlerini etkinleştir
+
+[667Client]
+Enable to game background
+== Oyun arka planında etkinleştir
+
+[667Client]
+Enable to main menu
+== Ana menüde etkinleştir
+
+Enable warlist
+== Savaş listesini etkinleştir
+
+[667Client]
+Enabled
+== Etkin
+
+[667Client]
+Encoding
+== Kodlama
+
+Endpoint
+== Uç nokta
+
+[667Client]
+Energy motes
+== Enerji zerrecikleri
+
+[667Client]
+Enter it at spotify.com/pair on your phone
+== Telefonunda spotify.com/pair adresine gir
+
+[667Client]
+Epic
+== Destansı
+
+Erase where mouse is
+== Fare neredeyse orayı sil
+
+Eraser size
+== Silgi boyutu
+
+[667Client]
+ESC menu
+== ESC menüsü
+
+[667Client]
+Every chat line gets its own rounded background with a colored bar on the left: green for server messages, white for players
+== Her sohbet satırı solda renkli bir çubukla kendi yuvarlak arka planını alır: sunucu mesajları için yeşil, oyuncular için beyaz
+
+[667Client]
+Every particle, high detail layers and background quads back on
+== Tüm parçacıklar, yüksek detay katmanları ve arka plan quad'ları geri açılır
+
+Every sound starts from this pack. Pick one under Installed packs.
+== Her ses bu paketten başlar. Yüklü paketler altından birini seç.
+
+Execute before connect
+== Bağlanmadan önce çalıştır
+
+Execute on join
+== Katılınca çalıştır
+
+Exit
+== Çıkış
+
+Expand direction
+== Açılma yönü
+
+Explore
+== Keşfet
+
+Explosion
+== Patlama
+
+Export
+== Dışa aktar
+
+[667Client]
+Export MP4
+== MP4 olarak dışa aktar
+
+Export name contains invalid characters.
+== Dışa aktarma adı geçersiz karakterler içeriyor.
+
+Exported to %s
+== %s konumuna aktarıldı
+
+[667Client]
+Exported!
+== Dışa aktarıldı!
+
+Exporting tee edits from 0.7 demos is not supported
+== 0.7 demolarından tee düzenlemelerini dışa aktarma desteklenmiyor
+
+[667Client]
+Extend zoom (0.5 steps)
+== Yakınlaştırmayı genişlet (0.5 adım)
+
+[667Client]
+F input (BestClient): predicts up to two ticks ahead and carries the rest of the offset on with your tee's speed, smoothed so it doesn't jitter.
+== F input (BestClient): en fazla iki tick ileriyi tahmin eder ve ofsetin kalanını tee'nin hızıyla taşır; titremesin diye yumuşatılır.
+
+[667Client]
+F input others
+== Diğerleri için F input
+
+[667Client]
+Fade in
+== Belirme
+
+[667Client]
+Fade out
+== Kaybolma
+
+Fade trail alpha
+== İz saydamlığını azalt
+
+[667Client]
+Failed to allocate RGBA frame.
+== RGBA karesi ayrılamadı.
+
+[667Client]
+Failed to allocate video frames.
+== Video kareleri ayrılamadı.
+
+[667Client]
+Failed to create video texture.
+== Video dokusu oluşturulamadı.
+
+[667Client]
+Failed to decode first video frame.
+== İlk video karesi çözülemedi.
+
+[667Client]
+Failed to decode image.
+== Resim çözülemedi.
+
+[667Client]
+Failed to initialize video decoder.
+== Video kod çözücü başlatılamadı.
+
+[667Client]
+Failed to initialize video scaler.
+== Video ölçekleyici başlatılamadı.
+
+Failed to load asset.
+== Asset yüklenemedi.
+
+[667Client]
+Failed to load PNG.
+== PNG yüklenemedi.
+
+Failed to load the base entities.
+== Temel entities yüklenemedi.
+
+Failed to load the base game skin.
+== Temel oyun skini yüklenemedi.
+
+[667Client]
+Failed to open video.
+== Video açılamadı.
+
+[667Client]
+Failed to read file.
+== Dosya okunamadı.
+
+[667Client]
+Failed to read video info.
+== Video bilgisi okunamadı.
+
+[667Client]
+Failed to upload image.
+== Resim yüklenemedi.
+
+[667Client]
+Failed to upload PNG.
+== PNG yüklenemedi.
+
+Failed to write PNG export.
+== PNG dışa aktarımı yazılamadı.
+
+Failed to write the PNG file.
+== PNG dosyası yazılamadı.
+
+[667Client]
+Failed while decoding video.
+== Video çözülürken hata oluştu.
+
+Fake CTF flags
+== Sahte CTF bayrakları
+
+[667Client]
+Fast
+== Hızlı
+
+[667Client]
+Fast Actions
+== Hızlı Eylemler
+
+[667Client]
+Fast Actions key
+== Hızlı Eylemler tuşu
+
+[667Client]
+Fast input (TClient): predicts your movement a fixed number of milliseconds ahead so it feels more instant.
+== Fast input (TClient): hareketini sabit bir milisaniye ileride tahmin eder, böylece daha anlık hissettirir.
+
+[667Client]
+Fast input mode
+== Fast input modu
+
+[667Client]
+Fast Input others
+== Diğerleri için Fast Input
+
+[667Client]
+Fast Practice
+== Hızlı Antrenman
+
+Fast practice
+== Hızlı antrenman
+
+[667Client]
+Favorite partners
+== Favori partnerler
+
+[667Client]
+Favorite server
+== Favori sunucu
+
+[667Client]
+Find all matching pairs
+== Tüm eşleşen çiftleri bul
+
+Find finish
+== Bitişi bul
+
+Find hours failed
+== Saat bulunamadı
+
+[667Client]
+Find my sensitivity (PSA)
+== Hassasiyetimi bul (PSA)
+
+[667Client]
+Find players
+== Oyuncu bul
+
+Find teleport
+== Işınlanma bul
+
+[667Client]
+Find your best input
+== En iyi input'unu bul
+
+[667Client]
+Finding your best input… %d%% (click to cancel)
+== En iyi input'un aranıyor… %%%d (iptal için tıkla)
+
+Finish
+== Bitiş
+
+[667Client]
+Finish 1 000 runs
+== 1 000 koşu bitir
+
+[667Client]
+Finish 10 maps without a team on a server with 40 or more players
+== 40 veya daha fazla oyunculu bir sunucuda takımsız 10 harita bitir
+
+[667Client]
+Finish 10 runs
+== 10 koşu bitir
+
+[667Client]
+Finish 10 runs that took over 2 hours
+== 2 saatten uzun süren 10 koşu bitir
+
+[667Client]
+Finish 10 runs that took over 30 minutes
+== 30 dakikadan uzun süren 10 koşu bitir
+
+[667Client]
+Finish 10 team runs where nobody froze
+== Kimsenin donmadığı 10 takım koşusu bitir
+
+[667Client]
+Finish 10 team runs with 4 or more tees in the team
+== Takımda 4 veya daha fazla tee varken 10 takım koşusu bitir
+
+[667Client]
+Finish 100 different maps
+== 100 farklı harita bitir
+
+[667Client]
+Finish 100 runs
+== 100 koşu bitir
+
+[667Client]
+Finish 100 runs without freezing once
+== Bir kez bile donmadan 100 koşu bitir
+
+[667Client]
+Finish 125 runs
+== 125 koşu bitir
+
+[667Client]
+Finish 150 runs
+== 150 koşu bitir
+
+[667Client]
+Finish 20 runs
+== 20 koşu bitir
+
+[667Client]
+Finish 20 runs in one day
+== Bir günde 20 koşu bitir
+
+[667Client]
+Finish 200 runs
+== 200 koşu bitir
+
+[667Client]
+Finish 25 different maps in under 3 minutes
+== 3 dakikanın altında 25 farklı harita bitir
+
+[667Client]
+Finish 25 Insane runs
+== 25 Insane koşu bitir
+
+[667Client]
+Finish 25 runs between 6 and 9 am
+== Sabah 6 ile 9 arasında 25 koşu bitir
+
+[667Client]
+Finish 25 runs between midnight and 6 am
+== Gece yarısı ile sabah 6 arasında 25 koşu bitir
+
+[667Client]
+Finish 25 team runs where every tee in the team saved someone
+== Takımdaki her tee'nin birini kurtardığı 25 takım koşusu bitir
+
+[667Client]
+Finish 25 team runs with the same teammate
+== Aynı takım arkadaşıyla 25 takım koşusu bitir
+
+[667Client]
+Finish 25 team runs without freezing while your teammates froze
+== Takım arkadaşların donarken donmadan 25 takım koşusu bitir
+
+[667Client]
+Finish 30 runs
+== 30 koşu bitir
+
+[667Client]
+Finish 30 runs with a team
+== Bir takımla 30 koşu bitir
+
+[667Client]
+Finish 300 runs
+== 300 koşu bitir
+
+[667Client]
+Finish 5 different maps in under 1:20
+== 1:20'nin altında 5 farklı harita bitir
+
+[667Client]
+Finish 5 runs where you froze 50 times or more
+== 50 veya daha fazla kez donduğun 5 koşu bitir
+
+[667Client]
+Finish 50 different maps
+== 50 farklı harita bitir
+
+[667Client]
+Finish 50 runs
+== 50 koşu bitir
+
+[667Client]
+Finish 50 runs on a Saturday or Sunday
+== Cumartesi veya Pazar günü 50 koşu bitir
+
+[667Client]
+Finish 500 runs
+== 500 koşu bitir
+
+[667Client]
+Finish 75 runs
+== 75 koşu bitir
+
+[667Client]
+Finish a Hard map alone in a team
+== Bir takımda tek başına Hard harita bitir
+
+[667Client]
+Finish a Main map alone in a team
+== Bir takımda tek başına Main harita bitir
+
+[667Client]
+Finish a map you started 100 times or more
+== 100 veya daha fazla kez başladığın bir haritayı bitir
+
+[667Client]
+Finish a run on 30 days in a row
+== 30 gün üst üste bir koşu bitir
+
+[667Client]
+Finish a run on 7 days in a row
+== 7 gün üst üste bir koşu bitir
+
+[667Client]
+Finish a run where you froze 150 times or more
+== 150 veya daha fazla kez donduğun bir koşu bitir
+
+[667Client]
+Finish an Easy, a Main, a Hard and an Insane map
+== Bir Easy, bir Main, bir Hard ve bir Insane harita bitir
+
+[667Client]
+Finish an Extreme map
+== Bir Extreme harita bitir
+
+[667Client]
+Finish an Insane map alone in a team
+== Bir takımda tek başına Insane harita bitir
+
+Finish Name
+== Bitiş İsmi
+
+Finish Name:
+== Bitiş İsmi:
+
+[667Client]
+Finish Prediction
+== Bitiş Tahmini
+
+[667Client]
+Finish runs on 30 different days
+== 30 farklı günde koşu bitir
+
+[667Client]
+Finish team runs with 50 different teammates
+== 50 farklı takım arkadaşıyla takım koşusu bitir
+
+[667Client]
+Finish the same map 25 times
+== Aynı haritayı 25 kez bitir
+
+[667Client]
+Finish time
+== Bitiş süresi
+
+[667Client]
+Finish within 3 minutes of joining a map, 25 times
+== Haritaya girdikten sonra 3 dakika içinde bitir, 25 kez
+
+[667Client]
+Finish your first run
+== İlk koşunu bitir
+
+[667Client]
+Finished runs
+== Bitirilen koşular
+
+[667Client]
+Finishes
+== Bitişler
+
+[667Client]
+Fireflies
+== Ateş böcekleri
+
+[667Client]
+Firefly color
+== Ateş böceği rengi
+
+[667Client]
+First color
+== Birinci renk
+
+[667Client]
+First finish
+== İlk bitiş
+
+First line
+== İlk satır
+
+Flags
+== Bayraklar
+
+[667Client]
+Flick (30 targets)
+== Flick (30 hedef)
+
+Flip:
+== Çevir:
+
+[667Client]
+Focus Mode
+== Odak Modu
+
+[667Client]
+Focus mode bind
+== Odak modu tuşu
+
+[667Client]
+Font Awesome chess pieces
+== Font Awesome satranç taşları
+
+Font Size
+== Yazı Boyutu
+
+[667Client]
+Fonts
+== Yazı tipleri
+
+[667Client]
+For a plain client: turns off the features Cecen Client turns on by default. Settings you changed yourself stay as they are.
+== Sade bir istemci için: Cecen Client'ın varsayılan olarak açtığı özellikleri kapatır. Kendin değiştirdiğin ayarlar olduğu gibi kalır.
+
+Found %d saves on %s. Type !saves to see them
+== %d kayıt bulundu (%s). Görmek için !saves yaz
+
+FOV amount
+== FOV miktarı
+
+FOV smoothness
+== FOV yumuşaklığı
+
+[667Client]
+FPS counter style
+== FPS sayacı stili
+
+[667Client]
+FPS fog
+== FPS sisi
+
+[667Client]
+FPS fog (cull outside limit)
+== FPS sisi (sınır dışını atla)
+
+[667Client]
+FPS limit
+== FPS sınırı
+
+[667Client]
+Frame rate
+== Kare hızı
+
+[667Client]
+Frame time
+== Kare süresi
+
+Freeview smoothness
+== Serbest kamera yumuşaklığı
+
+Freeview speed
+== Serbest kamera hızı
+
+Freeze
+== Donma
+
+Freeze & deep
+== Donma ve derin
+
+Freeze stars
+== Donma yıldızları
+
+Freezes
+== Donmalar
+
+[667Client]
+friend
+== arkadaş
+
+Friend
+== Arkadaş
+
+[667Client]
+Friend heart
+== Arkadaş kalbi
+
+Friends (%d online / %d)
+== Arkadaşlar (%d çevrimiçi / %d)
+
+[667Client]
+Friends listening
+== Dinleyen arkadaşlar
+
+Friends online
+== Çevrimiçi arkadaşlar
+
+Frozen
+== Donmuş
+
+[667Client]
+Frozen color
+== Donmuş rengi
+
+Frozen Margin
+== Donmuş Payı
+
+[667Client]
+Frozen size
+== Donmuş boyutu
+
+Frozen skin
+== Donmuş skini
+
+Frozen Tee Display
+== Donmuş Tee Gösterimi
+
+[667Client]
+Full
+== Tam
+
+[667Client]
+Full aim range (%.0f units each side): %.1f cm of mouse travel
+== Tam nişan aralığı (her yönde %.0f birim): %.1f cm fare hareketi
+
+[667Client]
+Fullscreen: macOS Game Mode can turn on automatically
+== Tam ekran: macOS Oyun Modu otomatik açılabilir
+
+[667Client]
+Function block
+== Fonksiyon bloğu
+
+[667Client]
+Game no HUD
+== HUD'suz oyun
+
+[667Client]
+Game only
+== Yalnızca oyun
+
+[667Client]
+Game Over
+== Oyun Bitti
+
+[667Client]
+Game skin
+== Oyun skini
+
+Game Skin
+== Oyun Skini
+
+[667Client]
+Game skin, emoticons, particles
+== Oyun skini, ifadeler, parçacıklar
+
+Game skins
+== Oyun skinleri
+
+[667Client]
+Game thread scheduling (MMCSS)
+== Oyun iş parçacığı zamanlaması (MMCSS)
+
+[667Client]
+Game update rate
+== Oyun güncelleme hızı
+
+[667Client]
+Game, interface and automation
+== Oyun, arayüz ve otomasyon
+
+[667Client]
+Gameplay QoL
+== Oynanış Kolaylıkları
+
+[667Client]
+Get $200
+== 200$ al
+
+Ghost Tools
+== Hayalet Araçları
+
+[667Client]
+Give a new title
+== Yeni unvan ver
+
+[667Client]
+Give title
+== Unvan ver
+
+[667Client]
+Glass darkness
+== Cam koyuluğu
+
+[667Client]
+Glass dock
+== Cam dock
+
+[667Client]
+Glass sidebar
+== Cam kenar çubuğu
+
+[667Client]
+Glow
+== Parıltı
+
+[667Client]
+Gores mode
+== Gores modu
+
+[667Client]
+Gradient
+== Gradyan
+
+[667Client]
+Grows from
+== Buradan büyür
+
+Hammer hit
+== Çekiç vuruşu
+
+Hammer Mode: 
+== Çekiç Modu: 
+
+[667Client]
+Hammer slash
+== Çekiç kesiği
+
+Hammer swing
+== Çekiç savurma
+
+[667Client]
+Hard
+== Zor
+
+Health & Armor
+== Can ve Zırh
+
+[667Client]
+Heart
+== Kalp
+
+Here
+== Burada
+
+[667Client]
+Hidden: others can't find you
+== Gizli: diğerleri seni bulamaz
+
+[667Client]
+Hidden: overlay entities is 0.
+== Gizli: overlay entities 0.
+
+[667Client]
+Hide
+== Gizle
+
+[667Client]
+Hide Chat
+== Sohbeti Gizle
+
+[667Client]
+Hide explosion smoke
+== Patlama dumanını gizle
+
+[667Client]
+Hide freeze snowflakes
+== Donma kar tanelerini gizle
+
+Hide ghosts of frozen players
+== Donmuş oyuncuların hayaletlerini gizle
+
+[667Client]
+Hide grenade and bullet trails
+== El bombası ve mermi izlerini gizle
+
+Hide hookline
+== Kanca çizgisini gizle
+
+[667Client]
+Hide HUD
+== HUD'u Gizle
+
+Hide indicator for tees on your screen
+== Ekranındaki tee'ler için göstergeyi gizle
+
+[667Client]
+Hide KoG power effect
+== KoG güç efektini gizle
+
+[667Client]
+Hide media bind
+== Medya tuşunu gizle
+
+[667Client]
+Hide Player Names
+== Oyuncu İsimlerini Gizle
+
+[667Client]
+Hide Scoreboard
+== Skor Tablosunu Gizle
+
+[667Client]
+Hide Settings Tabs
+== Ayar Sekmelerini Gizle
+
+[667Client]
+Hide Song Player
+== Şarkı Çaları Gizle
+
+Hide the default weapons and jumps
+== Varsayılan silahları ve zıplamaları gizle
+
+[667Client]
+Hide Unnecessary UI
+== Gereksiz Arayüzü Gizle
+
+[667Client]
+Hide Visual Effects
+== Görsel Efektleri Gizle
+
+[667Client]
+High
+== Yüksek
+
+[667Client]
+high fps intake
+== yüksek fps alımı
+
+[667Client]
+High ping makes remote tees arrive in delayed position updates. Their movement can look like short jumps, which makes close touches and precise positioning harder to read.
+== Yüksek ping uzak tee'lerin konum güncellemelerinin gecikmeli gelmesine neden olur. Hareketleri kısa sıçramalar gibi görünebilir; bu da yakın temasları ve hassas konumlanmayı okumayı zorlaştırır.
+
+[667Client]
+High process priority
+== Yüksek işlem önceliği
+
+high skin quality may exhaust VRAM
+== yüksek skin kalitesi VRAM'i tüketebilir
+
+[667Client]
+Highest margin
+== En yüksek pay
+
+Highlight
+== Vurgu
+
+Hit
+== İsabet
+
+[667Client]
+Hold aura
+== Tutma aurası
+
+[667Client]
+Hold burst
+== Tutma patlaması
+
+Hook (ground)
+== Kanca (zemin)
+
+[667Client]
+Hook box
+== Kanca kutusu
+
+[667Client]
+Hook effects
+== Kanca efektleri
+
+[667Client]
+Hook hold
+== Kanca tutma
+
+[667Client]
+Hook lasso
+== Kanca kementi
+
+Hook miss
+== Kanca ıskalama
+
+Hook through
+== Kancadan geçir
+
+[667Client]
+Hook visual response
+== Kanca görsel tepkisi
+
+Hookable
+== Kancalanabilir
+
+[667Client]
+How far ahead your movement is predicted, in ms. Higher feels faster, but the tee jumps back more when the server corrects it.
+== Hareketinin ms cinsinden ne kadar ileride tahmin edildiği. Yüksek değer daha hızlı hissettirir ama sunucu düzelttiğinde tee daha çok geri sıçrar.
+
+[667Client]
+How the tee moves between ticks: linear, cubic (eases in and out), or smooth (cubic only when moving fast).
+== Tee'nin tickler arasında nasıl hareket ettiği: doğrusal, kübik (yavaş başlar ve biter) veya yumuşak (yalnızca hızlıyken kübik).
+
+HUD accent color
+== HUD vurgu rengi
+
+[667Client]
+HUD editor
+== HUD düzenleyici
+
+[667Client]
+Ignore
+== Yok say
+
+[667Client]
+Images accept a https URL or an asset key of the Discord app.
+== Resimler bir https URL'si veya Discord uygulamasının asset anahtarını kabul eder.
+
+[667Client]
+Import
+== İçe aktar
+
+[667Client]
+Imported!
+== İçe aktarıldı!
+
+[667Client]
+In game, the last 5 seconds before the menu opened
+== Oyunda, menü açılmadan önceki son 5 saniye
+
+[667Client]
+In game: hold bind key, press 1..6, release key to execute
+== Oyunda: tuşu basılı tut, 1..6'ya bas, çalıştırmak için tuşu bırak
+
+[667Client]
+In menus
+== Menülerde
+
+[667Client]
+In use
+== Kullanımda
+
+[667Client]
+inactive
+== pasif
+
+[667Client]
+Indicate last teammate
+== Son takım arkadaşını göster
+
+Indicator alive color
+== Gösterge canlı rengi
+
+Indicator in freeze color
+== Gösterge donmuş rengi
+
+Indicator max distance
+== Gösterge maks. mesafe
+
+Indicator max offset
+== Gösterge maks. ofset
+
+Indicator min offset
+== Gösterge min. ofset
+
+Indicator offset
+== Gösterge ofseti
+
+Indicator opacity
+== Gösterge opaklığı
+
+Indicator safe color
+== Gösterge güvenli rengi
+
+Indicator size
+== Gösterge boyutu
+
+Ingame cursor scale
+== Oyun içi imleç ölçeği
+
+Ingame tee scale
+== Oyun içi tee ölçeği
+
+Initializing layers
+== Katmanlar başlatılıyor
+
+[667Client]
+Input Debounce
+== Girdi Sıçrama Önleme
+
+[667Client]
+Input field
+== Giriş alanı
+
+[667Client]
+Inputs
+== Girdiler
+
+Install
+== Yükle
+
+[667Client]
+Installed
+== Yüklü
+
+Installed packs
+== Yüklü paketler
+
+[667Client]
+Installing…
+== Yükleniyor…
+
+[667Client]
+Interpolation
+== Ara değerleme
+
+Invalid translate backend
+== Geçersiz çeviri arka ucu
+
+[667Client]
+Invalid video dimensions.
+== Geçersiz video boyutları.
+
+Invite
+== Davet et
+
+[667Client]
+Invite here
+== Buraya davet et
+
+[667Client]
+Invite sent
+== Davet gönderildi
+
+Invite sent to %s
+== Davet %s oyuncusuna gönderildi
+
+[667Client]
+Jitter
+== Titreme
+
+Join
+== Katıl
+
+[667Client]
+Join a game first
+== Önce bir oyuna katıl
+
+Join a server first
+== Önce bir sunucuya katıl
+
+[667Client]
+Join a server first, the trainer runs on top of the game.
+== Önce bir sunucuya katıl, antrenman oyunun üstünde çalışır.
+
+[667Client]
+Join a server to appear in search
+== Aramada görünmek için bir sunucuya katıl
+
+[667Client]
+Join notice
+== Katılma bildirimi
+
+Jumps
+== Zıplamalar
+
+just now
+== az önce
+
+[667Client]
+Keep going after the finish
+== Bitişten sonra da devam et
+
+[667Client]
+Keep the last seconds recorded
+== Son saniyeleri kayıtlı tut
+
+Keep this aspect ratio? Reverting in %d...
+== Bu en-boy oranı kalsın mı? %d içinde geri alınıyor...
+
+[667Client]
+Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost.
+== Bir oyun tick'inden (20 ms) kısa tuş basışlarını korur, böylece A, D, zıplama veya kancanın çok hızlı dokunuşları asla kaybolmaz.
+
+[667Client]
+Key binds and mouse
+== Tuş atamaları ve fare
+
+[667Client]
+Keystrokes
+== Tuş Vuruşları
+
+Kick
+== At
+
+[667Client]
+Killfeed (ms)
+== Öldürme akışı (ms)
+
+[667Client]
+Killfeed animation
+== Öldürme akışı animasyonu
+
+[667Client]
+KoG points
+== KoG puanları
+
+l = Local Time
+== l = Yerel Saat
+
+Land
+== İniş
+
+Large image
+== Büyük resim
+
+[667Client]
+Large image text
+== Büyük resim yazısı
+
+Laser blocker
+== Lazer engeli
+
+Laser bounce
+== Lazer sekmesi
+
+[667Client]
+Laser Glow
+== Lazer Parıltısı
+
+Lasers & plasma
+== Lazerler ve plazma
+
+last active
+== son etkinlik
+
+[667Client]
+Last month
+== Geçen ay
+
+[667Client]
+Last seen
+== Son görülme
+
+[667Client]
+Last teammate color
+== Son takım arkadaşı rengi
+
+[667Client]
+Last teammate size
+== Son takım arkadaşı boyutu
+
+Last!
+== Son!
+
+[667Client]
+Late inputs
+== Geç girdiler
+
+[667Client]
+Latency
+== Gecikme
+
+[667Client]
+Latency compensation
+== Gecikme telafisi
+
+[667Client]
+Layered
+== Katmanlı
+
+Leave empty to disable
+== Kapatmak için boş bırak
+
+Left
+== Sol
+
+[667Client]
+Left bar
+== Sol çubuk
+
+Left jump
+== Sola zıplama
+
+[667Client]
+Legacy mode
+== Eski mod
+
+[667Client]
+Legacy mode is on: the features Cecen Client turns on by default are off, only the settings you changed yourself are used. Revert brings them back.
+== Eski mod açık: Cecen Client'ın varsayılan olarak açtığı özellikler kapalı, yalnızca kendin değiştirdiğin ayarlar kullanılıyor. Geri al hepsini geri getirir.
+
+[667Client]
+Legendary
+== Efsanevi
+
+Let friends join your server
+== Arkadaşların sunucuna katılabilsin
+
+Let others see that I use Cecen Client
+== Cecen Client kullandığımı başkaları görebilsin
+
+[667Client]
+Liked Songs
+== Beğenilen Şarkılar
+
+[667Client]
+Linear
+== Doğrusal
+
+[667Client]
+Linear visual interpolation
+== Doğrusal görsel ara değerleme
+
+[667Client]
+Link, e.g. 667.wtf
+== Bağlantı, ör. 667.wtf
+
+[667Client]
+Liquid glass
+== Sıvı cam
+
+[667Client]
+Liquid Glass
+== Sıvı Cam
+
+Listen
+== Dinle
+
+Listen along couldn't switch to "%s"; it continues with the next song
+== Birlikte dinleme "%s" şarkısına geçemedi; sonraki şarkıyla devam ediyor
+
+[667Client]
+Listen along needs Spotify: connect it here
+== Birlikte dinlemek için Spotify gerekir: buradan bağla
+
+[667Client]
+Listening
+== Dinliyor
+
+[667Client]
+Live
+== Canlı
+
+Live frozen
+== Canlı donmuş
+
+[667Client]
+Live hook and jump timing vs PB
+== PB'ye karşı canlı kanca ve zıplama zamanlaması
+
+[667Client]
+Live stats
+== Canlı istatistikler
+
+[667Client]
+LMB open, RMB flag, hover hints
+== Sol tık aç, sağ tık bayrak, üzerine gel ipucu
+
+Load
+== Yükle
+
+[667Client]
+Load from teedata.net
+== teedata.net'ten yükle
+
+Loaded %s.
+== %s yüklendi.
+
+[667Client]
+Loaded animated image.
+== Animasyonlu resim yüklendi.
+
+[667Client]
+Loaded image.
+== Resim yüklendi.
+
+[667Client]
+Loaded video.
+== Video yüklendi.
+
+[667Client]
+Loading assets…
+== Assetler yükleniyor…
+
+Loading custom sounds...
+== Özel sesler yükleniyor...
+
+Loading lyrics…
+== Şarkı sözleri yükleniyor…
+
+Loading stats…
+== İstatistikler yükleniyor…
+
+[667Client]
+Loading the songs...
+== Şarkılar yükleniyor...
+
+[667Client]
+Loading your playlists...
+== Çalma listelerin yükleniyor...
+
+Local Time
+== Yerel Saat
+
+Lock
+== Kilitle
+
+[667Client]
+Lock team automatically after joining
+== Katıldıktan sonra takımı otomatik kilitle
+
+[667Client]
+Log in to Spotify under Sharing to finish linking it
+== Bağlamayı bitirmek için Paylaşım altında Spotify'a giriş yap
+
+[667Client]
+Look
+== Görünüm
+
+[667Client]
+Looks like you're on a server where this feature is forbidden
+== Bu özelliğin yasak olduğu bir sunucudasın gibi görünüyor
+
+[667Client]
+Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD
+== Düşük gecikme ön ayarı + FPS sınırı yok, FSAA yok, yüksek detay yok, parçacık yok ve donmuş tee HUD'u yok
+
+[667Client]
+Low latency preset, the map as it is and fewer small particles
+== Düşük gecikme ön ayarı, harita olduğu gibi ve daha az küçük parçacık
+
+[667Client]
+Low latency timers
+== Düşük gecikmeli zamanlayıcılar
+
+[667Client]
+Low latency timers (1 ms, no power throttling)
+== Düşük gecikmeli zamanlayıcılar (1 ms, güç kısıtlaması yok)
+
+[667Client]
+Low latency timers (no App Nap or timer coalescing)
+== Düşük gecikmeli zamanlayıcılar (App Nap veya zamanlayıcı birleştirme yok)
+
+[667Client]
+Lower Discord process priority
+== Discord işlem önceliğini düşür
+
+[667Client]
+Lowers the offset automatically while the server keeps correcting your predictions, and raises it again once the connection is stable.
+== Sunucu tahminlerini düzeltmeye devam ettikçe ofseti otomatik düşürür, bağlantı dengelenince tekrar yükseltir.
+
+[667Client]
+Lowers the offset for a calmer tee: 100% halves it.
+== Daha sakin bir tee için ofseti düşürür: %100 yarıya indirir.
+
+[667Client]
+Lowest margin
+== En düşük pay
+
+Lyrics appear here while a song is playing
+== Bir şarkı çalarken şarkı sözleri burada görünür
+
+Lyrics are disabled in the music player settings
+== Şarkı sözleri müzik çalar ayarlarında kapalı
+
+Lyrics are offline
+== Şarkı sözleri çevrimdışı
+
+[667Client]
+Main menu animation
+== Ana menü animasyonu
+
+[667Client]
+Main menu speed
+== Ana menü hızı
+
+manual
+== elle
+
+[667Client]
+Map offset
+== Harita ofseti
+
+[667Client]
+Map preview in server list
+== Sunucu listesinde harita önizlemesi
+
+[667Client]
+Maps
+== Haritalar
+
+[667Client]
+Maps finished
+== Bitirilen haritalar
+
+[667Client]
+Maps played
+== Oynanan haritalar
+
+[667Client]
+Margin
+== Pay
+
+[667Client]
+Max FPS
+== Maks. FPS
+
+[667Client]
+Max FPS preset
+== Maks. FPS ön ayarı
+
+[667Client]
+Max prediction offset
+== Maks. tahmin ofseti
+
+Max Rows
+== Maks. Satır
+
+Maximum skin texture size. Lower this if VRAM runs out with many high-resolution skins.
+== Maksimum skin doku boyutu. Çok sayıda yüksek çözünürlüklü skinle VRAM biterse bunu düşür.
+
+[667Client]
+Measuring your connection...
+== Bağlantın ölçülüyor...
+
+[667Client]
+Media Background
+== Medya Arka Planı
+
+[667Client]
+Media preview width
+== Medya önizleme genişliği
+
+[667Client]
+Medium
+== Orta
+
+[667Client]
+Memory
+== Hafıza
+
+[667Client]
+Mentions
+== Bahsetmeler
+
+Menu
+== Menü
+
+[667Client]
+Menu frames; join a server for the in-game numbers
+== Menü kareleri; oyun içi sayılar için bir sunucuya katıl
+
+[667Client]
+Menu style
+== Menü stili
+
+[667Client]
+Menu style, glass and animations
+== Menü stili, cam ve animasyonlar
+
+[667Client]
+Menus
+== Menüler
+
+[667Client]
+Meow input (MeowClient): keeps its own copy of your input, repredicts as soon as it changes and shows your tee ahead by the offset.
+== Meow input (MeowClient): girdinin kendi kopyasını tutar, değişir değişmez yeniden tahmin yapar ve tee'ni ofset kadar ileride gösterir.
+
+[667Client]
+Meow input others
+== Diğerleri için Meow input
+
+Message
+== Mesaj
+
+Message button
+== Mesaj butonu
+
+[667Client]
+Message could not be sent
+== Mesaj gönderilemedi
+
+[667Client]
+Message text
+== Mesaj metni
+
+Message to send in chat:
+== Sohbete gönderilecek mesaj:
+
+[667Client]
+Messages are turned off in Cecen Social
+== Mesajlar Cecen Sosyal'de kapalı
+
+[667Client]
+Micro
+== Mikro
+
+[667Client]
+Min FPS
+== Min. FPS
+
+[667Client]
+Minesweeper
+== Mayın Tarlası
+
+[667Client]
+Mini games
+== Mini oyunlar
+
+Minimum Time
+== Minimum Süre
+
+[667Client]
+Mixed
+== Karışık
+
+[667Client]
+Mode
+== Mod
+
+[667Client]
+Modern chat
+== Modern sohbet
+
+[667Client]
+Modern chat colors
+== Modern sohbet renkleri
+
+[667Client]
+Modern chat size
+== Modern sohbet boyutu
+
+[667Client]
+Modern FPS counter
+== Modern FPS sayacı
+
+[667Client]
+Modern Vote Menu
+== Modern Oylama Menüsü
+
+More
+== Daha fazla
+
+[667Client]
+Mouse DPI
+== Fare DPI
+
+Mouse max distance
+== Fare maks. mesafesi
+
+[667Client]
+Mouse sensitivity
+== Fare hassasiyeti
+
+[667Client]
+Move profile
+== Profili taşı
+
+[667Client]
+Moves, jumps, hooks and shots go to the server the moment you press, not with the next tick
+== Hareket, zıplama, kanca ve atışlar sonraki tick'i beklemeden bastığın anda sunucuya gider
+
+[667Client]
+Moving/ego tiles prediction
+== Hareketli/ego karo tahmini
+
+[667Client]
+MP4 export
+== MP4 dışa aktarma
+
+[667Client]
+Multiplier:
+== Çarpan:
+
+Multiply
+== Çarp
+
+[667Client]
+Music
+== Müzik
+
+[667Client]
+Music Player
+== Müzik Çalar
+
+[667Client]
+Music player style
+== Müzik çalar stili
+
+Mute double jump sounds of other players
+== Diğer oyuncuların çift zıplama seslerini kapat
+
+Mute hammer sounds of other players
+== Diğer oyuncuların çekiç seslerini kapat
+
+Mute hook sounds of other players
+== Diğer oyuncuların kanca seslerini kapat
+
+Mute:
+== Sustur:
+
+[667Client]
+Mythic
+== Mitik
+
+[667Client]
+Name (optional)
+== İsim (isteğe bağlı)
+
+[667Client]
+Name to show (optional)
+== Gösterilecek isim (isteğe bağlı)
+
+Name:
+== İsim:
+
+Name: %s
+== İsim: %s
+
+[667Client]
+Needs race ghosts enabled. Type sc_run_stats for your map stats.
+== Yarış hayaletlerinin açık olması gerekir. Harita istatistiklerin için sc_run_stats yaz.
+
+New map for you
+== Senin için yeni harita
+
+[667Client]
+Newest
+== En yeni
+
+Next
+== Sonraki
+
+[667Client]
+Next input (NovaClient): shows your tee ahead by the offset and predicts one tick further, so the hook is shown a tick ahead of the tee.
+== Next input (NovaClient): tee'ni ofset kadar ileride gösterir ve bir tick daha ileriyi tahmin eder, böylece kanca tee'den bir tick önde görünür.
+
+[667Client]
+Next input others
+== Diğerleri için Next input
+
+[667Client]
+Ninja skin when frozen
+== Donmuşken ninja skini
+
+No assets available for composition.
+== Birleştirme için asset yok.
+
+[667Client]
+No assets found
+== Asset bulunamadı
+
+[667Client]
+No bio yet.
+== Henüz biyografi yok.
+
+[667Client]
+No bio yet. Use Edit profile to add one.
+== Henüz biyografi yok. Eklemek için Profili düzenle'yi kullan.
+
+[667Client]
+No Cecen players online
+== Çevrimiçi Cecen oyuncusu yok
+
+[667Client]
+No Cecen profile yet: badges and titles show once they make one
+== Henüz Cecen profili yok: rozetler ve unvanlar profil oluşturunca görünür
+
+[667Client]
+No clips yet. Press your save clip key in game, or finish a race with the finish clip on.
+== Henüz klip yok. Oyunda klip kaydetme tuşuna bas veya bitiş klibi açıkken bir yarış bitir.
+
+[667Client]
+No clips yet. Turn on recording on the left to start saving clips.
+== Henüz klip yok. Klip kaydetmeye başlamak için soldan kaydı aç.
+
+[667Client]
+No connections yet.
+== Henüz bağlantı yok.
+
+No country flags match your filter criteria
+== Filtreye uyan ülke bayrağı yok
+
+No DDNet activity
+== DDNet etkinliği yok
+
+[667Client]
+No DDNet finishes yet
+== Henüz DDNet bitişi yok
+
+[667Client]
+No delay adding graphics options are active
+== Gecikme ekleyen grafik seçeneği aktif değil
+
+[667Client]
+No finished runs in this range.
+== Bu aralıkta bitirilen koşu yok.
+
+[667Client]
+No finished runs yet. Every finish from now on shows up here.
+== Henüz bitirilen koşu yok. Bundan sonraki her bitiş burada görünür.
+
+[667Client]
+No finished runs yet. Your finishes show up here.
+== Henüz bitirilen koşu yok. Bitişlerin burada görünür.
+
+No friends online
+== Çevrimiçi arkadaş yok
+
+[667Client]
+No friends online. Add friends in the server browser.
+== Çevrimiçi arkadaş yok. Sunucu tarayıcısından arkadaş ekle.
+
+No friends yet. Add friends from the scoreboard or the server browser.
+== Henüz arkadaş yok. Skor tablosundan veya sunucu tarayıcısından arkadaş ekle.
+
+[667Client]
+No images in CTrails folder
+== CTrails klasöründe resim yok
+
+[667Client]
+No lost presses, no aim drift, %d server mismatches.
+== Kayıp basış yok, nişan kayması yok, %d sunucu uyuşmazlığı.
+
+No media
+== Medya yok
+
+[667Client]
+No media files in backgrounds folder
+== Arka planlar klasöründe medya dosyası yok
+
+[667Client]
+No media selected.
+== Medya seçilmedi.
+
+No message from that player to translate
+== O oyuncudan çevrilecek mesaj yok
+
+No message to translate
+== Çevrilecek mesaj yok
+
+[667Client]
+No messages yet
+== Henüz mesaj yok
+
+No old bind in memory. Binding +fire
+== Hafızada eski tuş yok. +fire atanıyor
+
+No player name
+== Oyuncu ismi yok
+
+[667Client]
+No player named "%s" was found
+== "%s" isimli oyuncu bulunamadı
+
+[667Client]
+No players found
+== Oyuncu bulunamadı
+
+[667Client]
+No players found. Press Enter to open this exact name.
+== Oyuncu bulunamadı. Bu ismi aynen açmak için Enter'a bas.
+
+No preview
+== Önizleme yok
+
+[667Client]
+No profiles match your search
+== Aramanla eşleşen profil yok
+
+[667Client]
+No requests
+== İstek yok
+
+No saves for this map
+== Bu harita için kayıt yok
+
+No skin found
+== Skin bulunamadı
+
+No synced lyrics for this song
+== Bu şarkı için senkronize şarkı sözü yok
+
+No team
+== Takım yok
+
+[667Client]
+No video stream found.
+== Video akışı bulunamadı.
+
+[667Client]
+No votes match the search
+== Aramayla eşleşen oylama yok
+
+[667Client]
+Nobody is sharing a song right now
+== Şu an kimse şarkı paylaşmıyor
+
+None
+== Hiçbiri
+
+[667Client]
+None yet
+== Henüz yok
+
+[667Client]
+Not enough funds
+== Yetersiz bakiye
+
+Not finished yet · %d tries
+== Henüz bitirilmedi · %d deneme
+
+Not frozen
+== Donmamış
+
+[667Client]
+Not on Cecen Client
+== Cecen Client'ta değil
+
+[667Client]
+Not sent to chat. Only Cecen Client players on the server see it, as a system line.
+== Sohbete gönderilmez. Sunucudaki yalnızca Cecen Client oyuncuları bunu bir sistem satırı olarak görür.
+
+[667Client]
+Nothing
+== Hiçbir şey
+
+[667Client]
+Nothing is playing
+== Hiçbir şey çalmıyor
+
+Nothing playing
+== Çalan bir şey yok
+
+Nothing to save.
+== Kaydedilecek bir şey yok.
+
+[667Client]
+Notification text
+== Bildirim metni
+
+[667Client]
+Notify about saves on map
+== Haritadaki kayıtları bildir
+
+[667Client]
+Notify when moved in spec
+== İzleyiciye alınınca bildir
+
+[667Client]
+Now
+== Şimdi
+
+[667Client]
+Nuke effects
+== Nuke efektleri
+
+[667Client]
+Nuke size
+== Nuke boyutu
+
+[667Client]
+Number of frames
+== Kare sayısı
+
+[667Client]
+Numbers
+== Sayılar
+
+Numpad move (2/4/6/8)
+== Numpad ile hareket (2/4/6/8)
+
+[667Client]
+Ocean
+== Okyanus
+
+[667Client]
+Off
+== Kapalı
+
+[667Client]
+off
+== kapalı
+
+[667Client]
+Off (default)
+== Kapalı (varsayılan)
+
+[667Client]
+Official
+== Resmi
+
+Offline
+== Çevrimdışı
+
+[667Client]
+Offline · last seen %s · Cecen Client %s
+== Çevrimdışı · son görülme %s · Cecen Client %s
+
+[667Client]
+Old chat
+== Eski sohbet
+
+[667Client]
+omw, invite pls
+== geliyorum, davet et lütfen
+
+[667Client]
+on
+== açık
+
+[667Client]
+One tile of aim movement: %.2f cm
+== Bir karelik nişan hareketi: %.2f cm
+
+Online
+== Çevrimiçi
+
+[667Client]
+Online Cecen
+== Çevrimiçi Cecen
+
+Online Players
+== Çevrimiçi Oyuncular
+
+[667Client]
+Online · Cecen Client %s
+== Çevrimiçi · Cecen Client %s
+
+[667Client]
+Online: 
+== Çevrimiçi: 
+
+[667Client]
+Only %.0f s of movement was recorded, this is a rough guess.
+== Yalnızca %.0f sn hareket kaydedildi, bu kaba bir tahmin.
+
+[667Client]
+Only A/D
+== Yalnızca A/D
+
+[667Client]
+Only Cecen Client players can be invited
+== Yalnızca Cecen Client oyuncuları davet edilebilir
+
+[667Client]
+Only Cecen Client players can get messages
+== Yalnızca Cecen Client oyuncuları mesaj alabilir
+
+[667Client]
+Only Cecen Client players see the style. Everyone else sees normal chat.
+== Stili yalnızca Cecen Client oyuncuları görür. Diğer herkes normal sohbeti görür.
+
+[667Client]
+Only in team
+== Yalnızca takımdayken
+
+Only modified
+== Yalnızca değişenler
+
+[667Client]
+Only on
+== Yalnızca açıkken
+
+Only show after joining a team
+== Yalnızca takıma katıldıktan sonra göster
+
+Only show outlines in entities
+== Konturları yalnızca entities'de göster
+
+[667Client]
+Open a profile and press Message
+== Bir profil aç ve Mesaj'a bas
+
+[667Client]
+Open Challenges
+== Görevleri aç
+
+[667Client]
+Open Discord and turn on Discord Rich Presence, then try again
+== Discord'u aç ve Discord Rich Presence'ı etkinleştir, sonra tekrar dene
+
+[667Client]
+Open dock on hover
+== Üzerine gelince dock'u aç
+
+[667Client]
+Open dock on hover (player, lyrics, quick actions)
+== Üzerine gelince dock'u aç (çalar, şarkı sözleri, hızlı eylemler)
+
+Open in HUD editor
+== HUD düzenleyicide aç
+
+[667Client]
+Open MP4
+== MP4'ü aç
+
+[667Client]
+Open page
+== Sayfayı aç
+
+Open profiles file
+== Profil dosyasını aç
+
+Open Spotify on this computer or your phone to listen along
+== Birlikte dinlemek için bu bilgisayarda veya telefonunda Spotify'ı aç
+
+[667Client]
+Open the MP4 folder
+== MP4 klasörünü aç
+
+[667Client]
+Open the profile card
+== Profil kartını aç
+
+Optimistic prediction in stable direction
+== Sabit yönde iyimser tahmin
+
+[667Client]
+Order
+== Sıralama
+
+Other
+== Diğer
+
+[667Client]
+Other teams
+== Diğer takımlar
+
+Others
+== Diğerleri
+
+Others can see what I listen to on Spotify
+== Başkaları Spotify'da ne dinlediğimi görebilsin
+
+[667Client]
+Others only see your picture and name
+== Diğerleri yalnızca resmini ve ismini görür
+
+[667Client]
+Outline
+== Kontur
+
+Overlay
+== Kaplama
+
+[667Client]
+Overlay size
+== Kaplama boyutu
+
+Override
+== Geçersiz kıl
+
+Override Entry
+== Girdiyi Geçersiz Kıl
+
+Override Group
+== Grubu Geçersiz Kıl
+
+Override Selected
+== Seçileni Geçersiz Kıl
+
+[667Client]
+Overview
+== Genel bakış
+
+Overwrite
+== Üzerine yaz
+
+Overwrite clan even if empty
+== Boş olsa bile klanın üzerine yaz
+
+[667Client]
+Overwrite with your current look
+== Mevcut görünümünle üzerine yaz
+
+Own
+== Kendi
+
+[667Client]
+Own team
+== Kendi takımın
+
+[667Client]
+Page %d / %d
+== Sayfa %d / %d
+
+Pain
+== Acı
+
+Part reset.
+== Parça sıfırlandı.
+
+Part updated.
+== Parça güncellendi.
+
+[667Client]
+Particle type
+== Parçacık türü
+
+[667Client]
+Particle workload
+== Parçacık yükü
+
+[667Client]
+Paste a recovery code
+== Bir kurtarma kodu yapıştır
+
+[667Client]
+Paste theme from clipboard
+== Temayı panodan yapıştır
+
+[667Client]
+Performance
+== Performans
+
+Pet
+== Evcil hayvan
+
+Pet alpha
+== Evcil hayvan saydamlığı
+
+Pet size
+== Evcil hayvan boyutu
+
+Pet Skin:
+== Evcil Hayvan Skini:
+
+Pick a custom sound or a pack's version of this sound. Every file of the sound uses it.
+== Özel bir ses veya bir paketin bu sesini seç. Sesin her dosyası bunu kullanır.
+
+[667Client]
+Pick a player on the left.
+== Soldan bir oyuncu seç.
+
+[667Client]
+Pick someone on the left to chat
+== Sohbet için soldan birini seç
+
+Pick the entities every group starts from. Select a group on the left or a tile in the preview to take it from other entities.
+== Her grubun başladığı entities'i seç. Başka bir entities'den almak için soldan bir grup veya önizlemeden bir karo seç.
+
+Pick the skin every part starts from. Select a part on the left or in the preview to mix it from another skin.
+== Her parçanın başladığı skini seç. Başka bir skinden karıştırmak için soldan veya önizlemeden bir parça seç.
+
+Pickups
+== Toplanabilirler
+
+[667Client]
+Pill buttons
+== Hap butonlar
+
+[667Client]
+Pill tabs
+== Hap sekmeler
+
+[667Client]
+Ping %.0f ms, jitter %.1f ms · worst input jump %.1f units · %.2f corrections/s
+== Ping %.0f ms, titreme %.1f ms · en kötü girdi sıçraması %.1f birim · %.2f düzeltme/sn
+
+Play
+== Oyna
+
+[667Client]
+Play & controls
+== Oynanış ve kontroller
+
+[667Client]
+Play 150 different maps
+== 150 farklı harita oyna
+
+Play a sound with DM notifications
+== Mesaj bildirimlerinde ses çal
+
+[667Client]
+Play normally for two minutes of movement. Cecen Client measures your inputs and connection and suggests the most stable 667 input settings for you.
+== İki dakikalık hareket boyunca normal oyna. Cecen Client girdilerini ve bağlantını ölçer ve sana en kararlı 667 input ayarlarını önerir.
+
+Player %s has %d hours and %d points
+== %s oyuncusunun %d saati ve %d puanı var
+
+Player Indicator
+== Oyuncu Göstergesi
+
+[667Client]
+Player names
+== Oyuncu isimleri
+
+[667Client]
+Players on a new device whose name has a profile. Move it only when you know it is them.
+== Adının profili olan yeni bir cihazdaki oyuncular. Yalnızca onlar olduğunu biliyorsan taşı.
+
+[667Client]
+Players · %d (%d online)
+== Oyuncular · %d (%d çevrimiçi)
+
+[667Client]
+Playing
+== Çalıyor
+
+[667Client]
+Playing %s
+== %s çalıyor
+
+[667Client]
+Playlist
+== Çalma listesi
+
+[667Client]
+PLAYLIST
+== ÇALMA LİSTESİ
+
+[667Client]
+Plays 7 rounds with your real sensitivity changed between a lower and a higher value.
+== Gerçek hassasiyetin daha düşük ve daha yüksek bir değer arasında değiştirilerek 7 tur oynatılır.
+
+[667Client]
+Playtime
+== Oynama süresi
+
+Points
+== Puanlar
+
+[667Client]
+Power
+== Güç
+
+Practice
+== Antrenman
+
+[667Client]
+Practice binds (shown in-game while practice is on)
+== Antrenman tuşları (antrenman açıkken oyunda gösterilir)
+
+practice local: %s
+== yerel antrenman: %s
+
+Predicted alpha
+== Tahmin edilen saydamlık
+
+Prediction Margin
+== Tahmin Payı
+
+[667Client]
+Prediction offset
+== Tahmin ofseti
+
+[667Client]
+Prediction offset in ticks (1.00 = 20 ms).
+== Tick cinsinden tahmin ofseti (1.00 = 20 ms).
+
+Preparing update...
+== Güncelleme hazırlanıyor...
+
+[667Client]
+Preserve short button presses
+== Kısa tuş basışlarını koru
+
+[667Client]
+Preset
+== Ön ayar
+
+[667Client]
+Press any key to start
+== Başlamak için bir tuşa bas
+
+[667Client]
+Pressed opacity
+== Basılı opaklık
+
+[667Client]
+preview
+== önizleme
+
+Preview built with %d skipped slot(s).
+== Önizleme %d atlanan yuvayla oluşturuldu.
+
+Preview unavailable
+== Önizleme kullanılamıyor
+
+Previous
+== Önceki
+
+[667Client]
+Prism
+== Prizma
+
+Privacy
+== Gizlilik
+
+[667Client]
+Private
+== Özel
+
+Private profile
+== Gizli profil
+
+Profile
+== Profil
+
+[667Client]
+Profile requests
+== Profil istekleri
+
+[667Client]
+Profile, DMs, analysis, challenges, clips
+== Profil, mesajlar, analiz, görevler, klipler
+
+Profiles
+== Profiller
+
+Profiles file
+== Profil dosyası
+
+[667Client]
+Profiles, configs, credits
+== Profiller, yapılandırmalar, emeği geçenler
+
+pts
+== puan
+
+Pulse
+== Nabız
+
+[667Client]
+Quality
+== Kalite
+
+r = Race Time
+== r = Yarış Süresi
+
+[667Client]
+Race, HUD and game settings
+== Yarış, HUD ve oyun ayarları
+
+[667Client]
+Radius
+== Yarıçap
+
+[667Client]
+Radius (tiles)
+== Yarıçap (karo)
+
+[667Client]
+Rain
+== Yağmur
+
+[667Client]
+Rain and spotlight in main menu
+== Ana menüde yağmur ve spot ışığı
+
+[667Client]
+Rain color
+== Yağmur rengi
+
+Rainbow
+== Gökkuşağı
+
+Rainbow hook
+== Gökkuşağı kanca
+
+Rainbow others
+== Diğerleri gökkuşağı
+
+Rainbow speed
+== Gökkuşağı hızı
+
+Rainbow Tees
+== Gökkuşağı Tee'ler
+
+Rainbow weapons
+== Gökkuşağı silahlar
+
+[667Client]
+Raises the offset by this much to make up for a slow connection.
+== Yavaş bir bağlantıyı telafi etmek için ofseti bu kadar artırır.
+
+Random
+== Rastgele
+
+[667Client]
+Rank points
+== Sıralama puanları
+
+[667Client]
+Reach 10 000 KoG points
+== 10 000 KoG puanına ulaş
+
+[667Client]
+Reach 20 000 KoG points
+== 20 000 KoG puanına ulaş
+
+[667Client]
+Reach 5 000 KoG points
+== 5 000 KoG puanına ulaş
+
+[667Client]
+Reach the top 10 of KoG points
+== KoG puanlarında ilk 10'a gir
+
+Reason
+== Sebep
+
+[667Client]
+Recent finishes
+== Son bitişler
+
+[667Client]
+Recent runs
+== Son koşular
+
+Reconnect
+== Yeniden bağlan
+
+[667Client]
+Record the sound
+== Sesi kaydet
+
+[667Client]
+Recording
+== Kayıt
+
+[667Client]
+Recovery code
+== Kurtarma kodu
+
+Red
+== Kırmızı
+
+[667Client]
+Red tone
+== Kırmızı ton
+
+[667Client]
+Reduce jump, hit, spawn and death particles
+== Zıplama, vuruş, doğma ve ölüm parçacıklarını azalt
+
+[667Client]
+Reduce keeps every second particle
+== Azalt her ikinci parçacığı tutar
+
+[667Client]
+Reduce sparkle trails
+== Parıltı izlerini azalt
+
+Refresh
+== Yenile
+
+Refreshing…
+== Yenileniyor…
+
+Reload
+== Yeniden yükle
+
+Reloaded images.
+== Resimler yeniden yüklendi.
+
+Remember instability for longer
+== Dengesizliği daha uzun süre hatırla
+
+Remove [group] [clan]:
+== Kaldır [grup] [klan]:
+
+Remove [group] [name]:
+== Kaldır [grup] [isim]:
+
+Remove apostrophes
+== Kesme işaretlerini kaldır
+
+Remove Bind
+== Tuşu Kaldır
+
+Remove from teammates
+== Takım arkadaşlarından çıkar
+
+Remove Item
+== Öğeyi Kaldır
+
+[667Client]
+Remove picture
+== Resmi kaldır
+
+Remove prediction & antiping in freeze
+== Donmadayken tahmin ve antiping'i kaldır
+
+Remove team clan:
+== Takım klanını kaldır:
+
+Remove team name:
+== Takım ismini kaldır:
+
+Remove war clan:
+== Savaş klanını kaldır:
+
+Remove War Group
+== Savaş Grubunu Kaldır
+
+Remove war name:
+== Savaş ismini kaldır:
+
+[667Client]
+Rename
+== Yeniden adlandır
+
+Render all custom colored feet as white feet skin
+== Tüm özel renkli ayakları beyaz ayak skini olarak çiz
+
+[667Client]
+Render FPS fog rectangle
+== FPS sisi dikdörtgenini çiz
+
+Render ghosts as circles
+== Hayaletleri daire olarak çiz
+
+[667Client]
+Render media previews from chat links
+== Sohbet bağlantılarından medya önizlemeleri göster
+
+Render tiny tees instead of circles
+== Daireler yerine minik tee'ler çiz
+
+Render weapons as the gun sprite
+== Silahları tabanca sprite'ı olarak çiz
+
+[667Client]
+Render while the window is in the background
+== Pencere arka plandayken de çiz
+
+[667Client]
+Rendering
+== Çizim
+
+[667Client]
+Repeat
+== Tekrarla
+
+[667Client]
+Repeating the playlist
+== Çalma listesi tekrarlanıyor
+
+[667Client]
+Repeating the song
+== Şarkı tekrarlanıyor
+
+[667Client]
+Replace your say /pause bind (default: Q) with +specpause (pause/spec radio)
+== say /pause tuşunu (varsayılan: Q) +specpause ile değiştir (duraklat/izle radyo)
+
+[667Client]
+Reply/copy message menu
+== Mesajı yanıtla/kopyala menüsü
+
+[667Client]
+Report after every run
+== Her koşudan sonra rapor ver
+
+[667Client]
+Report duration
+== Rapor süresi
+
+[667Client]
+Repredict on mid-tick hook direction change (may lag)
+== Tick ortasında kanca yönü değişince yeniden tahmin et (kasabilir)
+
+[667Client]
+Repredicts when you change the hook direction in the middle of a tick. Hooks are more accurate, but it can cost FPS.
+== Bir tick'in ortasında kanca yönünü değiştirdiğinde yeniden tahmin yapar. Kancalar daha isabetli olur ama FPS'e mal olabilir.
+
+Request already in progress
+== İstek zaten sürüyor
+
+Reset all
+== Tümünü sıfırla
+
+Reset All
+== Tümünü Sıfırla
+
+Reset part
+== Parçayı sıfırla
+
+[667Client]
+Reset position
+== Konumu sıfırla
+
+Reset position of mouse when opening bindwheel
+== Tuş çarkı açılınca fare konumunu sıfırla
+
+[667Client]
+Reset scale
+== Ölçeği sıfırla
+
+[667Client]
+Responsive input profile
+== Duyarlı girdi profili
+
+[667Client]
+Restore
+== Geri yükle
+
+[667Client]
+Restored. Your profile is loading on this computer.
+== Geri yüklendi. Profilin bu bilgisayarda yükleniyor.
+
+Result
+== Sonuç
+
+[667Client]
+Retry
+== Tekrar dene
+
+Reverse drift direction
+== Kayma yönünü ters çevir
+
+Revert
+== Geri al
+
+Right
+== Sağ
+
+Right jump
+== Sağa zıplama
+
+[667Client]
+Right rail
+== Sağ ray
+
+[667Client]
+Rocket
+== Roket
+
+[667Client]
+Rocket Glow
+== Roket Parıltısı
+
+[667Client]
+Rounding
+== Yuvarlaklık
+
+Run a console command before connect
+== Bağlanmadan önce bir konsol komutu çalıştır
+
+Run a console command on join
+== Katılınca bir konsol komutu çalıştır
+
+[667Client]
+Run Analysis
+== Koşu Analizi
+
+[667Client]
+Runs on top of the game. Esc stops it.
+== Oyunun üstünde çalışır. Esc durdurur.
+
+[667Client]
+Saiko input others
+== Diğerleri için Saiko input
+
+[667Client]
+Saiko input: sends your input as soon as a key changes instead of waiting for the next tick, and predicts your tee ahead by the offset.
+== Saiko input: girdini sonraki tick'i beklemeden tuş değiştiği anda gönderir ve tee'ni ofset kadar ileride tahmin eder.
+
+[667Client]
+Same as the official DDNet client: shows as DDNet with the server and map,
+== Resmi DDNet istemcisiyle aynı: sunucu ve haritayla DDNet olarak görünür,
+
+[667Client]
+Same server
+== Aynı sunucu
+
+[667Client]
+Sampling FPS
+== Örnekleme FPS'i
+
+Saturation
+== Doygunluk
+
+Save & Apply
+== Kaydet ve Uygula
+
+[667Client]
+Save a clip when I finish
+== Bitirince bir klip kaydet
+
+[667Client]
+Save and load
+== Kaydet ve yükle
+
+Save asset before closing?
+== Kapatmadan önce asset kaydedilsin mi?
+
+[667Client]
+Save attempt statistics per map
+== Harita başına deneme istatistiklerini kaydet
+
+[667Client]
+Save clip key
+== Klip kaydetme tuşu
+
+[667Client]
+Save current
+== Şu ankini kaydet
+
+Save replay
+== Tekrarı kaydet
+
+[667Client]
+Save teammates 1 000 times
+== Takım arkadaşlarını 1 000 kez kurtar
+
+[667Client]
+Save teammates 10 000 times
+== Takım arkadaşlarını 10 000 kez kurtar
+
+[667Client]
+Save teammates 100 times
+== Takım arkadaşlarını 100 kez kurtar
+
+[667Client]
+Save teammates 2 500 times
+== Takım arkadaşlarını 2 500 kez kurtar
+
+[667Client]
+Save teammates 250 times
+== Takım arkadaşlarını 250 kez kurtar
+
+[667Client]
+Save teammates 5 000 times
+== Takım arkadaşlarını 5 000 kez kurtar
+
+[667Client]
+Save teammates 50 times
+== Takım arkadaşlarını 50 kez kurtar
+
+[667Client]
+Save teammates 500 times
+== Takım arkadaşlarını 500 kez kurtar
+
+[667Client]
+Save unsent messages
+== Gönderilmemiş mesajları kaydet
+
+[667Client]
+Save your team the most in 10 finished team runs
+== Bitirilen 10 takım koşusunda takımını en çok kurtaran ol
+
+[667Client]
+Save your teammates 100 times in one finished team run
+== Bitirilen tek bir takım koşusunda takım arkadaşlarını 100 kez kurtar
+
+[667Client]
+Save your teammates 30 times in one finished team run
+== Bitirilen tek bir takım koşusunda takım arkadaşlarını 30 kez kurtar
+
+Save/Load Assets
+== Asset Kaydet/Yükle
+
+Save/Load Clan
+== Klanı Kaydet/Yükle
+
+Save/Load Colors
+== Renkleri Kaydet/Yükle
+
+Save/Load Emote
+== İfadeyi Kaydet/Yükle
+
+Save/Load Flag
+== Bayrağı Kaydet/Yükle
+
+Save/Load Name
+== İsmi Kaydet/Yükle
+
+Save/Load Skin
+== Skini Kaydet/Yükle
+
+[667Client]
+Saved
+== Kaydedildi
+
+Saved %d files to %s
+== %d dosya %s konumuna kaydedildi
+
+Saved and applied %s
+== %s kaydedildi ve uygulandı
+
+Saved to %s
+== %s konumuna kaydedildi
+
+Saved with %d missing file(s).
+== %d eksik dosyayla kaydedildi.
+
+[667Client]
+Saved: %d
+== Kaydedildi: %d
+
+Saves
+== Kurtarmalar
+
+Saves on %s: %d
+== %s üzerindeki kayıtlar: %d
+
+Saves/death
+== Kurtarma/ölüm
+
+[667Client]
+Say hello
+== Merhaba de
+
+[667Client]
+sc_assets_market_url is not a valid https:// address
+== sc_assets_market_url geçerli bir https:// adresi değil
+
+sc_custom_sounds_url is not a valid https:// address
+== sc_custom_sounds_url geçerli bir https:// adresi değil
+
+[667Client]
+Scale
+== Ölçek
+
+[667Client]
+Scale by distance
+== Mesafeye göre ölçekle
+
+[667Client]
+Scene
+== Sahne
+
+[667Client]
+Scoreboard scale
+== Skor tablosu ölçeği
+
+[667Client]
+Scoreboard size
+== Skor tablosu boyutu
+
+Screen center line color
+== Ekran orta çizgisi rengi
+
+Screen center line width
+== Ekran orta çizgisi kalınlığı
+
+[667Client]
+Screen shake
+== Ekran sarsıntısı
+
+[667Client]
+Screen, performance, quality
+== Ekran, performans, kalite
+
+Screenshots
+== Ekran görüntüleri
+
+[667Client]
+Scrollbar
+== Kaydırma çubuğu
+
+[667Client]
+Search a name
+== Bir isim ara
+
+[667Client]
+Search players…
+== Oyuncu ara…
+
+Searching…
+== Aranıyor…
+
+[667Client]
+Second color
+== İkinci renk
+
+Second line
+== İkinci satır
+
+Seconds
+== Saniye
+
+[667Client]
+Select a profile to see it here
+== Burada görmek için bir profil seç
+
+Select a random asset
+== Rastgele bir asset seç
+
+Select a sound on the left first.
+== Önce soldan bir ses seç.
+
+[667Client]
+Selected slot
+== Seçili yuva
+
+[667Client]
+Send
+== Gönder
+
+[667Client]
+Send crash, freeze and stutter reports
+== Çökme, donma ve takılma raporları gönder
+
+[667Client]
+Sends your exact mouse position between ticks, so hook and fire aim where the cursor was when you clicked.
+== Tick'ler arasındaki tam fare konumunu gönderir; böylece kanca ve ateş, tıkladığın anda imlecin olduğu yere nişan alır.
+
+[667Client]
+Sensitivity
+== Hassasiyet
+
+[667Client]
+Server
+== Sunucu
+
+Server message
+== Sunucu mesajı
+
+[667Client]
+Server messages
+== Sunucu mesajları
+
+[667Client]
+Set up your Cecen profile first
+== Önce Cecen profilini oluştur
+
+[667Client]
+Set your mouse DPI to see eDPI and mouse travel in cm.
+== eDPI'ı ve cm cinsinden fare hareketini görmek için fare DPI'ını gir.
+
+[667Client]
+Sets the DDNet prediction margin from your connection: the server tells the client how early each input arrived, and the margin follows how much that changes. It rises at once when your connection gets worse and comes down slowly when it is stable again. Your old margin comes back when you turn it off.
+== DDNet tahmin payını bağlantına göre ayarlar: sunucu her girdinin ne kadar erken geldiğini istemciye söyler ve pay bunun ne kadar değiştiğini izler. Bağlantın kötüleşince hemen yükselir, tekrar dengelenince yavaşça düşer. Kapatınca eski payın geri gelir.
+
+[667Client]
+Settings (ms)
+== Ayarlar (ms)
+
+[667Client]
+Settings animation
+== Ayarlar animasyonu
+
+[667Client]
+Settings blocks
+== Ayar blokları
+
+[667Client]
+Settings menu
+== Ayarlar menüsü
+
+[667Client]
+Settings tabs
+== Ayar sekmeleri
+
+[667Client]
+Shadows
+== Gölgeler
+
+Sharing
+== Paylaşım
+
+Shift+click
+== Shift+tık
+
+[667Client]
+Short EGO/KoG server name
+== Kısa EGO/KoG sunucu adı
+
+[667Client]
+Shotgun Glow
+== Pompalı Parıltısı
+
+[667Client]
+Show
+== Göster
+
+[667Client]
+Show a notice to Cecen Client players when I join
+== Katıldığımda Cecen Client oyuncularına bildirim göster
+
+[667Client]
+Show alive teammates
+== Canlı takım arkadaşlarını göster
+
+Show all warlist groups
+== Tüm savaş listesi gruplarını göster
+
+[667Client]
+Show always
+== Her zaman göster
+
+Show any enabled Indicators
+== Etkin göstergeleri göster
+
+Show any enabled outlines
+== Etkin konturları göster
+
+[667Client]
+Show binds on overlay
+== Tuşları kaplamada göster
+
+Show Cecen Client badge next to players
+== Oyuncuların yanında Cecen Client rozetini göster
+
+[667Client]
+Show chat bubbles above players
+== Oyuncuların üstünde sohbet balonları göster
+
+[667Client]
+Show chat bubbles above you
+== Senin üstünde sohbet balonları göster
+
+[667Client]
+Show chat bubbles in demo
+== Demoda sohbet balonları göster
+
+Show clan if war
+== Savaştaysa klanı göster
+
+Show country flags in nameplates
+== İsim etiketlerinde ülke bayraklarını göster
+
+[667Client]
+Show current checkpoint in hud
+== HUD'da mevcut kontrol noktasını göster
+
+[667Client]
+Show current time
+== Şu anki saati göster
+
+[667Client]
+Show delay
+== Gecikmeyi göster
+
+Show DM notifications (7 seconds)
+== Mesaj bildirimlerini göster (7 saniye)
+
+Show dummy position
+== Dummy konumunu göster
+
+Show dummy speed
+== Dummy hızını göster
+
+Show dummy target angle
+== Dummy hedef açısını göster
+
+Show elapsed time
+== Geçen süreyi göster
+
+[667Client]
+Show finished map on EGO
+== EGO'da bitirilen haritayı göster
+
+[667Client]
+Show for
+== Gösterim süresi
+
+[667Client]
+Show FPS counter in game
+== Oyunda FPS sayacını göster
+
+[667Client]
+Show frame time next to the FPS
+== FPS'in yanında kare süresini göster
+
+[667Client]
+Show frozen teammates
+== Donmuş takım arkadaşlarını göster
+
+Show frozen tee display
+== Donmuş tee gösterimini göster
+
+[667Client]
+Show GIFs in chat media
+== Sohbet medyasında GIF'leri göster
+
+[667Client]
+Show hook lines of other players
+== Diğer oyuncuların kanca çizgilerini göster
+
+Show hookline
+== Kanca çizgisini göster
+
+Show katan on frozen players
+== Donmuş oyuncularda katan göster
+
+Show labels on status bar items
+== Durum çubuğu öğelerinde etiketleri göster
+
+Show max FPS
+== Maks. FPS'i göster
+
+[667Client]
+Show milliseconds
+== Milisaniyeleri göster
+
+Show mini vote HUD
+== Mini oylama HUD'unu göster
+
+Show moving tiles in entities
+== Hareketli karoları entities'de göster
+
+[667Client]
+Show numbers on entity tiles
+== Entity karolarında sayıları göster
+
+Show only freeze Players
+== Yalnızca donmuş oyuncuları göster
+
+Show only tags and private messages
+== Yalnızca etiketleri ve özel mesajları göster
+
+[667Client]
+Show other players' chat styles
+== Diğer oyuncuların sohbet stillerini göster
+
+[667Client]
+Show other players' join notices
+== Diğer oyuncuların katılma bildirimlerini göster
+
+[667Client]
+Show other players' styles without animation
+== Diğer oyuncuların stillerini animasyonsuz göster
+
+Show other tees' trails
+== Diğer tee'lerin izlerini göster
+
+[667Client]
+Show percentage
+== Yüzdeyi göster
+
+[667Client]
+Show photos in chat media
+== Sohbet medyasında fotoğrafları göster
+
+Show ping colored circle in nameplates
+== İsim etiketlerinde ping renkli daire göster
+
+Show player count
+== Oyuncu sayısını göster
+
+Show position and angle (mini debug)
+== Konum ve açıyı göster (mini hata ayıklama)
+
+[667Client]
+Show practice overlay
+== Antrenman kaplamasını göster
+
+Show screen center lines
+== Ekran orta çizgilerini göster
+
+Show seconds on clock
+== Saatte saniyeleri göster
+
+Show skin names in nameplate
+== İsim etiketinde skin adlarını göster
+
+[667Client]
+Show song lyrics
+== Şarkı sözlerini göster
+
+[667Client]
+Show spectator nicknames
+== İzleyici takma adlarını göster
+
+Show Spotify badge on nameplates
+== İsim etiketlerinde Spotify rozetini göster
+
+Show status bar
+== Durum çubuğunu göster
+
+[667Client]
+Show the chat
+== Sohbeti göster
+
+[667Client]
+Show the HUD
+== HUD'u göster
+
+Show the pet
+== Evcil hayvanı göster
+
+[667Client]
+Show the weapon panel
+== Silah panelini göster
+
+[667Client]
+Show time
+== Süreyi göster
+
+Show unpredicted ghosts for other players
+== Diğer oyuncular için tahminsiz hayaletleri göster
+
+[667Client]
+Show vote percentage
+== Oylama yüzdesini göster
+
+Show what other Cecen players listen to on Spotify
+== Diğer Cecen oyuncularının Spotify'da ne dinlediğini göster
+
+Show when you are the last alive
+== Son hayatta kalan sen olunca göster
+
+Show your cursor when in free spectate
+== Serbest izlemede imlecini göster
+
+[667Client]
+Shows as Cecen Client or your own Discord app, with your own text and image
+== Kendi yazın ve resminle Cecen Client veya kendi Discord uygulaman olarak görünür
+
+Shows the fastest frame of every half second instead of the average frame rate
+== Ortalama kare hızı yerine her yarım saniyenin en hızlı karesini gösterir
+
+Shrug:
+== Omuz silkme:
+
+[667Client]
+Shuffle
+== Karıştır
+
+[667Client]
+Side panel
+== Yan panel
+
+[667Client]
+Side title
+== Yan başlık
+
+[667Client]
+Silent typing
+== Sessiz yazma
+
+since you joined your team
+== takımına katıldığından beri
+
+Skid
+== Kayma
+
+Skin quality
+== Skin kalitesi
+
+Skin to show on frozen players, empty keeps the default behavior
+== Donmuş oyuncularda gösterilecek skin, boş bırakılırsa varsayılan davranış korunur
+
+[667Client]
+Skip a frame instead of waiting for the GPU
+== GPU'yu beklemek yerine bir kare atla
+
+Slot %d is empty
+== %d. yuva boş
+
+[667Client]
+Slowest frame
+== En yavaş kare
+
+[667Client]
+Small file
+== Küçük dosya
+
+Small image
+== Küçük resim
+
+[667Client]
+Small image text
+== Küçük resim yazısı
+
+Small sens bind
+== Düşük hassasiyet tuşu
+
+small sens off
+== düşük hassasiyet kapalı
+
+small sens on
+== düşük hassasiyet açık
+
+[667Client]
+Smallest
+== En küçük
+
+[667Client]
+Smooth
+== Yumuşak
+
+[667Client]
+Smooth jump start
+== Yumuşak zıplama başlangıcı
+
+[667Client]
+Smooth small prediction corrections (experimental)
+== Küçük tahmin düzeltmelerini yumuşat (deneysel)
+
+[667Client]
+Smoothing
+== Yumuşatma
+
+[667Client]
+Snake
+== Yılan
+
+[667Client]
+Snow
+== Kar
+
+[667Client]
+Snow color
+== Kar rengi
+
+[667Client]
+Snowflakes
+== Kar taneleri
+
+[667Client]
+Social
+== Sosyal
+
+[667Client]
+Soft
+== Yumuşak
+
+[667Client]
+Soft Slate
+== Yumuşak Arduvaz
+
+Solid
+== Düz
+
+sound pack
+== ses paketi
+
+Source
+== Kaynak
+
+Spawn
+== Doğma
+
+Spawns & flags
+== Doğma noktaları ve bayraklar
+
+[667Client]
+Special
+== Özel
+
+Spectate cursor alpha
+== İzleyici imleci saydamlığı
+
+[667Client]
+Spectrum
+== Spektrum
+
+Speedup
+== Hızlandırıcı
+
+[667Client]
+Spend 1 000 hours on servers
+== Sunucularda 1 000 saat geçir
+
+[667Client]
+Spend 100 hours on servers
+== Sunucularda 100 saat geçir
+
+[667Client]
+Spend 500 hours in Cecen Client
+== Cecen Client'ta 500 saat geçir
+
+[667Client]
+SPIN
+== ÇEVİR
+
+[667Client]
+Spin the reels, bet & win
+== Makaraları çevir, bahis yap ve kazan
+
+[667Client]
+Spinning...
+== Dönüyor...
+
+[667Client]
+Spotify code:
+== Spotify kodu:
+
+[667Client]
+Spotify Connect is not available in this build
+== Spotify Connect bu sürümde mevcut değil
+
+[667Client]
+Spotify didn't send the songs, open the playlist again
+== Spotify şarkıları göndermedi, çalma listesini tekrar aç
+
+[667Client]
+Spotify didn't send your playlists, try Refresh
+== Spotify çalma listelerini göndermedi, Yenile'yi dene
+
+[667Client]
+Spotify: Connect control is off
+== Spotify: Connect kontrolü kapalı
+
+[667Client]
+Spotify: connected
+== Spotify: bağlı
+
+[667Client]
+Spotify: connecting...
+== Spotify: bağlanıyor...
+
+[667Client]
+Spotify: not connected
+== Spotify: bağlı değil
+
+[667Client]
+Spreads the position change of a jump over one tick instead of showing it as a single jump.
+== Bir zıplamanın konum değişimini tek sıçrama olarak göstermek yerine bir tick'e yayar.
+
+[667Client]
+Stack animation
+== Yığın animasyonu
+
+Stars
+== Yıldızlar
+
+Start & finish
+== Başlangıç ve bitiş
+
+[667Client]
+Start 1 000 runs
+== 1 000 koşu başlat
+
+Start music in Spotify, Apple Music or your browser
+== Spotify, Apple Music veya tarayıcında müzik başlat
+
+[667Client]
+Started DDNet
+== DDNet'e başladı
+
+[667Client]
+Started DDNet on %s
+== %s tarihinde DDNet'e başladı
+
+[667Client]
+Starts measuring once you join a server
+== Bir sunucuya katılınca ölçmeye başlar
+
+[667Client]
+Starts the response from the exact moment inside the tick the key was pressed, instead of from the start of the next tick.
+== Tepkiyi sonraki tick'in başından değil, tuşun basıldığı tick içindeki tam andan başlatır.
+
+[667Client]
+Static
+== Sabit
+
+[667Client]
+Static color
+== Sabit renk
+
+Stats unavailable
+== İstatistikler kullanılamıyor
+
+Status Bar
+== Durum Çubuğu
+
+Status bar alpha
+== Durum çubuğu saydamlığı
+
+Status Bar Codes:
+== Durum Çubuğu Kodları:
+
+Status bar color
+== Durum çubuğu rengi
+
+Status bar height
+== Durum çubuğu yüksekliği
+
+Status Scheme:
+== Durum Şeması:
+
+Stop
+== Durdur
+
+Stop practice
+== Antrenmanı durdur
+
+Stop spectating
+== İzlemeyi bırak
+
+Stoppers
+== Durdurucular
+
+[667Client]
+Strength
+== Güç
+
+[667Client]
+Style
+== Stil
+
+[667Client]
+Style my name too
+== İsmime de stil uygula
+
+[667Client]
+Sub-Tick aiming
+== Tick altı nişan
+
+[667Client]
+Sub-tick input timing
+== Tick altı girdi zamanlaması
+
+[667Client]
+Sudoku Solved
+== Sudoku Çözüldü
+
+Support ♥
+== Destek ol ♥
+
+[667Client]
+Sure?
+== Emin misin?
+
+[667Client]
+Surface opacity
+== Yüzey opaklığı
+
+[667Client]
+Surface style
+== Yüzey stili
+
+Swap ghosts and normal players
+== Hayaletler ile normal oyuncuları değiştir
+
+Switch dummy
+== Dummy değiştir
+
+Switches
+== Anahtarlar
+
+[667Client]
+Tabbed out
+== Oyundan çıkıldı
+
+Taper trail width
+== İz genişliğini incelt
+
+TClient Developers
+== TClient Geliştiricileri
+
+TClient Links
+== TClient Bağlantıları
+
+TClient Settings
+== TClient Ayarları
+
+[667Client]
+Team points
+== Takım puanları
+
+[667Client]
+Team rank points
+== Takım sıralama puanları
+
+[667Client]
+Team runs
+== Takım koşuları
+
+[667Client]
+Team scoreboard
+== Takım skor tablosu
+
+Team stats
+== Takım istatistikleri
+
+Tee Size
+== Tee Boyutu
+
+Tee trail color
+== Tee iz rengi
+
+Tee Trails
+== Tee İzleri
+
+[667Client]
+teedata.net answered with HTTP %d
+== teedata.net HTTP %d ile yanıt verdi
+
+[667Client]
+teedata.net is receiving too many requests, try again in a minute
+== teedata.net çok fazla istek alıyor, bir dakika sonra tekrar dene
+
+[667Client]
+teedata.net sent a response that could not be read
+== teedata.net okunamayan bir yanıt gönderdi
+
+Tees left alive text
+== Hayatta kalan tee'ler yazısı
+
+Tele
+== Işınlanma
+
+Teleport dummy to cursor
+== Dummy'yi imlece ışınla
+
+Teleport to cursor
+== İmlece ışınlan
+
+Teleporters
+== Işınlayıcılar
+
+[667Client]
+Tell others about yourself
+== Başkalarına kendinden bahset
+
+[667Client]
+Text
+== Yazı
+
+Text alpha
+== Yazı saydamlığı
+
+Text color
+== Yazı rengi
+
+[667Client]
+Text scale
+== Yazı ölçeği
+
+[667Client]
+That device already has a profile of its own
+== O cihazın zaten kendi profili var
+
+[667Client]
+That file is not an image
+== O dosya bir resim değil
+
+[667Client]
+That is not a recovery code: it has 64 letters and digits.
+== Bu bir kurtarma kodu değil: kod 64 harf ve rakamdan oluşur.
+
+That message is already in %s
+== O mesaj zaten %s içinde
+
+[667Client]
+That username is not valid
+== O kullanıcı adı geçerli değil
+
+[667Client]
+The Assets Market is turned off. Enable "Load from teedata.net" to browse assets.
+== Asset Pazarı kapalı. Assetlere göz atmak için "teedata.net'ten yükle"yi etkinleştir.
+
+[667Client]
+The Cecen service is not reachable right now
+== Cecen hizmetine şu an ulaşılamıyor
+
+The command is ran in console not chat
+== Komut sohbette değil konsolda çalıştırılır
+
+[667Client]
+The game's classic chat
+== Oyunun klasik sohbeti
+
+[667Client]
+The highest prediction offset 667 input may use, in ticks (1.00 = 20 ms). Higher feels more instant, but on a bad connection the tee gets corrected back more often.
+== 667 input'un kullanabileceği en yüksek tahmin ofseti, tick cinsinden (1.00 = 20 ms). Yüksek değer daha anlık hissettirir ama kötü bağlantıda tee daha sık geri düzeltilir.
+
+[667Client]
+The picture is too large (max 8 MB)
+== Resim çok büyük (en fazla 8 MB)
+
+[667Client]
+the same app ID and image. Pick Cecen to customize it.
+== aynı uygulama kimliği ve resimle. Özelleştirmek için Cecen'i seç.
+
+The song switches once you leave the game. Connect Spotify in the Cecen settings to switch songs without leaving the game
+== Şarkı oyundan çıkınca değişir. Oyundan çıkmadan şarkı değiştirmek için Cecen ayarlarından Spotify'ı bağla
+
+[667Client]
+The text needs {name} where your name goes.
+== Metinde isminin geleceği yerde {name} olmalı.
+
+These entities could not be loaded.
+== Bu entities yüklenemedi.
+
+[667Client]
+This build can't make MP4s.
+== Bu sürüm MP4 oluşturamıyor.
+
+This game skin could not be loaded.
+== Bu oyun skini yüklenemedi.
+
+[667Client]
+This month
+== Bu ay
+
+[667Client]
+This name's profile belongs to another device. Enter its recovery code under Edit profile, or ask an admin to move it here.
+== Bu ismin profili başka bir cihaza ait. Kurtarma kodunu Profili düzenle altında gir veya bir yöneticiden buraya taşımasını iste.
+
+[667Client]
+This player doesn't use Cecen Client
+== Bu oyuncu Cecen Client kullanmıyor
+
+[667Client]
+This player has no Cecen profile
+== Bu oyuncunun Cecen profili yok
+
+[667Client]
+This player has no Cecen profile yet
+== Bu oyuncunun henüz Cecen profili yok
+
+[667Client]
+This playlist is empty
+== Bu çalma listesi boş
+
+[667Client]
+This profile is private
+== Bu profil gizli
+
+[667Client]
+This server has no votes
+== Bu sunucuda oylama yok
+
+[667Client]
+This server uses a fixed 10 ms margin
+== Bu sunucu sabit 10 ms pay kullanıyor
+
+this year
+== bu yıl
+
+[667Client]
+ticks
+== tick
+
+Tile Outlines
+== Karo Konturları
+
+[667Client]
+Tilt
+== Eğim
+
+[667Client]
+TIME
+== SÜRE
+
+Time checkpoints
+== Süre kontrol noktaları
+
+[667Client]
+Time in Cecen Client
+== Cecen Client'taki süre
+
+[667Client]
+Time left
+== Kalan süre
+
+[667Client]
+Time on the maps
+== Haritalardaki süre
+
+Time until strokes disappear
+== Vuruşların kaybolma süresi
+
+[667Client]
+Timed (30 seconds)
+== Zamanlı (30 saniye)
+
+[667Client]
+Tinted Duotone
+== Renkli Çift Ton
+
+Tiny Tee Size
+== Minik Tee Boyutu
+
+Tiny Tees
+== Minik Tee'ler
+
+[667Client]
+Title
+== Unvan
+
+[667Client]
+TITLE
+== UNVAN
+
+[667Client]
+Title color
+== Unvan rengi
+
+[667Client]
+Title text, up to 24 letters
+== Unvan metni, en fazla 24 harf
+
+[667Client]
+Titles
+== Unvanlar
+
+[667Client]
+Titles are earned in Challenges. Only Cecen Client players see yours, under your name in tab.
+== Unvanlar Görevler'de kazanılır. Seninkini yalnızca Cecen Client oyuncuları, tab ekranında isminin altında görür.
+
+[667Client]
+Today
+== Bugün
+
+today
+== bugün
+
+Toggle between composed preview and raw texture
+== Birleşik önizleme ile ham doku arasında geçiş yap
+
+Toggle ghosts key
+== Hayaletleri aç/kapat tuşu
+
+[667Client]
+Toggle practice
+== Antrenmanı aç/kapat
+
+Toggles
+== Anahtarlar
+
+[667Client]
+Too many messages, wait a minute
+== Çok fazla mesaj, bir dakika bekle
+
+Tools
+== Araçlar
+
+[667Client]
+Top
+== Üst
+
+Trail alpha
+== İz saydamlığı
+
+[667Client]
+Trail image
+== İz resmi
+
+Trail length
+== İz uzunluğu
+
+[667Client]
+Trail size
+== İz boyutu
+
+Trail width
+== İz genişliği
+
+Translate ID:
+== Çeviri kimliği:
+
+Translate:
+== Çevir:
+
+Translated %s's last %d messages
+== %s oyuncusunun son %d mesajı çevrildi
+
+Translated %s's last message
+== %s oyuncusunun son mesajı çevrildi
+
+Translated text hidden due to streamer mode
+== Çevrilen metin yayıncı modu nedeniyle gizlendi
+
+Translated the last %d messages
+== Son %d mesaj çevrildi
+
+Translated the last message
+== Son mesaj çevrildi
+
+Translation failed: %s
+== Çeviri başarısız: %s
+
+Translation failed; message was not sent
+== Çeviri başarısız; mesaj gönderilmedi
+
+Translation failed; message was not sent: %s
+== Çeviri başarısız; mesaj gönderilmedi: %s
+
+Translation queue is busy; message was not sent
+== Çeviri sırası meşgul; mesaj gönderilmedi
+
+Translation queue is full
+== Çeviri sırası dolu
+
+Translation timed out
+== Çeviri zaman aşımına uğradı
+
+Translation timed out; message was not sent
+== Çeviri zaman aşımına uğradı; mesaj gönderilmedi
+
+[667Client]
+Trending
+== Gündemde
+
+Tune zone
+== Ayar bölgesi
+
+[667Client]
+Turn it on to save clips with a key or on finish.
+== Bir tuşla veya bitişte klip kaydetmek için aç.
+
+[667Client]
+Turn off the Cecen Client features that are on by default
+== Cecen Client'ın varsayılan olarak açık özelliklerini kapat
+
+[667Client]
+Turn on direct messages above to use your inbox
+== Gelen kutunu kullanmak için yukarıdan özel mesajları aç
+
+[667Client]
+Turn: Black
+== Sıra: Siyah
+
+[667Client]
+Turn: White
+== Sıra: Beyaz
+
+[667Client]
+Turns off V-Sync, removes the update rate limit and enables the low latency options above
+== V-Sync'i kapatır, güncelleme hızı sınırını kaldırır ve yukarıdaki düşük gecikme seçeneklerini açar
+
+[667Client]
+Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server.
+== Girdi Sıçrama Önleme'yi açar: bir oyun tick'inden (20 ms) kısa basışlar da sunucuya ulaşır.
+
+[667Client]
+Type a name first.
+== Önce bir isim yaz.
+
+[667Client]
+Type to search settings
+== Ayarlarda aramak için yaz
+
+[667Client]
+UI
+== Arayüz
+
+[667Client]
+UI background
+== Arayüz arka planı
+
+[667Client]
+UI color theme
+== Arayüz renk teması
+
+[667Client]
+UI scale
+== Arayüz ölçeği
+
+Unable to delete the asset '%s'
+== '%s' asset'i silinemedi
+
+Unable to save demo
+== Demo kaydedilemedi
+
+Uncertainty duration
+== Belirsizlik süresi
+
+Unflip:
+== Geri çevir:
+
+Unfreeze
+== Çözülme
+
+Unfreeze & undeep
+== Çözülme ve derinden çıkma
+
+Unfriend
+== Arkadaşlıktan çıkar
+
+Unhook & hook
+== Kancayı bırak ve kancala
+
+Unhookable
+== Kancalanamaz
+
+Unknown artist
+== Bilinmeyen sanatçı
+
+[667Client]
+unlimited
+== sınırsız
+
+Unmute:
+== Sesi aç:
+
+Unpredicted alpha
+== Tahminsiz saydamlık
+
+[667Client]
+Unsupported video codec.
+== Desteklenmeyen video codec'i.
+
+Update downloaded
+== Güncelleme indirildi
+
+Update failed
+== Güncelleme başarısız
+
+[667Client]
+Update rate
+== Güncelleme hızı
+
+[667Client]
+Use
+== Kullan
+
+Use 12 hour clock
+== 12 saatlik saat kullan
+
+[667Client]
+Use a direct image link ending in .png or .jpg, like https://i.imgur.com/abc.png
+== .png veya .jpg ile biten doğrudan bir resim bağlantısı kullan, ör. https://i.imgur.com/abc.png
+
+[667Client]
+Use custom colors
+== Özel renkler kullan
+
+Use left mouse to select
+== Seçmek için sol tık kullan
+
+Use middle mouse select without copy
+== Kopyalamadan seçmek için orta tık kullan
+
+Use new smoothing algorithm
+== Yeni yumuşatma algoritmasını kullan
+
+Use only letters, numbers, spaces, - and _ in the name.
+== İsimde yalnızca harf, rakam, boşluk, - ve _ kullan.
+
+Use right mouse to swap with selected
+== Seçiliyle yer değiştirmek için sağ tık kullan
+
+Use skins instead of ninja tees
+== Ninja tee'ler yerine skin kullan
+
+Use translate_to_language TR or translate_to_language EN
+== translate_to_language TR veya translate_to_language EN kullan
+
+Use warlist colors instead of regular colors
+== Normal renkler yerine savaş listesi renklerini kullan
+
+Use warlist groups for indicator
+== Gösterge için savaş listesi gruplarını kullan
+
+[667Client]
+User Customization
+== Kullanıcı Özelleştirme
+
+v = Velocity
+== v = Hız
+
+[667Client]
+V-Sync (adds input delay)
+== V-Sync (girdi gecikmesi ekler)
+
+[667Client]
+V-Sync and FSAA add input delay
+== V-Sync ve FSAA girdi gecikmesi ekler
+
+[667Client]
+Variables:
+== Değişkenler:
+
+[667Client]
+Vertical offset
+== Dikey ofset
+
+[667Client]
+Victory
+== Zafer
+
+[667Client]
+Video backgrounds are unavailable in this build.
+== Video arka planları bu sürümde kullanılamıyor.
+
+Virtual joystick which only aims and moves the mouse pointer relatively.
+== Yalnızca nişan alan ve fare imlecini göreli hareket ettiren sanal joystick.
+
+[667Client]
+Visible area (%)
+== Görünür alan (%)
+
+Visual
+== Görsel
+
+Visual & HUD
+== Görsel ve HUD
+
+[667Client]
+Visualizer
+== Görselleştirici
+
+[667Client]
+Visualizer grows from
+== Görselleştirici buradan büyür
+
+Visuals
+== Görseller
+
+[667Client]
+Visuals QoL
+== Görsel Kolaylıklar
+
+[667Client]
+Visuals, gameplay, cosmetics
+== Görseller, oynanış, kozmetikler
+
+[667Client]
+Volume and audio device
+== Ses düzeyi ve ses aygıtı
+
+Volume is not available
+== Ses düzeyi kullanılamıyor
+
+Vote
+== Oyla
+
+Vote in progress
+== Oylama sürüyor
+
+[667Client]
+W/S or Up/Down to move paddle
+== Raketi hareket ettirmek için W/S veya Yukarı/Aşağı
+
+Wait %d s before the next invite
+== Sonraki davetten önce %d sn bekle
+
+wants you on
+== seni şurada istiyor:
+
+War Entries
+== Savaş Girdileri
+
+War Groups
+== Savaş Grupları
+
+War List
+== Savaş Listesi
+
+Warlist
+== Savaş listesi
+
+warning
+== uyarı
+
+[667Client]
+Waves
+== Dalgalar
+
+Weapon panel
+== Silah paneli
+
+Weapon switch
+== Silah değiştirme
+
+[667Client]
+Wear it right away
+== Hemen tak
+
+[667Client]
+Wear title
+== Unvanı tak
+
+[667Client]
+Wearing
+== Takılı
+
+[667Client]
+Wears
+== Takıyor
+
+[667Client]
+Wears no title
+== Unvan takmıyor
+
+[667Client]
+Weather
+== Hava durumu
+
+Wheel animate
+== Çark animasyonu
+
+[667Client]
+When the server disagrees with the prediction, the difference is faded out over this many milliseconds instead of snapping. 0 snaps instantly.
+== Sunucu tahminle uyuşmadığında fark, aniden atlamak yerine bu kadar milisaniyede yumuşatılır. 0 anında atlar.
+
+[667Client]
+When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing.
+== Sunucu tee'ni tahmine karşı biraz hareket ettirdiğinde fark, aniden atlamak yerine yaklaşık 45 ms'de yumuşatılır. Büyük düzeltmeler yine anında olur. 667 input kendi düzeltme yumuşatmasını kullanır.
+
+[667Client]
+While Cecen Client is in beta, crashes, freezes, stutters and lag are sent to the Cecen team with your name, the server, the map, your system and a few settings, so they can be fixed
+== Cecen Client betadayken çökme, donma, takılma ve gecikmeler düzeltilebilmeleri için isminle, sunucu, harita, sistemin ve birkaç ayarla Cecen ekibine gönderilir
+
+[667Client]
+While playing
+== Oynarken
+
+Whisper
+== Fısılda
+
+White feet
+== Beyaz ayaklar
+
+[667Client]
+White Wins
+== Beyaz Kazandı
+
+[667Client]
+Windowed: switch to fullscreen to allow macOS Game Mode
+== Pencereli: macOS Oyun Modu için tam ekrana geç
+
+[667Client]
+Winner: Black
+== Kazanan: Siyah
+
+[667Client]
+Winner: White
+== Kazanan: Beyaz
+
+[667Client]
+Worked out from your stats on this computer. A title once earned stays yours; wear it here or in User Customization.
+== Bu bilgisayardaki istatistiklerinden hesaplanır. Kazanılan unvan senin kalır; burada veya Kullanıcı Özelleştirme'de tak.
+
+[667Client]
+Works like the official DDNet client: shows as DDNet with the server and map
+== Resmi DDNet istemcisi gibi çalışır: sunucu ve haritayla DDNet olarak görünür
+
+[667Client]
+Write a message…
+== Bir mesaj yaz…
+
+yesterday
+== dün
+
+[667Client]
+You
+== Sen
+
+You earned a new title. Wear it in User Customization.
+== Yeni bir unvan kazandın. Kullanıcı Özelleştirme'de tak.
+
+You earned new titles. Wear them in User Customization.
+== Yeni unvanlar kazandın. Kullanıcı Özelleştirme'de tak.
+
+You finished it %d×
+== %d kez bitirdin
+
+You finished it %d× · best %s
+== %d kez bitirdin · en iyi %s
+
+You got the %s badge, it shows next to your name
+== %s rozetini aldın, isminin yanında görünür
+
+You got the title %s, it is on you now
+== %s unvanını aldın, şu an üzerinde
+
+You got the title %s. Wear it in User Customization.
+== %s unvanını aldın. Kullanıcı Özelleştirme'de tak.
+
+[667Client]
+You have no titles yet. Earn them by finishing challenges.
+== Henüz unvanın yok. Görevleri tamamlayarak kazan.
+
+You have unsaved changes.
+== Kaydedilmemiş değişikliklerin var.
+
+You voted no
+== Hayır oyu verdin
+
+You voted yes
+== Evet oyu verdin
+
+[667Client]
+You Win
+== Kazandın
+
+[667Client]
+Your Cecen Client badges and how they show next to names. This page is being built.
+== Cecen Client rozetlerin ve isimlerin yanında nasıl göründükleri. Bu sayfa yapım aşamasında.
+
+[667Client]
+Your Cecen profile
+== Cecen profilin
+
+[667Client]
+Your clips
+== Kliplerin
+
+[667Client]
+Your current sensitivity is saved and restored if you stop the test.
+== Mevcut hassasiyetin kaydedilir ve testi durdurursan geri yüklenir.
+
+[667Client]
+Your flying hook is drawn this much further along its way, never past the first wall. Only what you see changes: the hook still grabs when the server says so. 100% is off.
+== Uçan kancan yolunda bu kadar daha ileride çizilir, asla ilk duvarı geçmez. Yalnızca gördüğün değişir: kanca yine sunucu ne zaman derse o zaman tutar. %100 kapalı demektir.
+
+[667Client]
+Your playlists
+== Çalma listelerin
+
+Your profile
+== Profilin
+
+[667Client]
+Your profile belongs to this computer. Keep this code somewhere safe and never share it:
+== Profilin bu bilgisayara ait. Bu kodu güvenli bir yerde sakla ve asla paylaşma:
+
+[667Client]
+Your tee, skin and colors
+== Tee'n, skinin ve renklerin
+
+Yours
+== Seninki
+
+z = Zoom
+== z = Yakınlaştırma
+
+[667Client]
+Zero delay
+== Sıfır gecikme
+
+[667Client]
+Zoom %
+== Yakınlaştırma %
+
+[667Client]
+Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps.
+== Katıldığında ve yakınlaştırmayı sıfırladığında kullanılan yakınlaştırma seviyesi. 0.1 adımlar için Ctrl (macOS'ta Cmd) basılı tutup kaydır.
+
+— join a KoG server
+== — bir KoG sunucusuna katıl
+
+[AntiPing: predict other players]
+All
+== Hepsi
+
+[AntiPing: predict other players]
+Interact
+== Etkileşim
+
+[AntiPing: predict other players]
+Off
+== Kapalı
+
+[Direct touch input]
+Relative aim
+== Göreli nişan
+
+[Hammer Mode]
+Rotate with cursor
+== İmleçle döndür
+
+[Hammer Mode]
+Rotate with cursor like gun
+== Silah gibi imleçle döndür
+
+[Important alert message]
+Tap to dismiss…
+== Kapatmak için dokun…
+
+[Outlines]
+Width
+== Genişlik
+
+[Predefined touch button behaviors]
+Joystick Relative Aim
+== Göreli Nişan Joystick'i
+
+[bgdraw]
+Failed to create bgdraw folder
+== bgdraw klasörü oluşturulamadı
+
+[bgdraw]
+Loaded %d items
+== %d öğe yüklendi
+
+[bgdraw]
+Loaded %d items (discarded %d items)
+== %d öğe yüklendi (%d öğe atıldı)
+
+[bgdraw]
+No changes since last save
+== Son kayıttan beri değişiklik yok
+
+[bgdraw]
+No items to write
+== Yazılacak öğe yok
+
+[bgdraw]
+Writing item %d failed
+== %d. öğe yazılamadı
+
+[bgdraw]
+Written %d items
+== %d öğe yazıldı
+
+[data_version.h]
+You have probably only installed the TClient DDNet.exe which is not supported, please use the entire TClient folder
+== Muhtemelen desteklenmeyen yalnızca TClient DDNet.exe dosyasını yükledin, lütfen tüm TClient klasörünü kullan
+
+[667Client]
+Crown
+== Taç
+
+[667Client]
+Developer
+== Geliştirici
+
+[667Client]
+Lightning
+== Şimşek
+
+[667Client]
+Knife
+== Bıçak
+
+[667Client]
+King
+== Kral
+
+[667Client]
+Demon
+== İblis
+
+[667Client]
+Fire
+== Ateş
+
+[667Client]
+Diamond
+== Elmas
+
+
+[667Client]
+Show teammates
+== Takım arkadaşlarını göster
+
+[667Client]
+Show teammates (rotates when more than 3)
+== Takım arkadaşlarını göster (3'ten fazlaysa sırayla döner)
+
+[667Client]
+Disabled
+== Devre dışı
+
+[667Client]
+%d of %d unlocked
+== %d/%d açık
+
+[667Client]
+%d worn
+== %d takılı
+
+[667Client]
+Unlocked
+== Açık
+
+[667Client]
+Locked
+== Kilitli
+
+[667Client]
+Default badge
+== Varsayılan rozet
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== Her Cecen Client oyuncusunda bu rozet var: iç içe geçmiş iki C.
+
+[667Client]
+Everyone
+== Herkes
+
+[667Client]
+VIP badges
+== VIP rozetleri
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== Cecen ekibi verir. Sende olanlardan istediğin kadarını takabilirsin.
+
+[667Client]
+Take off
+== Çıkar
+
+[667Client]
+Wear
+== Tak
+
+[667Client]
+Only VIP
+== Sadece VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== Taktığın rozetler skor tablosunda ve Cecen Social kartında adının yanında, her Cecen Client oyuncusuna görünür.
+
+[667Client]
+Live, with the menu's own frames
+== Canlı, menünün kendi kareleriyle
+
+[667Client]
+Join messages
+== Giriş mesajları
+
+[667Client]
+Hide join messages of
+== Giriş mesajlarını gizle
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== İsimleri virgülle ayır. Bu oyuncuların giriş ve çıkış satırları sohbette gösterilmez.
+
+[667Client]
+name1, name2
+== isim1, isim2
+
+[667Client]
+Modern Vote Pop-up
+== Modern Oylama Pop-up'ı
+
+[667Client]
+Modern Weapon Panel
+== Modern Silah Paneli
+
+[667Client]
+Modern Vote Panel
+== Modern Oylama Paneli

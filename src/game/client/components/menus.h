@@ -610,6 +610,7 @@ protected:
 	void RenderServerControl(CUIRect MainView);
 	bool RenderServerControlKick(CUIRect MainView, bool FilterSpectators, bool UpdateScroll);
 	bool RenderServerControlServer(CUIRect MainView, bool UpdateScroll);
+	bool RenderCecenVoteOptions(CUIRect MainView, bool UpdateScroll); // 667client
 	void RenderIngameHint();
 
 	// found in menus_browser.cpp
@@ -866,10 +867,11 @@ public:
 		SETTINGS_CREDITS,
 		SETTINGS_ANALYSIS, // 667client
 		SETTINGS_CHALLENGES, // 667client
+		SETTINGS_CLIPS, // 667client
 		SETTINGS_LENGTH,
 	};
 	// 667client: the Cecen Social pages, which share one entry in the settings navigation
-	static bool IsSocialPage(int Page) { return Page == SETTINGS_SOCIAL || Page == SETTINGS_DM || Page == SETTINGS_ANALYSIS || Page == SETTINGS_CHALLENGES; }
+	static bool IsSocialPage(int Page) { return Page == SETTINGS_SOCIAL || Page == SETTINGS_DM || Page == SETTINGS_ANALYSIS || Page == SETTINGS_CHALLENGES || Page == SETTINGS_CLIPS; }
 
 	enum
 	{
@@ -1066,6 +1068,8 @@ private:
 	void RenderSettingsCecenAnalysis(CUIRect MainView); // 667client
 	void RenderSettingsSixClientUserCustomization(CUIRect MainView); // 667client
 	void RenderSettingsCecenChallenges(CUIRect MainView); // 667client
+	void RenderSettingsSixClientBadges(CUIRect MainView); // 667client
+	void RenderSettingsCecenClips(CUIRect MainView); // 667client: saved clips, their settings and MP4 export
 	void RenderSettingsSixClientOthers(CUIRect MainView);
 	// 667client
 	void RenderSettingsSixClientFun(CUIRect MainView);
@@ -1114,7 +1118,10 @@ private:
 	void RenderSettingsCecenUi(CUIRect MainView); // 667client
 	void RenderSettingsRestartBar(CUIRect RestartBar); // 667client
 	void OpenSocialProfile(const char *pName); // 667client
+	void ShowCecenProfile(const char *pName); // 667client: opens Cecen Social on this player's profile
+	void RenderCecenAdmin(CUIRect MainView); // 667client: the admin tab of Cecen Social
 	float RenderSocialCard(CUIRect View, const struct SSocialCard &Card, bool Own, bool Measure); // 667client
+	static CUi::EPopupMenuFunctionResult PopupFriendCard(void *pContext, CUIRect View, bool Active); // 667client: the card a click on a friend in Cecen Social opens
 	void RenderSettingsSixClientAssetsEditor(CUIRect MainView);
 	void RenderSettingsSixClientSensitivity(CUIRect MainView);
 	void RenderSixClientGameSkinEditor(CUIRect MainView);

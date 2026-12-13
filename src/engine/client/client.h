@@ -205,7 +205,9 @@ class CClient : public IClient, public CDemoPlayer::IListener
 	CSnapshotStorage m_aSnapshotStorage[NUM_DUMMIES];
 	int64_t m_aLastSnapshotArrival[NUM_DUMMIES] = {}; // 667client
 	int m_aInputTimingLateness[INPUT_TIMING_HISTORY] = {}; // 667client
+	int m_aInputTimeLeft[INPUT_TIMING_HISTORY] = {}; // 667client: ms an input got to the server before its tick
 	int64_t m_InputTimingCount = 0; // 667client
+	int EarlyInputWindowMs() const; // 667client: zero delay
 	CSnapshotStorage::CHolder *m_aapSnapshots[NUM_DUMMIES][NUM_SNAPSHOT_TYPES];
 
 	int m_aReceivedSnapshots[NUM_DUMMIES] = {0, 0};

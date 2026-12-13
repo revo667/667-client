@@ -443,9 +443,26 @@ void CClient::SendInput()
 // 667client: zero delay. Input that changes between two ticks goes out right away instead of with
 // the next tick's input. The server moves a tee with the first input it got for a tick, so movement
 // can only take the current tick while nothing was sent for it yet and the input still gets there
-// before the server runs it (inside the prediction margin); then it counts a tick sooner, and the
-// local prediction uses it too. Otherwise movement waits for the next tick as usual, but a shot or
-// weapon switch still goes out at once: the server fires on every input it gets.
+// before the server runs it; then it counts a tick sooner, and the local prediction uses it too.
+// Otherwise movement waits for the next tick as usual, but a shot or weapon switch still goes out at
+// once: the server fires on every input it gets, and the prediction fires it on the same tick.
+//
+// How early the input reaches the server is not the prediction margin but what the server reported
+// for the last inputs (EarlyInputWindowMs). With the margin alone, a packet that took a few ms
+// longer than usual got to the server after its tick: the server moved the tee a tick later than
+// the prediction did and the next snapshot pulled it back, which shook the tee and the camera.
+int CClient::EarlyInputWindowMs() const
+{
+	const int64_t Count = std::min<int64_t>(m_InputTimingCount, 25);
+	if(Count < 10)
+		return 0;
+	int MinTimeLeft = std::numeric_limits<int>::max();
+	for(int64_t i = m_InputTimingCount - Count; i < m_InputTimingCount; i++)
+		MinTimeLeft = std::min(MinTimeLeft, m_aInputTimeLeft[i % INPUT_TIMING_HISTORY]);
+	// keep a few ms for the packets that come later than the recent ones
+	return std::min(MinTimeLeft, PredictionMargin()) - 3;
+}
+
 bool CClient::SendEarlyInput()
 {
 	const int Conn = g_Config.m_ClDummy;
@@ -457,7 +474,8 @@ bool CClient::SendEarlyInput()
 	int Size = 0;
 	bool Claim = false;
 	const float IntraMs = m_aPredIntraTick[Conn] * 1000.0f / GameTickSpeed();
-	if(IntraMs + 2.0f < PredictionMargin())
+	const bool InTime = IntraMs < EarlyInputWindowMs();
+	if(InTime)
 	{
 		Claim = true;
 		for(const auto &Input : m_aInputs[Conn])
@@ -492,6 +510,7 @@ bool CClient::SendEarlyInput()
 			Msg.AddInt(aData[k]);
 	}
 
+	bool Repredict = Claim;
 	if(Claim)
 	{
 		const int64_t Now = time_get();
@@ -504,8 +523,29 @@ bool CClient::SendEarlyInput()
 		Input.m_Early = true;
 		m_aCurrentInput[Conn] = (m_aCurrentInput[Conn] + 1) % 200;
 	}
+	else if(InTime && Size >= (int)sizeof(CNetObj_PlayerInput))
+	{
+		// The shot reaches the server before this tick runs and fires there right away, while the
+		// prediction would only fire it with the next tick's input: the predicted bullet, grenade or
+		// laser started a tick late and jumped when the snapshot came. Fire it on this tick here too.
+		for(auto &Input : m_aInputs[Conn])
+		{
+			if(Input.m_Tick != Tick)
+				continue;
+			CNetObj_PlayerInput *pStored = (CNetObj_PlayerInput *)Input.m_aData;
+			const CNetObj_PlayerInput *pEarly = (const CNetObj_PlayerInput *)aData;
+			pStored->m_Fire = pEarly->m_Fire;
+			pStored->m_WantedWeapon = pEarly->m_WantedWeapon;
+			pStored->m_NextWeapon = pEarly->m_NextWeapon;
+			pStored->m_PrevWeapon = pEarly->m_PrevWeapon;
+			pStored->m_TargetX = pEarly->m_TargetX;
+			pStored->m_TargetY = pEarly->m_TargetY;
+			Repredict = true;
+			break;
+		}
+	}
 	SendMsg(Conn, &Msg, MSGFLAG_FLUSH);
-	return Claim;
+	return Repredict;
 }
 
 const char *CClient::LatestVersion() const
@@ -2269,6 +2309,7 @@ void CClient::ProcessServerPacket(CNetChunk *pPacket, int Conn, bool Dummy)
 					{
 						const int MarginMs = (int)(m_aInputs[Conn][k].m_PredictionMargin * 1000 / time_freq());
 						m_aInputTimingLateness[m_InputTimingCount % INPUT_TIMING_HISTORY] = MarginMs - TimeLeft;
+						m_aInputTimeLeft[m_InputTimingCount % INPUT_TIMING_HISTORY] = TimeLeft;
 						m_InputTimingCount++;
 					}
 					// 667client
@@ -4327,11 +4368,12 @@ void CClient::SaveReplay(const int Length, const char *pFilename)
 		{
 			char aTimestamp[20];
 			str_timestamp(aTimestamp, sizeof(aTimestamp));
-			str_format(aFilename, sizeof(aFilename), "demos/replays/%s_%s_(replay).demo", GameClient()->Map()->BaseName(), aTimestamp);
+			// 667client: saved replays are Cecen Instant Clips; the recording they are cut from stays in demos/replays
+			str_format(aFilename, sizeof(aFilename), "demos/Cecen Instant Clips/%s_%s_(replay).demo", GameClient()->Map()->BaseName(), aTimestamp);
 		}
 		else
 		{
-			str_format(aFilename, sizeof(aFilename), "demos/replays/%s.demo", pFilename);
+			str_format(aFilename, sizeof(aFilename), "demos/Cecen Instant Clips/%s.demo", pFilename); // 667client
 			IOHANDLE Handle = m_pStorage->OpenFile(aFilename, IOFLAG_WRITE, IStorage::TYPE_SAVE);
 			if(!Handle)
 			{

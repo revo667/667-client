@@ -153,7 +153,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		Localize("Configs"), // TClient
 		Localize("Credits"),
 		Localize("Analysis"), // 667client
-		Localize("Challenges")}; // 667client
+		Localize("Challenges"), // 667client
+		Localize("Clips")}; // 667client
 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
 	const int TabCorners = IGraphics::CORNER_R;
 
@@ -181,8 +182,8 @@ void CMenus::RenderSettings(CUIRect MainView)
 		MainView.HSplitTop(24.0f, &SocialTabs, &MainView);
 		MainView.HSplitTop(10.0f, nullptr, &MainView);
 		SocialTabs.VSplitLeft(std::min(560.0f, SocialTabs.w), &SocialTabs, nullptr);
-		static CButtonContainer s_aSocialTabButtons[4];
-		const int aSocialPages[] = {SETTINGS_SOCIAL, SETTINGS_DM, SETTINGS_ANALYSIS, SETTINGS_CHALLENGES};
+		static CButtonContainer s_aSocialTabButtons[5];
+		const int aSocialPages[] = {SETTINGS_SOCIAL, SETTINGS_DM, SETTINGS_ANALYSIS, SETTINGS_CHALLENGES, SETTINGS_CLIPS};
 		const float SocialTabWidth = SocialTabs.w / std::size(aSocialPages);
 		for(int Tab = 0; Tab < (int)std::size(aSocialPages); ++Tab)
 		{

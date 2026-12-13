@@ -906,7 +906,13 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 					TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 					FriendRoom = HeartGap + Player.m_FriendMark.Width();
 				}
-				const float NameMaxWidth = std::max(NameLength - (NameTextOffset - NameOffset) - FriendRoom - (pMusic ? SpotifySize + SpotifyGap : 0.0f), 0.0f);
+				// the badges the player wears, after the name
+				const unsigned WornBadges = GameClient()->m_ClientIndicator.BadgesInGame(pInfo->m_ClientId);
+				const float BadgeSize = FontSize * 0.85f;
+				const float BadgeGap = FontSize * 0.3f;
+				const float BadgesW = WornBadges ? CecenSocial::RenderBadges(Ui(), WornBadges, 0.0f, 0.0f, BadgeSize, true) : 0.0f;
+				const float BadgesRoom = BadgesW > 0.0f ? BadgeGap + BadgesW : 0.0f;
+				const float NameMaxWidth = std::max(NameLength - (NameTextOffset - NameOffset) - FriendRoom - BadgesRoom - (pMusic ? SpotifySize + SpotifyGap : 0.0f), 0.0f);
 				Player.m_Name.Update(TextRender(), aBuf, FontSize, NameMaxWidth, TEXTFLAG_RENDER | TEXTFLAG_ELLIPSIS_AT_END);
 				// 667client: a Cecen Client player's title sits under the name in a smaller line
 				const SCecenLook *pLook = g_Config.m_ScShowTitles ? GameClient()->m_ClientIndicator.LookInGame(pInfo->m_ClientId) : nullptr;
@@ -922,10 +928,18 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 				}
 				if(Friend)
 					Player.m_FriendMark.Render(TextRender(), vec2(NameTextOffset + Player.m_Name.Width() + HeartGap, TextY + NameShift + (FontSize - HeartSize) * 0.5f), ColorRGBA(1.0f, 0.3f, 0.35f, TextColor.a));
+				if(BadgesW > 0.0f)
+				{
+					const float BadgesX = NameTextOffset + Player.m_Name.Width() + FriendRoom + BadgeGap;
+					const float BadgesY = Row.y + (Row.h - BadgeSize) / 2.0f + NameShift;
+					CecenSocial::RenderBadges(Ui(), WornBadges, BadgesX, BadgesY, BadgeSize);
+					if(m_MouseUnlocked)
+						CecenSocial::BadgeTooltips(Ui(), WornBadges, BadgesX, BadgesY, BadgeSize);
+				}
 				if(pMusic)
 				{
 					const bool Listening = GameClient()->m_ClientIndicator.IsListeningTo(ClientData.m_aName);
-					const CUIRect SpotifyRect = {NameTextOffset + Player.m_Name.Width() + FriendRoom + SpotifyGap, Row.y + (Row.h - SpotifySize) / 2.0f, SpotifySize, SpotifySize};
+					const CUIRect SpotifyRect = {NameTextOffset + Player.m_Name.Width() + FriendRoom + BadgesRoom + SpotifyGap, Row.y + (Row.h - SpotifySize) / 2.0f, SpotifySize, SpotifySize};
 					GameClient()->m_ClientIndicator.RenderSpotifyIcon(SpotifyRect.x, SpotifyRect.y, SpotifyRect.w, (pMusic->m_Playing || Listening ? 1.0f : 0.5f) * TextColor.a);
 					if(m_MouseUnlocked)
 					{
@@ -1374,13 +1388,22 @@ float CScoreboard::CScoreboardPopupContext::CardHeaderHeight()
 	return CARD_HEADER;
 }
 
+// a player in a team gets the team stats tiles under the hours and points tiles
+static bool PopupInTeam(CGameClient *pGameClient, int ClientId)
+{
+	const int Team = pGameClient->m_Teams.Team(ClientId);
+	return Team != TEAM_FLOCK && Team != TEAM_SUPER;
+}
+
 float CScoreboard::CScoreboardPopupContext::CardDetailsHeight(CGameClient *pGameClient, int ClientId)
 {
 	float Height = CARD_GAP + CARD_CHIP + CARD_GAP + CARD_SECTION + CARD_TILE;
+	// in a team the team tiles come under the hours and points tiles
+	if(PopupInTeam(pGameClient, ClientId))
+		Height += CARD_GAP + CARD_SECTION + CARD_TILE;
 	const SSocialCard *pCard = PopupProfile(pGameClient, ClientId);
 	if(pCard && pCard->m_Private)
 		return Height + CARD_GAP + 12.0f;
-	Height += CARD_GAP + 14.0f;
 	if(pCard)
 	{
 		const float Bio = CardBioHeight(pGameClient, *pCard);
@@ -1587,8 +1610,84 @@ void CScoreboard::CScoreboardPopupContext::RenderCardDetails(CUIRect Details)
 	}
 	Y += CARD_CHIP + CARD_GAP;
 
-	// what the team scoreboard counted since you joined your team
+	struct STile
 	{
+		const char *m_pName;
+		int m_Value;
+		const char *m_pText;
+		ColorRGBA m_Color;
+	};
+	auto &&DrawTiles = [&](const STile *pTiles, int NumTiles) {
+		const float Gap = 4.0f;
+		const float TileW = (Width - Gap * (NumTiles - 1)) / NumTiles;
+		for(int i = 0; i < NumTiles; i++)
+		{
+			const STile &Tile = pTiles[i];
+			CUIRect Rect = {X + i * (TileW + Gap), Y, TileW, CARD_TILE};
+			Rect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.045f), IGraphics::CORNER_ALL, 5.0f);
+			Label(Rect.x + 2.0f, Rect.y + 3.0f, Rect.w - 4.0f, 11.0f, Tile.m_pName, 7.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.5f), TEXTALIGN_MC);
+			char aValue[32];
+			if(Tile.m_pText)
+				str_copy(aValue, Tile.m_pText);
+			else
+				str_format(aValue, sizeof(aValue), "%d", Tile.m_Value);
+			const bool Zero = !Tile.m_pText && Tile.m_Value == 0;
+			const bool Missing = Tile.m_pText && (str_comp(Tile.m_pText, "–") == 0 || str_comp(Tile.m_pText, "…") == 0);
+			Label(Rect.x + 2.0f, Rect.y + 14.0f, Rect.w - 4.0f, 17.0f, aValue, 12.5f, Zero || Missing ? Tile.m_Color.WithMultipliedAlpha(0.55f) : Tile.m_Color, TEXTALIGN_MC);
+		}
+		Y += CARD_TILE;
+	};
+
+	// the stats from ddstats and KoG
+	const SSocialStats *pStats = CecenSocial::PlayerStats(pGameClient->Http(), Client.m_aName);
+	CKogPoints &KogPoints = pGameClient->m_KogPoints;
+	const bool OnKog = KogPoints.OnKogServer();
+	if(OnKog)
+		KogPoints.Request(Client.m_aName, false);
+	const CKogPoints::SEntry *pKog = OnKog ? KogPoints.Find(Client.m_aName) : nullptr;
+	const bool KogLoading = OnKog && !pKog && KogPoints.IsQueued(Client.m_aName);
+
+	{
+		// hours played, KoG points and DDNet points
+		Label(X, Y, Width, CARD_SECTION - 3.0f, Localize("Player stats"), 10.0f, ColorRGBA(1.0f, 0.86f, 0.45f, 1.0f));
+		const char *pSource = !pStats ? Localize("loading…") : (pStats->m_Private ? Localize("private profile") : "ddstats");
+		Label(X, Y, Width, CARD_SECTION - 3.0f, pSource, 8.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.4f), TEXTALIGN_MR);
+		Y += CARD_SECTION;
+		const bool StatsOk = pStats && !pStats->m_Private && pStats->m_Ok;
+		char aHours[32], aKog[32], aDdnet[32];
+		if(!pStats)
+			str_copy(aHours, "…");
+		else if(StatsOk && pStats->m_Hours >= 0)
+			str_format(aHours, sizeof(aHours), "%d h", pStats->m_Hours);
+		else if(StatsOk && pStats->m_HoursYear > 0)
+			str_format(aHours, sizeof(aHours), "%d h*", pStats->m_HoursYear);
+		else
+			str_copy(aHours, "–");
+		if(pKog && pKog->m_Rank > 0)
+			str_format(aKog, sizeof(aKog), "%d · #%d", pKog->m_Points, pKog->m_Rank);
+		else if(pKog)
+			str_format(aKog, sizeof(aKog), "%d", pKog->m_Points);
+		else
+			str_copy(aKog, KogLoading ? "…" : "–");
+		if(!pStats)
+			str_copy(aDdnet, "…");
+		else if(StatsOk && pStats->m_Rank > 0)
+			str_format(aDdnet, sizeof(aDdnet), "%d · #%d", pStats->m_Points, pStats->m_Rank);
+		else if(StatsOk)
+			str_format(aDdnet, sizeof(aDdnet), "%d", pStats->m_Points);
+		else
+			str_copy(aDdnet, "–");
+		const STile aTiles[] = {
+			{Localize("Hours"), 0, aHours, ColorRGBA(0.5f, 0.75f, 1.0f, 1.0f)},
+			{Localize("KoG points"), 0, aKog, ColorRGBA(1.0f, 0.8f, 0.35f, 1.0f)},
+			{Localize("DDNet points"), 0, aDdnet, ColorRGBA(0.45f, 0.9f, 0.55f, 1.0f)},
+		};
+		DrawTiles(aTiles, std::size(aTiles));
+	}
+	if(PopupInTeam(pGameClient, m_ClientId))
+	{
+		// what the team scoreboard counted since you joined your team
+		Y += CARD_GAP;
 		const CTeamScoreboard &Board = pGameClient->m_TeamScoreboard;
 		Label(X, Y, Width, CARD_SECTION - 3.0f, Localize("Team stats"), 10.0f, ColorRGBA(0.8f, 0.7f, 1.0f, 1.0f));
 		Label(X, Y, Width, CARD_SECTION - 3.0f, Localize("since you joined your team"), 8.0f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.4f), TEXTALIGN_MR);
@@ -1599,88 +1698,19 @@ void CScoreboard::CScoreboardPopupContext::RenderCardDetails(CUIRect Details)
 			str_format(aRatio, sizeof(aRatio), "%.1f", Saves / (float)Deaths);
 		else
 			str_copy(aRatio, Saves > 0 ? "∞" : "–");
-		struct STile
-		{
-			const char *m_pName;
-			int m_Value;
-			const char *m_pText;
-			ColorRGBA m_Color;
-		};
 		const STile aTiles[] = {
 			{Localize("Freezes"), Board.Freezes(m_ClientId), nullptr, ColorRGBA(0.5f, 0.75f, 1.0f, 1.0f)},
 			{Localize("Saves"), Saves, nullptr, ColorRGBA(0.45f, 0.9f, 0.55f, 1.0f)},
 			{Localize("Deaths"), Deaths, nullptr, ColorRGBA(1.0f, 0.45f, 0.45f, 1.0f)},
 			{Localize("Saves/death"), 0, aRatio, ColorRGBA(1.0f, 0.8f, 0.35f, 1.0f)},
 		};
-		const int NumTiles = std::size(aTiles);
-		const float Gap = 4.0f;
-		const float TileW = (Width - Gap * (NumTiles - 1)) / NumTiles;
-		for(int i = 0; i < NumTiles; i++)
-		{
-			const STile &Tile = aTiles[i];
-			CUIRect Rect = {X + i * (TileW + Gap), Y, TileW, CARD_TILE};
-			Rect.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.045f), IGraphics::CORNER_ALL, 5.0f);
-			Label(Rect.x + 2.0f, Rect.y + 3.0f, Rect.w - 4.0f, 11.0f, Tile.m_pName, 7.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.5f), TEXTALIGN_MC);
-			char aValue[16];
-			if(Tile.m_pText)
-				str_copy(aValue, Tile.m_pText);
-			else
-				str_format(aValue, sizeof(aValue), "%d", Tile.m_Value);
-			const bool Zero = !Tile.m_pText && Tile.m_Value == 0;
-			Label(Rect.x + 2.0f, Rect.y + 14.0f, Rect.w - 4.0f, 17.0f, aValue, 12.5f, Zero ? Tile.m_Color.WithMultipliedAlpha(0.55f) : Tile.m_Color, TEXTALIGN_MC);
-		}
-		Y += CARD_TILE;
+		DrawTiles(aTiles, std::size(aTiles));
 	}
 
 	if(pCard && pCard->m_Private)
 	{
 		Label(X, Y + CARD_GAP, Width, 12.0f, Localize("Private profile"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.45f));
 		return;
-	}
-	Y += CARD_GAP;
-	{
-		const SSocialStats *pStats = CecenSocial::PlayerStats(pGameClient->Http(), Client.m_aName);
-		CKogPoints &KogPoints = pGameClient->m_KogPoints;
-		const bool OnKog = KogPoints.OnKogServer();
-		if(OnKog)
-			KogPoints.Request(Client.m_aName, false);
-		const CKogPoints::SEntry *pKog = OnKog ? KogPoints.Find(Client.m_aName) : nullptr;
-		const float RowY = Y + 2.0f;
-		if(!pStats || (OnKog && !pKog && KogPoints.IsQueued(Client.m_aName)))
-		{
-			SProgressSpinnerProperties Spinner;
-			Spinner.m_Color = ColorRGBA(1.0f, 1.0f, 1.0f, 0.6f);
-			pUi->RenderProgressSpinner(vec2(X + 5.0f, RowY + 6.0f), 5.0f, Spinner);
-			Label(X + 14.0f, RowY, Width - 14.0f, 12.0f, Localize("Loading stats…"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.5f));
-		}
-		else if(pStats->m_Private)
-			Label(X, RowY, Width, 12.0f, Localize("Private profile"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.45f));
-		else if(!pStats->m_Ok && !pKog)
-			Label(X, RowY, Width, 12.0f, Localize("Stats unavailable"), 9.5f, ColorRGBA(1.0f, 1.0f, 1.0f, 0.45f));
-		else
-		{
-			char aPoints[64], aHours[64], aLine[160];
-			if(pKog && pKog->m_Rank > 0)
-				str_format(aPoints, sizeof(aPoints), "KoG %d %s · #%d", pKog->m_Points, Localize("pts"), pKog->m_Rank);
-			else if(pKog)
-				str_format(aPoints, sizeof(aPoints), "KoG %d %s", pKog->m_Points, Localize("pts"));
-			else if(pStats->m_Rank > 0)
-				str_format(aPoints, sizeof(aPoints), "%d %s · #%d", pStats->m_Points, Localize("pts"), pStats->m_Rank);
-			else
-				str_format(aPoints, sizeof(aPoints), "%d %s", pStats->m_Points, Localize("pts"));
-			if(pStats->m_Hours >= 0)
-				str_format(aHours, sizeof(aHours), "%d h", pStats->m_Hours);
-			else if(pStats->m_HoursYear > 0)
-				str_format(aHours, sizeof(aHours), "%d h %s", pStats->m_HoursYear, Localize("this year"));
-			else
-				aHours[0] = '\0';
-			if(aHours[0])
-				str_format(aLine, sizeof(aLine), "%s   ·   %s", aPoints, aHours);
-			else
-				str_copy(aLine, aPoints);
-			Label(X, RowY, Width, 12.0f, aLine, 10.0f, ColorRGBA(1.0f, 0.86f, 0.45f, 0.95f));
-		}
-		Y += 14.0f;
 	}
 	if(!pCard)
 		return;

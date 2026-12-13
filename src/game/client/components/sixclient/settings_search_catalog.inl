@@ -138,6 +138,7 @@
 	{"Surface opacity", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiSurfaceOpacity, nullptr},
 	{"Glass darkness", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiGlassOpacity, nullptr},
 	{"Pill buttons", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiPillButtons, nullptr},
+	{"Modern Vote Menu", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScModernVoteMenu, nullptr},
 	{"Cecen chat", SETTINGS_NAV_LEAF_SC_UI, "CECEN", &g_Config.m_ScChatModernStyle, nullptr},
 	{"Legacy mode", SETTINGS_NAV_LEAF_SC_UI, "CECEN", &g_Config.m_ScLegacyMode, nullptr},
 	{"Map preview in server list", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScServerMapPreview, nullptr},
@@ -163,6 +164,7 @@
 	{"Show elapsed time", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowTime, &g_Config.m_ScDiscordRPC},
 	{"Show player count", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowParty, &g_Config.m_ScDiscordRPC},
 	{"Let friends join your server", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordAllowJoin, &g_Config.m_ScDiscordRPC},
+	{"Show teammates", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowTeammates, &g_Config.m_ScDiscordRPC},
 	{"Bind/Emote wheel scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScWheelScale, nullptr},
 	{"Scoreboard scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScScoreboardScale, nullptr},
 	{"UI scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_UiScale, nullptr},
@@ -193,7 +195,7 @@
 
 	{"Inputs", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScInputs, nullptr},
 	{"Sub-Tick aiming", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ClSubTickAiming, nullptr},
-	{"Input Debounce", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScInputDebounce, nullptr},
+	{"Input Debounce", SETTINGS_NAV_LEAF_SC_INPUTS, "Responsive input profile", &g_Config.m_ScInputDebounce, nullptr},
 
 	{"Auto margin", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScAutoMargin, nullptr},
 	{"Lowest margin", SETTINGS_NAV_LEAF_SC_INPUTS, "Auto margin", &g_Config.m_ScAutoMarginMin, &g_Config.m_ScAutoMargin},
@@ -201,6 +203,8 @@
 
 	{"Snap Tap", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScSnapTap, nullptr},
 	{"Zero delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScZeroDelay, nullptr},
+	{"Hook visual response", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScHookVisualResponse, nullptr},
+	{"Responsive input profile", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScResponsiveInput, nullptr},
 	{"Delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Snap Tap", &g_Config.m_ScSnapTapDelay, &g_Config.m_ScSnapTap},
 
 	{"Gores mode", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay", &g_Config.m_ScGoresMode, nullptr},
@@ -278,6 +282,7 @@
 	{"Commands in other layout", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScChatAltCommandLayout, nullptr},
 	{"Reply/copy message menu", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScChatMessageActions, nullptr},
 	{"Notify about saves on map", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScNotifySavesOnMap, nullptr},
+	{"Hide join messages", SETTINGS_NAV_LEAF_SC_OTHERS, "Join messages", g_Config.m_ScHideJoinNames, nullptr},
 	{"Send crash, freeze and stutter reports", SETTINGS_NAV_LEAF_SC_OTHERS, "Beta", &g_Config.m_ScBetaReports, nullptr},
 
 
@@ -299,7 +304,7 @@
 	{"Dont predict other players if you are frozen", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Latency Tools", &g_Config.m_TcUnpredOthersInFreeze, nullptr},
 	{"Adjust your prediction margin while frozen", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Latency Tools", &g_Config.m_TcPredMarginInFreeze, nullptr},
 
-	{"Anti Ping Smoothing", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Ping Smoothing", &g_Config.m_TcAntiPingImproved, nullptr},
+	{"AntiPing smoothing", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_TcAntiPingImproved, nullptr},
 
 	{"Voting", SETTINGS_NAV_LEAF_TC_AUTOMATION, "Voting", &g_Config.m_TcAutoVoteWhenFar, nullptr},
 
@@ -339,8 +344,10 @@
 	{"Show when you are the last alive", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcNotifyWhenLast, nullptr},
 	{"Show screen center lines", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcShowCenter, nullptr},
 	{"HUD accent color", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_ScHudAccentColor, nullptr},
-	{"Weapon panel", SETTINGS_NAV_LEAF_TC_SETTINGS, "Visual & HUD", &g_Config.m_ScWeaponPanel, nullptr},
-	{"Hide the default weapons and jumps", SETTINGS_NAV_LEAF_TC_SETTINGS, "Weapon panel", &g_Config.m_ScWeaponPanelHideDefault, &g_Config.m_ScWeaponPanel},
+	{"Modern Weapon Panel", SETTINGS_NAV_LEAF_TC_SETTINGS, "Visual & HUD", &g_Config.m_ScWeaponPanel, nullptr},
+	{"Hide the default weapons and jumps", SETTINGS_NAV_LEAF_TC_SETTINGS, "Modern Weapon Panel", &g_Config.m_ScWeaponPanelHideDefault, &g_Config.m_ScWeaponPanel},
+	{"Modern Vote Pop-up", SETTINGS_NAV_LEAF_TC_SETTINGS, "Modern Vote Panel", &g_Config.m_ScModernVotePopup, nullptr},
+	{"Modern Vote Menu", SETTINGS_NAV_LEAF_TC_SETTINGS, "Modern Vote Panel", &g_Config.m_ScModernVoteMenu, nullptr},
 
 	{"Status Bar", SETTINGS_NAV_LEAF_TC_STATUS_BAR, "TClient", &g_Config.m_TcStatusBar, nullptr},
 	{"Status bar height", SETTINGS_NAV_LEAF_TC_STATUS_BAR, "Status Bar", &g_Config.m_TcStatusBarHeight, nullptr},

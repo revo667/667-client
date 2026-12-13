@@ -1531,8 +1531,11 @@ set(EXPECTED_DATA
   667Client/icon.png
   667Client/keystrokes/mouse.png
   667Client/keystrokes/wasd.png
+  667Client/languages/brazilian_portuguese.txt
+  667Client/languages/french.txt
   667Client/languages/russian.txt
   667Client/languages/simplified_chinese.txt
+  667Client/languages/turkish.txt
   667Client/menu_fox.png
   667Client/spotify.png
   667Client/social/discord.png
@@ -3332,8 +3335,10 @@ if(CLIENT)
     components/sixclient/client_indicator.cpp
     components/sixclient/client_indicator.h
     components/sixclient/menus_assets_market.cpp
+    components/sixclient/menus_callvote.cpp
     components/sixclient/menus_cecen_pages.cpp
     components/sixclient/menus_cecen_ui.cpp
+    components/sixclient/menus_clips.cpp
     components/sixclient/menus_friends.cpp
     components/sixclient/menus_ingame_panel.cpp
     components/sixclient/menus_ingame_styles.cpp
@@ -3354,6 +3359,11 @@ if(CLIENT)
     components/sixclient/ui_theme/settings_nav.cpp
     components/sixclient/ui_theme/settings_nav.h
     components/sixclient/ui_theme/style.h
+    components/sixclient/responsive_input.cpp
+    components/sixclient/responsive_input.h
+    components/sixclient/vote_card.cpp
+    components/sixclient/vote_menu.cpp
+    components/sixclient/vote_menu.h
   )
   list(APPEND GAME_CLIENT ${GAME_CLIENT_PRIVATE})
   set_src(GAME_EDITOR GLOB_RECURSE src/game/editor

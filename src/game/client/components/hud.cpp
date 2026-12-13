@@ -547,7 +547,7 @@ int CHud::FramesPerSecond()
 }
 
 // 667client
-void CHud::RenderModernFps()
+void CHud::RenderModernFps(const CUIRect &Rect, float Scale, float Alpha)
 {
 	// 30 times a second
 	const int Fps = FramesPerSecond();
@@ -565,28 +565,86 @@ void CHud::RenderModernFps()
 	str_format(aMs, sizeof(aMs), "%.1f", m_FpsShownMs);
 	const char *apValues[2] = {aMs, aFps};
 	const char *apNames[2] = {"ms", "FPS"};
-	const float ValueSize = 10.0f, NameSize = 5.5f, Gap = 9.0f, Y = 4.0f;
-	const float LineY = Y + ValueSize + 2.0f;
-	const float NameY = LineY + 2.5f;
-	float Right = m_Width - 10.0f;
+	const float ValueSize = 10.0f * Scale, NameSize = 5.5f * Scale, Gap = 9.0f * Scale, Y = Rect.y;
+	const float LineY = Y + ValueSize + 2.0f * Scale;
+	const float NameY = LineY + 2.5f * Scale;
+	float Right = Rect.x + Rect.w;
 	// right to left, so the FPS column stays at the edge
 	for(int i = 1; i >= 0; i--)
 	{
 		const float ValueW = TextRender()->TextWidth(ValueSize, apValues[i]);
 		const float ColumnW = std::max({ValueW, TextRender()->TextWidth(NameSize, apNames[i]), TextRender()->TextWidth(ValueSize, i == 1 ? "000" : "0.0")});
 		const float X = Right - ColumnW;
-		TextRender()->TextColor(1.0f, 1.0f, 1.0f, i == 1 ? 1.0f : 0.8f);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, (i == 1 ? 1.0f : 0.8f) * Alpha);
 		TextRender()->Text(X + ColumnW - ValueW, Y, ValueSize, apValues[i], -1.0f);
 		Graphics()->TextureClear();
 		Graphics()->QuadsBegin();
-		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.3f);
-		const IGraphics::CQuadItem Line(X, LineY, ColumnW, 0.6f);
+		Graphics()->SetColor(1.0f, 1.0f, 1.0f, 0.3f * Alpha);
+		const IGraphics::CQuadItem Line(X, LineY, ColumnW, 0.6f * Scale);
 		Graphics()->QuadsDrawTL(&Line, 1);
 		Graphics()->QuadsEnd();
-		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f * Alpha);
 		TextRender()->Text(X + ColumnW - TextRender()->TextWidth(NameSize, apNames[i]), NameY, NameSize, apNames[i], -1.0f);
 		Right = X - Gap;
 	}
+	TextRender()->TextColor(TextRender()->DefaultTextColor());
+}
+
+// The FPS counter's box. Until it is moved in the HUD editor it sits where it always did, in the
+// top right corner; its width is fixed so the box doesn't jump with the number.
+CUIRect CHud::GetFpsRect()
+{
+	const auto Layout = HudLayout::Get(HudLayout::MODULE_FPS, m_Width, m_Height);
+	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
+	CUIRect Rect;
+	if(g_Config.m_ScFpsStyle == 1)
+	{
+		const float ValueSize = 10.0f * Scale, NameSize = 5.5f * Scale;
+		const float FpsW = std::max(TextRender()->TextWidth(ValueSize, "000"), TextRender()->TextWidth(NameSize, "FPS"));
+		const float MsW = std::max(TextRender()->TextWidth(ValueSize, "00.0"), TextRender()->TextWidth(NameSize, "ms"));
+		Rect.w = MsW + 9.0f * Scale + FpsW;
+		Rect.h = ValueSize + 2.0f * Scale + 2.5f * Scale + NameSize + 1.0f * Scale;
+	}
+	else
+	{
+		Rect.w = TextRender()->TextWidth(12.0f * Scale, "000");
+		Rect.h = 12.0f * Scale;
+	}
+	if(HudLayout::HasPositionOverride(HudLayout::MODULE_FPS))
+	{
+		Rect.x = Layout.m_X;
+		Rect.y = Layout.m_Y;
+	}
+	else
+	{
+		Rect.x = m_Width - 10.0f - Rect.w;
+		Rect.y = g_Config.m_ScFpsStyle == 1 ? 4.0f : 5.0f;
+	}
+	Rect.x = std::clamp(Rect.x, 0.0f, std::max(0.0f, m_Width - Rect.w));
+	Rect.y = std::clamp(Rect.y, 0.0f, std::max(0.0f, m_Height - Rect.h));
+	return Rect;
+}
+
+void CHud::RenderFps(bool ForcePreview)
+{
+	if(!ForcePreview && !HudLayout::IsEnabled(HudLayout::MODULE_FPS))
+		return;
+	const auto Layout = HudLayout::Get(HudLayout::MODULE_FPS, m_Width, m_Height);
+	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
+	const float Alpha = HudLayout::AlphaFactor(HudLayout::MODULE_FPS);
+	const CUIRect Rect = GetFpsRect();
+	if(g_Config.m_ScFpsStyle == 1)
+	{
+		RenderModernFps(Rect, Scale, Alpha);
+		return;
+	}
+	char aBuf[16];
+	str_format(aBuf, sizeof(aBuf), "%d", FramesPerSecond());
+	const float FontSize = 12.0f * Scale;
+	ColorRGBA Color = TextRender()->DefaultTextColor();
+	Color.a *= Alpha;
+	TextRender()->TextColor(Color);
+	TextRender()->Text(Rect.x + Rect.w - TextRender()->TextWidth(FontSize, aBuf, -1, -1.0f), Rect.y, FontSize, aBuf, -1.0f);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 }
 // 667client
@@ -598,39 +656,13 @@ void CHud::RenderTextInfo()
 	if(IVideo::Current())
 		Showfps = 0;
 #endif
-	if(Showfps && g_Config.m_ScFpsStyle == 1)
-		RenderModernFps(); // 667client
-	else if(Showfps)
-	{
-		char aBuf[16];
-		const int FramesPerSecond = this->FramesPerSecond();
-		str_format(aBuf, sizeof(aBuf), "%d", FramesPerSecond);
-
-		if(FramesPerSecond != m_LastFps || m_Width != m_LastFpsWidth || !m_FPSTextContainerIndex.Valid())
-		{
-			m_LastFps = FramesPerSecond;
-			m_LastFpsWidth = m_Width;
-			CTextCursor Cursor;
-			Cursor.SetPosition(vec2(m_Width - 10 - TextRender()->TextWidth(12.0f, aBuf, -1, -1.0f), 5));
-			Cursor.m_FontSize = 12.0f;
-			auto OldFlags = TextRender()->GetRenderFlags();
-			TextRender()->SetRenderFlags(OldFlags | TEXT_RENDER_FLAG_ONE_TIME_USE);
-			if(m_FPSTextContainerIndex.Valid())
-				TextRender()->RecreateTextContainerSoft(m_FPSTextContainerIndex, &Cursor, aBuf);
-			else
-				TextRender()->CreateTextContainer(m_FPSTextContainerIndex, &Cursor, aBuf);
-			TextRender()->SetRenderFlags(OldFlags);
-		}
-		if(m_FPSTextContainerIndex.Valid())
-		{
-			TextRender()->RenderTextContainer(m_FPSTextContainerIndex, TextRender()->DefaultTextColor(), TextRender()->DefaultTextOutlineColor());
-		}
-	}
+	if(Showfps)
+		RenderFps(false); // 667client: moved and sized in the HUD editor
 	if(g_Config.m_ClShowpred && Client()->State() != IClient::STATE_DEMOPLAYBACK)
 	{
 		char aBuf[64];
 		str_format(aBuf, sizeof(aBuf), "%d", Client()->GetPredictionTime());
-		TextRender()->Text(m_Width - 10 - TextRender()->TextWidth(12, aBuf, -1, -1.0f), Showfps ? (g_Config.m_ScFpsStyle == 1 ? 26 : 20) : 5, 12, aBuf, -1.0f);
+		TextRender()->Text(m_Width - 10 - TextRender()->TextWidth(12, aBuf, -1, -1.0f), Showfps && HudLayout::IsEnabled(HudLayout::MODULE_FPS) && !HudLayout::HasPositionOverride(HudLayout::MODULE_FPS) ? (g_Config.m_ScFpsStyle == 1 ? 26 : 20) : 5, 12, aBuf, -1.0f);
 	}
 
 	if(g_Config.m_TcMiniDebug)
@@ -3150,10 +3182,11 @@ void CHud::RenderWeaponPanel(bool ForcePreview)
 	// jumps left
 	const float RowH = 8.0f * S;
 	const float FontSize = 5.0f * S;
+	const char *pJumpsText = Localize("Jumps");
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.85f * Alpha);
-	TextRender()->Text(X, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, Localize("Jumps"), -1.0f);
+	TextRender()->Text(X, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pJumpsText, -1.0f);
 	const float JumpSize = 6.0f * S;
-	float JumpX = X + 21.0f * S;
+	float JumpX = X + std::max(21.0f * S, TextRender()->TextWidth(FontSize, pJumpsText, -1, -1.0f) + 3.0f * S);
 	for(int i = 0; i < State.m_Jumps && JumpX + JumpSize <= X + W + 0.5f; ++i)
 	{
 		const bool Left = i < State.m_JumpsLeft;
@@ -3169,14 +3202,16 @@ void CHud::RenderWeaponPanel(bool ForcePreview)
 								     State.m_Live         ? Localize("Live frozen") :
 											    Localize("Frozen");
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, (State.m_Frozen ? 0.95f : 0.5f) * Alpha);
-	TextRender()->Text(X + 8.5f * S, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pFreezeText, -1.0f);
+	float FreezeMaxW = W - 8.5f * S;
 	if(State.m_Frozen && !State.m_Deep && !State.m_Live)
 	{
 		char aTime[16];
 		str_format(aTime, sizeof(aTime), "%.1f s", State.m_FreezeSeconds);
 		const float TimeW = TextRender()->TextWidth(FontSize, aTime, -1, -1.0f);
 		TextRender()->Text(X + W - TimeW, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, aTime, -1.0f);
+		FreezeMaxW = std::max(0.0f, FreezeMaxW - TimeW - 2.0f * S);
 	}
+	TextRender()->Text(X + 8.5f * S, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pFreezeText, FreezeMaxW);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 	Y += RowH + 2.5f * S;
 

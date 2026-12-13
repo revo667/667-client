@@ -38,6 +38,18 @@ class CVoting : public CComponent
 
 	void RenderBars(CUIRect Bars) const;
 
+	// 667client: who called the vote, from the server's chat line ("'name' called vote to ...") that comes
+	// just before the vote itself
+	char m_aCaller[64];
+	char m_aPendingCaller[64];
+	int64_t m_PendingCallerTime;
+	void NoteCaller(const char *pMessage);
+	// the Modern Vote Menu card; its height for the HUD layout at a scale
+	void RenderModernCard(CUIRect View, float Scale, float Alpha, bool ForcePreview);
+	float ModernCardHeight(float Scale, bool ForcePreview) const;
+	float ModernCardWidth(float Scale) const;
+	// 667client
+
 public:
 	friend class CTClient; // TClient
 
@@ -64,6 +76,7 @@ public:
 	int TakenChoice() const { return m_Voted; }
 	const char *VoteDescription() const { return m_aDescription; }
 	const char *VoteReason() const { return m_aReason; }
+	const char *VoteCaller() const { return m_aCaller; } // 667client: empty if not known
 	bool IsReceivingOptions() const { return m_ReceivingOptions; }
 	int NumOptions() const { return m_NumVoteOptions; }
 	const CVoteOptionClient *FirstOption() const { return m_pFirst; }

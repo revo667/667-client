@@ -17,6 +17,7 @@ public:
 	// 667client
 	virtual void SetGameInfo(const CServerInfo &ServerInfo, const char *pMapName, const char *pPlayerName, const char *pSkinName, bool ShowMap, bool Registered) = 0;
 	virtual void UpdateServerInfo(const CServerInfo &ServerInfo, const char *pMapName, const char *pPlayerName, const char *pSkinName) = 0;
+	virtual void UpdateTeamInfo(int Team, int TeamSize, const char *const *ppTeammates, int NumTeammates) = 0;
 	// 667client
 	virtual void UpdatePlayerCount(int Count) = 0;
 };
