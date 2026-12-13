@@ -52,6 +52,7 @@ MACRO_CONFIG_COL(ScChatModernServerColor, sc_chat_modern_server_color, 0x5A999FU
 MACRO_CONFIG_COL(ScChatModernMentionColor, sc_chat_modern_mention_color, 0xFFBFU, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Modern chat mention text and bar color")
 MACRO_CONFIG_COL(ScChatModernHeartColor, sc_chat_modern_heart_color, 0xFCFFA6U, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Modern chat friend heart color")
 MACRO_CONFIG_INT(ScNotifySavesOnMap, sc_notify_saves_on_map, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Notify in chat when the current map has team saves")
+MACRO_CONFIG_STR(ScHideJoinNames, sc_hide_join_names, 512, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Names whose join and leave messages are not shown in chat, comma separated")
 
 // Chat Filter
 MACRO_CONFIG_INT(ScChatOnlyTagsAndWhispers, sc_chat_only_tags_and_whispers, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show only highlighted and private chat messages")
@@ -113,8 +114,8 @@ MACRO_CONFIG_INT(UiScale, ui_scale, 100, 50, 110, CFGFLAG_CLIENT | CFGFLAG_SAVE,
 MACRO_CONFIG_INT(ScDiscordRPC, sc_discord_rpc, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable Discord Rich Presence")
 MACRO_CONFIG_INT(ScDiscordApp, sc_discord_app, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord application for Rich Presence (0 = Official: the DDNet application, like the official DDNet client, 1 = Cecen: the Cecen Client application or a custom client ID)")
 MACRO_CONFIG_STR(ScDiscordClientId, sc_discord_client_id, 32, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom Discord application client ID for the Cecen application (empty uses the Cecen Client application)")
-MACRO_CONFIG_STR(ScDiscordDetails, sc_discord_details, 128, "{map}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line while playing")
-MACRO_CONFIG_STR(ScDiscordState, sc_discord_state, 128, "{server}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence second line while playing")
+MACRO_CONFIG_STR(ScDiscordDetails, sc_discord_details, 128, "{team} - {teammates}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line while playing")
+MACRO_CONFIG_STR(ScDiscordState, sc_discord_state, 128, "{map} - {gametype}", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence second line while playing")
 MACRO_CONFIG_STR(ScDiscordMenuDetails, sc_discord_menu_details, 128, "In menus", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence first line in menus")
 MACRO_CONFIG_STR(ScDiscordMenuState, sc_discord_menu_state, 128, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence second line in menus")
 MACRO_CONFIG_STR(ScDiscordLargeImage, sc_discord_large_image, 512, "https://cdn.jsdelivr.net/gh/revo667/cecen-client-releases@main/discord/cecenclient-v2.png", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Discord Rich Presence large image (asset key or https URL)")
@@ -175,7 +176,7 @@ MACRO_CONFIG_INT(ScToggleSmallSens, sc_toggle_small_sens, 0, 0, 1, CFGFLAG_CLIEN
 MACRO_CONFIG_INT(ScHookVisualResponse, sc_hook_visual_response, 100, 100, 300, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Draws your flying hook this many percent further along its way, never past the first wall (100 = off, only what you see)")
 MACRO_CONFIG_INT(ScResponsiveInput, sc_responsive_input, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Responsive input profile: applies its options and keeps your own settings to restore when turned off")
 MACRO_CONFIG_INT(ScResponsiveLinear, sc_responsive_linear, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Responsive input profile: draw your tee with straight blending between ticks, no easing curves")
-MACRO_CONFIG_INT(ScResponsivePreserve, sc_responsive_preserve, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Responsive input profile: keep button presses shorter than one tick (Input Debounce)")
+MACRO_CONFIG_INT(ScResponsivePreserve, sc_responsive_preserve, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Not used any more: Input Debounce has its own switch in the Responsive input profile block")
 MACRO_CONFIG_INT(ScResponsiveSmooth, sc_responsive_smooth, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Responsive input profile: fade out small prediction corrections of your tee instead of snapping (experimental)")
 MACRO_CONFIG_INT(ScResponsiveBaseJumpEase, sc_responsive_base_jump_ease, -1, -1, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Your sc_667_input_jump_ease while the Responsive input profile changes it (-1 = not kept)")
 MACRO_CONFIG_INT(ScResponsiveBaseInterpolation, sc_responsive_base_interpolation, -1, -1, 3, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Your sc_best_input_interpolation while the Responsive input profile changes it (-1 = not kept)")

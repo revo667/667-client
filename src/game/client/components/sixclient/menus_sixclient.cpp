@@ -818,7 +818,7 @@ void CMenus::RenderSettingsSixClientTab(int Tab, CUIRect MainView)
 	else if(Tab == SIXCLIENT_TAB_PERFORMANCE)
 		RenderSettingsSixClientPerformance(MainView);
 	else if(Tab == SIXCLIENT_TAB_BADGES)
-		RenderSettingsSixClientPlaceholder(MainView, "\xEF\x95\x99", ScLocalize("Badges"), ScLocalize("Your Cecen Client badges and how they show next to names. This page is being built."));
+		RenderSettingsSixClientBadges(MainView);
 	else if(Tab == SIXCLIENT_TAB_USER_CUSTOMIZATION)
 		RenderSettingsSixClientUserCustomization(MainView);
 	else if(Tab == SIXCLIENT_TAB_TC_VISUAL)
@@ -4572,7 +4572,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 	const float InputsExpandedHeight = SC_MODULE_REVEAL(InputsEnabled, InputsExpandedTargetHeight, Client()->RenderFrameTime());
 	const float InputsHeaderHeight = LineSize + MarginSmall + LineSize;
 	const bool InputDebounceBlocked = GameClient()->m_Controls.IsInputDebounceBlocked();
-	const float InputsFooterLines = (g_Config.m_ClSubTickAiming ? 2.0f : 3.0f) + (InputDebounceBlocked ? 1.0f : 0.0f);
+	const float InputsFooterLines = g_Config.m_ClSubTickAiming ? 1.0f : 2.0f;
 	const float InputsBlockHeight = InputsHeaderHeight + InputsExpandedHeight + InputsFooterLines * (MarginSmall + LineSize);
 
 	CUIRect InputsBlock = NextGameplayBlock(InputsBlockHeight);
@@ -4859,27 +4859,15 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcFastInputRepredictHook, ScLocalize("Repredict on mid-tick hook direction change (may lag)"), &g_Config.m_TcFastInputRepredictHook, &Content, LineSize);
 	}
 
-	InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
-	InputsBlock.HSplitTop(LineSize, &Content, &InputsBlock);
-	Ui()->DoToolTip(&g_Config.m_ScInputDebounce, &Content, ScLocalize("Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost."));
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScInputDebounce, ScLocalize("Input Debounce"), &g_Config.m_ScInputDebounce, &Content, LineSize);
-
-	if(InputDebounceBlocked)
-	{
-		InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
-		InputsBlock.HSplitTop(LineSize, &Label, &InputsBlock);
-		TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
-		Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize, TEXTALIGN_ML);
-		TextRender()->TextColor(TextRender()->DefaultTextColor());
-	}
-
-	// 667client: the Responsive input profile, its options apply while it is on and your own values come back when it is off
+	// 667client: the Responsive input profile, its options apply while it is on and your own values come back when it is off.
+	// Input Debounce lives here too: it is the profile's way of keeping short presses, so it has one switch.
 	{
 		const bool ProfileOn = g_Config.m_ScResponsiveInput != 0;
 		const float DescriptionH = LineSize;
-		const float OptionsTarget = 3.0f * (MarginSmall + LineSize) + (InputDebounceBlocked ? MarginSmall + LineSize : 0.0f);
+		const float DebounceH = MarginSmall + LineSize + (InputDebounceBlocked ? MarginSmall + LineSize : 0.0f);
+		const float OptionsTarget = 2.0f * (MarginSmall + LineSize);
 		const float OptionsH = SC_MODULE_REVEAL(ProfileOn, OptionsTarget, Client()->RenderFrameTime());
-		CUIRect ProfileBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + DescriptionH + OptionsH);
+		CUIRect ProfileBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + DescriptionH + DebounceH + OptionsH);
 		CUIRect ProfileBg = ProfileBlock;
 		ProfileBg.w += BlockPadding;
 		ProfileBg.h += BlockPadding;
@@ -4903,6 +4891,18 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 			Ui()->DoLabel(&Label, ScLocalize("Custom response profile; turning it off restores your saved base settings."), FontSize * 0.85f, TEXTALIGN_ML, Props);
 			TextRender()->TextColor(TextRender()->DefaultTextColor());
 		}
+		ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+		ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
+		Ui()->DoToolTip(&g_Config.m_ScInputDebounce, &Content, ScLocalize("Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost."));
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScInputDebounce, ScLocalize("Input Debounce"), &g_Config.m_ScInputDebounce, &Content, LineSize);
+		if(InputDebounceBlocked)
+		{
+			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+			ProfileBlock.HSplitTop(LineSize, &Label, &ProfileBlock);
+			TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
+			Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize * 0.85f, TEXTALIGN_ML);
+			TextRender()->TextColor(TextRender()->DefaultTextColor());
+		}
 		if(OptionsH > 0.5f)
 		{
 			CUIRect Visible = ProfileBlock;
@@ -4912,18 +4912,6 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
 			Ui()->DoToolTip(&g_Config.m_ScResponsiveLinear, &Content, ScLocalize("Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input."));
 			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveLinear, ScLocalize("Linear visual interpolation"), &g_Config.m_ScResponsiveLinear, &Content, LineSize);
-			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
-			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
-			Ui()->DoToolTip(&g_Config.m_ScResponsivePreserve, &Content, ScLocalize("Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server."));
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsivePreserve, ScLocalize("Preserve short button presses"), &g_Config.m_ScResponsivePreserve, &Content, LineSize);
-			if(InputDebounceBlocked)
-			{
-				ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
-				ProfileBlock.HSplitTop(LineSize, &Label, &ProfileBlock);
-				TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
-				Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize * 0.85f, TEXTALIGN_ML);
-				TextRender()->TextColor(TextRender()->DefaultTextColor());
-			}
 			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
 			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
 			Ui()->DoToolTip(&g_Config.m_ScResponsiveSmooth, &Content, ScLocalize("When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing."));
@@ -5970,7 +5958,7 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 	const float RightColumnStartY = RightColumn.y;
 
 	static CSixClientColumnSplit s_OthersColumns;
-	s_OthersColumns.Begin(4, 4, MarginBetweenViews);
+	s_OthersColumns.Begin(5, 5, MarginBetweenViews);
 	int OthersBlockIndex = 0;
 	const auto NextOthersBlock = [&](float Height) {
 		const int Index = OthersBlockIndex++;
@@ -6035,6 +6023,37 @@ void CMenus::RenderSettingsSixClientOthers(CUIRect MainView)
 		CUIRect NotifySavesRow;
 		ChatQoLBlock.HSplitTop(LineSize, &NotifySavesRow, &ChatQoLBlock);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScNotifySavesOnMap, ScLocalize("Notify about saves on map"), &g_Config.m_ScNotifySavesOnMap, &NotifySavesRow, LineSize);
+	}
+
+	// 667client: names whose join messages are left out of the chat, against join spam
+	{
+		CUIRect JoinBlock = NextOthersBlock(LineSize + MarginSmall + LineSize + MarginSmall + LineSize);
+		CUIRect JoinBlockBg = JoinBlock;
+		JoinBlockBg.w += BlockPadding;
+		JoinBlockBg.h += BlockPadding;
+		JoinBlockBg.x -= BlockPadding * 0.5f;
+		JoinBlockBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&JoinBlockBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(g_Config.m_ScHideJoinNames, &JoinBlockBg);
+
+		JoinBlock.HSplitTop(LineSize, &Label, &JoinBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("Join messages"), HeadlineFontSize);
+		JoinBlock.HSplitTop(MarginSmall, nullptr, &JoinBlock);
+		CUIRect Row, RowLabel;
+		JoinBlock.HSplitTop(LineSize, &Row, &JoinBlock);
+		Row.VSplitLeft(std::min(150.0f, Row.w * 0.4f), &RowLabel, &Row);
+		Ui()->DoLabel(&RowLabel, ScLocalize("Hide join messages of"), EditBoxFontSize, TEXTALIGN_ML);
+		static CLineInput s_HideJoinInput(g_Config.m_ScHideJoinNames, sizeof(g_Config.m_ScHideJoinNames));
+		s_HideJoinInput.SetEmptyText(ScLocalize("name1, name2"));
+		Ui()->DoEditBox(&s_HideJoinInput, &Row, EditBoxFontSize);
+		JoinBlock.HSplitTop(MarginSmall, nullptr, &JoinBlock);
+		JoinBlock.HSplitTop(LineSize, &Row, &JoinBlock);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		SLabelProperties Props;
+		Props.m_MaxWidth = Row.w;
+		Props.m_EllipsisAtEnd = true;
+		Ui()->DoLabel(&Row, ScLocalize("Separate names with commas. Their join and leave lines are not shown in chat."), EditBoxFontSize * 0.9f, TEXTALIGN_ML, Props);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
 	const float BrowserUtilsBlockHeight = 5.0f * LineSize + 4.0f * MarginSmall;

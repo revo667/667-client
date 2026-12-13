@@ -550,6 +550,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	// 667client: the page is split into parts that Cecen Client shows as their own sections
 	const auto ShowPart = [Part](int BlockPart) { return Part < 0 || Part == BlockPart; };
 	bool InRightColumn = false;
+	bool ColumnHasBlock = false;
 	const auto SwitchToRightColumn = [&]() {
 		// with one column the blocks just go on below
 		if(InRightColumn || SixClientSettingsColumns::SingleColumn())
@@ -557,12 +558,21 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 		LeftView = Column;
 		Column = RightView;
 		InRightColumn = true;
+		ColumnHasBlock = false;
+	};
+	// the space above a block: small at the top of a column, the gap between blocks after another
+	// one. With one column the right column's first block comes right under the left column's last,
+	// and the small space made their backgrounds overlap.
+	const auto SectionGap = [&]() {
+		const float Gap = ColumnHasBlock ? MarginBetweenSections : Margin;
+		ColumnHasBlock = true;
+		return Gap;
 	};
 
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
 		// ***** Visual Miscellaneous ***** //
-		Column.HSplitTop(Margin, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -712,7 +722,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_LATENCY))
 	{
 		// ***** Anti Latency Tools ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -730,7 +740,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_LATENCY))
 	{
 		// ***** Improved Anti Ping ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -745,7 +755,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_AUTOMATION))
 	{
 		// ***** Execute on join ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 
@@ -785,7 +795,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_AUTOMATION))
 	{
 		// ***** Voting ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -814,7 +824,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_AUTOMATION))
 	{
 		// ***** Auto Reply ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -851,7 +861,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
 		// ***** Player Indicator ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -912,7 +922,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
 		// ***** HUD ***** //
-		Column.HSplitTop(Margin, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -988,7 +998,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
 		// ***** Weapon Panel ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -1013,7 +1023,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
 		// ***** Ghost Tools ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
@@ -1039,7 +1049,7 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	if(ShowPart(TCLIENT_PART_AUTOMATION))
 	{
 		// ***** Finish Name ***** //
-		Column.HSplitTop(MarginBetweenSections, nullptr, &Column);
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);

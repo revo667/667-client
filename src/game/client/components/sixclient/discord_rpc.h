@@ -25,6 +25,8 @@ inline constexpr const char *SIXCLIENT_DISCORD_OLD_DEFAULT_LARGE_IMAGE = "https:
 inline constexpr const char *SIXCLIENT_DISCORD_LEGACY_LARGE_IMAGE_KEY = "cecenclient";
 
 void SixClientFormatDiscordText(char *pBuf, int BufSize, const char *pTemplate, const SDiscordPresenceVars &Vars);
+// {gametype} with the difficulty from the server's name in front: "Insane Gores", "Main Gores"
+void SixClientDiscordGameType(char *pBuf, int BufSize, const char *pGameType, const char *pServerName);
 void SixClientResolveDiscordImage(char *pDst, int DstSize, const char *pConfigured);
 int SixClientCountDiscordTeammatePages(const char *const *ppTeammates, int NumTeammates);
 void SixClientFormatDiscordTeammatePage(char *pBuf, int BufSize, int Team, const char *const *ppTeammates, int NumTeammates, int PageIndex, bool IncludeTeamPrefix);

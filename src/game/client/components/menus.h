@@ -1068,6 +1068,7 @@ private:
 	void RenderSettingsCecenAnalysis(CUIRect MainView); // 667client
 	void RenderSettingsSixClientUserCustomization(CUIRect MainView); // 667client
 	void RenderSettingsCecenChallenges(CUIRect MainView); // 667client
+	void RenderSettingsSixClientBadges(CUIRect MainView); // 667client
 	void RenderSettingsCecenClips(CUIRect MainView); // 667client: saved clips, their settings and MP4 export
 	void RenderSettingsSixClientOthers(CUIRect MainView);
 	// 667client

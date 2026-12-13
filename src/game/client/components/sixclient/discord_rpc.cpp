@@ -17,6 +17,7 @@
 #include <engine/shared/config.h>
 
 #include <algorithm>
+#include <cctype>
 #include <string>
 #include <utility>
 #include <vector>
@@ -77,6 +78,55 @@ static void AppendDiscordVar(char *pBuf, int BufSize, const char *pName, int Nam
 	str_append(pBuf, aRaw, BufSize);
 }
 
+void SixClientDiscordGameType(char *pBuf, int BufSize, const char *pGameType, const char *pServerName)
+{
+	str_copy(pBuf, pGameType ? pGameType : "", BufSize);
+	if(!pServerName || !pGameType || pGameType[0] == '\0')
+		return;
+	// the difficulty words KoG, DDNet and the other gores servers put in their names
+	static const char *const s_apDifficulties[] = {"Novice", "Moderate", "Brutal", "Insane", "Extreme", "Easy", "Main", "Hard", "Solo"};
+	for(const char *pDifficulty : s_apDifficulties)
+	{
+		const int Length = str_length(pDifficulty);
+		for(const char *pFound = str_find_nocase(pServerName, pDifficulty); pFound; pFound = str_find_nocase(pFound + 1, pDifficulty))
+		{
+			// a whole word only, so "Hardcore" is not Hard
+			const bool StartOk = pFound == pServerName || !isalnum((unsigned char)pFound[-1]);
+			const bool EndOk = !isalnum((unsigned char)pFound[Length]);
+			if(!StartOk || !EndOk)
+				continue;
+			if(str_find_nocase(pGameType, pDifficulty))
+				return;
+			str_format(pBuf, BufSize, "%s %s", pDifficulty, pGameType);
+			return;
+		}
+	}
+}
+
+// a separator a template put next to a value that came out empty, like "Solo - " without teammates
+static bool IsDiscordSeparator(char c)
+{
+	return c == ' ' || c == '-' || c == '|' || c == ',' || c == ':' || c == '/';
+}
+
+static void CleanDiscordSeparators(char *pBuf)
+{
+	// "a -  - b" where the middle value was empty
+	for(const char *pDouble; (pDouble = str_find(pBuf, " -  - ")) || (pDouble = str_find(pBuf, " |  | "));)
+	{
+		char *pAt = pBuf + (pDouble - pBuf);
+		mem_move(pAt, pAt + 3, str_length(pAt + 3) + 1);
+	}
+	int Length = str_length(pBuf);
+	while(Length > 0 && IsDiscordSeparator(pBuf[Length - 1]))
+		pBuf[--Length] = '\0';
+	int Start = 0;
+	while(pBuf[Start] && IsDiscordSeparator(pBuf[Start]))
+		Start++;
+	if(Start > 0)
+		mem_move(pBuf, pBuf + Start, Length - Start + 1);
+}
+
 void SixClientFormatDiscordText(char *pBuf, int BufSize, const char *pTemplate, const SDiscordPresenceVars &Vars)
 {
 	pBuf[0] = '\0';
@@ -106,6 +156,7 @@ void SixClientFormatDiscordText(char *pBuf, int BufSize, const char *pTemplate, 
 	char aTrimmed[256];
 	str_copy(aTrimmed, str_utf8_skip_whitespaces(pBuf));
 	str_utf8_trim_right(aTrimmed);
+	CleanDiscordSeparators(aTrimmed);
 	str_copy(pBuf, aTrimmed, BufSize);
 	str_utf8_fix_truncation(pBuf);
 	if(str_length(pBuf) < 2)
@@ -208,7 +259,7 @@ void SixClientFormatDiscordTeammateFull(char *pBuf, int BufSize, int Team, int T
 		return;
 
 	if(IncludeTeamPrefix)
-		str_format(pBuf, BufSize, "Team %d (%d): ", Team, std::max(TeamSize, (int)vNames.size() + 1));
+		str_format(pBuf, BufSize, "Team %d (%d): ", Team, std::max(TeamSize, (int)vNames.size()));
 
 	int CurLen = str_length(pBuf);
 	for(size_t i = 0; i < vNames.size(); ++i)
@@ -479,7 +530,7 @@ class CDiscord : public IDiscord
 	char m_aPlayer[64] = "";
 	char m_aSkin[64] = "";
 	char m_aServer[256] = "";
-	char m_aGameType[16] = "";
+	char m_aGameType[48] = "";
 	char m_aJoinSecret[128] = "";
 	char m_aPartyId[128] = "";
 	int m_NumPlayers = 0;
@@ -491,6 +542,9 @@ class CDiscord : public IDiscord
 	int64_t m_LastTeammatePageFlip = 0;
 	int64_t m_GameStartTime = 0;
 	int64_t m_MenuStartTime = 0;
+
+	// in a team with someone else; alone in a team counts as solo
+	bool InRealTeam() const { return m_Team > 0 && m_TeamSize > 1; }
 
 	std::vector<const char *> TeammatePtrs() const
 	{
@@ -540,7 +594,7 @@ class CDiscord : public IDiscord
 		str_copy(m_Activity.name, "Online");
 		m_Activity.instance = true;
 		const std::vector<const char *> vpTeammates = TeammatePtrs();
-		if(g_Config.m_ScDiscordShowTeammates && m_Team > 0 && !vpTeammates.empty())
+		if(g_Config.m_ScDiscordShowTeammates && InRealTeam() && !vpTeammates.empty())
 		{
 			SixClientCombineDiscordLines(m_Activity.details, sizeof(m_Activity.details), m_aServer, m_aMap);
 			SixClientFormatDiscordTeammatePage(m_Activity.state, sizeof(m_Activity.state), m_Team, vpTeammates.data(), (int)vpTeammates.size(), m_TeammatePage, true);
@@ -570,14 +624,19 @@ class CDiscord : public IDiscord
 		}
 
 		const std::vector<const char *> vpTeammates = TeammatePtrs();
+		// {team}: alone in a team is Solo; without a team it is Team 0 once more than three play
+		// on the server, so it does not read Solo on a full server
 		char aTeamLabel[32];
-		if(m_InGame && m_Team > 0)
+		if(m_InGame && InRealTeam())
 			str_format(aTeamLabel, sizeof(aTeamLabel), "Team %d", m_Team);
+		else if(m_InGame && m_Team <= 0 && m_NumPlayers > 3)
+			str_copy(aTeamLabel, "Team 0");
 		else
 			str_copy(aTeamLabel, "Solo");
+		// {teammates}: the whole team with your own name, "revo667, r4she, cylose"
 		char aTeammatesPage[128] = "";
 		char aTeammatesFull[128] = "";
-		if(m_InGame && m_Team > 0 && !vpTeammates.empty())
+		if(m_InGame && InRealTeam() && !vpTeammates.empty())
 		{
 			SixClientFormatDiscordTeammatePage(aTeammatesPage, sizeof(aTeammatesPage), m_Team, vpTeammates.data(), (int)vpTeammates.size(), m_TeammatePage, false);
 			SixClientFormatDiscordTeammateFull(aTeammatesFull, sizeof(aTeammatesFull), m_Team, m_TeamSize, vpTeammates.data(), (int)vpTeammates.size(), false);
@@ -599,7 +658,7 @@ class CDiscord : public IDiscord
 		SixClientFormatDiscordText(m_Activity.details, sizeof(m_Activity.details), m_InGame ? g_Config.m_ScDiscordDetails : g_Config.m_ScDiscordMenuDetails, Vars);
 		SixClientFormatDiscordText(m_Activity.state, sizeof(m_Activity.state), m_InGame ? g_Config.m_ScDiscordState : g_Config.m_ScDiscordMenuState, Vars);
 
-		const bool HasActiveTeam = m_InGame && g_Config.m_ScDiscordShowTeammates && m_Team > 0 && !vpTeammates.empty();
+		const bool HasActiveTeam = m_InGame && g_Config.m_ScDiscordShowTeammates && InRealTeam() && !vpTeammates.empty();
 		const bool TemplateUsesTeammates = str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr;
 		if(HasActiveTeam && !TemplateUsesTeammates)
 		{
@@ -669,7 +728,7 @@ class CDiscord : public IDiscord
 		const char *pDisplayMap = (pMapName && pMapName[0] != '\0') ? pMapName : ServerInfo.m_aMap;
 		str_copy(m_aMap, pDisplayMap);
 		str_copy(m_aServer, ServerInfo.m_aName);
-		str_copy(m_aGameType, ServerInfo.m_aGameType);
+		SixClientDiscordGameType(m_aGameType, sizeof(m_aGameType), ServerInfo.m_aGameType, ServerInfo.m_aName);
 		if(pPlayerName && pPlayerName[0] != '\0')
 			str_copy(m_aPlayer, pPlayerName);
 		if(pSkinName && pSkinName[0] != '\0')
@@ -894,7 +953,7 @@ public:
 				}
 			}
 
-			const bool ShouldRotateTeammates = m_InGame && m_Team > 0 && !m_vTeammates.empty() &&
+			const bool ShouldRotateTeammates = m_InGame && InRealTeam() && !m_vTeammates.empty() &&
 				(g_Config.m_ScDiscordShowTeammates || (g_Config.m_ScDiscordApp == 1 && (str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr)));
 			if(ShouldRotateTeammates)
 			{

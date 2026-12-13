@@ -195,7 +195,7 @@
 
 	{"Inputs", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScInputs, nullptr},
 	{"Sub-Tick aiming", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ClSubTickAiming, nullptr},
-	{"Input Debounce", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScInputDebounce, nullptr},
+	{"Input Debounce", SETTINGS_NAV_LEAF_SC_INPUTS, "Responsive input profile", &g_Config.m_ScInputDebounce, nullptr},
 
 	{"Auto margin", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScAutoMargin, nullptr},
 	{"Lowest margin", SETTINGS_NAV_LEAF_SC_INPUTS, "Auto margin", &g_Config.m_ScAutoMarginMin, &g_Config.m_ScAutoMargin},
@@ -282,6 +282,7 @@
 	{"Commands in other layout", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScChatAltCommandLayout, nullptr},
 	{"Reply/copy message menu", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScChatMessageActions, nullptr},
 	{"Notify about saves on map", SETTINGS_NAV_LEAF_SC_OTHERS, "Chat QoL", &g_Config.m_ScNotifySavesOnMap, nullptr},
+	{"Hide join messages", SETTINGS_NAV_LEAF_SC_OTHERS, "Join messages", g_Config.m_ScHideJoinNames, nullptr},
 	{"Send crash, freeze and stutter reports", SETTINGS_NAV_LEAF_SC_OTHERS, "Beta", &g_Config.m_ScBetaReports, nullptr},
 
 

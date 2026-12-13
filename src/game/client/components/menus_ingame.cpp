@@ -1187,6 +1187,9 @@ void CMenus::RenderServerControl(CUIRect MainView)
 
 void CMenus::RenderInGameNetwork(CUIRect MainView)
 {
+	// 667client: the friends card and the friends page fill the list from the Internet tab while
+	// you play; opening the browser on a community tab (KoG) showed those DDNet servers under it
+	RefreshBrowserTab(false);
 	MainView.Draw(ms_ColorTabbarActive, IGraphics::CORNER_B, 10.0f);
 
 	CUIRect TabBar, Button;
