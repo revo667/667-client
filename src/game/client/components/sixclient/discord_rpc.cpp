@@ -16,6 +16,11 @@
 #include <engine/discord.h>
 #include <engine/shared/config.h>
 
+#include <algorithm>
+#include <string>
+#include <utility>
+#include <vector>
+
 #if !defined(CONF_DISCORD)
 void SixClientResolveDiscordImage(char *pDst, int DstSize, const char *pConfigured)
 {
@@ -39,6 +44,15 @@ static void AppendDiscordVar(char *pBuf, int BufSize, const char *pName, int Nam
 		pValue = Vars.m_pServer;
 	else if(str_comp_num(pName, "gametype", NameLength) == 0 && NameLength == 8)
 		pValue = Vars.m_pGameType;
+	else if(str_comp_num(pName, "team", NameLength) == 0 && NameLength == 4)
+		pValue = Vars.m_pTeam;
+	else if(str_comp_num(pName, "teammates", NameLength) == 0 && NameLength == 9)
+		pValue = Vars.m_pTeammates;
+	else if(str_comp_num(pName, "teamsize", NameLength) == 0 && NameLength == 8)
+	{
+		str_format(aNumber, sizeof(aNumber), "%d", Vars.m_TeamSize);
+		pValue = aNumber;
+	}
 	else if(str_comp_num(pName, "version", NameLength) == 0 && NameLength == 7)
 		pValue = SIXCLIENT_VERSION;
 	else if(str_comp_num(pName, "players", NameLength) == 0 && NameLength == 7)
@@ -93,8 +107,149 @@ void SixClientFormatDiscordText(char *pBuf, int BufSize, const char *pTemplate, 
 	str_copy(aTrimmed, str_utf8_skip_whitespaces(pBuf));
 	str_utf8_trim_right(aTrimmed);
 	str_copy(pBuf, aTrimmed, BufSize);
+	str_utf8_fix_truncation(pBuf);
 	if(str_length(pBuf) < 2)
 		pBuf[0] = '\0';
+}
+
+static std::vector<std::pair<int, int>> BuildDiscordTeammatePages(const char *const *ppTeammates, int NumTeammates)
+{
+	constexpr int MAX_NAMES_PER_PAGE = 3;
+	constexpr size_t MAX_CHARS_PER_PAGE = 30;
+	std::vector<std::pair<int, int>> vPages;
+	if(!ppTeammates || NumTeammates <= 0)
+		return vPages;
+
+	int PageStart = -1;
+	int InPage = 0;
+	size_t PageChars = 0;
+	for(int i = 0; i < NumTeammates; ++i)
+	{
+		const char *pName = ppTeammates[i];
+		if(!pName || pName[0] == '\0')
+			continue;
+		size_t ByteSize = 0, CharCount = 0;
+		str_utf8_stats(pName, 64, 64, &ByteSize, &CharCount);
+		if(InPage >= MAX_NAMES_PER_PAGE || (InPage > 0 && PageChars + 2 + CharCount > MAX_CHARS_PER_PAGE))
+		{
+			vPages.emplace_back(PageStart, i);
+			PageStart = -1;
+			InPage = 0;
+			PageChars = 0;
+		}
+		if(PageStart < 0)
+			PageStart = i;
+		PageChars += (InPage > 0 ? 2 : 0) + CharCount;
+		++InPage;
+	}
+	if(PageStart >= 0)
+		vPages.emplace_back(PageStart, NumTeammates);
+	return vPages;
+}
+
+int SixClientCountDiscordTeammatePages(const char *const *ppTeammates, int NumTeammates)
+{
+	return (int)BuildDiscordTeammatePages(ppTeammates, NumTeammates).size();
+}
+
+void SixClientFormatDiscordTeammatePage(char *pBuf, int BufSize, int Team, const char *const *ppTeammates, int NumTeammates, int PageIndex, bool IncludeTeamPrefix)
+{
+	if(BufSize <= 0)
+		return;
+	pBuf[0] = '\0';
+	const std::vector<std::pair<int, int>> vPages = BuildDiscordTeammatePages(ppTeammates, NumTeammates);
+	if(vPages.empty())
+		return;
+
+	const int NumPages = (int)vPages.size();
+	const int Page = ((PageIndex % NumPages) + NumPages) % NumPages;
+	if(IncludeTeamPrefix)
+	{
+		if(NumPages > 1)
+			str_format(pBuf, BufSize, "Team %d (%d/%d): ", Team, Page + 1, NumPages);
+		else
+			str_format(pBuf, BufSize, "Team %d: ", Team);
+	}
+	else if(NumPages > 1)
+	{
+		str_format(pBuf, BufSize, "(%d/%d) ", Page + 1, NumPages);
+	}
+
+	bool First = true;
+	for(int i = vPages[Page].first; i < vPages[Page].second; ++i)
+	{
+		const char *pName = ppTeammates[i];
+		if(!pName || pName[0] == '\0')
+			continue;
+		if(!First)
+			str_append(pBuf, ", ", BufSize);
+		First = false;
+		str_append(pBuf, pName, BufSize);
+	}
+	str_utf8_fix_truncation(pBuf);
+}
+
+void SixClientFormatDiscordTeammateFull(char *pBuf, int BufSize, int Team, int TeamSize, const char *const *ppTeammates, int NumTeammates, bool IncludeTeamPrefix)
+{
+	if(BufSize <= 0)
+		return;
+	pBuf[0] = '\0';
+	if(!ppTeammates || NumTeammates <= 0)
+		return;
+
+	std::vector<const char *> vNames;
+	vNames.reserve(NumTeammates);
+	for(int i = 0; i < NumTeammates; ++i)
+	{
+		if(ppTeammates[i] && ppTeammates[i][0] != '\0')
+			vNames.push_back(ppTeammates[i]);
+	}
+	if(vNames.empty())
+		return;
+
+	if(IncludeTeamPrefix)
+		str_format(pBuf, BufSize, "Team %d (%d): ", Team, std::max(TeamSize, (int)vNames.size() + 1));
+
+	int CurLen = str_length(pBuf);
+	for(size_t i = 0; i < vNames.size(); ++i)
+	{
+		const char *pSep = i == 0 ? "" : ", ";
+		const int SepLen = i == 0 ? 0 : 2;
+		const int NameLen = str_length(vNames[i]);
+		const int Remaining = (int)vNames.size() - 1 - (int)i;
+		const int Reserve = Remaining > 0 ? 7 : 0; // room for ", +NN"
+		if(i > 0 && CurLen + SepLen + NameLen + Reserve >= BufSize)
+		{
+			char aMore[16];
+			str_format(aMore, sizeof(aMore), ", +%d", (int)(vNames.size() - i));
+			str_append(pBuf, aMore, BufSize);
+			break;
+		}
+		str_append(pBuf, pSep, BufSize);
+		str_append(pBuf, vNames[i], BufSize);
+		CurLen = str_length(pBuf);
+	}
+	str_utf8_fix_truncation(pBuf);
+}
+
+void SixClientCombineDiscordLines(char *pBuf, int BufSize, const char *pFirst, const char *pSecond)
+{
+	if(BufSize <= 0)
+		return;
+	if(!pFirst || pFirst[0] == '\0')
+	{
+		str_copy(pBuf, pSecond ? pSecond : "", BufSize);
+		str_utf8_fix_truncation(pBuf);
+		return;
+	}
+	if(!pSecond || pSecond[0] == '\0' || str_find(pFirst, pSecond) != nullptr)
+	{
+		str_copy(pBuf, pFirst, BufSize);
+		str_utf8_fix_truncation(pBuf);
+		return;
+	}
+	str_format(pBuf, BufSize, "%s · %s", pFirst, pSecond);
+	str_utf8_fix_truncation(pBuf);
 }
 
 #if defined(CONF_DISCORD)
@@ -329,8 +484,22 @@ class CDiscord : public IDiscord
 	char m_aPartyId[128] = "";
 	int m_NumPlayers = 0;
 	int m_MaxPlayers = 0;
+	int m_Team = 0;
+	int m_TeamSize = 1;
+	std::vector<std::string> m_vTeammates;
+	int m_TeammatePage = 0;
+	int64_t m_LastTeammatePageFlip = 0;
 	int64_t m_GameStartTime = 0;
 	int64_t m_MenuStartTime = 0;
+
+	std::vector<const char *> TeammatePtrs() const
+	{
+		std::vector<const char *> vpNames;
+		vpNames.reserve(m_vTeammates.size());
+		for(const std::string &Name : m_vTeammates)
+			vpNames.push_back(Name.c_str());
+		return vpNames;
+	}
 
 	static unsigned HashConfig()
 	{
@@ -349,7 +518,7 @@ class CDiscord : public IDiscord
 		};
 		for(const char *pString : apStrings)
 			Hash = Hash * 31u ^ str_quickhash(pString);
-		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2) | (g_Config.m_ScDiscordApp << 3));
+		Hash = Hash * 31u ^ (unsigned)(g_Config.m_ScDiscordShowTime | (g_Config.m_ScDiscordShowParty << 1) | (g_Config.m_ScDiscordAllowJoin << 2) | (g_Config.m_ScDiscordApp << 3) | (g_Config.m_ScDiscordShowTeammates << 4));
 		return Hash;
 	}
 
@@ -370,8 +539,18 @@ class CDiscord : public IDiscord
 
 		str_copy(m_Activity.name, "Online");
 		m_Activity.instance = true;
-		str_copy(m_Activity.details, m_aServer);
-		str_copy(m_Activity.state, m_aMap);
+		const std::vector<const char *> vpTeammates = TeammatePtrs();
+		if(g_Config.m_ScDiscordShowTeammates && m_Team > 0 && !vpTeammates.empty())
+		{
+			SixClientCombineDiscordLines(m_Activity.details, sizeof(m_Activity.details), m_aServer, m_aMap);
+			SixClientFormatDiscordTeammatePage(m_Activity.state, sizeof(m_Activity.state), m_Team, vpTeammates.data(), (int)vpTeammates.size(), m_TeammatePage, true);
+			SixClientFormatDiscordTeammateFull(m_Activity.assets.large_text, sizeof(m_Activity.assets.large_text), m_Team, m_TeamSize, vpTeammates.data(), (int)vpTeammates.size(), true);
+		}
+		else
+		{
+			str_copy(m_Activity.details, m_aServer);
+			str_copy(m_Activity.state, m_aMap);
+		}
 		m_Activity.party.size.current_size = m_NumPlayers;
 		m_Activity.party.size.max_size = m_MaxPlayers;
 		m_Activity.party.privacy = m_Registered ? DiscordActivityPartyPrivacy_Public : DiscordActivityPartyPrivacy_Private;
@@ -390,6 +569,20 @@ class CDiscord : public IDiscord
 			return;
 		}
 
+		const std::vector<const char *> vpTeammates = TeammatePtrs();
+		char aTeamLabel[32];
+		if(m_InGame && m_Team > 0)
+			str_format(aTeamLabel, sizeof(aTeamLabel), "Team %d", m_Team);
+		else
+			str_copy(aTeamLabel, "Solo");
+		char aTeammatesPage[128] = "";
+		char aTeammatesFull[128] = "";
+		if(m_InGame && m_Team > 0 && !vpTeammates.empty())
+		{
+			SixClientFormatDiscordTeammatePage(aTeammatesPage, sizeof(aTeammatesPage), m_Team, vpTeammates.data(), (int)vpTeammates.size(), m_TeammatePage, false);
+			SixClientFormatDiscordTeammateFull(aTeammatesFull, sizeof(aTeammatesFull), m_Team, m_TeamSize, vpTeammates.data(), (int)vpTeammates.size(), false);
+		}
+
 		SDiscordPresenceVars Vars;
 		Vars.m_pMap = m_aMap;
 		Vars.m_pPlayer = m_aPlayer;
@@ -397,11 +590,24 @@ class CDiscord : public IDiscord
 		Vars.m_pSkin = m_aSkin;
 		Vars.m_pServer = m_aServer;
 		Vars.m_pGameType = m_aGameType;
+		Vars.m_pTeam = aTeamLabel;
+		Vars.m_pTeammates = aTeammatesPage;
 		Vars.m_Players = m_NumPlayers;
 		Vars.m_MaxPlayers = m_MaxPlayers;
+		Vars.m_TeamSize = m_InGame && m_Team > 0 ? m_TeamSize : 1;
 
 		SixClientFormatDiscordText(m_Activity.details, sizeof(m_Activity.details), m_InGame ? g_Config.m_ScDiscordDetails : g_Config.m_ScDiscordMenuDetails, Vars);
 		SixClientFormatDiscordText(m_Activity.state, sizeof(m_Activity.state), m_InGame ? g_Config.m_ScDiscordState : g_Config.m_ScDiscordMenuState, Vars);
+
+		const bool HasActiveTeam = m_InGame && g_Config.m_ScDiscordShowTeammates && m_Team > 0 && !vpTeammates.empty();
+		const bool TemplateUsesTeammates = str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr;
+		if(HasActiveTeam && !TemplateUsesTeammates)
+		{
+			char aCombined[128];
+			SixClientCombineDiscordLines(aCombined, sizeof(aCombined), m_Activity.details, m_Activity.state);
+			str_copy(m_Activity.details, aCombined);
+			SixClientFormatDiscordTeammatePage(m_Activity.state, sizeof(m_Activity.state), m_Team, vpTeammates.data(), (int)vpTeammates.size(), m_TeammatePage, true);
+		}
 
 		const bool LargeImageChanged = str_comp(m_aLastLargeImageConfig, g_Config.m_ScDiscordLargeImage) != 0;
 		const bool SmallImageChanged = str_comp(m_aLastSmallImageConfig, g_Config.m_ScDiscordSmallImage) != 0;
@@ -420,8 +626,13 @@ class CDiscord : public IDiscord
 		NormalizeDiscordImageUrl(aResolvedSmall, sizeof(aResolvedSmall), g_Config.m_ScDiscordSmallImage);
 		PrepareDiscordImageUrl(m_aLargeImage, sizeof(m_aLargeImage), aResolvedLarge, m_ImageCacheBust);
 		PrepareDiscordImageUrl(m_aSmallImage, sizeof(m_aSmallImage), aResolvedSmall, m_ImageCacheBust);
+		Vars.m_pTeammates = aTeammatesFull;
 		CopyDiscordImage(m_Activity.assets.large_image, sizeof(m_Activity.assets.large_image), m_aLargeImage);
-		SixClientFormatDiscordText(m_Activity.assets.large_text, sizeof(m_Activity.assets.large_text), g_Config.m_ScDiscordLargeText, Vars);
+		const bool HoverUsesTeammates = str_find(g_Config.m_ScDiscordLargeText, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordSmallText, "{teammates}") != nullptr;
+		if(HasActiveTeam && !HoverUsesTeammates)
+			SixClientFormatDiscordTeammateFull(m_Activity.assets.large_text, sizeof(m_Activity.assets.large_text), m_Team, m_TeamSize, vpTeammates.data(), (int)vpTeammates.size(), true);
+		else
+			SixClientFormatDiscordText(m_Activity.assets.large_text, sizeof(m_Activity.assets.large_text), g_Config.m_ScDiscordLargeText, Vars);
 		CopyDiscordImage(m_Activity.assets.small_image, sizeof(m_Activity.assets.small_image), m_aSmallImage);
 		if(m_aSmallImage[0] != '\0')
 		{
@@ -683,6 +894,25 @@ public:
 				}
 			}
 
+			const bool ShouldRotateTeammates = m_InGame && m_Team > 0 && !m_vTeammates.empty() &&
+				(g_Config.m_ScDiscordShowTeammates || (g_Config.m_ScDiscordApp == 1 && (str_find(g_Config.m_ScDiscordDetails, "{teammates}") != nullptr || str_find(g_Config.m_ScDiscordState, "{teammates}") != nullptr)));
+			if(ShouldRotateTeammates)
+			{
+				const std::vector<const char *> vpTeammates = TeammatePtrs();
+				const int NumPages = SixClientCountDiscordTeammatePages(vpTeammates.data(), (int)vpTeammates.size());
+				if(NumPages > 1)
+				{
+					if(m_LastTeammatePageFlip == 0)
+						m_LastTeammatePageFlip = Now;
+					else if(Now - m_LastTeammatePageFlip >= time_freq() * 8)
+					{
+						m_LastTeammatePageFlip = Now;
+						m_TeammatePage = (m_TeammatePage + 1) % NumPages;
+						RebuildActivity();
+					}
+				}
+			}
+
 			if(m_PresencePush == EPresencePush::NeedClear)
 			{
 				log_debug("discord", "clearing activity before image refresh"); // debug level: these repeat and pushed everything else out of beta report breadcrumbs
@@ -742,6 +972,11 @@ public:
 		m_InGame = false;
 		m_NumPlayers = 0;
 		m_MaxPlayers = 0;
+		m_Team = 0;
+		m_TeamSize = 1;
+		m_vTeammates.clear();
+		m_TeammatePage = 0;
+		m_LastTeammatePageFlip = 0;
 		m_aMap[0] = '\0';
 		m_aServer[0] = '\0';
 		m_aGameType[0] = '\0';
@@ -777,6 +1012,44 @@ public:
 			return;
 
 		m_NumPlayers = Count;
+		RebuildActivity();
+	}
+
+	void UpdateTeamInfo(int Team, int TeamSize, const char *const *ppTeammates, int NumTeammates) override
+	{
+		if(!m_InGame)
+			return;
+
+		const int CleanTeam = Team > 0 ? Team : 0;
+		const int CleanSize = CleanTeam > 0 ? std::max(1, TeamSize) : 1;
+		std::vector<std::string> vNext;
+		if(CleanTeam > 0 && ppTeammates && NumTeammates > 0)
+		{
+			vNext.reserve(NumTeammates);
+			for(int i = 0; i < NumTeammates; ++i)
+			{
+				if(ppTeammates[i] && ppTeammates[i][0] != '\0')
+					vNext.emplace_back(ppTeammates[i]);
+			}
+		}
+		if(m_Team == CleanTeam && m_TeamSize == CleanSize && m_vTeammates == vNext)
+			return;
+
+		const bool TeamChanged = m_Team != CleanTeam;
+		m_Team = CleanTeam;
+		m_TeamSize = CleanSize;
+		m_vTeammates = std::move(vNext);
+		const std::vector<const char *> vpTeammates = TeammatePtrs();
+		const int NumPages = SixClientCountDiscordTeammatePages(vpTeammates.data(), (int)vpTeammates.size());
+		if(TeamChanged || NumPages <= 1)
+		{
+			m_TeammatePage = 0;
+			m_LastTeammatePageFlip = time_get();
+		}
+		else
+		{
+			m_TeammatePage %= NumPages;
+		}
 		RebuildActivity();
 	}
 

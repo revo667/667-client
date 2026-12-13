@@ -124,6 +124,7 @@ MACRO_CONFIG_STR(ScDiscordSmallText, sc_discord_small_text, 128, "{player}", CFG
 MACRO_CONFIG_INT(ScDiscordShowTime, sc_discord_show_time, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show elapsed time in Discord Rich Presence")
 MACRO_CONFIG_INT(ScDiscordShowParty, sc_discord_show_party, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show the server player count as party size in Discord Rich Presence")
 MACRO_CONFIG_INT(ScDiscordAllowJoin, sc_discord_allow_join, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Let Discord friends join your server from Rich Presence")
+MACRO_CONFIG_INT(ScDiscordShowTeammates, sc_discord_show_teammates, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Show your DDRace team and rotate through all teammates in Discord Rich Presence")
 
 // Cursor trail
 MACRO_CONFIG_INT(ScCursorTrail, sc_cursor_trail, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Enable cursor trail")

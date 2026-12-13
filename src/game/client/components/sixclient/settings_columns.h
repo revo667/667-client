@@ -11,9 +11,15 @@
 // sc_settings_columns 2 brings back two columns of blocks side by side
 namespace SixClientSettingsColumns
 {
+	inline bool &NarrowSingleColumn()
+	{
+		static bool s_Narrow = false;
+		return s_Narrow;
+	}
+
 	inline bool SingleColumn()
 	{
-		return g_Config.m_ScSettingsColumns <= 1;
+		return g_Config.m_ScSettingsColumns <= 1 || NarrowSingleColumn();
 	}
 
 	enum
@@ -59,6 +65,7 @@ namespace SixClientSettingsColumns
 	// right margin the right view would have had, and the right view is empty
 	inline void Split(const CUIRect &MainView, CUIRect *pLeft, CUIRect *pRight, float Spacing, float RightMargin = 5.0f)
 	{
+		NarrowSingleColumn() = MainView.w < 540.0f;
 		if(!SingleColumn())
 		{
 			MainView.VSplitMid(pLeft, pRight, Spacing);
@@ -66,7 +73,7 @@ namespace SixClientSettingsColumns
 		}
 		MainView.VSplitRight(RightMargin, pLeft, nullptr);
 		STitleGutter &Gutter = TitleGutter();
-		if(Gutter.m_Allowed && BlockStyle() == BLOCK_STYLE_SIDE)
+		if(Gutter.m_Allowed && BlockStyle() == BLOCK_STYLE_SIDE && MainView.w >= 480.0f)
 		{
 			const float Width = std::clamp(MainView.w * 0.26f, 150.0f, 200.0f);
 			Gutter.m_Active = true;

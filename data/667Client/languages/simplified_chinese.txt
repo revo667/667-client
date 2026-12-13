@@ -2257,3 +2257,3852 @@ Friend heart
 [667Client]
 watching
 == 正在观看
+
+# --- Cecen Client settings translations ---
+
+[667Client]
+  ·  has its own profile
+==   ·  有自己的资料
+
+[667Client]
+ · paused
+==  · 已暂停
+
+%d days ago
+== %d 天前
+
+[667Client]
+%d finishes together
+== 一起完成 %d 次
+
+[667Client]
+%d h ago
+== %d 小时前
+
+%d hours ago
+== %d 小时前
+
+[667Client]
+%d hr %d min
+== %d 小时 %d 分
+
+[667Client]
+%d maps
+== %d 张地图
+
+%d messages are already in %s
+== %d 条消息已在 %s 中
+
+[667Client]
+%d min
+== %d 分钟
+
+[667Client]
+%d min ago
+== %d 分钟前
+
+%d minutes ago
+== %d 分钟前
+
+%d months ago
+== %d 个月前
+
+%d no
+== %d 反对
+
+%d not voted
+== %d 未投票
+
+[667Client]
+%d of %d done
+== 已完成 %d / %d
+
+[667Client]
+%d of %d titles earned. More are earned in Challenges.
+== 已获得 %d / %d 个称号。更多称号可在挑战中获得。
+
+[667Client]
+%d saved
+== %d 次存档
+
+[667Client]
+%d songs
+== %d 首歌曲
+
+[667Client]
+%d tries
+== %d 次尝试
+
+[667Client]
+%d try
+== %d 次尝试
+
+%d years ago
+== %d 年前
+
+%d yes
+== %d 赞成
+
+%s and %d others are listening with you
+== %s 和其他 %d 人正在与你一起收听
+
+%s can't come right now
+== %s 现在无法过来
+
+%s from %s
+== %s 来自 %s
+
+%s is listening with you
+== %s 正在与你一起收听
+
+%s is not sharing a Spotify song
+== %s 没有分享 Spotify 歌曲
+
+%s joined from your invite
+== %s 通过你的邀请加入了
+
+%s not found
+== 未找到 %s
+
+%s saw your invite
+== %s 看到了你的邀请
+
+%s stopped sharing their song
+== %s 停止分享歌曲
+
+[667Client]
+%s username or link
+== %s 用户名或链接
+
+[667Client]
++ Add connection
+== + 添加连接
+
+[667Client]
+, A+D overlap (Snap Tap)
+== ，A+D 重叠（Snap Tap）
+
+0.7 demos: preview only, export of tee edits is not supported.
+== 0.7 录像：仅预览，不支持导出 tee 编辑。
+
+[667Client]
+00:42 elapsed
+== 已过 00:42
+
+1 hour ago
+== 1 小时前
+
+1. Open a demo and keep the demo menu open.
+== 1. 打开一个录像并保持录像菜单打开。
+
+2. Click a tee to open the editor popup.
+== 2. 点击一个 tee 打开编辑器弹窗。
+
+3. Save a cut to export the edited demo (0.6 demos).
+== 3. 保存剪辑以导出编辑后的录像（0.6 录像）。
+
+[667Client]
+30 days
+== 30 天
+
+45 deg bind
+== 45° 绑定
+
+45° off
+== 45° 关闭
+
+45° on
+== 45° 开启
+
+[667Client]
+667 input others
+== 其他玩家 667 input
+
+[667Client]
+667 input: predicts your own tee ahead by an amount that follows your connection, up to the max offset. Inputs are sent the moment they change and server corrections are blended out.
+== 667 input：根据你的连接将自己的 tee 向前预测一段距离，最多到最大偏移。输入一变化就立即发送，服务器校正会被平滑掉。
+
+[667Client]
+7 days
+== 7 天
+
+A chosen custom sound is no longer available. Pick another one.
+== 所选的自定义声音已不可用，请另选一个。
+
+[667Client]
+A clip with that name already exists.
+== 已存在同名片段。
+
+[667Client]
+ABOUT ME
+== 关于我
+
+[667Client]
+active
+== 活跃
+
+[667Client]
+Active offset: %.2f ticks · avg correction: %.1f
+== 当前偏移：%.2f tick · 平均校正：%.1f
+
+[667Client]
+Adaptive offset
+== 自适应偏移
+
+Add to teammates
+== 添加到队友
+
+[667Client]
+AFK on %s
+== 在 %s 上挂机
+
+[667Client]
+after a reinstall or on a new PC, enter it below to get your profile, title and connections back.
+== 重装后或在新电脑上，在下方输入即可找回你的资料、称号和连接。
+
+[667Client]
+After load
+== 加载后
+
+[667Client]
+Aim moves the same distance on both axes, aspect ratio does not change it.
+== 瞄准在两个轴上移动相同距离，宽高比不会影响它。
+
+[667Client]
+Aim Trainer
+== 瞄准训练
+
+Air jump
+== 空中跳跃
+
+[667Client]
+All in Analysis
+== 全部在分析中
+
+[667Client]
+All particles are off in the optimizer
+== 优化器中所有粒子均已关闭
+
+[667Client]
+All settings (Esc)
+== 所有设置（Esc）
+
+[667Client]
+All time
+== 全部时间
+
+[667Client]
+Already on your server
+== 已在你的服务器上
+
+[667Client]
+Also predicts other players ahead by the same amount.
+== 也会将其他玩家向前预测相同的距离。
+
+[667Client]
+Also predicts other players ahead with Best input.
+== 使用 Best input 时也向前预测其他玩家。
+
+[667Client]
+Also predicts other players ahead with F input.
+== 使用 F input 时也向前预测其他玩家。
+
+[667Client]
+Also predicts other players ahead with Meow input.
+== 使用 Meow input 时也向前预测其他玩家。
+
+[667Client]
+Also predicts other players ahead with Next input.
+== 使用 Next input 时也向前预测其他玩家。
+
+[667Client]
+Also predicts other players ahead with Saiko input.
+== 使用 Saiko input 时也向前预测其他玩家。
+
+[667Client]
+Also shows other players one tick ahead.
+== 也将其他玩家提前一个 tick 显示。
+
+[667Client]
+Also shows other players predicted ahead with 667 input.
+== 也显示使用 667 input 向前预测的其他玩家。
+
+[667Client]
+Also turns on antiping (cl_antiping), which it needs.
+== 同时开启它所需的反延迟（cl_antiping）。
+
+Always predict frozen players
+== 始终预测冻结的玩家
+
+Analysis
+== 分析
+
+and %d more
+== 还有 %d 个
+
+and crash your game
+== 并导致游戏崩溃
+
+[667Client]
+Anti Latency
+== 抗延迟
+
+[667Client]
+AntiPing smoothing
+== AntiPing 平滑
+
+[667Client]
+Any server
+== 任意服务器
+
+API key
+== API 密钥
+
+[667Client]
+Application
+== 应用程序
+
+[667Client]
+Apply also fixes: %d lost presses, %.1f° aim drift%s
+== 应用后还会修复：%d 次丢失的按键，%.1f° 瞄准漂移%s
+
+Apply Changes
+== 应用更改
+
+[667Client]
+Apply low latency preset
+== 应用低延迟预设
+
+Arrow
+== 箭头
+
+Ask for your friends' KoG points on the first KoG server after starting the game (one /points chat command per friend)
+== 启动游戏后在第一个 KoG 服务器上查询好友的 KoG 积分（每位好友一条 /points 聊天命令）
+
+[667Client]
+Asset keys only work if uploaded in Discord Developer Portal. For a custom logo, paste a direct https:// image URL.
+== 资源键只有上传到 Discord Developer Portal 后才有效。如需自定义图标，请粘贴直接的 https:// 图片链接。
+
+Asset with this name already exists.
+== 已存在同名资源。
+
+Assets (%d)
+== 资源（%d）
+
+[667Client]
+Assets by their authors on teedata.net, licensed CC BY 4.0
+== 资源来自 teedata.net 上的作者，采用 CC BY 4.0 许可
+
+[667Client]
+Assets Editor
+== 资源编辑器
+
+Assets editor
+== 资源编辑器
+
+[667Client]
+Assets Market
+== 资源市场
+
+[667Client]
+Attempts
+== 尝试次数
+
+Audio
+== 音频
+
+Auto camera
+== 自动镜头
+
+Auto demos
+== 自动录像
+
+Auto KoG points
+== 自动 KoG 积分
+
+[667Client]
+Auto margin never goes above this, even when the connection is very unstable.
+== 即使连接非常不稳定，自动余量也不会超过此值。
+
+[667Client]
+Auto margin never goes below this. Lower adds less delay on a clean connection.
+== 自动余量不会低于此值。较低的值在连接良好时增加更少的延迟。
+
+Auto statboard
+== 自动统计表
+
+[667Client]
+Automation
+== 自动化
+
+[667Client]
+Average FPS
+== 平均 FPS
+
+Back
+== 返回
+
+Back (Esc)
+== 返回（Esc）
+
+[667Client]
+Backend
+== 后端
+
+Background color
+== 背景颜色
+
+Background map
+== 背景地图
+
+[667Client]
+Badges
+== 徽章
+
+[667Client]
+Balanced
+== 平衡
+
+[667Client]
+Bar: the hook you see, line: where it really is
+== 条：你看到的钩子，线：它的真实位置
+
+[667Client]
+Bars
+== 条形
+
+Base entities
+== 基础实体层
+
+Base pack
+== 基础包
+
+base pack
+== 基础包
+
+Base skin
+== 基础皮肤
+
+[667Client]
+Best flick: %s per target  ·  Best timed: %s hits
+== 最佳甩枪：每个目标 %s  ·  最佳计时：%s 次命中
+
+[667Client]
+Best for you: offset %.2f · smoothing %d ms · adaptive %s · smooth jump %s
+== 最适合你：偏移 %.2f · 平滑 %d ms · 自适应 %s · 平滑跳跃 %s
+
+[667Client]
+Best input (BestClient): predicts your tee ahead by the offset, with smoothing, latency compensation and a choice of how positions are interpolated.
+== Best input（BestClient）：按偏移向前预测你的 tee，带有平滑、延迟补偿，并可选择位置插值方式。
+
+[667Client]
+Beta
+== 测试版
+
+[667Client]
+Black and white menu images
+== 黑白菜单图片
+
+Blend mode
+== 混合模式
+
+[667Client]
+Blur
+== 模糊
+
+Both
+== 两者
+
+Brightness
+== 亮度
+
+[667Client]
+Bring back the features Legacy mode turned off
+== 恢复 Legacy 模式关闭的功能
+
+called a vote
+== 发起了投票
+
+Camera drift
+== 镜头漂移
+
+Can't listen along (no track link)
+== 无法一起收听（没有曲目链接）
+
+[667Client]
+Carbon Matte
+== 哑光碳纤维
+
+[667Client]
+Cecen chat
+== Cecen 聊天
+
+Cecen Client %s is out!
+== Cecen Client %s 已发布！
+
+[667Client]
+Cecen Client player
+== Cecen Client 玩家
+
+[667Client]
+Cecen Client players
+== Cecen Client 玩家
+
+Cecen Client Practice
+== Cecen Client 练习
+
+[667Client]
+Cecen Client since %s
+== 自 %s 起使用 Cecen Client
+
+[667Client]
+Cecen Client text logo
+== Cecen Client 文字标志
+
+Cecen Client update downloaded! Restart to apply.
+== Cecen Client 更新已下载！重启以应用。
+
+Cecen Client updated!
+== Cecen Client 已更新！
+
+[667Client]
+Cecen Client user since %s
+== 自 %s 起的 Cecen Client 用户
+
+Cecen DMs
+== Cecen 私信
+
+[667Client]
+Cecen panel
+== Cecen 面板
+
+Cecen Social
+== Cecen 社交
+
+[667Client]
+Cecen UI (settings layout)
+== Cecen UI（设置布局）
+
+[667Client]
+Cecen window
+== Cecen 窗口
+
+Center
+== 居中
+
+Challenges
+== 挑战
+
+Change map
+== 更换地图
+
+Change map to Kobra 3
+== 将地图更换为 Kobra 3
+
+[667Client]
+Change picture
+== 更换图片
+
+Changes: %d
+== 更改：%d
+
+[667Client]
+Chat lines in rounded backgrounds with a colored accent bar
+== 带彩色强调条的圆角背景聊天行
+
+Chat message
+== 聊天消息
+
+Chat translate settings
+== 聊天翻译设置
+
+checking…
+== 检查中…
+
+Checkpoint:
+== 检查点：
+
+[667Client]
+Choose a profile picture
+== 选择头像
+
+Choose a skin
+== 选择皮肤
+
+Choose country flag
+== 选择国旗
+
+[667Client]
+Choosing…
+== 选择中…
+
+Clear
+== 清除
+
+Clear Changes
+== 清除更改
+
+[667Client]
+Click again to delete
+== 再次点击以删除
+
+[667Client]
+Click again to overwrite
+== 再次点击以覆盖
+
+Click to add this item to your favorites.
+== 点击将此项添加到收藏。
+
+Click to listen along
+== 点击一起收听
+
+Click to remove this item from your favorites.
+== 点击将此项从收藏中移除。
+
+Click to select server. Double click to connect.
+== 单击选择服务器，双击连接。
+
+Click to stop listening along
+== 点击停止一起收听
+
+Client ID
+== 客户端 ID
+
+[667Client]
+Clip length
+== 片段长度
+
+Clips
+== 片段
+
+[667Client]
+Clips folder
+== 片段文件夹
+
+Clips settings: Cecen Social → Clips
+== 片段设置：Cecen 社交 → 片段
+
+[667Client]
+Cloud input: keeps its own copy of your input and repredicts every frame from it. Other players are shown at most one tick ahead.
+== Cloud input：保留你输入的独立副本，每帧据此重新预测。其他玩家最多提前一个 tick 显示。
+
+[667Client]
+Coming soon
+== 即将推出
+
+[667Client]
+Common
+== 普通
+
+Compact List
+== 紧凑列表
+
+Configs
+== 配置
+
+Configure demo camera effects
+== 配置录像镜头效果
+
+[667Client]
+Connect
+== 连接
+
+Connect dummy
+== 连接分身
+
+[667Client]
+Connect Spotify
+== 连接 Spotify
+
+[667Client]
+Connect Spotify to see your playlists and start them from here
+== 连接 Spotify 以查看你的播放列表并从这里播放
+
+[667Client]
+Connecting to Spotify...
+== 正在连接 Spotify...
+
+[667Client]
+CONNECTIONS
+== 连接
+
+Connections
+== 连接
+
+Continue
+== 继续
+
+Control Spotify through Spotify Connect (never takes focus)
+== 通过 Spotify Connect 控制 Spotify（不会抢走焦点）
+
+Copied skin from %s
+== 已复制 %s 的皮肤
+
+[667Client]
+Copied. Paste it somewhere only you can read.
+== 已复制。请粘贴到只有你能看到的地方。
+
+[667Client]
+Copy code
+== 复制代码
+
+Copy Skin
+== 复制皮肤
+
+[667Client]
+Correction smoothing
+== 校正平滑
+
+[667Client]
+Cosmetics
+== 外观
+
+[667Client]
+Could not delete the clip.
+== 无法删除片段。
+
+Could not download %s.
+== 无法下载 %s。
+
+Could not load the custom sounds list.
+== 无法加载自定义声音列表。
+
+[667Client]
+Could not reach teedata.net. Check your connection and try again.
+== 无法访问 teedata.net。请检查网络后重试。
+
+[667Client]
+Could not rename the clip.
+== 无法重命名片段。
+
+[667Client]
+Could not send the invite
+== 无法发送邀请
+
+[667Client]
+Counted on this computer and never uploaded. The difficulty comes from the server's name, the stars from its vote menu.
+== 仅在本机统计，从不上传。难度来自服务器名称，星级来自其投票菜单。
+
+[667Client]
+Crisp Outline
+== 清晰描边
+
+Cursor
+== 光标
+
+Cursors
+== 光标
+
+Custom color
+== 自定义颜色
+
+[667Client]
+Custom response profile; turning it off restores your saved base settings.
+== 自定义响应配置；关闭后会恢复你保存的基础设置。
+
+Custom sounds
+== 自定义声音
+
+Custom sounds are not available right now.
+== 自定义声音暂不可用。
+
+[667Client]
+Custom titles
+== 自定义称号
+
+[667Client]
+Custom UI colors
+== 自定义界面颜色
+
+[667Client]
+Dark
+== 深色
+
+Darken
+== 变暗
+
+[667Client]
+DDNet players
+== DDNet 玩家
+
+[667Client]
+DDNet since %s
+== 自 %s 起玩 DDNet
+
+[667Client]
+DDNet stats are not available right now
+== DDNet 统计暂不可用
+
+Death
+== 死亡
+
+Deep frozen
+== 深度冻结
+
+Deepfly off
+== Deepfly 关闭
+
+Deepfly on
+== Deepfly 开启
+
+Deepfly toggle
+== 切换 Deepfly
+
+[667Client]
+Default
+== 默认
+
+[667Client]
+Default visuals
+== 默认视觉
+
+Delete asset
+== 删除资源
+
+Delete this asset from your assets directory.
+== 从资源文件夹中删除此资源。
+
+Demo camera effects
+== 录像镜头效果
+
+Demo Tee
+== 录像 Tee
+
+Demo tee editor
+== 录像 tee 编辑器
+
+Demo Tee Editor
+== 录像 Tee 编辑器
+
+Direct messages between Cecen Client users
+== Cecen Client 用户之间的私信
+
+Discord application: Official or Cecen
+== Discord 应用：官方或 Cecen
+
+[667Client]
+Discord attachment links expire and show as ?. Use a direct i.imgur.com / GitHub / jsDelivr image URL.
+== Discord 附件链接会过期并显示为 ?。请使用 i.imgur.com / GitHub / jsDelivr 的直接图片链接。
+
+Discord Rich Presence
+== Discord 动态状态
+
+[667Client]
+Dismiss
+== 关闭
+
+Done
+== 完成
+
+Donor
+== 捐助者
+
+Downloading %d sound(s), save again in a moment.
+== 正在下载 %d 个声音，请稍后再保存。
+
+Downloading %d%%
+== 正在下载 %d%%
+
+[667Client]
+Downloads
+== 下载
+
+Drag (hook a player)
+== 拖拽（钩住玩家）
+
+Drag from left to right. Left-click colors, right-click resets.
+== 从左向右拖动。左键着色，右键重置。
+
+Draggers & door
+== 拖拽器和门
+
+[667Client]
+Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input.
+== 在 tick 之间以线性混合绘制你的 tee，不使用 667 input（跳跃缓动）和 Best input 的缓动曲线。
+
+Drift amount
+== 漂移量
+
+Drift smoothness
+== 漂移平滑度
+
+Drop on the right to replace one part.
+== 拖放到右侧以替换一个部件。
+
+[667Client]
+Dual-Tone
+== 双色调
+
+Dummy pseudo
+== 分身昵称
+
+Dynamic camera
+== 动态镜头
+
+Dynamic FOV
+== 动态视野
+
+[667Client]
+Dyncam is on, so the dyncam sensitivity is used.
+== 已开启 dyncam，因此使用 dyncam 灵敏度。
+
+[667Client]
+Dyncam sensitivity
+== dyncam 灵敏度
+
+[667Client]
+Earn every other title
+== 获得所有其他称号
+
+[667Client]
+Earned
+== 已获得
+
+[667Client]
+Edit profile
+== 编辑资料
+
+Edit tee name, clan, skin and colors while watching a demo.
+== 观看录像时编辑 tee 的名字、战队、皮肤和颜色。
+
+Edited names are marked with *...* when exported.
+== 导出时编辑过的名字会标记为 *...*。
+
+Editor preview
+== 编辑器预览
+
+[667Client]
+eDPI %d  (DPI × sensitivity)
+== eDPI %d  （DPI × 灵敏度）
+
+[667Client]
+Effect color
+== 效果颜色
+
+[667Client]
+Elite
+== 精英
+
+Emote
+== 表情
+
+[667Client]
+Enable custom UI colors
+== 启用自定义界面颜色
+
+Enable Deleting
+== 启用删除
+
+[667Client]
+Enable Discord Rich Presence
+== 启用 Discord 动态状态
+
+[667Client]
+Enable team scoreboard
+== 启用队伍计分板
+
+[667Client]
+Encoding
+== 编码
+
+Endpoint
+== 端点
+
+[667Client]
+Enter it at spotify.com/pair on your phone
+== 在手机上的 spotify.com/pair 输入
+
+[667Client]
+Epic
+== 史诗
+
+Erase where mouse is
+== 擦除鼠标所在处
+
+Eraser size
+== 橡皮擦大小
+
+[667Client]
+ESC menu
+== ESC 菜单
+
+[667Client]
+Every particle, high detail layers and background quads back on
+== 所有粒子、高细节图层和背景四边形都恢复开启
+
+Every sound starts from this pack. Pick one under Installed packs.
+== 所有声音都以此包为基础。请在“已安装的包”中选择一个。
+
+Exit
+== 退出
+
+Expand direction
+== 展开方向
+
+Explore
+== 探索
+
+Explosion
+== 爆炸
+
+Export
+== 导出
+
+[667Client]
+Export MP4
+== 导出 MP4
+
+Export name contains invalid characters.
+== 导出名称包含无效字符。
+
+Exported to %s
+== 已导出到 %s
+
+Exporting tee edits from 0.7 demos is not supported
+== 不支持从 0.7 录像导出 tee 编辑
+
+[667Client]
+F input (BestClient): predicts up to two ticks ahead and carries the rest of the offset on with your tee's speed, smoothed so it doesn't jitter.
+== F input（BestClient）：最多向前预测两个 tick，其余偏移按你 tee 的速度延续，并做平滑以免抖动。
+
+[667Client]
+Failed to create video texture.
+== 无法创建视频纹理。
+
+Failed to load asset.
+== 无法加载资源。
+
+Failed to load the base entities.
+== 无法加载基础实体层。
+
+Failed to load the base game skin.
+== 无法加载基础游戏皮肤。
+
+Failed to write PNG export.
+== 无法写入 PNG 导出。
+
+Failed to write the PNG file.
+== 无法写入 PNG 文件。
+
+[667Client]
+Fast input (TClient): predicts your movement a fixed number of milliseconds ahead so it feels more instant.
+== Fast input（TClient）：将你的移动向前预测固定的毫秒数，让操作感觉更即时。
+
+[667Client]
+Fast input mode
+== Fast input 模式
+
+[667Client]
+Fast Practice
+== 快速练习
+
+Fast practice
+== 快速练习
+
+[667Client]
+Favorite partners
+== 常用搭档
+
+[667Client]
+Favorite server
+== 常用服务器
+
+Find finish
+== 查找终点
+
+Find hours failed
+== 查找时长失败
+
+[667Client]
+Find my sensitivity (PSA)
+== 寻找我的灵敏度（PSA）
+
+[667Client]
+Find players
+== 查找玩家
+
+Find teleport
+== 查找传送点
+
+[667Client]
+Find your best input
+== 寻找最适合你的 input
+
+[667Client]
+Finding your best input… %d%% (click to cancel)
+== 正在寻找最适合你的 input… %d%%（点击取消）
+
+Finish
+== 终点
+
+[667Client]
+Finish 1 000 runs
+== 完成 1 000 次通关
+
+[667Client]
+Finish 10 maps without a team on a server with 40 or more players
+== 在 40 人以上的服务器上不组队完成 10 张地图
+
+[667Client]
+Finish 10 runs
+== 完成 10 次通关
+
+[667Client]
+Finish 10 runs that took over 2 hours
+== 完成 10 次耗时超过 2 小时的通关
+
+[667Client]
+Finish 10 runs that took over 30 minutes
+== 完成 10 次耗时超过 30 分钟的通关
+
+[667Client]
+Finish 10 team runs where nobody froze
+== 完成 10 次无人被冻住的组队通关
+
+[667Client]
+Finish 10 team runs with 4 or more tees in the team
+== 完成 10 次队伍中有 4 个以上 tee 的组队通关
+
+[667Client]
+Finish 100 different maps
+== 完成 100 张不同的地图
+
+[667Client]
+Finish 100 runs
+== 完成 100 次通关
+
+[667Client]
+Finish 100 runs without freezing once
+== 完成 100 次一次都没被冻住的通关
+
+[667Client]
+Finish 125 runs
+== 完成 125 次通关
+
+[667Client]
+Finish 150 runs
+== 完成 150 次通关
+
+[667Client]
+Finish 20 runs
+== 完成 20 次通关
+
+[667Client]
+Finish 20 runs in one day
+== 一天内完成 20 次通关
+
+[667Client]
+Finish 200 runs
+== 完成 200 次通关
+
+[667Client]
+Finish 25 different maps in under 3 minutes
+== 在 3 分钟内完成 25 张不同的地图
+
+[667Client]
+Finish 25 Insane runs
+== 完成 25 次 Insane 通关
+
+[667Client]
+Finish 25 runs between 6 and 9 am
+== 在早上 6 点到 9 点之间完成 25 次通关
+
+[667Client]
+Finish 25 runs between midnight and 6 am
+== 在午夜到早上 6 点之间完成 25 次通关
+
+[667Client]
+Finish 25 team runs where every tee in the team saved someone
+== 完成 25 次队伍中每个 tee 都救过人的组队通关
+
+[667Client]
+Finish 25 team runs with the same teammate
+== 与同一位队友完成 25 次组队通关
+
+[667Client]
+Finish 25 team runs without freezing while your teammates froze
+== 完成 25 次队友被冻而你没被冻的组队通关
+
+[667Client]
+Finish 30 runs
+== 完成 30 次通关
+
+[667Client]
+Finish 30 runs with a team
+== 组队完成 30 次通关
+
+[667Client]
+Finish 300 runs
+== 完成 300 次通关
+
+[667Client]
+Finish 5 different maps in under 1:20
+== 在 1:20 内完成 5 张不同的地图
+
+[667Client]
+Finish 5 runs where you froze 50 times or more
+== 完成 5 次被冻 50 次以上的通关
+
+[667Client]
+Finish 50 different maps
+== 完成 50 张不同的地图
+
+[667Client]
+Finish 50 runs
+== 完成 50 次通关
+
+[667Client]
+Finish 50 runs on a Saturday or Sunday
+== 在周六或周日完成 50 次通关
+
+[667Client]
+Finish 500 runs
+== 完成 500 次通关
+
+[667Client]
+Finish 75 runs
+== 完成 75 次通关
+
+[667Client]
+Finish a Hard map alone in a team
+== 在队伍中独自完成一张 Hard 地图
+
+[667Client]
+Finish a Main map alone in a team
+== 在队伍中独自完成一张 Main 地图
+
+[667Client]
+Finish a map you started 100 times or more
+== 完成一张你开始过 100 次以上的地图
+
+[667Client]
+Finish a run on 30 days in a row
+== 连续 30 天完成通关
+
+[667Client]
+Finish a run on 7 days in a row
+== 连续 7 天完成通关
+
+[667Client]
+Finish a run where you froze 150 times or more
+== 完成一次被冻 150 次以上的通关
+
+[667Client]
+Finish an Easy, a Main, a Hard and an Insane map
+== 完成 Easy、Main、Hard 和 Insane 地图各一张
+
+[667Client]
+Finish an Extreme map
+== 完成一张 Extreme 地图
+
+[667Client]
+Finish an Insane map alone in a team
+== 在队伍中独自完成一张 Insane 地图
+
+[667Client]
+Finish runs on 30 different days
+== 在 30 个不同的日子完成通关
+
+[667Client]
+Finish team runs with 50 different teammates
+== 与 50 位不同队友完成组队通关
+
+[667Client]
+Finish the same map 25 times
+== 同一张地图完成 25 次
+
+[667Client]
+Finish within 3 minutes of joining a map, 25 times
+== 进入地图后 3 分钟内完成，共 25 次
+
+[667Client]
+Finish your first run
+== 完成你的第一次通关
+
+[667Client]
+Finished runs
+== 已完成的通关
+
+[667Client]
+Finishes
+== 通关
+
+[667Client]
+First color
+== 第一种颜色
+
+[667Client]
+First finish
+== 首次通关
+
+First line
+== 第一行
+
+Flags
+== 旗帜
+
+[667Client]
+Flick (30 targets)
+== 甩枪（30 个目标）
+
+[667Client]
+Fonts
+== 字体
+
+[667Client]
+For a plain client: turns off the features Cecen Client turns on by default. Settings you changed yourself stay as they are.
+== 用于纯净客户端：关闭 Cecen Client 默认开启的功能。你自己改过的设置保持不变。
+
+Found %d saves on %s. Type !saves to see them
+== 找到 %d 个存档（%s）。输入 !saves 查看
+
+FOV amount
+== 视野幅度
+
+FOV smoothness
+== 视野平滑度
+
+[667Client]
+FPS counter style
+== FPS 计数器样式
+
+[667Client]
+FPS limit
+== FPS 上限
+
+[667Client]
+Frame rate
+== 帧率
+
+[667Client]
+Frame time
+== 帧时间
+
+Freeview smoothness
+== 自由视角平滑度
+
+Freeview speed
+== 自由视角速度
+
+Freeze
+== 冻结
+
+Freezes
+== 被冻次数
+
+[667Client]
+friend
+== 好友
+
+Friend
+== 好友
+
+Friends (%d online / %d)
+== 好友（%d 在线 / %d）
+
+[667Client]
+Friends listening
+== 正在收听的好友
+
+Friends online
+== 在线好友
+
+Frozen
+== 已冻结
+
+Frozen skin
+== 冻结皮肤
+
+[667Client]
+Full aim range (%.0f units each side): %.1f cm of mouse travel
+== 完整瞄准范围（每侧 %.0f 单位）：鼠标移动 %.1f cm
+
+[667Client]
+Fullscreen: macOS Game Mode can turn on automatically
+== 全屏：macOS 游戏模式可能会自动开启
+
+[667Client]
+Game skin
+== 游戏皮肤
+
+Game Skin
+== 游戏皮肤
+
+[667Client]
+Game skin, emoticons, particles
+== 游戏皮肤、表情、粒子
+
+Game skins
+== 游戏皮肤
+
+[667Client]
+Game thread scheduling (MMCSS)
+== 游戏线程调度（MMCSS）
+
+[667Client]
+Game update rate
+== 游戏更新频率
+
+[667Client]
+Game, interface and automation
+== 游戏、界面和自动化
+
+[667Client]
+Give a new title
+== 授予新称号
+
+[667Client]
+Give title
+== 授予称号
+
+[667Client]
+Glass darkness
+== 玻璃暗度
+
+[667Client]
+Glass dock
+== 玻璃停靠栏
+
+[667Client]
+Glass sidebar
+== 玻璃侧边栏
+
+[667Client]
+Grows from
+== 展开起点
+
+Hammer hit
+== 锤击命中
+
+Hammer swing
+== 挥锤
+
+[667Client]
+HD
+== 高清
+
+Health & Armor
+== 生命和护甲
+
+Here
+== 这里
+
+[667Client]
+Hidden: others can't find you
+== 隐身：其他人找不到你
+
+[667Client]
+Hide
+== 隐藏
+
+[667Client]
+Hide explosion smoke
+== 隐藏爆炸烟雾
+
+[667Client]
+Hide freeze snowflakes
+== 隐藏冻结雪花
+
+[667Client]
+Hide grenade and bullet trails
+== 隐藏榴弹和子弹轨迹
+
+Hide hookline
+== 隐藏钩线
+
+[667Client]
+Hide KoG power effect
+== 隐藏 KoG 能量效果
+
+Hide the default weapons and jumps
+== 隐藏默认武器和跳跃
+
+[667Client]
+High
+== 高
+
+[667Client]
+High ping makes remote tees arrive in delayed position updates. Their movement can look like short jumps, which makes close touches and precise positioning harder to read.
+== 高延迟会让远端 tee 的位置更新延迟到达。它们的移动可能看起来像短暂跳动，使近距离接触和精确站位更难判断。
+
+[667Client]
+High process priority
+== 高进程优先级
+
+high skin quality may exhaust VRAM
+== 高皮肤质量可能耗尽显存
+
+[667Client]
+Highest margin
+== 最高余量
+
+Highlight
+== 高亮
+
+Hit
+== 命中
+
+Hook (ground)
+== 钩子（地面）
+
+Hook miss
+== 钩子落空
+
+Hook through
+== 钩子穿透
+
+[667Client]
+Hook visual response
+== 钩子视觉响应
+
+Hookable
+== 可钩
+
+[667Client]
+How far ahead your movement is predicted, in ms. Higher feels faster, but the tee jumps back more when the server corrects it.
+== 你的移动向前预测多少毫秒。越高感觉越快，但服务器校正时 tee 回弹越多。
+
+[667Client]
+How the tee moves between ticks: linear, cubic (eases in and out), or smooth (cubic only when moving fast).
+== tee 在 tick 之间的移动方式：线性、三次（缓入缓出）或平滑（仅在快速移动时使用三次）。
+
+HUD accent color
+== HUD 强调色
+
+[667Client]
+Ignore
+== 忽略
+
+[667Client]
+Images accept a https URL or an asset key of the Discord app.
+== 图片可使用 https 链接或 Discord 应用的资源键。
+
+[667Client]
+In game, the last 5 seconds before the menu opened
+== 游戏中，菜单打开前的最后 5 秒
+
+[667Client]
+In menus
+== 在菜单中
+
+[667Client]
+In use
+== 使用中
+
+[667Client]
+inactive
+== 不活跃
+
+Ingame tee scale
+== 游戏内 tee 缩放
+
+[667Client]
+Input Debounce
+== 输入防抖
+
+Install
+== 安装
+
+[667Client]
+Installed
+== 已安装
+
+Installed packs
+== 已安装的包
+
+[667Client]
+Installing…
+== 安装中…
+
+Invalid translate backend
+== 无效的翻译后端
+
+Invite
+== 邀请
+
+[667Client]
+Invite here
+== 邀请到这里
+
+[667Client]
+Invite sent
+== 邀请已发送
+
+Invite sent to %s
+== 已向 %s 发送邀请
+
+Join a server first
+== 请先加入服务器
+
+[667Client]
+Join a server first, the trainer runs on top of the game.
+== 请先加入服务器，训练会在游戏上方运行。
+
+[667Client]
+Join a server to appear in search
+== 加入服务器后才会出现在搜索中
+
+[667Client]
+Join notice
+== 加入提示
+
+Jumps
+== 跳跃
+
+just now
+== 刚刚
+
+[667Client]
+Keep going after the finish
+== 通关后继续
+
+[667Client]
+Keep the last seconds recorded
+== 保留最近几秒的录制
+
+Keep this aspect ratio? Reverting in %d...
+== 保留此宽高比？%d 秒后还原...
+
+[667Client]
+Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost.
+== 保留短于一个游戏 tick（20 ms）的按键，让极快的 A、D、跳跃或钩子点按不会丢失。
+
+[667Client]
+Key binds and mouse
+== 按键绑定和鼠标
+
+Kick
+== 踢出
+
+[667Client]
+KoG points
+== KoG 积分
+
+Land
+== 落地
+
+Large image
+== 大图
+
+[667Client]
+Large image text
+== 大图文字
+
+Laser blocker
+== 激光阻挡
+
+Laser bounce
+== 激光反弹
+
+Lasers & plasma
+== 激光和等离子
+
+last active
+== 上次活跃
+
+[667Client]
+Last month
+== 上个月
+
+[667Client]
+Last seen
+== 最后在线
+
+[667Client]
+Late inputs
+== 延迟的输入
+
+[667Client]
+Latency
+== 延迟
+
+[667Client]
+Layered
+== 分层
+
+Left
+== 左
+
+Left jump
+== 向左跳
+
+[667Client]
+Legacy mode
+== Legacy 模式
+
+[667Client]
+Legacy mode is on: the features Cecen Client turns on by default are off, only the settings you changed yourself are used. Revert brings them back.
+== Legacy 模式已开启：Cecen Client 默认开启的功能已关闭，只使用你自己改过的设置。还原可恢复它们。
+
+[667Client]
+Legendary
+== 传说
+
+Let friends join your server
+== 允许好友加入你的服务器
+
+Let others see that I use Cecen Client
+== 让其他人看到我在使用 Cecen Client
+
+[667Client]
+Liked Songs
+== 已点赞的歌曲
+
+[667Client]
+Linear visual interpolation
+== 线性视觉插值
+
+[667Client]
+Link, e.g. 667.wtf
+== 链接，例如 667.wtf
+
+[667Client]
+Liquid glass
+== 液态玻璃
+
+[667Client]
+Liquid Glass
+== 液态玻璃
+
+Listen
+== 收听
+
+Listen along
+== 一起收听
+
+Listen along couldn't switch to "%s"; it continues with the next song
+== 一起收听无法切换到“%s”；将继续播放下一首
+
+[667Client]
+Listen along needs Spotify: connect it here
+== 一起收听需要 Spotify：在这里连接
+
+[667Client]
+Listening
+== 正在收听
+
+Listening along with %s
+== 正在与 %s 一起收听
+
+Listening with %s
+== 正在和 %s 收听
+
+[667Client]
+Live
+== 实时
+
+Live frozen
+== 实时冻结
+
+[667Client]
+Live hook and jump timing vs PB
+== 与个人最佳对比的实时钩子和跳跃时机
+
+[667Client]
+Live stats
+== 实时统计
+
+[667Client]
+Load from teedata.net
+== 从 teedata.net 加载
+
+Loaded %s.
+== 已加载 %s。
+
+[667Client]
+Loading assets…
+== 正在加载资源…
+
+Loading custom sounds...
+== 正在加载自定义声音...
+
+Loading lyrics…
+== 正在加载歌词…
+
+Loading stats…
+== 正在加载统计…
+
+[667Client]
+Loading the songs...
+== 正在加载歌曲...
+
+[667Client]
+Loading your playlists...
+== 正在加载你的播放列表...
+
+Lock
+== 锁定
+
+[667Client]
+Log in to Spotify under Sharing to finish linking it
+== 在“分享”下登录 Spotify 以完成关联
+
+[667Client]
+Look
+== 外观
+
+[667Client]
+Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD
+== 低延迟预设，外加不限 FPS、无 FSAA、无高细节、无粒子、无冻结 tee HUD
+
+[667Client]
+Low latency preset, the map as it is and fewer small particles
+== 低延迟预设，地图保持原样，减少小粒子
+
+[667Client]
+Low latency timers
+== 低延迟计时器
+
+[667Client]
+Low latency timers (1 ms, no power throttling)
+== 低延迟计时器（1 ms，无功耗限制）
+
+[667Client]
+Low latency timers (no App Nap or timer coalescing)
+== 低延迟计时器（无 App Nap 或计时器合并）
+
+[667Client]
+Lower Discord process priority
+== 降低 Discord 进程优先级
+
+[667Client]
+Lowers the offset automatically while the server keeps correcting your predictions, and raises it again once the connection is stable.
+== 在服务器不断校正你的预测时自动降低偏移，连接稳定后再升高。
+
+[667Client]
+Lowers the offset for a calmer tee: 100% halves it.
+== 降低偏移让 tee 更平稳：100% 会减半。
+
+[667Client]
+Lowest margin
+== 最低余量
+
+Lyrics appear here while a song is playing
+== 播放歌曲时歌词会显示在这里
+
+Lyrics are disabled in the music player settings
+== 歌词已在音乐播放器设置中关闭
+
+Lyrics are offline
+== 歌词离线
+
+manual
+== 手动
+
+[667Client]
+Maps
+== 地图
+
+[667Client]
+Maps finished
+== 已完成地图
+
+[667Client]
+Maps played
+== 已玩地图
+
+[667Client]
+Margin
+== 余量
+
+[667Client]
+Matcha
+== 抹茶
+
+[667Client]
+Max FPS
+== 最大 FPS
+
+[667Client]
+Max FPS preset
+== 最大 FPS 预设
+
+[667Client]
+Max prediction offset
+== 最大预测偏移
+
+Maximum skin texture size. Lower this if VRAM runs out with many high-resolution skins.
+== 皮肤纹理的最大尺寸。如果大量高分辨率皮肤导致显存不足，请调低。
+
+[667Client]
+Measuring your connection...
+== 正在测量你的连接...
+
+Menu
+== 菜单
+
+[667Client]
+Menu frames; join a server for the in-game numbers
+== 菜单帧数；加入服务器以查看游戏内数据
+
+[667Client]
+Menu style
+== 菜单样式
+
+[667Client]
+Menu style, glass and animations
+== 菜单样式、玻璃和动画
+
+[667Client]
+Menus
+== 菜单
+
+[667Client]
+Meow input (MeowClient): keeps its own copy of your input, repredicts as soon as it changes and shows your tee ahead by the offset.
+== Meow input（MeowClient）：保留你输入的独立副本，一变化就重新预测，并按偏移提前显示你的 tee。
+
+Message
+== 消息
+
+Message button
+== 消息按钮
+
+[667Client]
+Message could not be sent
+== 消息发送失败
+
+[667Client]
+Messages are turned off in Cecen Social
+== Cecen 社交中已关闭消息
+
+[667Client]
+Min FPS
+== 最低 FPS
+
+[667Client]
+Modern FPS counter
+== 现代 FPS 计数器
+
+[667Client]
+Modern Vote Menu
+== 现代投票菜单
+
+More
+== 更多
+
+[667Client]
+Mouse DPI
+== 鼠标 DPI
+
+Mouse max distance
+== 鼠标最大距离
+
+[667Client]
+Mouse sensitivity
+== 鼠标灵敏度
+
+[667Client]
+Move profile
+== 迁移资料
+
+[667Client]
+Moves, jumps, hooks and shots go to the server the moment you press, not with the next tick
+== 移动、跳跃、钩子和射击在按下的瞬间发送到服务器，而不是等到下一个 tick
+
+[667Client]
+MP4 export
+== MP4 导出
+
+Multiply
+== 正片叠底
+
+[667Client]
+Music
+== 音乐
+
+Mute double jump sounds of other players
+== 静音其他玩家的二段跳声音
+
+Mute hammer sounds of other players
+== 静音其他玩家的锤子声音
+
+Mute hook sounds of other players
+== 静音其他玩家的钩子声音
+
+[667Client]
+Mythic
+== 神话
+
+[667Client]
+Name to show (optional)
+== 显示名称（可选）
+
+[667Client]
+Needs race ghosts enabled. Type sc_run_stats for your map stats.
+== 需要开启竞速幽灵。输入 sc_run_stats 查看地图统计。
+
+[667Client]
+Neon
+== 霓虹
+
+New map for you
+== 为你推荐的新地图
+
+[667Client]
+Newest
+== 最新
+
+Next
+== 下一个
+
+[667Client]
+Next input (NovaClient): shows your tee ahead by the offset and predicts one tick further, so the hook is shown a tick ahead of the tee.
+== Next input（NovaClient）：按偏移提前显示你的 tee，并再多预测一个 tick，因此钩子会比 tee 提前一个 tick 显示。
+
+Ninja
+== 忍者
+
+No assets available for composition.
+== 没有可用于组合的资源。
+
+[667Client]
+No assets found
+== 未找到资源
+
+[667Client]
+No bio yet.
+== 还没有简介。
+
+[667Client]
+No bio yet. Use Edit profile to add one.
+== 还没有简介。使用“编辑资料”添加。
+
+[667Client]
+No Cecen players online
+== 没有在线的 Cecen 玩家
+
+[667Client]
+No Cecen profile yet: badges and titles show once they make one
+== 还没有 Cecen 资料：创建后会显示徽章和称号
+
+[667Client]
+No clips yet. Press your save clip key in game, or finish a race with the finish clip on.
+== 还没有片段。在游戏中按保存片段键，或在开启通关片段时完成一次比赛。
+
+[667Client]
+No clips yet. Turn on recording on the left to start saving clips.
+== 还没有片段。在左侧开启录制以开始保存片段。
+
+[667Client]
+No connections yet.
+== 还没有连接。
+
+No DDNet activity
+== 没有 DDNet 活动
+
+[667Client]
+No DDNet finishes yet
+== 还没有 DDNet 通关
+
+[667Client]
+No delay adding graphics options are active
+== 没有开启会增加延迟的图形选项
+
+[667Client]
+No finished runs in this range.
+== 此范围内没有已完成的通关。
+
+[667Client]
+No finished runs yet. Every finish from now on shows up here.
+== 还没有已完成的通关。从现在起每次通关都会显示在这里。
+
+[667Client]
+No finished runs yet. Your finishes show up here.
+== 还没有已完成的通关。你的通关会显示在这里。
+
+No friends online
+== 没有在线好友
+
+[667Client]
+No friends online. Add friends in the server browser.
+== 没有在线好友。在服务器浏览器中添加好友。
+
+No friends yet. Add friends from the scoreboard or the server browser.
+== 还没有好友。可从计分板或服务器浏览器添加好友。
+
+[667Client]
+No lost presses, no aim drift, %d server mismatches.
+== 没有丢失的按键，没有瞄准漂移，%d 次服务器不一致。
+
+No media
+== 无媒体
+
+No message from that player to translate
+== 该玩家没有可翻译的消息
+
+No message to translate
+== 没有可翻译的消息
+
+[667Client]
+No messages yet
+== 还没有消息
+
+No old bind in memory. Binding +fire
+== 内存中没有旧绑定。正在绑定 +fire
+
+No player name
+== 没有玩家名
+
+[667Client]
+No player named "%s" was found
+== 未找到名为“%s”的玩家
+
+[667Client]
+No players found
+== 未找到玩家
+
+[667Client]
+No players found. Press Enter to open this exact name.
+== 未找到玩家。按 Enter 打开这个确切名字。
+
+No preview
+== 无预览
+
+[667Client]
+No profiles match your search
+== 没有与搜索匹配的资料
+
+[667Client]
+No requests
+== 没有请求
+
+No saves for this map
+== 此地图没有存档
+
+No skin found
+== 未找到皮肤
+
+No synced lyrics for this song
+== 这首歌没有同步歌词
+
+No team
+== 无队伍
+
+[667Client]
+No votes match the search
+== 没有与搜索匹配的投票
+
+[667Client]
+Nobody is sharing a song right now
+== 现在没有人分享歌曲
+
+[667Client]
+None yet
+== 暂无
+
+Normal
+== 普通
+
+Not finished yet · %d tries
+== 尚未通关 · %d 次尝试
+
+Not frozen
+== 未冻结
+
+[667Client]
+Not on Cecen Client
+== 未使用 Cecen Client
+
+[667Client]
+Not sent to chat. Only Cecen Client players on the server see it, as a system line.
+== 不会发送到聊天。只有服务器上的 Cecen Client 玩家会看到，显示为系统消息。
+
+[667Client]
+Nothing is playing
+== 没有正在播放的内容
+
+Nothing playing
+== 未在播放
+
+Nothing to save.
+== 没有需要保存的内容。
+
+[667Client]
+Now
+== 现在
+
+Numpad move (2/4/6/8)
+== 小键盘移动（2/4/6/8）
+
+[667Client]
+Ocean
+== 海洋
+
+[667Client]
+off
+== 关闭
+
+[667Client]
+Official
+== 官方
+
+Offline
+== 离线
+
+[667Client]
+Offline · last seen %s · Cecen Client %s
+== 离线 · 最后在线 %s · Cecen Client %s
+
+[667Client]
+omw, invite pls
+== 马上来，请邀请我
+
+[667Client]
+on
+== 开启
+
+[667Client]
+One tile of aim movement: %.2f cm
+== 一格瞄准移动：%.2f cm
+
+Online
+== 在线
+
+[667Client]
+Online Cecen
+== 在线 Cecen
+
+[667Client]
+Online · Cecen Client %s
+== 在线 · Cecen Client %s
+
+[667Client]
+Online: 
+== 在线： 
+
+[667Client]
+Only %.0f s of movement was recorded, this is a rough guess.
+== 只记录了 %.0f 秒的移动，这只是粗略估计。
+
+[667Client]
+Only Cecen Client players can be invited
+== 只能邀请 Cecen Client 玩家
+
+[667Client]
+Only Cecen Client players can get messages
+== 只有 Cecen Client 玩家能收到消息
+
+[667Client]
+Only Cecen Client players see the style. Everyone else sees normal chat.
+== 只有 Cecen Client 玩家能看到此样式，其他人看到的是普通聊天。
+
+Only modified
+== 仅已修改
+
+[667Client]
+Only on
+== 仅在开启时
+
+[667Client]
+Open a profile and press Message
+== 打开一个资料并点击“消息”
+
+[667Client]
+Open Challenges
+== 打开挑战
+
+[667Client]
+Open Discord and turn on Discord Rich Presence, then try again
+== 打开 Discord 并开启 Discord 动态状态，然后重试
+
+[667Client]
+Open dock on hover
+== 悬停时打开停靠栏
+
+[667Client]
+Open dock on hover (player, lyrics, quick actions)
+== 悬停时打开停靠栏（播放器、歌词、快捷操作）
+
+Open in HUD editor
+== 在 HUD 编辑器中打开
+
+[667Client]
+Open MP4
+== 打开 MP4
+
+[667Client]
+Open page
+== 打开页面
+
+Open profiles file
+== 打开资料文件
+
+Open Spotify on this computer or your phone to listen along
+== 在这台电脑或手机上打开 Spotify 以一起收听
+
+[667Client]
+Open the MP4 folder
+== 打开 MP4 文件夹
+
+[667Client]
+Open the profile card
+== 打开资料卡
+
+[667Client]
+Order
+== 排序
+
+[667Client]
+Other teams
+== 其他队伍
+
+Others
+== 其他人
+
+Others can see what I listen to on Spotify
+== 其他人可以看到我在 Spotify 上听什么
+
+[667Client]
+Others only see your picture and name
+== 其他人只能看到你的头像和名字
+
+Overlay
+== 叠加
+
+[667Client]
+Overlay size
+== 叠加大小
+
+[667Client]
+Overview
+== 概览
+
+Overwrite
+== 覆盖
+
+[667Client]
+Overwrite with your current look
+== 用你当前的外观覆盖
+
+[667Client]
+Own team
+== 己方队伍
+
+[667Client]
+Page %d / %d
+== 第 %d / %d 页
+
+Pain
+== 受伤
+
+Part reset.
+== 部件已重置。
+
+Part updated.
+== 部件已更新。
+
+[667Client]
+Particle workload
+== 粒子负载
+
+[667Client]
+Paste a recovery code
+== 粘贴恢复码
+
+Pick a custom sound or a pack's version of this sound. Every file of the sound uses it.
+== 选择自定义声音或某个包中的此声音版本。该声音的所有文件都会使用它。
+
+[667Client]
+Pick a player on the left.
+== 在左侧选择一名玩家。
+
+[667Client]
+Pick someone on the left to chat
+== 在左侧选择一个人聊天
+
+Pick the entities every group starts from. Select a group on the left or a tile in the preview to take it from other entities.
+== 选择每个分组的基础实体层。在左侧选择分组或在预览中选择图块，以从其他实体层获取。
+
+Pick the skin every part starts from. Select a part on the left or in the preview to mix it from another skin.
+== 选择每个部件的基础皮肤。在左侧或预览中选择部件，以从其他皮肤混合。
+
+Pickups
+== 拾取物
+
+[667Client]
+Pill buttons
+== 胶囊按钮
+
+[667Client]
+Pill tabs
+== 胶囊标签
+
+[667Client]
+Ping %.0f ms, jitter %.1f ms · worst input jump %.1f units · %.2f corrections/s
+== Ping %.0f ms，抖动 %.1f ms · 最大输入跳变 %.1f 单位 · %.2f 次校正/秒
+
+Play
+== 游玩
+
+[667Client]
+Play & controls
+== 游玩与操作
+
+[667Client]
+Play 150 different maps
+== 玩 150 张不同的地图
+
+Play a sound with DM notifications
+== 私信通知时播放声音
+
+[667Client]
+Play normally for two minutes of movement. Cecen Client measures your inputs and connection and suggests the most stable 667 input settings for you.
+== 正常游玩两分钟的移动。Cecen Client 会测量你的输入和连接，并推荐最稳定的 667 input 设置。
+
+Player %s has %d hours and %d points
+== 玩家 %s 有 %d 小时和 %d 积分
+
+[667Client]
+Players on a new device whose name has a profile. Move it only when you know it is them.
+== 在新设备上、名字已有资料的玩家。只有确定是本人时才迁移。
+
+[667Client]
+Players · %d (%d online)
+== 玩家 · %d（%d 在线）
+
+[667Client]
+Playing
+== 正在播放
+
+[667Client]
+Playing %s
+== 正在播放 %s
+
+[667Client]
+Playlist
+== 播放列表
+
+[667Client]
+PLAYLIST
+== 播放列表
+
+[667Client]
+Plays 7 rounds with your real sensitivity changed between a lower and a higher value.
+== 进行 7 轮，你的实际灵敏度会在较低和较高值之间变化。
+
+[667Client]
+Playtime
+== 游戏时长
+
+Points
+== 积分
+
+[667Client]
+Practice binds (shown in-game while practice is on)
+== 练习绑定（练习开启时在游戏中显示）
+
+practice local: %s
+== 本地练习：%s
+
+[667Client]
+Prediction offset in ticks (1.00 = 20 ms).
+== 以 tick 为单位的预测偏移（1.00 = 20 ms）。
+
+Preparing update...
+== 正在准备更新...
+
+[667Client]
+Preserve short button presses
+== 保留短按
+
+Preview built with %d skipped slot(s).
+== 预览已生成，跳过了 %d 个槽位。
+
+Preview unavailable
+== 预览不可用
+
+Previous
+== 上一个
+
+Privacy
+== 隐私
+
+[667Client]
+Private
+== 私密
+
+Private profile
+== 私密资料
+
+Profile
+== 资料
+
+[667Client]
+Profile requests
+== 资料请求
+
+[667Client]
+Profile, DMs, analysis, challenges, clips
+== 资料、私信、分析、挑战、片段
+
+[667Client]
+Profiles, configs, credits
+== 资料、配置、鸣谢
+
+pts
+== 分
+
+[667Client]
+Quality
+== 质量
+
+[667Client]
+Race, HUD and game settings
+== 竞速、HUD 和游戏设置
+
+[667Client]
+Rain and spotlight in main menu
+== 主菜单中的雨和聚光灯
+
+[667Client]
+Raises the offset by this much to make up for a slow connection.
+== 将偏移提高这么多，以弥补较慢的连接。
+
+[667Client]
+Rank points
+== 排名积分
+
+[667Client]
+Reach 10 000 KoG points
+== 达到 10 000 KoG 积分
+
+[667Client]
+Reach 20 000 KoG points
+== 达到 20 000 KoG 积分
+
+[667Client]
+Reach 5 000 KoG points
+== 达到 5 000 KoG 积分
+
+[667Client]
+Reach the top 10 of KoG points
+== 进入 KoG 积分前 10 名
+
+[667Client]
+Recent finishes
+== 最近通关
+
+[667Client]
+Recent runs
+== 最近的尝试
+
+Reconnect
+== 重新连接
+
+[667Client]
+Record the sound
+== 录制声音
+
+[667Client]
+Recording
+== 录制
+
+[667Client]
+Recovery code
+== 恢复码
+
+[667Client]
+Red tone
+== 红色色调
+
+[667Client]
+Reduce jump, hit, spawn and death particles
+== 减少跳跃、命中、出生和死亡粒子
+
+[667Client]
+Reduce keeps every second particle
+== 减少会保留每隔一个粒子
+
+[667Client]
+Reduce sparkle trails
+== 减少闪光拖尾
+
+Refresh
+== 刷新
+
+Refreshing…
+== 刷新中…
+
+Reload
+== 重新加载
+
+Reloaded images.
+== 图片已重新加载。
+
+Remove apostrophes
+== 移除撇号
+
+Remove from teammates
+== 从队友中移除
+
+[667Client]
+Remove picture
+== 移除图片
+
+[667Client]
+Rename
+== 重命名
+
+[667Client]
+Render while the window is in the background
+== 窗口在后台时也渲染
+
+[667Client]
+Rendering
+== 渲染
+
+[667Client]
+Repeat
+== 重复
+
+[667Client]
+Repeating the playlist
+== 正在循环播放列表
+
+[667Client]
+Repeating the song
+== 正在单曲循环
+
+[667Client]
+Report after every run
+== 每次尝试后报告
+
+[667Client]
+Report duration
+== 报告时长
+
+[667Client]
+Repredicts when you change the hook direction in the middle of a tick. Hooks are more accurate, but it can cost FPS.
+== 在一个 tick 中途改变钩子方向时重新预测。钩子更准确，但可能降低 FPS。
+
+Request already in progress
+== 请求正在进行中
+
+Reset all
+== 全部重置
+
+Reset All
+== 全部重置
+
+Reset part
+== 重置部件
+
+[667Client]
+Responsive input profile
+== 灵敏输入配置
+
+[667Client]
+Restore
+== 恢复
+
+[667Client]
+Restored. Your profile is loading on this computer.
+== 已恢复。你的资料正在这台电脑上加载。
+
+Result
+== 结果
+
+[667Client]
+Retry
+== 重试
+
+Reverse drift direction
+== 反转漂移方向
+
+Revert
+== 还原
+
+Right
+== 右
+
+Right jump
+== 向右跳
+
+[667Client]
+Right rail
+== 右侧栏
+
+[667Client]
+Run Analysis
+== 尝试分析
+
+[667Client]
+Runs on top of the game. Esc stops it.
+== 在游戏上方运行。按 Esc 停止。
+
+[667Client]
+Saiko input: sends your input as soon as a key changes instead of waiting for the next tick, and predicts your tee ahead by the offset.
+== Saiko input：按键一变化就发送输入而不等下一个 tick，并按偏移向前预测你的 tee。
+
+[667Client]
+Sakura
+== 樱花
+
+[667Client]
+Same as the official DDNet client: shows as DDNet with the server and map,
+== 与官方 DDNet 客户端相同：显示为 DDNet，并带有服务器和地图，
+
+[667Client]
+Same server
+== 同一服务器
+
+Saturation
+== 饱和度
+
+Save & Apply
+== 保存并应用
+
+[667Client]
+Save a clip when I finish
+== 通关时保存片段
+
+[667Client]
+Save and load
+== 保存和加载
+
+Save asset before closing?
+== 关闭前保存资源？
+
+[667Client]
+Save attempt statistics per map
+== 按地图保存尝试统计
+
+[667Client]
+Save clip key
+== 保存片段按键
+
+[667Client]
+Save current
+== 保存当前
+
+Save replay
+== 保存回放
+
+[667Client]
+Save teammates 1 000 times
+== 救队友 1 000 次
+
+[667Client]
+Save teammates 10 000 times
+== 救队友 10 000 次
+
+[667Client]
+Save teammates 100 times
+== 救队友 100 次
+
+[667Client]
+Save teammates 2 500 times
+== 救队友 2 500 次
+
+[667Client]
+Save teammates 250 times
+== 救队友 250 次
+
+[667Client]
+Save teammates 5 000 times
+== 救队友 5 000 次
+
+[667Client]
+Save teammates 50 times
+== 救队友 50 次
+
+[667Client]
+Save teammates 500 times
+== 救队友 500 次
+
+[667Client]
+Save your team the most in 10 finished team runs
+== 在 10 次完成的组队通关中成为救人最多的人
+
+[667Client]
+Save your teammates 100 times in one finished team run
+== 在一次完成的组队通关中救队友 100 次
+
+[667Client]
+Save your teammates 30 times in one finished team run
+== 在一次完成的组队通关中救队友 30 次
+
+Save/Load Assets
+== 保存/加载资源
+
+[667Client]
+Saved
+== 已保存
+
+Saved %d files to %s
+== 已将 %d 个文件保存到 %s
+
+Saved and applied %s
+== 已保存并应用 %s
+
+Saved to %s
+== 已保存到 %s
+
+Saved with %d missing file(s).
+== 已保存，缺少 %d 个文件。
+
+[667Client]
+Saved: %d
+== 已保存：%d
+
+Saves
+== 救援
+
+Saves on %s: %d
+== %s 上的存档：%d
+
+Saves/death
+== 救援/死亡
+
+[667Client]
+Say hello
+== 打个招呼
+
+[667Client]
+sc_assets_market_url is not a valid https:// address
+== sc_assets_market_url 不是有效的 https:// 地址
+
+sc_custom_sounds_url is not a valid https:// address
+== sc_custom_sounds_url 不是有效的 https:// 地址
+
+[667Client]
+Scene
+== 场景
+
+[667Client]
+Scoreboard size
+== 计分板大小
+
+[667Client]
+Screen, performance, quality
+== 屏幕、性能、质量
+
+Screenshots
+== 截图
+
+[667Client]
+Search a name
+== 搜索名字
+
+[667Client]
+Search players…
+== 搜索玩家…
+
+Searching…
+== 搜索中…
+
+[667Client]
+Second color
+== 第二种颜色
+
+Second line
+== 第二行
+
+Seconds
+== 秒
+
+[667Client]
+Select a profile to see it here
+== 选择一个资料在这里查看
+
+Select a random asset
+== 随机选择一个资源
+
+Select a sound on the left first.
+== 请先在左侧选择一个声音。
+
+[667Client]
+Send
+== 发送
+
+[667Client]
+Send crash, freeze and stutter reports
+== 发送崩溃、卡死和卡顿报告
+
+[667Client]
+Sends your exact mouse position between ticks, so hook and fire aim where the cursor was when you clicked.
+== 发送 tick 之间的精确鼠标位置，让钩子和射击瞄准点击时光标所在的位置。
+
+[667Client]
+Sensitivity
+== 灵敏度
+
+[667Client]
+Server
+== 服务器
+
+Server message
+== 服务器消息
+
+[667Client]
+Set up your Cecen profile first
+== 请先设置你的 Cecen 资料
+
+[667Client]
+Set your mouse DPI to see eDPI and mouse travel in cm.
+== 设置鼠标 DPI 以查看 eDPI 和以厘米计的鼠标移动距离。
+
+[667Client]
+Sets the DDNet prediction margin from your connection: the server tells the client how early each input arrived, and the margin follows how much that changes. It rises at once when your connection gets worse and comes down slowly when it is stable again. Your old margin comes back when you turn it off.
+== 根据你的连接设置 DDNet 预测余量：服务器会告诉客户端每个输入提前了多少到达，余量会随其变化而调整。连接变差时立即升高，恢复稳定后缓慢降低。关闭后恢复你原来的余量。
+
+[667Client]
+Settings blocks
+== 设置区块
+
+[667Client]
+Settings menu
+== 设置菜单
+
+[667Client]
+Shadows
+== 阴影
+
+Sharing
+== 分享
+
+Shift+click
+== Shift+点击
+
+[667Client]
+Show
+== 显示
+
+[667Client]
+Show a notice to Cecen Client players when I join
+== 我加入时向 Cecen Client 玩家显示提示
+
+[667Client]
+Show binds on overlay
+== 在叠加层上显示绑定
+
+Show Cecen Client badge next to players
+== 在玩家旁显示 Cecen Client 徽章
+
+Show DM notifications (7 seconds)
+== 显示私信通知（7 秒）
+
+Show dummy position
+== 显示分身位置
+
+Show dummy speed
+== 显示分身速度
+
+Show dummy target angle
+== 显示分身瞄准角度
+
+Show elapsed time
+== 显示已用时间
+
+[667Client]
+Show FPS counter in game
+== 在游戏中显示 FPS 计数器
+
+[667Client]
+Show frame time next to the FPS
+== 在 FPS 旁显示帧时间
+
+[667Client]
+Show hook lines of other players
+== 显示其他玩家的钩线
+
+Show hookline
+== 显示钩线
+
+Show max FPS
+== 显示最大 FPS
+
+[667Client]
+Show numbers on entity tiles
+== 在实体图块上显示数字
+
+Show only tags and private messages
+== 只显示提及和私聊消息
+
+[667Client]
+Show other players' chat styles
+== 显示其他玩家的聊天样式
+
+[667Client]
+Show other players' join notices
+== 显示其他玩家的加入提示
+
+[667Client]
+Show other players' styles without animation
+== 显示其他玩家的样式但不播放动画
+
+Show player count
+== 显示玩家数量
+
+[667Client]
+Show practice overlay
+== 显示练习叠加层
+
+Show Spotify badge on nameplates
+== 在名字标签上显示 Spotify 徽章
+
+[667Client]
+Show the chat
+== 显示聊天
+
+[667Client]
+Show the HUD
+== 显示 HUD
+
+[667Client]
+Show the weapon panel
+== 显示武器面板
+
+Show what other Cecen players listen to on Spotify
+== 显示其他 Cecen 玩家在 Spotify 上听什么
+
+[667Client]
+Shows as Cecen Client or your own Discord app, with your own text and image
+== 显示为 Cecen Client 或你自己的 Discord 应用，使用你自己的文字和图片
+
+Shows the fastest frame of every half second instead of the average frame rate
+== 显示每半秒内最快的一帧，而不是平均帧率
+
+[667Client]
+Shuffle
+== 随机播放
+
+[667Client]
+Side panel
+== 侧边面板
+
+[667Client]
+Side title
+== 侧边标题
+
+since you joined your team
+== 自你加入队伍以来
+
+Skid
+== 滑行
+
+Skin
+== 皮肤
+
+Skin quality
+== 皮肤质量
+
+Skin to show on frozen players, empty keeps the default behavior
+== 冻结玩家显示的皮肤，留空则保持默认
+
+[667Client]
+Skip a frame instead of waiting for the GPU
+== 跳过一帧而不是等待 GPU
+
+Slot %d is empty
+== 槽位 %d 为空
+
+[667Client]
+Slowest frame
+== 最慢帧
+
+[667Client]
+Small file
+== 小文件
+
+Small image
+== 小图
+
+[667Client]
+Small image text
+== 小图文字
+
+Small sens bind
+== 低灵敏度绑定
+
+small sens off
+== 低灵敏度关闭
+
+small sens on
+== 低灵敏度开启
+
+[667Client]
+Smallest
+== 最小
+
+[667Client]
+Smooth jump start
+== 平滑起跳
+
+[667Client]
+Smooth small prediction corrections (experimental)
+== 平滑小幅预测校正（实验性）
+
+[667Client]
+Social
+== 社交
+
+[667Client]
+Soft Slate
+== 柔和板岩
+
+sound pack
+== 声音包
+
+Source
+== 来源
+
+Spawn
+== 出生
+
+Spawns & flags
+== 出生点和旗帜
+
+[667Client]
+Special
+== 特殊
+
+[667Client]
+Spectrum
+== 频谱
+
+Speedup
+== 加速器
+
+[667Client]
+Spend 1 000 hours on servers
+== 在服务器上度过 1 000 小时
+
+[667Client]
+Spend 100 hours on servers
+== 在服务器上度过 100 小时
+
+[667Client]
+Spend 500 hours in Cecen Client
+== 在 Cecen Client 中度过 500 小时
+
+[667Client]
+Spotify code:
+== Spotify 代码：
+
+[667Client]
+Spotify Connect is not available in this build
+== 此版本不支持 Spotify Connect
+
+[667Client]
+Spotify didn't send the songs, open the playlist again
+== Spotify 没有返回歌曲，请重新打开播放列表
+
+[667Client]
+Spotify didn't send your playlists, try Refresh
+== Spotify 没有返回你的播放列表，请尝试刷新
+
+[667Client]
+Spotify: Connect control is off
+== Spotify：Connect 控制已关闭
+
+[667Client]
+Spotify: connected
+== Spotify：已连接
+
+[667Client]
+Spotify: connecting...
+== Spotify：连接中...
+
+[667Client]
+Spotify: not connected
+== Spotify：未连接
+
+[667Client]
+Spreads the position change of a jump over one tick instead of showing it as a single jump.
+== 将跳跃的位置变化分摊到一个 tick 内，而不是一次跳变。
+
+Stars
+== 星级
+
+Start & finish
+== 起点和终点
+
+[667Client]
+Start 1 000 runs
+== 开始 1 000 次尝试
+
+Start music in Spotify, Apple Music or your browser
+== 在 Spotify、Apple Music 或浏览器中播放音乐
+
+[667Client]
+Started DDNet
+== 开始玩 DDNet
+
+[667Client]
+Started DDNet on %s
+== 于 %s 开始玩 DDNet
+
+[667Client]
+Starts measuring once you join a server
+== 加入服务器后开始测量
+
+[667Client]
+Starts the response from the exact moment inside the tick the key was pressed, instead of from the start of the next tick.
+== 从按键在 tick 内被按下的精确时刻开始响应，而不是从下一个 tick 开始。
+
+Stats unavailable
+== 统计不可用
+
+Stop
+== 停止
+
+Stop listening along
+== 停止一起收听
+
+Stop practice
+== 停止练习
+
+Stop spectating
+== 停止观战
+
+Stopped listening along
+== 已停止一起收听
+
+Stopped listening along because you changed the song
+== 你更换了歌曲，已停止一起收听
+
+Stoppers
+== 阻挡块
+
+[667Client]
+Style my name too
+== 我的名字也使用样式
+
+[667Client]
+Sub-tick input timing
+== 子 tick 输入时机
+
+[667Client]
+Sure?
+== 确定吗？
+
+[667Client]
+Surface opacity
+== 表面不透明度
+
+[667Client]
+Surface style
+== 表面样式
+
+Switch dummy
+== 切换分身
+
+Switches
+== 开关
+
+[667Client]
+Tabbed out
+== 已切出
+
+[667Client]
+Team points
+== 团队积分
+
+[667Client]
+Team rank points
+== 团队排名积分
+
+[667Client]
+Team runs
+== 组队通关
+
+[667Client]
+Team scoreboard
+== 队伍计分板
+
+Team stats
+== 队伍统计
+
+[667Client]
+teedata.net answered with HTTP %d
+== teedata.net 返回了 HTTP %d
+
+[667Client]
+teedata.net is receiving too many requests, try again in a minute
+== teedata.net 请求过多，请一分钟后重试
+
+[667Client]
+teedata.net sent a response that could not be read
+== teedata.net 返回了无法读取的响应
+
+Teleporters
+== 传送器
+
+[667Client]
+Tell others about yourself
+== 向别人介绍你自己
+
+[667Client]
+That device already has a profile of its own
+== 该设备已经有自己的资料
+
+[667Client]
+That file is not an image
+== 该文件不是图片
+
+[667Client]
+That is not a recovery code: it has 64 letters and digits.
+== 这不是恢复码：恢复码由 64 个字母和数字组成。
+
+That message is already in %s
+== 该消息已在 %s 中
+
+[667Client]
+That username is not valid
+== 该用户名无效
+
+[667Client]
+The Assets Market is turned off. Enable "Load from teedata.net" to browse assets.
+== 资源市场已关闭。开启“从 teedata.net 加载”以浏览资源。
+
+[667Client]
+The Cecen service is not reachable right now
+== Cecen 服务暂时无法访问
+
+[667Client]
+The game's classic chat
+== 游戏的经典聊天
+
+[667Client]
+The highest prediction offset 667 input may use, in ticks (1.00 = 20 ms). Higher feels more instant, but on a bad connection the tee gets corrected back more often.
+== 667 input 可使用的最大预测偏移，单位为 tick（1.00 = 20 ms）。越高感觉越即时，但连接差时 tee 会更常被校正回去。
+
+[667Client]
+The picture is too large (max 8 MB)
+== 图片太大（最大 8 MB）
+
+[667Client]
+the same app ID and image. Pick Cecen to customize it.
+== 使用相同的应用 ID 和图片。选择 Cecen 以自定义。
+
+The song switches once you leave the game. Connect Spotify in the Cecen settings to switch songs without leaving the game
+== 离开游戏后歌曲才会切换。在 Cecen 设置中连接 Spotify，即可不离开游戏切歌
+
+[667Client]
+The text needs {name} where your name goes.
+== 文本中需要在你名字的位置写 {name}。
+
+These entities could not be loaded.
+== 无法加载这些实体层。
+
+[667Client]
+This build can't make MP4s.
+== 此版本无法生成 MP4。
+
+This game skin could not be loaded.
+== 无法加载此游戏皮肤。
+
+[667Client]
+This month
+== 本月
+
+[667Client]
+This name's profile belongs to another device. Enter its recovery code under Edit profile, or ask an admin to move it here.
+== 此名字的资料属于另一台设备。在“编辑资料”中输入恢复码，或请管理员将其迁移到这里。
+
+[667Client]
+This player doesn't use Cecen Client
+== 该玩家没有使用 Cecen Client
+
+[667Client]
+This player has no Cecen profile
+== 该玩家没有 Cecen 资料
+
+[667Client]
+This player has no Cecen profile yet
+== 该玩家还没有 Cecen 资料
+
+This player's Spotify doesn't share the exact track, so you can't listen along
+== 该玩家的 Spotify 没有分享确切曲目，所以无法一起收听
+
+[667Client]
+This playlist is empty
+== 此播放列表为空
+
+[667Client]
+This profile is private
+== 此资料为私密
+
+[667Client]
+This server has no votes
+== 此服务器没有投票
+
+[667Client]
+This server uses a fixed 10 ms margin
+== 此服务器使用固定的 10 ms 余量
+
+this year
+== 今年
+
+[667Client]
+Tilt
+== 倾斜
+
+[667Client]
+TIME
+== 时间
+
+Time checkpoints
+== 计时检查点
+
+[667Client]
+Time in Cecen Client
+== Cecen Client 使用时长
+
+[667Client]
+Time on the maps
+== 地图上的时间
+
+[667Client]
+Timed (30 seconds)
+== 计时（30 秒）
+
+[667Client]
+Tinted Duotone
+== 着色双色调
+
+[667Client]
+Title
+== 称号
+
+[667Client]
+TITLE
+== 称号
+
+[667Client]
+Title color
+== 称号颜色
+
+[667Client]
+Title text, up to 24 letters
+== 称号文字，最多 24 个字符
+
+[667Client]
+Titles
+== 称号
+
+[667Client]
+Titles are earned in Challenges. Only Cecen Client players see yours, under your name in tab.
+== 称号在挑战中获得。只有 Cecen Client 玩家能在 Tab 中你的名字下方看到你的称号。
+
+[667Client]
+Today
+== 今天
+
+today
+== 今天
+
+Toggle between composed preview and raw texture
+== 在合成预览和原始纹理之间切换
+
+[667Client]
+Toggle practice
+== 切换练习
+
+Toggles
+== 开关
+
+[667Client]
+Too many messages, wait a minute
+== 消息太多，请等待一分钟
+
+Tools
+== 工具
+
+[667Client]
+Top
+== 顶部
+
+Translated %s's last %d messages
+== 已翻译 %s 的最近 %d 条消息
+
+Translated %s's last message
+== 已翻译 %s 的最后一条消息
+
+Translated the last %d messages
+== 已翻译最近 %d 条消息
+
+Translated the last message
+== 已翻译最后一条消息
+
+Translation failed: %s
+== 翻译失败：%s
+
+Translation failed; message was not sent
+== 翻译失败；消息未发送
+
+Translation failed; message was not sent: %s
+== 翻译失败；消息未发送：%s
+
+Translation queue is busy; message was not sent
+== 翻译队列繁忙；消息未发送
+
+Translation queue is full
+== 翻译队列已满
+
+Translation timed out
+== 翻译超时
+
+Translation timed out; message was not sent
+== 翻译超时；消息未发送
+
+[667Client]
+Trending
+== 热门
+
+Tune zone
+== 调整区域
+
+[667Client]
+Turn it on to save clips with a key or on finish.
+== 开启后可通过按键或通关时保存片段。
+
+[667Client]
+Turn off the Cecen Client features that are on by default
+== 关闭 Cecen Client 默认开启的功能
+
+[667Client]
+Turn on direct messages above to use your inbox
+== 在上方开启私信以使用收件箱
+
+[667Client]
+Turns off V-Sync, removes the update rate limit and enables the low latency options above
+== 关闭垂直同步，移除更新频率限制，并开启上方的低延迟选项
+
+[667Client]
+Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server.
+== 开启输入防抖：短于一个游戏 tick（20 ms）的按键也会到达服务器。
+
+[667Client]
+Type a name first.
+== 请先输入名称。
+
+[667Client]
+UI
+== 界面
+
+[667Client]
+UI color theme
+== 界面配色主题
+
+Unable to delete the asset '%s'
+== 无法删除资源“%s”
+
+Unable to save demo
+== 无法保存录像
+
+Unfreeze
+== 解冻
+
+Unfriend
+== 删除好友
+
+Unhookable
+== 不可钩
+
+Unknown artist
+== 未知艺术家
+
+[667Client]
+unlimited
+== 无限制
+
+Update downloaded
+== 更新已下载
+
+Update failed
+== 更新失败
+
+[667Client]
+Update rate
+== 更新频率
+
+[667Client]
+Use
+== 使用
+
+[667Client]
+Use a direct image link ending in .png or .jpg, like https://i.imgur.com/abc.png
+== 请使用以 .png 或 .jpg 结尾的直接图片链接，例如 https://i.imgur.com/abc.png
+
+Use only letters, numbers, spaces, - and _ in the name.
+== 名称中只能使用字母、数字、空格、- 和 _。
+
+Use translate_to_language TR or translate_to_language EN
+== 请使用 translate_to_language TR 或 translate_to_language EN
+
+[667Client]
+User Customization
+== 用户自定义
+
+[667Client]
+V-Sync (adds input delay)
+== 垂直同步（会增加输入延迟）
+
+[667Client]
+V-Sync and FSAA add input delay
+== 垂直同步和 FSAA 会增加输入延迟
+
+[667Client]
+Variables:
+== 变量：
+
+[667Client]
+Vertical offset
+== 垂直偏移
+
+Virtual joystick which only aims and moves the mouse pointer relatively.
+== 只瞄准并相对移动鼠标指针的虚拟摇杆。
+
+Visual & HUD
+== 视觉与 HUD
+
+[667Client]
+Visualizer
+== 可视化
+
+[667Client]
+Visualizer grows from
+== 可视化展开起点
+
+Visuals
+== 视觉
+
+[667Client]
+Visuals, gameplay, cosmetics
+== 视觉、玩法、外观
+
+[667Client]
+Volume and audio device
+== 音量和音频设备
+
+Volume is not available
+== 音量不可用
+
+Vote
+== 投票
+
+Vote in progress
+== 投票进行中
+
+Wait %d s before the next invite
+== 请等待 %d 秒后再邀请
+
+wants you on
+== 邀请你到
+
+warning
+== 警告
+
+[667Client]
+Waves
+== 波浪
+
+Weapon panel
+== 武器面板
+
+Weapon switch
+== 切换武器
+
+[667Client]
+Wear it right away
+== 立即佩戴
+
+[667Client]
+Wear title
+== 佩戴称号
+
+[667Client]
+Wearing
+== 佩戴中
+
+[667Client]
+Wears
+== 佩戴
+
+[667Client]
+Wears no title
+== 未佩戴称号
+
+[667Client]
+When the server disagrees with the prediction, the difference is faded out over this many milliseconds instead of snapping. 0 snaps instantly.
+== 当服务器与预测不一致时，差异会在这么多毫秒内淡出，而不是瞬间跳变。0 为立即跳变。
+
+[667Client]
+When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing.
+== 当服务器将你的 tee 相对预测稍微移动时，差异会在约 45 ms 内淡出，而不是瞬间跳变。大幅校正仍会立即跳变。667 input 使用自己的校正平滑。
+
+[667Client]
+While Cecen Client is in beta, crashes, freezes, stutters and lag are sent to the Cecen team with your name, the server, the map, your system and a few settings, so they can be fixed
+== Cecen Client 测试期间，崩溃、卡死、卡顿和延迟会连同你的名字、服务器、地图、系统和部分设置发送给 Cecen 团队，以便修复
+
+[667Client]
+While playing
+== 游戏时
+
+Whisper
+== 悄悄话
+
+White feet
+== 白色脚
+
+[667Client]
+Windowed: switch to fullscreen to allow macOS Game Mode
+== 窗口模式：切换到全屏以启用 macOS 游戏模式
+
+[667Client]
+Worked out from your stats on this computer. A title once earned stays yours; wear it here or in User Customization.
+== 根据你在这台电脑上的统计计算。获得的称号永久属于你；可在这里或用户自定义中佩戴。
+
+[667Client]
+Works like the official DDNet client: shows as DDNet with the server and map
+== 与官方 DDNet 客户端一样：显示为 DDNet，并带有服务器和地图
+
+[667Client]
+Write a message…
+== 输入消息…
+
+yesterday
+== 昨天
+
+[667Client]
+You
+== 你
+
+You earned a new title. Wear it in User Customization.
+== 你获得了新称号。可在用户自定义中佩戴。
+
+You earned new titles. Wear them in User Customization.
+== 你获得了新称号。可在用户自定义中佩戴。
+
+You finished it %d×
+== 你已完成 %d 次
+
+You finished it %d× · best %s
+== 你已完成 %d 次 · 最佳 %s
+
+You got the %s badge, it shows next to your name
+== 你获得了 %s 徽章，它会显示在你的名字旁
+
+You got the title %s, it is on you now
+== 你获得了称号 %s，已为你佩戴
+
+You got the title %s. Wear it in User Customization.
+== 你获得了称号 %s。可在用户自定义中佩戴。
+
+[667Client]
+You have no titles yet. Earn them by finishing challenges.
+== 你还没有称号。完成挑战即可获得。
+
+You have unsaved changes.
+== 你有未保存的更改。
+
+You voted no
+== 你投了反对票
+
+You voted yes
+== 你投了赞成票
+
+[667Client]
+Your Cecen Client badges and how they show next to names. This page is being built.
+== 你的 Cecen Client 徽章及其在名字旁的显示方式。此页面正在建设中。
+
+[667Client]
+Your Cecen profile
+== 你的 Cecen 资料
+
+[667Client]
+Your clips
+== 你的片段
+
+[667Client]
+Your current sensitivity is saved and restored if you stop the test.
+== 你当前的灵敏度会被保存，停止测试时会恢复。
+
+[667Client]
+Your flying hook is drawn this much further along its way, never past the first wall. Only what you see changes: the hook still grabs when the server says so. 100% is off.
+== 飞行中的钩子会沿路径多绘制这么远，但绝不会越过第一面墙。只改变你看到的画面：钩子仍在服务器判定时才抓住。100% 为关闭。
+
+[667Client]
+Your playlists
+== 你的播放列表
+
+[667Client]
+Your profile belongs to this computer. Keep this code somewhere safe and never share it:
+== 你的资料属于这台电脑。请妥善保存此代码，切勿分享：
+
+[667Client]
+Your tee, skin and colors
+== 你的 tee、皮肤和颜色
+
+Yours
+== 你的
+
+[667Client]
+Zero delay
+== 零延迟
+
+— join a KoG server
+== — 加入 KoG 服务器
+
+[AntiPing: predict other players]
+All
+== 全部
+
+[AntiPing: predict other players]
+Interact
+== 交互
+
+[AntiPing: predict other players]
+Off
+== 关闭
+
+[Direct touch input]
+Relative aim
+== 相对瞄准
+
+[Predefined touch button behaviors]
+Joystick Relative Aim
+== 相对瞄准摇杆
+
+[667Client]
+Crown
+== 王冠
+
+[667Client]
+Developer
+== 开发者
+
+[667Client]
+Lightning
+== 闪电
+
+[667Client]
+Knife
+== 刀
+
+[667Client]
+King
+== 国王
+
+[667Client]
+Demon
+== 恶魔
+
+[667Client]
+Fire
+== 火焰
+
+[667Client]
+Diamond
+== 钻石
+
+
+[667Client]
+Show teammates
+== 显示队友
+
+[667Client]
+Show teammates (rotates when more than 3)
+== 显示队友（超过 3 人时轮换显示）

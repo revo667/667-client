@@ -3182,10 +3182,11 @@ void CHud::RenderWeaponPanel(bool ForcePreview)
 	// jumps left
 	const float RowH = 8.0f * S;
 	const float FontSize = 5.0f * S;
+	const char *pJumpsText = Localize("Jumps");
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.85f * Alpha);
-	TextRender()->Text(X, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, Localize("Jumps"), -1.0f);
+	TextRender()->Text(X, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pJumpsText, -1.0f);
 	const float JumpSize = 6.0f * S;
-	float JumpX = X + 21.0f * S;
+	float JumpX = X + std::max(21.0f * S, TextRender()->TextWidth(FontSize, pJumpsText, -1, -1.0f) + 3.0f * S);
 	for(int i = 0; i < State.m_Jumps && JumpX + JumpSize <= X + W + 0.5f; ++i)
 	{
 		const bool Left = i < State.m_JumpsLeft;
@@ -3201,14 +3202,16 @@ void CHud::RenderWeaponPanel(bool ForcePreview)
 								     State.m_Live         ? Localize("Live frozen") :
 											    Localize("Frozen");
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, (State.m_Frozen ? 0.95f : 0.5f) * Alpha);
-	TextRender()->Text(X + 8.5f * S, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pFreezeText, -1.0f);
+	float FreezeMaxW = W - 8.5f * S;
 	if(State.m_Frozen && !State.m_Deep && !State.m_Live)
 	{
 		char aTime[16];
 		str_format(aTime, sizeof(aTime), "%.1f s", State.m_FreezeSeconds);
 		const float TimeW = TextRender()->TextWidth(FontSize, aTime, -1, -1.0f);
 		TextRender()->Text(X + W - TimeW, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, aTime, -1.0f);
+		FreezeMaxW = std::max(0.0f, FreezeMaxW - TimeW - 2.0f * S);
 	}
+	TextRender()->Text(X + 8.5f * S, Y + (RowH - FontSize) * 0.5f - 0.5f * S, FontSize, pFreezeText, FreezeMaxW);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 	Y += RowH + 2.5f * S;
 

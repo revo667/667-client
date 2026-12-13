@@ -2556,6 +2556,29 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
 	if(Client()->State() == IClient::STATE_ONLINE)
 	{
 		m_pDiscord->UpdatePlayerCount(m_Snap.m_NumPlayers);
+
+		const int LocalId = m_Snap.m_LocalClientId;
+		const int MainId = m_aLocalIds[0];
+		const int DummyId = Client()->DummyConnected() ? m_aLocalIds[1] : -1;
+		const int LocalTeam = (LocalId >= 0 && LocalId < MAX_CLIENTS && m_Snap.m_apPlayerInfos[LocalId]) ? m_Teams.Team(LocalId) : TEAM_FLOCK;
+		const char *apTeammates[MAX_CLIENTS];
+		int NumTeammates = 0;
+		if(LocalTeam > TEAM_FLOCK && LocalTeam < TEAM_SUPER)
+		{
+			for(int i = 0; i < MAX_CLIENTS; ++i)
+			{
+				if(i == LocalId || i == MainId || i == DummyId)
+					continue;
+				if(!m_Snap.m_apPlayerInfos[i] || m_Teams.Team(i) != LocalTeam || m_aClients[i].m_aName[0] == '\0')
+					continue;
+				apTeammates[NumTeammates++] = m_aClients[i].m_aName;
+			}
+			std::sort(apTeammates, apTeammates + NumTeammates, [](const char *pA, const char *pB) {
+				return str_comp_nocase(pA, pB) < 0;
+			});
+		}
+		const int ActiveTeam = (LocalTeam > TEAM_FLOCK && LocalTeam < TEAM_SUPER) ? LocalTeam : 0;
+		m_pDiscord->UpdateTeamInfo(ActiveTeam, ActiveTeam > 0 ? 1 + NumTeammates : 1, apTeammates, NumTeammates);
 	}
 
 	for(int i = 0; i < MAX_CLIENTS; ++i)

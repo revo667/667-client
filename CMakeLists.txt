@@ -1531,8 +1531,11 @@ set(EXPECTED_DATA
   667Client/icon.png
   667Client/keystrokes/mouse.png
   667Client/keystrokes/wasd.png
+  667Client/languages/brazilian_portuguese.txt
+  667Client/languages/french.txt
   667Client/languages/russian.txt
   667Client/languages/simplified_chinese.txt
+  667Client/languages/turkish.txt
   667Client/menu_fox.png
   667Client/spotify.png
   667Client/social/discord.png

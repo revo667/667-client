@@ -164,6 +164,7 @@
 	{"Show elapsed time", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowTime, &g_Config.m_ScDiscordRPC},
 	{"Show player count", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowParty, &g_Config.m_ScDiscordRPC},
 	{"Let friends join your server", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordAllowJoin, &g_Config.m_ScDiscordRPC},
+	{"Show teammates", SETTINGS_NAV_LEAF_SOCIAL, "Discord Rich Presence", &g_Config.m_ScDiscordShowTeammates, &g_Config.m_ScDiscordRPC},
 	{"Bind/Emote wheel scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScWheelScale, nullptr},
 	{"Scoreboard scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScScoreboardScale, nullptr},
 	{"UI scale", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_UiScale, nullptr},

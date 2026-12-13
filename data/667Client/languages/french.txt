@@ -1,0 +1,6490 @@
+# --- Cecen Client settings translations ---
+
+[667Client]
+  ·  has its own profile
+==   ·  a son propre profil
+
+ seconds
+==  secondes
+
+ seconds (never)
+==  secondes (jamais)
+
+[667Client]
+ · paused
+==  · en pause
+
+%d days ago
+== il y a %d jours
+
+[667Client]
+%d finishes together
+== %d arrivées ensemble
+
+[667Client]
+%d h ago
+== il y a %d h
+
+%d hours ago
+== il y a %d heures
+
+[667Client]
+%d hr %d min
+== %d h %d min
+
+[667Client]
+%d maps
+== %d cartes
+
+%d messages are already in %s
+== %d messages sont déjà dans %s
+
+[667Client]
+%d min ago
+== il y a %d min
+
+%d minutes ago
+== il y a %d minutes
+
+%d months ago
+== il y a %d mois
+
+%d no
+== %d non
+
+%d not voted
+== %d n'ont pas voté
+
+[667Client]
+%d of %d done
+== %d sur %d terminés
+
+[667Client]
+%d of %d titles earned. More are earned in Challenges.
+== %d titres sur %d obtenus. Les autres s'obtiennent dans les Défis.
+
+[667Client]
+%d saved
+== %d sauvegardes
+
+[667Client]
+%d songs
+== %d titres
+
+[667Client]
+%d tries
+== %d essais
+
+[667Client]
+%d try
+== %d essai
+
+%d years ago
+== il y a %d ans
+
+%d yes
+== %d oui
+
+%s and %d others are listening with you
+== %s et %d autres écoutent avec vous
+
+%s can't come right now
+== %s ne peut pas venir pour le moment
+
+%s from %s
+== %s depuis %s
+
+%s is listening with you
+== %s écoute avec vous
+
+%s is not sharing a Spotify song
+== %s ne partage pas de titre Spotify
+
+%s joined from your invite
+== %s a rejoint via votre invitation
+
+%s not found
+== %s introuvable
+
+%s saw your invite
+== %s a vu votre invitation
+
+%s stopped sharing their song
+== %s a arrêté de partager son titre
+
+[667Client]
+%s username or link
+== Nom d'utilisateur ou lien %s
+
+[667Client]
++ Add connection
+== + Ajouter une connexion
+
+[667Client]
+, A+D overlap (Snap Tap)
+== , chevauchement A+D (Snap Tap)
+
+[667Client]
+0 keeps the image fixed to the screen. Higher values add camera parallax. Move the camera to see the effect.
+== 0 garde l'image fixe à l'écran. Des valeurs plus élevées ajoutent une parallaxe de caméra. Déplacez la caméra pour voir l'effet.
+
+0.7 demos: preview only, export of tee edits is not supported.
+== Démos 0.7 : aperçu uniquement, l'export des modifications de tee n'est pas pris en charge.
+
+[667Client]
+00:42 elapsed
+== 00:42 écoulées
+
+1 hour ago
+== il y a 1 heure
+
+1. Open a demo and keep the demo menu open.
+== 1. Ouvrez une démo et laissez le menu des démos ouvert.
+
+2. Click a tee to open the editor popup.
+== 2. Cliquez sur un tee pour ouvrir l'éditeur.
+
+3. Save a cut to export the edited demo (0.6 demos).
+== 3. Enregistrez un extrait pour exporter la démo modifiée (démos 0.6).
+
+[667Client]
+30 days
+== 30 jours
+
+[667Client]
+3D Particles
+== Particules 3D
+
+45 deg bind
+== Touche 45°
+
+45° off
+== 45° désactivé
+
+45° on
+== 45° activé
+
+[667Client]
+667 input others
+== 667 input pour les autres
+
+[667Client]
+667 input: predicts your own tee ahead by an amount that follows your connection, up to the max offset. Inputs are sent the moment they change and server corrections are blended out.
+== 667 input : prédit votre tee en avance d'une valeur qui suit votre connexion, jusqu'au décalage maximum. Les entrées sont envoyées dès qu'elles changent et les corrections du serveur sont lissées.
+
+[667Client]
+7 days
+== 7 jours
+
+_ or ' ' = Space
+== _ ou ' ' = Espace
+
+[667Client]
+A card with the cover, title, artist and progress in the top right corner
+== Une carte avec la pochette, le titre, l'artiste et la progression en haut à droite
+
+A chosen custom sound is no longer available. Pick another one.
+== Un son personnalisé choisi n'est plus disponible. Choisissez-en un autre.
+
+[667Client]
+A clip with that name already exists.
+== Un clip portant ce nom existe déjà.
+
+A vote is currently active.
+== Un vote est actuellement en cours.
+
+[667Client]
+ABOUT ME
+== À PROPOS DE MOI
+
+Activating mod weapon on %d: %s\n
+== Activation de l'arme de mod sur %d : %s\n
+
+
+[667Client]
+active
+== actif
+
+Active color
+== Couleur active
+
+[667Client]
+Active offset: %.2f ticks · avg correction: %.1f
+== Décalage actif : %.2f ticks · correction moy. : %.1f
+
+[667Client]
+Adaptive offset
+== Décalage adaptatif
+
+Add [group] [clan] [reason]:
+== Ajouter [groupe] [clan] [raison] :
+
+Add [group] [name] [reason]:
+== Ajouter [groupe] [nom] [raison] :
+
+Add Bind
+== Ajouter un raccourci
+
+Add command
+== Ajouter une commande
+
+Add Entry
+== Ajouter une entrée
+
+Add Group
+== Ajouter un groupe
+
+Add Item
+== Ajouter un élément
+
+Add team clan:
+== Ajouter un clan d'équipe :
+
+Add team name:
+== Ajouter un nom d'équipe :
+
+Add to teammates
+== Ajouter aux coéquipiers
+
+Add war clan:
+== Ajouter un clan ennemi :
+
+Add war name:
+== Ajouter un nom ennemi :
+
+Adjust your prediction margin while frozen
+== Ajuster la marge de prédiction quand vous êtes gelé
+
+[667Client]
+AFK on %s
+== AFK sur %s
+
+[667Client]
+after a reinstall or on a new PC, enter it below to get your profile, title and connections back.
+== après une réinstallation ou sur un nouveau PC, saisissez-la ci-dessous pour récupérer votre profil, votre titre et vos connexions.
+
+[667Client]
+After load
+== Après le chargement
+
+After Load
+== Après le chargement
+
+[667Client]
+Aim moves the same distance on both axes, aspect ratio does not change it.
+== La visée se déplace de la même distance sur les deux axes, le format d'image ne la change pas.
+
+[667Client]
+Aim Trainer
+== Entraînement de visée
+
+Air jump
+== Saut en l'air
+
+[667Client]
+Air jump ring
+== Anneau de saut en l'air
+
+[667Client]
+Alive color
+== Couleur vivant
+
+[667Client]
+Alive size
+== Taille vivant
+
+[667Client]
+All bricks cleared
+== Toutes les briques détruites
+
+[667Client]
+All in Analysis
+== Tout dans Analyse
+
+[667Client]
+All pairs found
+== Toutes les paires trouvées
+
+[667Client]
+All particles are off in the optimizer
+== Toutes les particules sont désactivées dans l'optimiseur
+
+[667Client]
+All settings (Esc)
+== Tous les paramètres (Échap)
+
+[667Client]
+All time
+== Depuis toujours
+
+Allow Duplicate Entries
+== Autoriser les entrées en double
+
+[667Client]
+Allowed media domains
+== Domaines de médias autorisés
+
+[667Client]
+Already on your server
+== Déjà sur votre serveur
+
+[667Client]
+Also predicts other players ahead by the same amount.
+== Prédit aussi les autres joueurs en avance de la même valeur.
+
+[667Client]
+Also predicts other players ahead with Best input.
+== Prédit aussi les autres joueurs en avance avec Best input.
+
+[667Client]
+Also predicts other players ahead with F input.
+== Prédit aussi les autres joueurs en avance avec F input.
+
+[667Client]
+Also predicts other players ahead with Meow input.
+== Prédit aussi les autres joueurs en avance avec Meow input.
+
+[667Client]
+Also predicts other players ahead with Next input.
+== Prédit aussi les autres joueurs en avance avec Next input.
+
+[667Client]
+Also predicts other players ahead with Saiko input.
+== Prédit aussi les autres joueurs en avance avec Saiko input.
+
+[667Client]
+Also shows other players one tick ahead.
+== Affiche aussi les autres joueurs un tick en avance.
+
+[667Client]
+Also shows other players predicted ahead with 667 input.
+== Affiche aussi les autres joueurs prédits en avance avec 667 input.
+
+[667Client]
+Also turns on antiping (cl_antiping), which it needs.
+== Active aussi l'antiping (cl_antiping), dont il a besoin.
+
+Always predict frozen players
+== Toujours prédire les joueurs gelés
+
+Amount
+== Quantité
+
+Analysis
+== Analyse
+
+and %d more
+== et %d de plus
+
+and crash your game
+== et faire planter votre jeu
+
+[667Client]
+Animate speed
+== Vitesse d'animation
+
+[667Client]
+Anti Latency
+== Anti-latence
+
+Anti Latency Tools
+== Outils anti-latence
+
+Anti Ping Smoothing
+== Lissage anti-ping
+
+[667Client]
+AntiPing smoothing
+== Lissage AntiPing
+
+[667Client]
+Any server
+== N'importe quel serveur
+
+API key
+== Clé API
+
+Apply
+== Appliquer
+
+[667Client]
+Apply also fixes: %d lost presses, %.1f° aim drift%s
+== Appliquer corrige aussi : %d appuis perdus, %.1f° de dérive de visée%s
+
+Apply Changes
+== Appliquer les modifications
+
+[667Client]
+Apply low latency preset
+== Appliquer le préréglage faible latence
+
+Are you sure that you want to delete this button?
+== Êtes-vous sûr de vouloir supprimer ce bouton ?
+
+Are you sure that you want to disconnect and play this demo?
+== Êtes-vous sûr de vouloir vous déconnecter et lire cette démo ?
+
+Are you sure that you want to remove '%s' from your war groups?
+== Êtes-vous sûr de vouloir retirer '%s' de vos groupes ennemis ?
+
+Arrow
+== Flèche
+
+[667Client]
+Arrows/WASD, Space restart
+== Flèches/WASD, Espace pour recommencer
+
+Ask for your friends' KoG points on the first KoG server after starting the game (one /points chat command per friend)
+== Demander les points KoG de vos amis sur le premier serveur KoG après le lancement du jeu (une commande /points par ami)
+
+[667Client]
+Aspect Ratio
+== Format d'image
+
+[667Client]
+Asset keys only work if uploaded in Discord Developer Portal. For a custom logo, paste a direct https:// image URL.
+== Les clés d'asset ne fonctionnent que si elles sont téléversées dans le Discord Developer Portal. Pour un logo personnalisé, collez une URL d'image https:// directe.
+
+Asset with this name already exists.
+== Un asset portant ce nom existe déjà.
+
+[667Client]
+Assets by their authors on teedata.net, licensed CC BY 4.0
+== Assets de leurs auteurs sur teedata.net, sous licence CC BY 4.0
+
+[667Client]
+Assets Editor
+== Éditeur d'assets
+
+Assets editor
+== Éditeur d'assets
+
+[667Client]
+Assets Market
+== Marché d'assets
+
+Attempt to change your name when near finish
+== Essayer de changer de nom près de l'arrivée
+
+[667Client]
+Attempts
+== Tentatives
+
+Auto camera
+== Caméra automatique
+
+Auto demos
+== Démos automatiques
+
+Auto execute
+== Exécution automatique
+
+Auto KoG points
+== Points KoG automatiques
+
+[667Client]
+Auto lock delay
+== Délai de verrouillage auto
+
+[667Client]
+Auto margin
+== Marge automatique
+
+[667Client]
+Auto margin never goes above this, even when the connection is very unstable.
+== La marge auto ne dépasse jamais cette valeur, même avec une connexion très instable.
+
+[667Client]
+Auto margin never goes below this. Lower adds less delay on a clean connection.
+== La marge auto ne descend jamais sous cette valeur. Plus bas ajoute moins de délai sur une connexion propre.
+
+Auto Reply
+== Réponse automatique
+
+Auto reply to muted players
+== Répondre automatiquement aux joueurs muets
+
+[667Client]
+Auto reply when chat is hidden
+== Répondre automatiquement quand le chat est masqué
+
+Auto reply when tabbed out
+== Répondre automatiquement hors de la fenêtre
+
+[667Client]
+Auto server list refresh
+== Actualisation auto de la liste des serveurs
+
+Auto statboard
+== Tableau de stats automatique
+
+Auto vote no to map changes when far
+== Voter non automatiquement aux changements de carte quand vous êtes loin
+
+Auto-sync player camera
+== Synchroniser auto la caméra du joueur
+
+[667Client]
+Automatic update
+== Mise à jour automatique
+
+[667Client]
+Automation
+== Automatisation
+
+[667Client]
+Average FPS
+== FPS moyen
+
+Back
+== Retour
+
+Back (Esc)
+== Retour (Échap)
+
+[667Client]
+Back to Info
+== Retour aux infos
+
+Background color
+== Couleur de fond
+
+Background Draw
+== Dessin d'arrière-plan
+
+Background map
+== Carte de fond
+
+[667Client]
+Balanced
+== Équilibré
+
+[667Client]
+Bar: the hook you see, line: where it really is
+== Barre : le grappin que vous voyez, ligne : sa vraie position
+
+[667Client]
+Bars
+== Barres
+
+Base entities
+== Entities de base
+
+Base pack
+== Pack de base
+
+base pack
+== pack de base
+
+Base skin
+== Skin de base
+
+Behavior
+== Comportement
+
+Behavior type
+== Type de comportement
+
+[667Client]
+Best flick: %s per target  ·  Best timed: %s hits
+== Meilleur flick : %s par cible  ·  Meilleur chrono : %s touches
+
+[667Client]
+Best for you: offset %.2f · smoothing %d ms · adaptive %s · smooth jump %s
+== Le mieux pour vous : décalage %.2f · lissage %d ms · adaptatif %s · saut lissé %s
+
+[667Client]
+Best input (BestClient): predicts your tee ahead by the offset, with smoothing, latency compensation and a choice of how positions are interpolated.
+== Best input (BestClient) : prédit votre tee en avance du décalage, avec lissage, compensation de latence et un choix d'interpolation des positions.
+
+[667Client]
+Best input others
+== Best input pour les autres
+
+[667Client]
+Beta
+== Bêta
+
+[667Client]
+Better spectate
+== Meilleur mode spectateur
+
+Bind Wheel
+== Roue de raccourcis
+
+Bind Wheel Key
+== Touche de la roue de raccourcis
+
+[667Client]
+Bind/Emote wheel scale
+== Échelle de la roue raccourcis/émotes
+
+[667Client]
+Binds
+== Raccourcis
+
+Black
+== Noirs
+
+[667Client]
+Black and white menu images
+== Images de menu en noir et blanc
+
+[667Client]
+Black Wins
+== Les noirs gagnent
+
+Blend mode
+== Mode de fusion
+
+Blue
+== Bleu
+
+[667Client]
+Blur
+== Flou
+
+[667Client]
+Bot Wins
+== Le bot gagne
+
+Both
+== Les deux
+
+[667Client]
+Bottom
+== Bas
+
+[667Client]
+Break all bricks with the ball
+== Cassez toutes les briques avec la balle
+
+[667Client]
+Brick Breaker
+== Casse-briques
+
+Brightness
+== Luminosité
+
+[667Client]
+Bring back the features Legacy mode turned off
+== Rétablir les fonctions désactivées par le mode Legacy
+
+[667Client]
+Browser Utils
+== Outils du navigateur
+
+[667Client]
+Button
+== Bouton
+
+Button browser
+== Navigateur de boutons
+
+Button position is outside of the screen.
+== La position du bouton est en dehors de l'écran.
+
+Buttons
+== Boutons
+
+Buttons with this behavior cycle between executing one of two or more specified commands.
+== Les boutons avec ce comportement alternent entre l'exécution de deux commandes spécifiées ou plus.
+
+Buttons with this behavior execute console commands like regular key binds.
+== Les boutons avec ce comportement exécutent des commandes de console comme des raccourcis classiques.
+
+Buttons with this behavior execute some predefined actions.
+== Les boutons avec ce comportement exécutent des actions prédéfinies.
+
+called a vote
+== a lancé un vote
+
+Camera drift
+== Dérive de la caméra
+
+Can't listen along (no track link)
+== Impossible d'écouter ensemble (pas de lien vers le titre)
+
+[667Client]
+Carbon Matte
+== Carbone mat
+
+[667Client]
+Card
+== Carte
+
+[667Client]
+Cecen chat
+== Chat Cecen
+
+Cecen Client %s is out!
+== Cecen Client %s est sorti !
+
+[667Client]
+Cecen Client Developers
+== Développeurs de Cecen Client
+
+[667Client]
+Cecen Client Links
+== Liens Cecen Client
+
+[667Client]
+Cecen Client player
+== Joueur Cecen Client
+
+[667Client]
+Cecen Client players
+== Joueurs Cecen Client
+
+Cecen Client Practice
+== Entraînement Cecen Client
+
+[667Client]
+Cecen Client Settings
+== Paramètres de Cecen Client
+
+[667Client]
+Cecen Client since %s
+== Sur Cecen Client depuis %s
+
+[667Client]
+Cecen Client text logo
+== Logo texte Cecen Client
+
+Cecen Client update downloaded! Restart to apply.
+== Mise à jour de Cecen Client téléchargée ! Redémarrez pour l'appliquer.
+
+Cecen Client updated!
+== Cecen Client mis à jour !
+
+[667Client]
+Cecen Client user since %s
+== Utilisateur de Cecen Client depuis %s
+
+Cecen DMs
+== MP Cecen
+
+[667Client]
+Cecen panel
+== Panneau Cecen
+
+[667Client]
+Cecen UI (settings layout)
+== Cecen UI (disposition des paramètres)
+
+[667Client]
+Cecen window
+== Fenêtre Cecen
+
+Center
+== Centre
+
+Challenges
+== Défis
+
+Change indicator offset based on distance to other tees
+== Modifier le décalage de l'indicateur selon la distance aux autres tees
+
+Change map
+== Changer de carte
+
+Change map to Kobra 3
+== Changer la carte pour Kobra 3
+
+[667Client]
+Change picture
+== Changer l'image
+
+Changes: %d
+== Modifications : %d
+
+Changing name to %s near finish
+== Changement de nom en %s près de l'arrivée
+
+Chat background color
+== Couleur de fond du chat
+
+Chat Binds
+== Raccourcis de chat
+
+[667Client]
+Chat bubble size
+== Taille des bulles de chat
+
+[667Client]
+Chat Bubbles
+== Bulles de chat
+
+[667Client]
+Chat lines in rounded backgrounds with a colored accent bar
+== Lignes de chat sur fonds arrondis avec une barre d'accent colorée
+
+[667Client]
+Chat Media
+== Médias du chat
+
+Chat message
+== Message du chat
+
+[667Client]
+Chat message (ms)
+== Message du chat (ms)
+
+[667Client]
+Chat message animations
+== Animations des messages du chat
+
+[667Client]
+Chat open (ms)
+== Ouverture du chat (ms)
+
+[667Client]
+Chat open animation
+== Animation d'ouverture du chat
+
+[667Client]
+Chat QoL
+== Confort du chat
+
+[667Client]
+Chat style
+== Style du chat
+
+Chat translate settings
+== Paramètres de traduction du chat
+
+[667Client]
+Chat typing (ms)
+== Saisie du chat (ms)
+
+[667Client]
+Chat typing animation
+== Animation de saisie du chat
+
+[667Client]
+Check update
+== Vérifier la mise à jour
+
+[667Client]
+Checkbox
+== Case à cocher
+
+checking…
+== vérification…
+
+Checkpoint:
+== Point de contrôle :
+
+[667Client]
+Chess
+== Échecs
+
+[667Client]
+Choose a profile picture
+== Choisir une photo de profil
+
+Choose a skin
+== Choisir un skin
+
+Choose country flag
+== Choisir le drapeau du pays
+
+[667Client]
+Choosing…
+== Sélection…
+
+[667Client]
+Cinematic camera
+== Caméra cinématique
+
+Clan: %s
+== Clan : %s
+
+[667Client]
+Classic
+== Classique
+
+Clear
+== Effacer
+
+Clear Changes
+== Effacer les modifications
+
+[667Client]
+Clear command
+== Effacer la commande
+
+[667Client]
+Click again to delete
+== Cliquez à nouveau pour supprimer
+
+[667Client]
+Click again to overwrite
+== Cliquez à nouveau pour écraser
+
+[667Client]
+Click cell, 1-9 place, 0/Del clear
+== Cliquez une case, 1-9 pour placer, 0/Suppr pour effacer
+
+Click to add this community to your favorites.
+== Cliquez pour ajouter cette communauté à vos favoris.
+
+Click to add this item to your favorites.
+== Cliquez pour ajouter cet élément à vos favoris.
+
+Click to listen along
+== Cliquez pour écouter ensemble
+
+Click to remove this community from your favorites.
+== Cliquez pour retirer cette communauté de vos favoris.
+
+Click to remove this item from your favorites.
+== Cliquez pour retirer cet élément de vos favoris.
+
+Click to select server. Double click to connect.
+== Cliquez pour sélectionner le serveur. Double-cliquez pour vous connecter.
+
+Click to stop listening along
+== Cliquez pour arrêter d'écouter ensemble
+
+Client ID
+== ID du client
+
+Client IDs size
+== Taille des ID clients
+
+[667Client]
+Clip length
+== Durée du clip
+
+[667Client]
+Clips folder
+== Dossier des clips
+
+Clips settings: Cecen Social → Clips
+== Paramètres des clips : Cecen Social → Clips
+
+[667Client]
+Cloud input others
+== Cloud input pour les autres
+
+[667Client]
+Cloud input: keeps its own copy of your input and repredicts every frame from it. Other players are shown at most one tick ahead.
+== Cloud input : garde sa propre copie de vos entrées et refait la prédiction à chaque image. Les autres joueurs sont affichés au plus un tick en avance.
+
+Color
+== Couleur
+
+[667Client]
+Color mode
+== Mode de couleur
+
+Colored frozen tee skins
+== Skins colorés des tees gelés
+
+Colors
+== Couleurs
+
+Colors in chat
+== Couleurs dans le chat
+
+Colors in scoreboard
+== Couleurs dans le tableau des scores
+
+Colors in spectate select
+== Couleurs dans la sélection du spectateur
+
+Colors of the hook collision line:
+== Couleurs de la ligne de collision du grappin :
+
+[667Client]
+Columns
+== Colonnes
+
+[667Client]
+Coming soon
+== Bientôt
+
+Command
+== Commande
+
+Command:
+== Commande :
+
+[667Client]
+Commands in other layout
+== Commandes dans l'autre disposition
+
+[667Client]
+Common
+== Commun
+
+Community
+== Communauté
+
+Compact List
+== Liste compacte
+
+Config Files
+== Fichiers de configuration
+
+Configure demo camera effects
+== Configurer les effets de caméra des démos
+
+[667Client]
+Confirm before quitting
+== Confirmer avant de quitter
+
+[667Client]
+Connect
+== Se connecter
+
+Connect dummy
+== Connecter le dummy
+
+[667Client]
+Connect Spotify
+== Connecter Spotify
+
+[667Client]
+Connect Spotify to see your playlists and start them from here
+== Connectez Spotify pour voir vos playlists et les lancer d'ici
+
+[667Client]
+Connecting to Spotify...
+== Connexion à Spotify...
+
+[667Client]
+CONNECTIONS
+== CONNEXIONS
+
+Connections
+== Connexions
+
+[667Client]
+Consider freeze walls
+== Tenir compte des murs de gel
+
+[667Client]
+Content filtering
+== Filtrage du contenu
+
+Continue
+== Continuer
+
+Control Spotify through Spotify Connect (never takes focus)
+== Contrôler Spotify via Spotify Connect (ne prend jamais le focus)
+
+Copied skin from %s
+== Skin copié depuis %s
+
+[667Client]
+Copied. Paste it somewhere only you can read.
+== Copié. Collez-le dans un endroit que vous seul pouvez lire.
+
+[667Client]
+Copy code
+== Copier le code
+
+Copy Skin
+== Copier le skin
+
+[667Client]
+Copy theme to clipboard
+== Copier le thème dans le presse-papiers
+
+[667Client]
+Corner indicator
+== Indicateur de coin
+
+[667Client]
+Corner rounding
+== Arrondi des coins
+
+[667Client]
+Correction smoothing
+== Lissage des corrections
+
+[667Client]
+Cosmetics
+== Cosmétiques
+
+Could not check for existing player with your name. Check your internet connection.
+== Impossible de vérifier si un joueur utilise déjà votre nom. Vérifiez votre connexion Internet.
+
+[667Client]
+Could not delete the clip.
+== Impossible de supprimer le clip.
+
+Could not download %s.
+== Impossible de télécharger %s.
+
+Could not find a Tutorial server. Check your internet connection.
+== Impossible de trouver un serveur Tutoriel. Vérifiez votre connexion Internet.
+
+Could not find online Tutorial server.\nStarting and connecting to local server…
+== Impossible de trouver un serveur Tutoriel en ligne.\nDémarrage et connexion à un serveur local…
+
+Could not get server list from master server
+== Impossible d'obtenir la liste des serveurs depuis le serveur maître
+
+Could not load the custom sounds list.
+== Impossible de charger la liste des sons personnalisés.
+
+[667Client]
+Could not reach teedata.net. Check your connection and try again.
+== Impossible de joindre teedata.net. Vérifiez votre connexion et réessayez.
+
+[667Client]
+Could not rename the clip.
+== Impossible de renommer le clip.
+
+[667Client]
+Could not send the invite
+== Impossible d'envoyer l'invitation
+
+Count frozen tees
+== Compter les tees gelés
+
+[667Client]
+Counted on this computer and never uploaded. The difficulty comes from the server's name, the stars from its vote menu.
+== Compté sur cet ordinateur et jamais envoyé. La difficulté vient du nom du serveur, les étoiles de son menu de vote.
+
+[667Client]
+Cover
+== Pochette
+
+Credits
+== Crédits
+
+[667Client]
+Crisp Outline
+== Contour net
+
+[667Client]
+Crystal
+== Cristal
+
+[667Client]
+Cubic
+== Cubique
+
+[667Client]
+Cull map tiles outside FPS fog
+== Ignorer les tuiles hors du brouillard FPS
+
+Cursor
+== Curseur
+
+[667Client]
+Cursor Trail
+== Traînée du curseur
+
+Cursors
+== Curseurs
+
+Custom color
+== Couleur personnalisée
+
+Custom Font: 
+== Police personnalisée : 
+
+[667Client]
+Custom response profile; turning it off restores your saved base settings.
+== Profil de réponse personnalisé ; le désactiver restaure vos réglages de base enregistrés.
+
+[667Client]
+Custom size
+== Taille personnalisée
+
+Custom sounds
+== Sons personnalisés
+
+Custom sounds are not available right now.
+== Les sons personnalisés ne sont pas disponibles pour le moment.
+
+[667Client]
+Custom titles
+== Titres personnalisés
+
+[667Client]
+Custom UI colors
+== Couleurs d'interface personnalisées
+
+Cute:
+== Mignon :
+
+d = Prediction
+== d = Prédiction
+
+[667Client]
+Dark
+== Sombre
+
+Darken
+== Assombrir
+
+[667Client]
+DDNet players
+== Joueurs DDNet
+
+[667Client]
+DDNet since %s
+== Sur DDNet depuis %s
+
+[667Client]
+DDNet stats are not available right now
+== Les stats DDNet ne sont pas disponibles pour le moment
+
+Death
+== Mort
+
+Deep frozen
+== Gel profond
+
+Deepfly off
+== Deepfly désactivé
+
+Deepfly on
+== Deepfly activé
+
+Deepfly toggle
+== Basculer Deepfly
+
+[667Client]
+Default
+== Par défaut
+
+[667Client]
+Default visuals
+== Visuels par défaut
+
+Delay
+== Délai
+
+Delete asset
+== Supprimer l'asset
+
+Delete button
+== Supprimer le bouton
+
+Delete command
+== Supprimer la commande
+
+Delete this asset from your assets directory.
+== Supprimer cet asset de votre dossier d'assets.
+
+Demo camera effects
+== Effets de caméra des démos
+
+Demo player is currently active.
+== Le lecteur de démo est actuellement actif.
+
+Demo Tee
+== Tee de démo
+
+Demo tee editor
+== Éditeur de tee de démo
+
+Demo Tee Editor
+== Éditeur de tee de démo
+
+[667Client]
+Density
+== Densité
+
+Deselect
+== Désélectionner
+
+Direct messages between Cecen Client users
+== Messages privés entre utilisateurs de Cecen Client
+
+[667Client]
+Disable all particles render
+== Désactiver le rendu de toutes les particules
+
+[667Client]
+Disable hammer particles
+== Désactiver les particules du marteau
+
+[667Client]
+Disable high detail
+== Désactiver les détails élevés
+
+[667Client]
+Disable if you have shotgun, grenade or laser
+== Désactiver si vous avez le fusil à pompe, le lance-grenades ou le laser
+
+[667Client]
+Disable jump particles
+== Désactiver les particules de saut
+
+[667Client]
+Disable map quads render
+== Désactiver le rendu des quads de la carte
+
+[667Client]
+Disable movement
+== Désactiver le mouvement
+
+[667Client]
+disabled
+== désactivé
+
+[667Client]
+Disabled.
+== Désactivé.
+
+Discard
+== Abandonner
+
+Discord application: Official or Cecen
+== Application Discord : officielle ou Cecen
+
+[667Client]
+Discord attachment links expire and show as ?. Use a direct i.imgur.com / GitHub / jsDelivr image URL.
+== Les liens de pièces jointes Discord expirent et s'affichent comme ?. Utilisez une URL d'image directe i.imgur.com / GitHub / jsDelivr.
+
+[667Client]
+Dismiss
+== Ignorer
+
+Done
+== Terminé
+
+Donor
+== Donateur
+
+Dont predict other players if you are frozen
+== Ne pas prédire les autres joueurs quand vous êtes gelé
+
+[667Client]
+Dot Dot
+== Point point
+
+[667Client]
+Dots
+== Points
+
+Download
+== Télécharger
+
+Downloading %d sound(s), save again in a moment.
+== Téléchargement de %d son(s), enregistrez à nouveau dans un instant.
+
+Downloading %d%%
+== Téléchargement %d%%
+
+[667Client]
+Downloads
+== Téléchargements
+
+Drag (hook a player)
+== Traîner (accrocher un joueur)
+
+Drag from left to right. Left-click colors, right-click resets.
+== Faites glisser de gauche à droite. Clic gauche colore, clic droit réinitialise.
+
+Dragger Inner Color
+== Couleur intérieure du dragger
+
+Dragger Outline Color
+== Couleur du contour du dragger
+
+Draggers & door
+== Draggers et portes
+
+[667Client]
+Draw - Fifty move rule
+== Nulle - Règle des cinquante coups
+
+[667Client]
+Draw - Stalemate
+== Nulle - Pat
+
+[667Client]
+Draw - Threefold repetition
+== Nulle - Triple répétition
+
+Draw where mouse is
+== Dessiner à la position de la souris
+
+[667Client]
+Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input.
+== Dessine votre tee avec un fondu linéaire entre les ticks, sans les courbes d'adoucissement de 667 input (saut lissé) et de Best input.
+
+Drift amount
+== Intensité de la dérive
+
+Drift smoothness
+== Douceur de la dérive
+
+Drop on the right to replace one part.
+== Déposez à droite pour remplacer une partie.
+
+[667Client]
+Droplist
+== Liste déroulante
+
+[667Client]
+Dual-Tone
+== Bicolore
+
+Dummy is allowed on this server.
+== Le dummy est autorisé sur ce serveur.
+
+Dummy is currently connected.
+== Le dummy est actuellement connecté.
+
+Dummy is not connected
+== Le dummy n'est pas connecté
+
+Dummy pseudo
+== Pseudo du dummy
+
+Duplicate
+== Dupliquer
+
+[667Client]
+Dust
+== Poussière
+
+[667Client]
+Dust color
+== Couleur de la poussière
+
+Dynamic camera
+== Caméra dynamique
+
+Dynamic FOV
+== FOV dynamique
+
+[667Client]
+Dyncam is on, so the dyncam sensitivity is used.
+== La dyncam est activée, sa sensibilité est donc utilisée.
+
+[667Client]
+Dyncam sensitivity
+== Sensibilité dyncam
+
+[667Client]
+Earn every other title
+== Obtenir tous les autres titres
+
+[667Client]
+Earned
+== Obtenu
+
+[667Client]
+Easy
+== Facile
+
+Edit
+== Modifier
+
+Edit Entry
+== Modifier l'entrée
+
+[667Client]
+Edit profile
+== Modifier le profil
+
+Edit tee name, clan, skin and colors while watching a demo.
+== Modifiez le nom, le clan, le skin et les couleurs d'un tee pendant une démo.
+
+Edited names are marked with *...* when exported.
+== Les noms modifiés sont marqués *...* à l'export.
+
+Editor preview
+== Aperçu de l'éditeur
+
+[667Client]
+eDPI %d  (DPI × sensitivity)
+== eDPI %d  (DPI × sensibilité)
+
+[667Client]
+Effect color
+== Couleur de l'effet
+
+[667Client]
+Element
+== Élément
+
+[667Client]
+Elite
+== Élite
+
+Emote
+== Émote
+
+[667Client]
+Enable
+== Activer
+
+[667Client]
+Enable 3D Particles
+== Activer les particules 3D
+
+[667Client]
+Enable animations
+== Activer les animations
+
+[667Client]
+Enable colorable background
+== Activer le fond colorable
+
+[667Client]
+Enable corner indicator
+== Activer l'indicateur de coin
+
+[667Client]
+Enable custom UI colors
+== Activer les couleurs d'interface personnalisées
+
+Enable Deleting
+== Activer la suppression
+
+[667Client]
+Enable Discord Rich Presence
+== Activer Discord Rich Presence
+
+[667Client]
+Enable Fast Actions
+== Activer les actions rapides
+
+[667Client]
+Enable finish prediction
+== Activer la prédiction d'arrivée
+
+[667Client]
+Enable Focus Mode
+== Activer le mode concentration
+
+[667Client]
+Enable gores mode
+== Activer le mode gores
+
+[667Client]
+Enable Inputs
+== Activer les entrées
+
+[667Client]
+Enable keyboard
+== Activer le clavier
+
+[667Client]
+Enable LMB
+== Activer le clic gauche
+
+[667Client]
+Enable mouse
+== Activer la souris
+
+[667Client]
+Enable music player
+== Activer le lecteur de musique
+
+[667Client]
+Enable Nuke effects
+== Activer les effets Nuke
+
+[667Client]
+Enable optimizer
+== Activer l'optimiseur
+
+[667Client]
+Enable RMB
+== Activer le clic droit
+
+[667Client]
+Enable Space
+== Activer Espace
+
+[667Client]
+Enable team scoreboard
+== Activer le tableau des scores d'équipe
+
+Enable tee trails
+== Activer les traînées des tees
+
+[667Client]
+Enable to game background
+== Activer pour l'arrière-plan du jeu
+
+[667Client]
+Enable to main menu
+== Activer pour le menu principal
+
+Enable warlist
+== Activer la liste ennemie
+
+[667Client]
+Enabled
+== Activé
+
+[667Client]
+Encoding
+== Encodage
+
+Endpoint
+== Point de terminaison
+
+[667Client]
+Energy motes
+== Particules d'énergie
+
+[667Client]
+Enter it at spotify.com/pair on your phone
+== Saisissez-le sur spotify.com/pair sur votre téléphone
+
+[667Client]
+Epic
+== Épique
+
+Erase where mouse is
+== Effacer à la position de la souris
+
+Eraser size
+== Taille de la gomme
+
+Error checking player name
+== Erreur lors de la vérification du nom du joueur
+
+Error joining Tutorial server
+== Erreur en rejoignant le serveur Tutoriel
+
+Error loading communities
+== Erreur de chargement des communautés
+
+[667Client]
+ESC menu
+== Menu Échap
+
+[667Client]
+Every chat line gets its own rounded background with a colored bar on the left: green for server messages, white for players
+== Chaque ligne de chat a son propre fond arrondi avec une barre colorée à gauche : vert pour les messages du serveur, blanc pour les joueurs
+
+[667Client]
+Every particle, high detail layers and background quads back on
+== Toutes les particules, les calques détaillés et les quads d'arrière-plan sont réactivés
+
+Every sound starts from this pack. Pick one under Installed packs.
+== Chaque son part de ce pack. Choisissez-en un dans Packs installés.
+
+Execute before connect
+== Exécuter avant la connexion
+
+Execute on join
+== Exécuter en rejoignant
+
+Exit
+== Quitter
+
+Expand direction
+== Direction d'ouverture
+
+Explore
+== Explorer
+
+Export
+== Exporter
+
+[667Client]
+Export MP4
+== Exporter en MP4
+
+Export name contains invalid characters.
+== Le nom d'export contient des caractères invalides.
+
+Exported to %s
+== Exporté vers %s
+
+[667Client]
+Exported!
+== Exporté !
+
+Exporting tee edits from 0.7 demos is not supported
+== L'export des modifications de tee depuis les démos 0.7 n'est pas pris en charge
+
+[667Client]
+Extend zoom (0.5 steps)
+== Étendre le zoom (pas de 0.5)
+
+[667Client]
+F input (BestClient): predicts up to two ticks ahead and carries the rest of the offset on with your tee's speed, smoothed so it doesn't jitter.
+== F input (BestClient) : prédit jusqu'à deux ticks en avance et prolonge le reste du décalage avec la vitesse de votre tee, lissé pour éviter les tremblements.
+
+[667Client]
+F input others
+== F input pour les autres
+
+[667Client]
+Fade in
+== Fondu d'entrée
+
+[667Client]
+Fade out
+== Fondu de sortie
+
+Fade trail alpha
+== Estomper l'opacité de la traînée
+
+[667Client]
+Failed to allocate RGBA frame.
+== Impossible d'allouer l'image RGBA.
+
+[667Client]
+Failed to allocate video frames.
+== Impossible d'allouer les images vidéo.
+
+[667Client]
+Failed to create video texture.
+== Impossible de créer la texture vidéo.
+
+[667Client]
+Failed to decode first video frame.
+== Impossible de décoder la première image vidéo.
+
+[667Client]
+Failed to decode image.
+== Impossible de décoder l'image.
+
+[667Client]
+Failed to initialize video decoder.
+== Impossible d'initialiser le décodeur vidéo.
+
+[667Client]
+Failed to initialize video scaler.
+== Impossible d'initialiser le redimensionneur vidéo.
+
+Failed to load asset.
+== Impossible de charger l'asset.
+
+[667Client]
+Failed to load PNG.
+== Impossible de charger le PNG.
+
+Failed to load the base entities.
+== Impossible de charger les entities de base.
+
+Failed to load the base game skin.
+== Impossible de charger le skin de jeu de base.
+
+[667Client]
+Failed to open video.
+== Impossible d'ouvrir la vidéo.
+
+[667Client]
+Failed to read file.
+== Impossible de lire le fichier.
+
+[667Client]
+Failed to read video info.
+== Impossible de lire les infos de la vidéo.
+
+[667Client]
+Failed to upload image.
+== Impossible de téléverser l'image.
+
+[667Client]
+Failed to upload PNG.
+== Impossible de téléverser le PNG.
+
+Failed to write PNG export.
+== Impossible d'écrire l'export PNG.
+
+Failed to write the PNG file.
+== Impossible d'écrire le fichier PNG.
+
+[667Client]
+Failed while decoding video.
+== Échec pendant le décodage de la vidéo.
+
+Fake CTF flags
+== Faux drapeaux CTF
+
+[667Client]
+Fast
+== Rapide
+
+[667Client]
+Fast Actions
+== Actions rapides
+
+[667Client]
+Fast Actions key
+== Touche des actions rapides
+
+[667Client]
+Fast input (TClient): predicts your movement a fixed number of milliseconds ahead so it feels more instant.
+== Fast input (TClient) : prédit vos mouvements un nombre fixe de millisecondes en avance pour une sensation plus instantanée.
+
+[667Client]
+Fast input mode
+== Mode Fast input
+
+[667Client]
+Fast Input others
+== Fast Input pour les autres
+
+[667Client]
+Fast Practice
+== Entraînement rapide
+
+Fast practice
+== Entraînement rapide
+
+[667Client]
+Favorite partners
+== Partenaires favoris
+
+[667Client]
+Favorite server
+== Serveur favori
+
+File
+== Fichier
+
+[667Client]
+Find all matching pairs
+== Trouvez toutes les paires
+
+Find finish
+== Trouver l'arrivée
+
+Find hours failed
+== Échec de la recherche des heures
+
+[667Client]
+Find my sensitivity (PSA)
+== Trouver ma sensibilité (PSA)
+
+[667Client]
+Find players
+== Trouver des joueurs
+
+Find teleport
+== Trouver le téléporteur
+
+[667Client]
+Find your best input
+== Trouver votre meilleure entrée
+
+[667Client]
+Finding your best input… %d%% (click to cancel)
+== Recherche de votre meilleure entrée… %d%% (cliquez pour annuler)
+
+Finish
+== Arrivée
+
+[667Client]
+Finish 1 000 runs
+== Terminer 1 000 courses
+
+[667Client]
+Finish 10 maps without a team on a server with 40 or more players
+== Terminer 10 cartes sans équipe sur un serveur de 40 joueurs ou plus
+
+[667Client]
+Finish 10 runs
+== Terminer 10 courses
+
+[667Client]
+Finish 10 runs that took over 2 hours
+== Terminer 10 courses de plus de 2 heures
+
+[667Client]
+Finish 10 runs that took over 30 minutes
+== Terminer 10 courses de plus de 30 minutes
+
+[667Client]
+Finish 10 team runs where nobody froze
+== Terminer 10 courses en équipe où personne n'a gelé
+
+[667Client]
+Finish 10 team runs with 4 or more tees in the team
+== Terminer 10 courses en équipe avec 4 tees ou plus
+
+[667Client]
+Finish 100 different maps
+== Terminer 100 cartes différentes
+
+[667Client]
+Finish 100 runs
+== Terminer 100 courses
+
+[667Client]
+Finish 100 runs without freezing once
+== Terminer 100 courses sans jamais geler
+
+[667Client]
+Finish 125 runs
+== Terminer 125 courses
+
+[667Client]
+Finish 150 runs
+== Terminer 150 courses
+
+[667Client]
+Finish 20 runs
+== Terminer 20 courses
+
+[667Client]
+Finish 20 runs in one day
+== Terminer 20 courses en une journée
+
+[667Client]
+Finish 200 runs
+== Terminer 200 courses
+
+[667Client]
+Finish 25 different maps in under 3 minutes
+== Terminer 25 cartes différentes en moins de 3 minutes
+
+[667Client]
+Finish 25 Insane runs
+== Terminer 25 courses Insane
+
+[667Client]
+Finish 25 runs between 6 and 9 am
+== Terminer 25 courses entre 6 h et 9 h
+
+[667Client]
+Finish 25 runs between midnight and 6 am
+== Terminer 25 courses entre minuit et 6 h
+
+[667Client]
+Finish 25 team runs where every tee in the team saved someone
+== Terminer 25 courses en équipe où chaque tee a sauvé quelqu'un
+
+[667Client]
+Finish 25 team runs with the same teammate
+== Terminer 25 courses en équipe avec le même coéquipier
+
+[667Client]
+Finish 25 team runs without freezing while your teammates froze
+== Terminer 25 courses en équipe sans geler pendant que vos coéquipiers gelaient
+
+[667Client]
+Finish 30 runs
+== Terminer 30 courses
+
+[667Client]
+Finish 30 runs with a team
+== Terminer 30 courses en équipe
+
+[667Client]
+Finish 300 runs
+== Terminer 300 courses
+
+[667Client]
+Finish 5 different maps in under 1:20
+== Terminer 5 cartes différentes en moins de 1:20
+
+[667Client]
+Finish 5 runs where you froze 50 times or more
+== Terminer 5 courses où vous avez gelé 50 fois ou plus
+
+[667Client]
+Finish 50 different maps
+== Terminer 50 cartes différentes
+
+[667Client]
+Finish 50 runs
+== Terminer 50 courses
+
+[667Client]
+Finish 50 runs on a Saturday or Sunday
+== Terminer 50 courses un samedi ou un dimanche
+
+[667Client]
+Finish 500 runs
+== Terminer 500 courses
+
+[667Client]
+Finish 75 runs
+== Terminer 75 courses
+
+[667Client]
+Finish a Hard map alone in a team
+== Terminer une carte Hard seul dans une équipe
+
+[667Client]
+Finish a Main map alone in a team
+== Terminer une carte Main seul dans une équipe
+
+[667Client]
+Finish a map you started 100 times or more
+== Terminer une carte commencée 100 fois ou plus
+
+[667Client]
+Finish a run on 30 days in a row
+== Terminer une course 30 jours d'affilée
+
+[667Client]
+Finish a run on 7 days in a row
+== Terminer une course 7 jours d'affilée
+
+[667Client]
+Finish a run where you froze 150 times or more
+== Terminer une course où vous avez gelé 150 fois ou plus
+
+[667Client]
+Finish an Easy, a Main, a Hard and an Insane map
+== Terminer une carte Easy, Main, Hard et Insane
+
+[667Client]
+Finish an Extreme map
+== Terminer une carte Extreme
+
+[667Client]
+Finish an Insane map alone in a team
+== Terminer une carte Insane seul dans une équipe
+
+Finish Name
+== Nom d'arrivée
+
+Finish Name:
+== Nom d'arrivée :
+
+[667Client]
+Finish Prediction
+== Prédiction d'arrivée
+
+[667Client]
+Finish runs on 30 different days
+== Terminer des courses sur 30 jours différents
+
+[667Client]
+Finish team runs with 50 different teammates
+== Terminer des courses en équipe avec 50 coéquipiers différents
+
+[667Client]
+Finish the same map 25 times
+== Terminer la même carte 25 fois
+
+[667Client]
+Finish time
+== Temps d'arrivée
+
+[667Client]
+Finish within 3 minutes of joining a map, 25 times
+== Terminer dans les 3 minutes après avoir rejoint une carte, 25 fois
+
+[667Client]
+Finish your first run
+== Terminer votre première course
+
+[667Client]
+Finished runs
+== Courses terminées
+
+[667Client]
+Finishes
+== Arrivées
+
+[667Client]
+Fireflies
+== Lucioles
+
+[667Client]
+Firefly color
+== Couleur des lucioles
+
+[667Client]
+First color
+== Première couleur
+
+[667Client]
+First finish
+== Première arrivée
+
+First line
+== Première ligne
+
+Flags
+== Drapeaux
+
+[667Client]
+Flick (30 targets)
+== Flick (30 cibles)
+
+Flip:
+== Retourner :
+
+[667Client]
+Focus Mode
+== Mode concentration
+
+[667Client]
+Focus mode bind
+== Raccourci du mode concentration
+
+[667Client]
+Font Awesome chess pieces
+== Pièces d'échecs Font Awesome
+
+Font Size
+== Taille de police
+
+[667Client]
+Fonts
+== Polices
+
+[667Client]
+For a plain client: turns off the features Cecen Client turns on by default. Settings you changed yourself stay as they are.
+== Pour un client simple : désactive les fonctions que Cecen Client active par défaut. Les réglages que vous avez modifiés vous-même restent inchangés.
+
+Found %d saves on %s. Type !saves to see them
+== %d sauvegardes trouvées sur %s. Tapez !saves pour les voir
+
+FOV amount
+== Intensité du FOV
+
+FOV smoothness
+== Douceur du FOV
+
+[667Client]
+FPS counter style
+== Style du compteur FPS
+
+[667Client]
+FPS fog
+== Brouillard FPS
+
+[667Client]
+FPS fog (cull outside limit)
+== Brouillard FPS (ignorer hors limite)
+
+[667Client]
+FPS limit
+== Limite de FPS
+
+[667Client]
+Frame rate
+== Fréquence d'images
+
+[667Client]
+Frame time
+== Temps d'image
+
+Freeview smoothness
+== Douceur de la vue libre
+
+Freeview speed
+== Vitesse de la vue libre
+
+Freeze
+== Gel
+
+Freeze & deep
+== Gel et profond
+
+Freeze stars
+== Étoiles de gel
+
+Freezes
+== Gels
+
+[667Client]
+friend
+== ami
+
+Friend
+== Ami
+
+[667Client]
+Friend heart
+== Cœur d'ami
+
+Friends (%d online / %d)
+== Amis (%d en ligne / %d)
+
+[667Client]
+Friends listening
+== Amis qui écoutent
+
+Friends online
+== Amis en ligne
+
+Frozen
+== Gelé
+
+[667Client]
+Frozen color
+== Couleur gelé
+
+Frozen Margin
+== Marge gelé
+
+[667Client]
+Frozen size
+== Taille gelé
+
+Frozen skin
+== Skin gelé
+
+Frozen Tee Display
+== Affichage des tees gelés
+
+[667Client]
+Full
+== Complet
+
+[667Client]
+Full aim range (%.0f units each side): %.1f cm of mouse travel
+== Plage de visée complète (%.0f unités de chaque côté) : %.1f cm de course de souris
+
+[667Client]
+Fullscreen: macOS Game Mode can turn on automatically
+== Plein écran : le mode Jeu de macOS peut s'activer automatiquement
+
+[667Client]
+Function block
+== Bloc de fonction
+
+[667Client]
+Game no HUD
+== Jeu sans HUD
+
+[667Client]
+Game only
+== Jeu uniquement
+
+[667Client]
+Game Over
+== Partie terminée
+
+[667Client]
+Game skin
+== Skin de jeu
+
+Game Skin
+== Skin de jeu
+
+[667Client]
+Game skin, emoticons, particles
+== Skin de jeu, émoticônes, particules
+
+Game skins
+== Skins de jeu
+
+[667Client]
+Game thread scheduling (MMCSS)
+== Planification du thread de jeu (MMCSS)
+
+[667Client]
+Game update rate
+== Fréquence de mise à jour du jeu
+
+[667Client]
+Game, interface and automation
+== Jeu, interface et automatisation
+
+[667Client]
+Gameplay QoL
+== Confort de jeu
+
+[667Client]
+Get $200
+== Recevez 200 $
+
+Ghost Tools
+== Outils fantôme
+
+[667Client]
+Give a new title
+== Donner un nouveau titre
+
+[667Client]
+Give title
+== Donner un titre
+
+[667Client]
+Glass darkness
+== Opacité du verre
+
+[667Client]
+Glass dock
+== Dock en verre
+
+[667Client]
+Glass sidebar
+== Barre latérale en verre
+
+[667Client]
+Glow
+== Lueur
+
+[667Client]
+Gores mode
+== Mode gores
+
+[667Client]
+Gradient
+== Dégradé
+
+[667Client]
+Grows from
+== S'agrandit depuis
+
+Hammer hit
+== Coup de marteau
+
+Hammer Mode: 
+== Mode marteau : 
+
+[667Client]
+Hammer slash
+== Entaille de marteau
+
+Hammer swing
+== Balancement du marteau
+
+[667Client]
+Hard
+== Difficile
+
+Health & Armor
+== Santé et armure
+
+[667Client]
+Heart
+== Cœur
+
+Height
+== Hauteur
+
+Here
+== Ici
+
+[667Client]
+Hidden: others can't find you
+== Masqué : les autres ne peuvent pas vous trouver
+
+[667Client]
+Hidden: overlay entities is 0.
+== Masqué : overlay entities est à 0.
+
+[667Client]
+Hide
+== Masquer
+
+[667Client]
+Hide Chat
+== Masquer le chat
+
+[667Client]
+Hide explosion smoke
+== Masquer la fumée des explosions
+
+[667Client]
+Hide freeze snowflakes
+== Masquer les flocons de gel
+
+Hide ghosts of frozen players
+== Masquer les fantômes des joueurs gelés
+
+[667Client]
+Hide grenade and bullet trails
+== Masquer les traînées des grenades et des balles
+
+Hide hookline
+== Masquer la ligne du grappin
+
+[667Client]
+Hide HUD
+== Masquer le HUD
+
+Hide indicator for tees on your screen
+== Masquer l'indicateur pour les tees à l'écran
+
+[667Client]
+Hide KoG power effect
+== Masquer l'effet de puissance KoG
+
+[667Client]
+Hide media bind
+== Raccourci pour masquer les médias
+
+[667Client]
+Hide Player Names
+== Masquer les noms des joueurs
+
+[667Client]
+Hide Scoreboard
+== Masquer le tableau des scores
+
+[667Client]
+Hide Settings Tabs
+== Masquer les onglets de paramètres
+
+[667Client]
+Hide Song Player
+== Masquer le lecteur de musique
+
+Hide the default weapons and jumps
+== Masquer les armes et les sauts par défaut
+
+[667Client]
+Hide Unnecessary UI
+== Masquer l'interface inutile
+
+[667Client]
+Hide Visual Effects
+== Masquer les effets visuels
+
+[667Client]
+High
+== Élevé
+
+[667Client]
+high fps intake
+== prise en compte des FPS élevés
+
+[667Client]
+High ping makes remote tees arrive in delayed position updates. Their movement can look like short jumps, which makes close touches and precise positioning harder to read.
+== Un ping élevé fait arriver les tees distants avec des mises à jour de position retardées. Leurs mouvements peuvent ressembler à de petits sauts, ce qui rend les contacts proches et le placement précis plus difficiles à lire.
+
+[667Client]
+High process priority
+== Priorité de processus élevée
+
+high skin quality may exhaust VRAM
+== une qualité de skin élevée peut saturer la VRAM
+
+[667Client]
+Highest margin
+== Marge la plus haute
+
+Highlight
+== Surbrillance
+
+Hit
+== Touche
+
+[667Client]
+Hold aura
+== Aura de maintien
+
+[667Client]
+Hold burst
+== Éclat de maintien
+
+Hook (ground)
+== Grappin (sol)
+
+[667Client]
+Hook box
+== Boîte du grappin
+
+[667Client]
+Hook effects
+== Effets du grappin
+
+[667Client]
+Hook hold
+== Maintien du grappin
+
+[667Client]
+Hook lasso
+== Lasso du grappin
+
+Hook miss
+== Grappin raté
+
+Hook Strength
+== Force du grappin
+
+Hook through
+== Grappin traversant
+
+[667Client]
+Hook visual response
+== Réponse visuelle du grappin
+
+Hookable
+== Accrochable
+
+[667Client]
+How far ahead your movement is predicted, in ms. Higher feels faster, but the tee jumps back more when the server corrects it.
+== À quelle distance vos mouvements sont prédits, en ms. Plus élevé semble plus rapide, mais le tee recule davantage quand le serveur le corrige.
+
+[667Client]
+How the tee moves between ticks: linear, cubic (eases in and out), or smooth (cubic only when moving fast).
+== Comment le tee se déplace entre les ticks : linéaire, cubique (adoucit le début et la fin) ou lisse (cubique seulement à grande vitesse).
+
+HUD accent color
+== Couleur d'accent du HUD
+
+[667Client]
+HUD editor
+== Éditeur de HUD
+
+[667Client]
+Ignore
+== Ignorer
+
+[667Client]
+Images accept a https URL or an asset key of the Discord app.
+== Les images acceptent une URL https ou une clé d'asset de l'application Discord.
+
+[667Client]
+Import
+== Importer
+
+[667Client]
+Imported!
+== Importé !
+
+[667Client]
+In game, the last 5 seconds before the menu opened
+== En jeu, les 5 dernières secondes avant l'ouverture du menu
+
+[667Client]
+In game: hold bind key, press 1..6, release key to execute
+== En jeu : maintenez la touche, appuyez sur 1..6, relâchez pour exécuter
+
+[667Client]
+In menus
+== Dans les menus
+
+[667Client]
+In use
+== Utilisé
+
+[667Client]
+inactive
+== inactif
+
+Inactive color
+== Couleur inactive
+
+[667Client]
+Indicate last teammate
+== Signaler le dernier coéquipier
+
+Indicator alive color
+== Couleur de l'indicateur vivant
+
+Indicator in freeze color
+== Couleur de l'indicateur gelé
+
+Indicator max distance
+== Distance max de l'indicateur
+
+Indicator max offset
+== Décalage max de l'indicateur
+
+Indicator min offset
+== Décalage min de l'indicateur
+
+Indicator offset
+== Décalage de l'indicateur
+
+Indicator opacity
+== Opacité de l'indicateur
+
+Indicator safe color
+== Couleur sûre de l'indicateur
+
+Indicator size
+== Taille de l'indicateur
+
+Info
+== Infos
+
+Ingame cursor scale
+== Échelle du curseur en jeu
+
+Ingame tee scale
+== Échelle du tee en jeu
+
+Initializing layers
+== Initialisation des calques
+
+[667Client]
+Input Debounce
+== Anti-rebond des entrées
+
+[667Client]
+Input field
+== Champ de saisie
+
+[667Client]
+Inputs
+== Entrées
+
+Install
+== Installer
+
+[667Client]
+Installed
+== Installé
+
+Installed packs
+== Packs installés
+
+[667Client]
+Installing…
+== Installation…
+
+Invalid translate backend
+== Backend de traduction invalide
+
+[667Client]
+Invalid video dimensions.
+== Dimensions vidéo invalides.
+
+Invite
+== Inviter
+
+[667Client]
+Invite here
+== Inviter ici
+
+[667Client]
+Invite sent
+== Invitation envoyée
+
+Invite sent to %s
+== Invitation envoyée à %s
+
+[667Client]
+Jitter
+== Tremblement
+
+Join
+== Rejoindre
+
+[667Client]
+Join a game first
+== Rejoignez d'abord une partie
+
+Join a server first
+== Rejoignez d'abord un serveur
+
+[667Client]
+Join a server first, the trainer runs on top of the game.
+== Rejoignez d'abord un serveur, l'entraîneur fonctionne par-dessus le jeu.
+
+[667Client]
+Join a server to appear in search
+== Rejoignez un serveur pour apparaître dans la recherche
+
+[667Client]
+Join notice
+== Notification d'arrivée
+
+Joining Tutorial server
+== Connexion au serveur Tutoriel
+
+Jumps
+== Sauts
+
+just now
+== à l'instant
+
+[667Client]
+Keep going after the finish
+== Continuer après l'arrivée
+
+[667Client]
+Keep the last seconds recorded
+== Garder les dernières secondes enregistrées
+
+Keep this aspect ratio? Reverting in %d...
+== Garder ce format d'image ? Retour dans %d...
+
+[667Client]
+Keeps key presses shorter than one game tick (20 ms), so very fast taps of A, D, jump or hook are never lost.
+== Conserve les appuis plus courts qu'un tick de jeu (20 ms), pour que les appuis très rapides sur A, D, saut ou grappin ne soient jamais perdus.
+
+[667Client]
+Key binds and mouse
+== Raccourcis et souris
+
+Key Presses
+== Touches pressées
+
+[667Client]
+Keystrokes
+== Frappes de touches
+
+Kick
+== Expulser
+
+[667Client]
+Killfeed (ms)
+== Fil des éliminations (ms)
+
+[667Client]
+Killfeed animation
+== Animation du fil des éliminations
+
+[667Client]
+KoG points
+== Points KoG
+
+l = Local Time
+== l = Heure locale
+
+Label
+== Libellé
+
+Label type
+== Type de libellé
+
+Land
+== Atterrissage
+
+Large image
+== Grande image
+
+[667Client]
+Large image text
+== Texte de la grande image
+
+Laser blocker
+== Bloqueur laser
+
+Laser bounce
+== Rebond du laser
+
+[667Client]
+Laser Glow
+== Lueur du laser
+
+Lasers & plasma
+== Lasers et plasma
+
+last active
+== dernière activité
+
+[667Client]
+Last month
+== Le mois dernier
+
+[667Client]
+Last seen
+== Vu pour la dernière fois
+
+[667Client]
+Last teammate color
+== Couleur du dernier coéquipier
+
+[667Client]
+Last teammate size
+== Taille du dernier coéquipier
+
+Last!
+== Dernier !
+
+[667Client]
+Late inputs
+== Entrées tardives
+
+[667Client]
+Latency
+== Latence
+
+[667Client]
+Latency compensation
+== Compensation de latence
+
+[667Client]
+Layered
+== Superposé
+
+Layout
+== Disposition
+
+Leave empty to disable
+== Laisser vide pour désactiver
+
+Left
+== Gauche
+
+[667Client]
+Left bar
+== Barre gauche
+
+Left jump
+== Saut à gauche
+
+[667Client]
+Legacy mode
+== Mode Legacy
+
+[667Client]
+Legacy mode is on: the features Cecen Client turns on by default are off, only the settings you changed yourself are used. Revert brings them back.
+== Le mode Legacy est activé : les fonctions que Cecen Client active par défaut sont désactivées, seuls vos propres réglages sont utilisés. Rétablir les remet.
+
+[667Client]
+Legendary
+== Légendaire
+
+Lenny:
+== Lenny :
+
+Let friends join your server
+== Laisser vos amis rejoindre votre serveur
+
+Let others see that I use Cecen Client
+== Laisser les autres voir que j'utilise Cecen Client
+
+[667Client]
+Liked Songs
+== Titres likés
+
+[667Client]
+Linear
+== Linéaire
+
+[667Client]
+Linear visual interpolation
+== Interpolation visuelle linéaire
+
+[667Client]
+Link, e.g. 667.wtf
+== Lien, ex. 667.wtf
+
+[667Client]
+Liquid glass
+== Verre liquide
+
+[667Client]
+Liquid Glass
+== Verre liquide
+
+Listen
+== Écouter
+
+Listen along
+== Écouter ensemble
+
+Listen along couldn't switch to "%s"; it continues with the next song
+== L'écoute partagée n'a pas pu passer à « %s » ; elle continue avec le titre suivant
+
+[667Client]
+Listen along needs Spotify: connect it here
+== L'écoute partagée nécessite Spotify : connectez-le ici
+
+[667Client]
+Listening
+== En écoute
+
+Listening along with %s
+== Écoute avec %s
+
+Listening with %s
+== Écoute avec %s
+
+[667Client]
+Live
+== En direct
+
+Live frozen
+== Gelé en direct
+
+[667Client]
+Live hook and jump timing vs PB
+== Timing du grappin et des sauts en direct contre le PB
+
+[667Client]
+Live stats
+== Stats en direct
+
+[667Client]
+LMB open, RMB flag, hover hints
+== Clic gauche ouvre, clic droit drapeau, survol pour indices
+
+Load
+== Charger
+
+[667Client]
+Load from teedata.net
+== Charger depuis teedata.net
+
+Loaded %s.
+== %s chargé.
+
+[667Client]
+Loaded animated image.
+== Image animée chargée.
+
+[667Client]
+Loaded image.
+== Image chargée.
+
+[667Client]
+Loaded video.
+== Vidéo chargée.
+
+[667Client]
+Loading assets…
+== Chargement des assets…
+
+Loading custom sounds...
+== Chargement des sons personnalisés...
+
+Loading lyrics…
+== Chargement des paroles…
+
+Loading map
+== Chargement de la carte
+
+Loading maps…
+== Chargement des cartes…
+
+Loading stats…
+== Chargement des stats…
+
+[667Client]
+Loading the songs...
+== Chargement des titres...
+
+[667Client]
+Loading your playlists...
+== Chargement de vos playlists...
+
+Local Time
+== Heure locale
+
+Lock
+== Verrouiller
+
+[667Client]
+Lock team automatically after joining
+== Verrouiller l'équipe automatiquement après avoir rejoint
+
+[667Client]
+Log in to Spotify under Sharing to finish linking it
+== Connectez-vous à Spotify sous Partage pour terminer la liaison
+
+[667Client]
+Look
+== Apparence
+
+[667Client]
+Looks like you're on a server where this feature is forbidden
+== Il semble que vous soyez sur un serveur où cette fonction est interdite
+
+[667Client]
+Low latency preset plus no FPS limit, no FSAA, no high detail, no particles and no frozen tee HUD
+== Préréglage faible latence plus aucune limite de FPS, pas de FSAA, pas de détails élevés, pas de particules et pas de HUD des tees gelés
+
+[667Client]
+Low latency preset, the map as it is and fewer small particles
+== Préréglage faible latence, la carte telle quelle et moins de petites particules
+
+[667Client]
+Low latency timers
+== Minuteurs à faible latence
+
+[667Client]
+Low latency timers (1 ms, no power throttling)
+== Minuteurs à faible latence (1 ms, sans limitation d'énergie)
+
+[667Client]
+Low latency timers (no App Nap or timer coalescing)
+== Minuteurs à faible latence (sans App Nap ni regroupement des minuteurs)
+
+[667Client]
+Lower Discord process priority
+== Baisser la priorité du processus Discord
+
+[667Client]
+Lowers the offset automatically while the server keeps correcting your predictions, and raises it again once the connection is stable.
+== Baisse automatiquement le décalage tant que le serveur corrige vos prédictions, puis le remonte quand la connexion est stable.
+
+[667Client]
+Lowers the offset for a calmer tee: 100% halves it.
+== Réduit le décalage pour un tee plus calme : à 100 %, il est divisé par deux.
+
+[667Client]
+Lowest margin
+== Marge la plus basse
+
+Lyrics appear here while a song is playing
+== Les paroles apparaissent ici pendant la lecture
+
+Lyrics are disabled in the music player settings
+== Les paroles sont désactivées dans les paramètres du lecteur
+
+Lyrics are offline
+== Les paroles sont hors ligne
+
+[667Client]
+Main menu animation
+== Animation du menu principal
+
+[667Client]
+Main menu speed
+== Vitesse du menu principal
+
+manual
+== manuel
+
+[667Client]
+Map offset
+== Décalage de la carte
+
+[667Client]
+Map preview in server list
+== Aperçu de la carte dans la liste des serveurs
+
+Map size
+== Taille de la carte
+
+[667Client]
+Maps
+== Cartes
+
+[667Client]
+Maps finished
+== Cartes terminées
+
+[667Client]
+Maps played
+== Cartes jouées
+
+[667Client]
+Margin
+== Marge
+
+[667Client]
+Max FPS
+== FPS max
+
+[667Client]
+Max FPS preset
+== Préréglage FPS max
+
+[667Client]
+Max prediction offset
+== Décalage de prédiction max
+
+Max Rows
+== Lignes max
+
+Maximum skin texture size. Lower this if VRAM runs out with many high-resolution skins.
+== Taille maximale des textures de skin. Baissez-la si la VRAM manque avec beaucoup de skins haute résolution.
+
+[667Client]
+Measuring your connection...
+== Mesure de votre connexion...
+
+[667Client]
+Media Background
+== Fond multimédia
+
+[667Client]
+Media preview width
+== Largeur de l'aperçu des médias
+
+[667Client]
+Medium
+== Moyen
+
+[667Client]
+Menu frames; join a server for the in-game numbers
+== Images du menu ; rejoignez un serveur pour les chiffres en jeu
+
+[667Client]
+Menu style
+== Style du menu
+
+[667Client]
+Menu style, glass and animations
+== Style du menu, verre et animations
+
+[667Client]
+Meow input (MeowClient): keeps its own copy of your input, repredicts as soon as it changes and shows your tee ahead by the offset.
+== Meow input (MeowClient) : garde sa propre copie de vos entrées, refait la prédiction dès qu'elles changent et affiche votre tee en avance du décalage.
+
+[667Client]
+Meow input others
+== Meow input pour les autres
+
+Message button
+== Bouton de message
+
+[667Client]
+Message could not be sent
+== Le message n'a pas pu être envoyé
+
+[667Client]
+Message text
+== Texte du message
+
+Message to send in chat:
+== Message à envoyer dans le chat :
+
+[667Client]
+Messages are turned off in Cecen Social
+== Les messages sont désactivés dans Cecen Social
+
+[667Client]
+Min FPS
+== FPS min
+
+[667Client]
+Minesweeper
+== Démineur
+
+[667Client]
+Mini games
+== Mini-jeux
+
+Minimum Time
+== Temps minimum
+
+[667Client]
+Mixed
+== Mixte
+
+Moderator alert
+== Alerte modérateur
+
+[667Client]
+Modern chat
+== Chat moderne
+
+[667Client]
+Modern chat colors
+== Couleurs du chat moderne
+
+[667Client]
+Modern chat size
+== Taille du chat moderne
+
+[667Client]
+Modern FPS counter
+== Compteur FPS moderne
+
+[667Client]
+Modern Vote Menu
+== Menu de vote moderne
+
+More
+== Plus
+
+[667Client]
+Mouse DPI
+== DPI de la souris
+
+Mouse max distance
+== Distance max de la souris
+
+[667Client]
+Mouse sensitivity
+== Sensibilité de la souris
+
+[667Client]
+Move profile
+== Déplacer le profil
+
+[667Client]
+Moves, jumps, hooks and shots go to the server the moment you press, not with the next tick
+== Les déplacements, sauts, grappins et tirs partent au serveur dès l'appui, pas au tick suivant
+
+[667Client]
+Moving/ego tiles prediction
+== Prédiction des tuiles mobiles/ego
+
+[667Client]
+MP4 export
+== Export MP4
+
+[667Client]
+Multiplier:
+== Multiplicateur :
+
+Multiply
+== Produit
+
+[667Client]
+Music
+== Musique
+
+[667Client]
+Music Player
+== Lecteur de musique
+
+[667Client]
+Music player style
+== Style du lecteur de musique
+
+Mute
+== Rendre muet
+
+Mute double jump sounds of other players
+== Couper les sons de double saut des autres joueurs
+
+Mute emoticons
+== Couper les émoticônes
+
+Mute hammer sounds of other players
+== Couper les sons de marteau des autres joueurs
+
+Mute hook sounds of other players
+== Couper les sons de grappin des autres joueurs
+
+Mute:
+== Muet :
+
+[667Client]
+Mythic
+== Mythique
+
+[667Client]
+Name (optional)
+== Nom (facultatif)
+
+Name plates offset
+== Décalage des noms des joueurs
+
+[667Client]
+Name to show (optional)
+== Nom à afficher (facultatif)
+
+Name:
+== Nom :
+
+Name: %s
+== Nom : %s
+
+[667Client]
+Needs race ghosts enabled. Type sc_run_stats for your map stats.
+== Nécessite les fantômes de course activés. Tapez sc_run_stats pour les stats de la carte.
+
+[667Client]
+Neon
+== Néon
+
+New button
+== Nouveau bouton
+
+New map for you
+== Nouvelle carte pour vous
+
+[667Client]
+Newest
+== Plus récents
+
+Next
+== Suivant
+
+[667Client]
+Next input (NovaClient): shows your tee ahead by the offset and predicts one tick further, so the hook is shown a tick ahead of the tee.
+== Next input (NovaClient) : affiche votre tee en avance du décalage et prédit un tick de plus, le grappin apparaît donc un tick avant le tee.
+
+[667Client]
+Next input others
+== Next input pour les autres
+
+[667Client]
+Ninja skin when frozen
+== Skin ninja quand gelé
+
+No assets available for composition.
+== Aucun asset disponible pour la composition.
+
+[667Client]
+No assets found
+== Aucun asset trouvé
+
+[667Client]
+No bio yet.
+== Pas encore de bio.
+
+[667Client]
+No bio yet. Use Edit profile to add one.
+== Pas encore de bio. Utilisez Modifier le profil pour en ajouter une.
+
+No buttons match your filter criteria
+== Aucun bouton ne correspond à vos critères de filtre
+
+[667Client]
+No Cecen players online
+== Aucun joueur Cecen en ligne
+
+[667Client]
+No Cecen profile yet: badges and titles show once they make one
+== Pas encore de profil Cecen : badges et titres apparaissent une fois créé
+
+[667Client]
+No clips yet. Press your save clip key in game, or finish a race with the finish clip on.
+== Pas encore de clips. Appuyez sur votre touche de sauvegarde de clip en jeu, ou terminez une course avec le clip d'arrivée activé.
+
+[667Client]
+No clips yet. Turn on recording on the left to start saving clips.
+== Pas encore de clips. Activez l'enregistrement à gauche pour commencer à sauvegarder des clips.
+
+[667Client]
+No connections yet.
+== Pas encore de connexions.
+
+No country flags match your filter criteria
+== Aucun drapeau ne correspond à vos critères de filtre
+
+No DDNet activity
+== Aucune activité DDNet
+
+[667Client]
+No DDNet finishes yet
+== Pas encore d'arrivée DDNet
+
+[667Client]
+No delay adding graphics options are active
+== Aucune option graphique ajoutant du délai n'est active
+
+[667Client]
+No finished runs in this range.
+== Aucune course terminée sur cette période.
+
+[667Client]
+No finished runs yet. Every finish from now on shows up here.
+== Pas encore de course terminée. Chaque arrivée à partir de maintenant apparaîtra ici.
+
+[667Client]
+No finished runs yet. Your finishes show up here.
+== Pas encore de course terminée. Vos arrivées apparaîtront ici.
+
+No friends online
+== Aucun ami en ligne
+
+[667Client]
+No friends online. Add friends in the server browser.
+== Aucun ami en ligne. Ajoutez des amis dans le navigateur de serveurs.
+
+No friends yet. Add friends from the scoreboard or the server browser.
+== Pas encore d'amis. Ajoutez-en depuis le tableau des scores ou le navigateur de serveurs.
+
+[667Client]
+No images in CTrails folder
+== Aucune image dans le dossier CTrails
+
+[667Client]
+No lost presses, no aim drift, %d server mismatches.
+== Aucun appui perdu, aucune dérive de visée, %d écarts avec le serveur.
+
+No media
+== Aucun média
+
+[667Client]
+No media files in backgrounds folder
+== Aucun fichier multimédia dans le dossier backgrounds
+
+[667Client]
+No media selected.
+== Aucun média sélectionné.
+
+No message from that player to translate
+== Aucun message de ce joueur à traduire
+
+No message to translate
+== Aucun message à traduire
+
+[667Client]
+No messages yet
+== Pas encore de messages
+
+No old bind in memory. Binding +fire
+== Aucun ancien raccourci en mémoire. Attribution de +fire
+
+No player name
+== Aucun nom de joueur
+
+[667Client]
+No player named "%s" was found
+== Aucun joueur nommé « %s » trouvé
+
+[667Client]
+No players found
+== Aucun joueur trouvé
+
+[667Client]
+No players found. Press Enter to open this exact name.
+== Aucun joueur trouvé. Appuyez sur Entrée pour ouvrir ce nom exact.
+
+No preview
+== Pas d'aperçu
+
+[667Client]
+No profiles match your search
+== Aucun profil ne correspond à votre recherche
+
+[667Client]
+No requests
+== Aucune demande
+
+No saves for this map
+== Aucune sauvegarde pour cette carte
+
+No skin found
+== Aucun skin trouvé
+
+No skins match your filter criteria
+== Aucun skin ne correspond à vos critères de filtre
+
+No space for button
+== Pas de place pour le bouton
+
+No synced lyrics for this song
+== Pas de paroles synchronisées pour ce titre
+
+No team
+== Pas d'équipe
+
+[667Client]
+No video stream found.
+== Aucun flux vidéo trouvé.
+
+[667Client]
+No votes match the search
+== Aucun vote ne correspond à la recherche
+
+[667Client]
+Nobody is sharing a song right now
+== Personne ne partage de titre pour le moment
+
+None
+== Aucun
+
+[667Client]
+None yet
+== Pas encore
+
+[667Client]
+Not enough funds
+== Fonds insuffisants
+
+Not finished yet · %d tries
+== Pas encore terminée · %d essais
+
+Not frozen
+== Pas gelé
+
+[667Client]
+Not on Cecen Client
+== Pas sur Cecen Client
+
+[667Client]
+Not sent to chat. Only Cecen Client players on the server see it, as a system line.
+== Pas envoyé dans le chat. Seuls les joueurs Cecen Client du serveur le voient, comme une ligne système.
+
+[667Client]
+Nothing
+== Rien
+
+[667Client]
+Nothing is playing
+== Aucune lecture en cours
+
+Nothing playing
+== Rien en lecture
+
+Nothing to save.
+== Rien à enregistrer.
+
+[667Client]
+Notification text
+== Texte de notification
+
+[667Client]
+Notify about saves on map
+== Signaler les sauvegardes sur la carte
+
+[667Client]
+Notify when moved in spec
+== Prévenir quand vous êtes mis en spectateur
+
+[667Client]
+Now
+== Maintenant
+
+[667Client]
+Nuke effects
+== Effets Nuke
+
+[667Client]
+Nuke size
+== Taille du Nuke
+
+[667Client]
+Number of frames
+== Nombre d'images
+
+[667Client]
+Numbers
+== Nombres
+
+Numpad move (2/4/6/8)
+== Déplacement au pavé numérique (2/4/6/8)
+
+[667Client]
+Ocean
+== Océan
+
+[667Client]
+Off
+== Désactivé
+
+[667Client]
+off
+== désactivé
+
+[667Client]
+Off (default)
+== Désactivé (par défaut)
+
+[667Client]
+Official
+== Officiel
+
+Offline
+== Hors ligne
+
+[667Client]
+Offline · last seen %s · Cecen Client %s
+== Hors ligne · vu %s · Cecen Client %s
+
+[667Client]
+Old chat
+== Ancien chat
+
+[667Client]
+omw, invite pls
+== j'arrive, invite stp
+
+[667Client]
+on
+== activé
+
+[667Client]
+One tile of aim movement: %.2f cm
+== Une tuile de mouvement de visée : %.2f cm
+
+Online
+== En ligne
+
+[667Client]
+Online Cecen
+== Cecen en ligne
+
+Online Players
+== Joueurs en ligne
+
+[667Client]
+Online · Cecen Client %s
+== En ligne · Cecen Client %s
+
+[667Client]
+Online: 
+== En ligne : 
+
+[667Client]
+Only %.0f s of movement was recorded, this is a rough guess.
+== Seulement %.0f s de mouvement enregistrées, c'est une estimation approximative.
+
+[667Client]
+Only A/D
+== Seulement A/D
+
+[667Client]
+Only Cecen Client players can be invited
+== Seuls les joueurs Cecen Client peuvent être invités
+
+[667Client]
+Only Cecen Client players can get messages
+== Seuls les joueurs Cecen Client peuvent recevoir des messages
+
+[667Client]
+Only Cecen Client players see the style. Everyone else sees normal chat.
+== Seuls les joueurs Cecen Client voient le style. Les autres voient le chat normal.
+
+[667Client]
+Only in team
+== Seulement en équipe
+
+Only modified
+== Seulement modifiés
+
+[667Client]
+Only on
+== Seulement si activé
+
+Only show after joining a team
+== Afficher seulement après avoir rejoint une équipe
+
+Only show outlines in entities
+== Afficher les contours seulement en entities
+
+[667Client]
+Open a profile and press Message
+== Ouvrez un profil et appuyez sur Message
+
+[667Client]
+Open Challenges
+== Ouvrir les Défis
+
+Open DDNet Wiki
+== Ouvrir le wiki DDNet
+
+[667Client]
+Open Discord and turn on Discord Rich Presence, then try again
+== Ouvrez Discord et activez Discord Rich Presence, puis réessayez
+
+[667Client]
+Open dock on hover
+== Ouvrir le dock au survol
+
+[667Client]
+Open dock on hover (player, lyrics, quick actions)
+== Ouvrir le dock au survol (lecteur, paroles, actions rapides)
+
+Open in HUD editor
+== Ouvrir dans l'éditeur de HUD
+
+[667Client]
+Open MP4
+== Ouvrir le MP4
+
+[667Client]
+Open page
+== Ouvrir la page
+
+Open profiles file
+== Ouvrir le fichier des profils
+
+Open Spotify on this computer or your phone to listen along
+== Ouvrez Spotify sur cet ordinateur ou votre téléphone pour écouter ensemble
+
+[667Client]
+Open the MP4 folder
+== Ouvrir le dossier MP4
+
+[667Client]
+Open the profile card
+== Ouvrir la carte de profil
+
+Open the saves file
+== Ouvrir le fichier de sauvegardes
+
+Open the selected folder
+== Ouvrir le dossier sélectionné
+
+Opens the emoticon selector (this does not work with binds).
+== Ouvre le sélecteur d'émoticônes (ne fonctionne pas avec les raccourcis).
+
+Opens the ingame menu immediately when released.
+== Ouvre le menu en jeu immédiatement au relâchement.
+
+Opens the spectator menu (this does not work with binds).
+== Ouvre le menu spectateur (ne fonctionne pas avec les raccourcis).
+
+Optimistic prediction in stable direction
+== Prédiction optimiste dans une direction stable
+
+[667Client]
+Optimizer
+== Optimiseur
+
+[667Client]
+Order
+== Ordre
+
+Other
+== Autre
+
+[667Client]
+Other teams
+== Autres équipes
+
+Others
+== Autres
+
+Others can see what I listen to on Spotify
+== Les autres peuvent voir ce que j'écoute sur Spotify
+
+[667Client]
+Others only see your picture and name
+== Les autres ne voient que votre photo et votre nom
+
+[667Client]
+Outline
+== Contour
+
+Overlay
+== Superposition
+
+[667Client]
+Overlay size
+== Taille de la superposition
+
+Override
+== Remplacer
+
+Override Entry
+== Remplacer l'entrée
+
+Override Group
+== Remplacer le groupe
+
+Override Selected
+== Remplacer la sélection
+
+[667Client]
+Overview
+== Vue d'ensemble
+
+Overwrite
+== Écraser
+
+Overwrite clan even if empty
+== Écraser le clan même s'il est vide
+
+[667Client]
+Overwrite with your current look
+== Écraser avec votre apparence actuelle
+
+Own
+== Le vôtre
+
+[667Client]
+Own team
+== Votre équipe
+
+Pain
+== Douleur
+
+Part reset.
+== Partie réinitialisée.
+
+Part updated.
+== Partie mise à jour.
+
+[667Client]
+Particle type
+== Type de particule
+
+[667Client]
+Particle workload
+== Charge des particules
+
+[667Client]
+Paste a recovery code
+== Collez un code de récupération
+
+[667Client]
+Paste theme from clipboard
+== Coller le thème depuis le presse-papiers
+
+[667Client]
+Performance
+== Performances
+
+Pet
+== Familier
+
+Pet alpha
+== Opacité du familier
+
+Pet size
+== Taille du familier
+
+Pet Skin:
+== Skin du familier :
+
+Pick a custom sound or a pack's version of this sound. Every file of the sound uses it.
+== Choisissez un son personnalisé ou la version d'un pack de ce son. Tous les fichiers du son l'utilisent.
+
+[667Client]
+Pick a player on the left.
+== Choisissez un joueur à gauche.
+
+[667Client]
+Pick someone on the left to chat
+== Choisissez quelqu'un à gauche pour discuter
+
+Pick the entities every group starts from. Select a group on the left or a tile in the preview to take it from other entities.
+== Choisissez les entities de départ de chaque groupe. Sélectionnez un groupe à gauche ou une tuile dans l'aperçu pour la prendre d'autres entities.
+
+Pick the skin every part starts from. Select a part on the left or in the preview to mix it from another skin.
+== Choisissez le skin de départ de chaque partie. Sélectionnez une partie à gauche ou dans l'aperçu pour la prendre d'un autre skin.
+
+Pickups
+== Objets ramassables
+
+[667Client]
+Pill buttons
+== Boutons pilule
+
+[667Client]
+Pill tabs
+== Onglets pilule
+
+[667Client]
+Ping %.0f ms, jitter %.1f ms · worst input jump %.1f units · %.2f corrections/s
+== Ping %.0f ms, gigue %.1f ms · pire saut d'entrée %.1f unités · %.2f corrections/s
+
+Play
+== Jouer
+
+[667Client]
+Play & controls
+== Jeu et contrôles
+
+[667Client]
+Play 150 different maps
+== Jouer 150 cartes différentes
+
+Play a sound with DM notifications
+== Jouer un son avec les notifications de MP
+
+[667Client]
+Play normally for two minutes of movement. Cecen Client measures your inputs and connection and suggests the most stable 667 input settings for you.
+== Jouez normalement pendant deux minutes de mouvement. Cecen Client mesure vos entrées et votre connexion et vous propose les réglages 667 input les plus stables.
+
+Play the selected demo
+== Lire la démo sélectionnée
+
+Player %s has %d hours and %d points
+== Le joueur %s a %d heures et %d points
+
+Player Indicator
+== Indicateur de joueur
+
+Player is currently authed in rcon.
+== Le joueur est actuellement authentifié en rcon.
+
+Player is ingame, i.e. not spectating.
+== Le joueur est en jeu, c'est-à-dire pas spectateur.
+
+[667Client]
+Player names
+== Noms des joueurs
+
+[667Client]
+Players on a new device whose name has a profile. Move it only when you know it is them.
+== Joueurs sur un nouvel appareil dont le nom a un profil. Ne le déplacez que si vous savez que c'est bien eux.
+
+[667Client]
+Players · %d (%d online)
+== Joueurs · %d (%d en ligne)
+
+[667Client]
+Playing
+== En lecture
+
+[667Client]
+Playing %s
+== Lecture de %s
+
+[667Client]
+Plays 7 rounds with your real sensitivity changed between a lower and a higher value.
+== Joue 7 manches avec votre vraie sensibilité changée entre une valeur plus basse et une plus haute.
+
+[667Client]
+Playtime
+== Temps de jeu
+
+Please save your changes before duplicating a button.
+== Veuillez enregistrer vos modifications avant de dupliquer un bouton.
+
+[667Client]
+Power
+== Puissance
+
+Practice
+== Entraînement
+
+[667Client]
+Practice binds (shown in-game while practice is on)
+== Raccourcis d'entraînement (affichés en jeu pendant l'entraînement)
+
+practice local: %s
+== entraînement local : %s
+
+Predict events (experimental)
+== Prédire les événements (expérimental)
+
+Predicted alpha
+== Opacité prédite
+
+Prediction Margin
+== Marge de prédiction
+
+Prediction margin
+== Marge de prédiction
+
+[667Client]
+Prediction offset
+== Décalage de prédiction
+
+[667Client]
+Prediction offset in ticks (1.00 = 20 ms).
+== Décalage de prédiction en ticks (1.00 = 20 ms).
+
+Preparing update...
+== Préparation de la mise à jour...
+
+[667Client]
+Preserve short button presses
+== Conserver les appuis courts
+
+[667Client]
+Preset
+== Préréglage
+
+[667Client]
+Press any key to start
+== Appuyez sur une touche pour commencer
+
+[667Client]
+Pressed opacity
+== Opacité appuyée
+
+[667Client]
+preview
+== aperçu
+
+Preview built with %d skipped slot(s).
+== Aperçu créé avec %d emplacement(s) ignoré(s).
+
+Preview button visibility while the editor is active.
+== Visibilité des boutons en aperçu pendant l'édition.
+
+Preview dummy's name plate
+== Aperçu du nom du dummy
+
+Preview player's name plate
+== Aperçu du nom du joueur
+
+Preview unavailable
+== Aperçu indisponible
+
+Preview visibilities
+== Visibilités en aperçu
+
+Previous
+== Précédent
+
+[667Client]
+Prism
+== Prisme
+
+Privacy
+== Confidentialité
+
+[667Client]
+Private
+== Privé
+
+Private profile
+== Profil privé
+
+Profile
+== Profil
+
+[667Client]
+Profile requests
+== Demandes de profil
+
+[667Client]
+Profile, DMs, analysis, challenges, clips
+== Profil, MP, analyse, défis, clips
+
+Profiles
+== Profils
+
+Profiles file
+== Fichier des profils
+
+[667Client]
+Profiles, configs, credits
+== Profils, configs, crédits
+
+Pulse
+== Pulsation
+
+[667Client]
+Quality
+== Qualité
+
+r = Race Time
+== r = Temps de course
+
+[667Client]
+Race, HUD and game settings
+== Course, HUD et paramètres du jeu
+
+[667Client]
+Radius
+== Rayon
+
+[667Client]
+Radius (tiles)
+== Rayon (tuiles)
+
+[667Client]
+Rain
+== Pluie
+
+[667Client]
+Rain and spotlight in main menu
+== Pluie et projecteur dans le menu principal
+
+[667Client]
+Rain color
+== Couleur de la pluie
+
+Rainbow
+== Arc-en-ciel
+
+Rainbow hook
+== Grappin arc-en-ciel
+
+Rainbow others
+== Autres en arc-en-ciel
+
+Rainbow speed
+== Vitesse de l'arc-en-ciel
+
+Rainbow Tees
+== Tees arc-en-ciel
+
+Rainbow weapons
+== Armes arc-en-ciel
+
+[667Client]
+Raises the offset by this much to make up for a slow connection.
+== Augmente le décalage de cette valeur pour compenser une connexion lente.
+
+Random
+== Aléatoire
+
+[667Client]
+Rank points
+== Points de classement
+
+[667Client]
+Reach 10 000 KoG points
+== Atteindre 10 000 points KoG
+
+[667Client]
+Reach 20 000 KoG points
+== Atteindre 20 000 points KoG
+
+[667Client]
+Reach 5 000 KoG points
+== Atteindre 5 000 points KoG
+
+[667Client]
+Reach the top 10 of KoG points
+== Entrer dans le top 10 des points KoG
+
+Reason
+== Raison
+
+[667Client]
+Recent finishes
+== Arrivées récentes
+
+[667Client]
+Recent runs
+== Courses récentes
+
+Reconnect
+== Se reconnecter
+
+[667Client]
+Record the sound
+== Enregistrer le son
+
+[667Client]
+Recording
+== Enregistrement
+
+[667Client]
+Recovery code
+== Code de récupération
+
+Red
+== Rouge
+
+[667Client]
+Red tone
+== Teinte rouge
+
+[667Client]
+Reduce jump, hit, spawn and death particles
+== Réduire les particules de saut, de coup, d'apparition et de mort
+
+[667Client]
+Reduce keeps every second particle
+== Réduire garde une particule sur deux
+
+[667Client]
+Reduce sparkle trails
+== Réduire les traînées scintillantes
+
+Refresh
+== Actualiser
+
+Refresh the demo list
+== Actualiser la liste des démos
+
+Refreshing…
+== Actualisation…
+
+Reload
+== Recharger
+
+Reloaded images.
+== Images rechargées.
+
+Remember instability for longer
+== Se souvenir plus longtemps de l'instabilité
+
+Remove [group] [clan]:
+== Retirer [groupe] [clan] :
+
+Remove [group] [name]:
+== Retirer [groupe] [nom] :
+
+Remove apostrophes
+== Supprimer les apostrophes
+
+Remove Bind
+== Retirer le raccourci
+
+Remove from teammates
+== Retirer des coéquipiers
+
+Remove Item
+== Retirer l'élément
+
+[667Client]
+Remove picture
+== Retirer l'image
+
+Remove prediction & antiping in freeze
+== Retirer la prédiction et l'antiping quand gelé
+
+Remove team clan:
+== Retirer le clan d'équipe :
+
+Remove team name:
+== Retirer le nom d'équipe :
+
+Remove war clan:
+== Retirer le clan ennemi :
+
+Remove War Group
+== Retirer le groupe ennemi
+
+Remove war name:
+== Retirer le nom ennemi :
+
+[667Client]
+Rename
+== Renommer
+
+Render all custom colored feet as white feet skin
+== Afficher tous les pieds colorés en pieds blancs
+
+[667Client]
+Render FPS fog rectangle
+== Afficher le rectangle du brouillard FPS
+
+Render ghosts as circles
+== Afficher les fantômes en cercles
+
+[667Client]
+Render media previews from chat links
+== Afficher les aperçus des médias des liens du chat
+
+Render tiny tees instead of circles
+== Afficher de mini tees au lieu de cercles
+
+Render weapons as the gun sprite
+== Afficher les armes avec le sprite du pistolet
+
+[667Client]
+Render while the window is in the background
+== Afficher même quand la fenêtre est en arrière-plan
+
+[667Client]
+Rendering
+== Rendu
+
+Renders your frame rate in the top right
+== Affiche votre fréquence d'images en haut à droite
+
+[667Client]
+Repeat
+== Répéter
+
+[667Client]
+Repeating the playlist
+== Répétition de la playlist
+
+[667Client]
+Repeating the song
+== Répétition du titre
+
+[667Client]
+Replace your say /pause bind (default: Q) with +specpause (pause/spec radio)
+== Remplacer votre raccourci say /pause (par défaut : Q) par +specpause (radio pause/spectateur)
+
+[667Client]
+Reply/copy message menu
+== Menu répondre/copier le message
+
+[667Client]
+Report after every run
+== Rapport après chaque course
+
+[667Client]
+Report duration
+== Durée du rapport
+
+[667Client]
+Repredict on mid-tick hook direction change (may lag)
+== Refaire la prédiction si le grappin change de direction en milieu de tick (peut ralentir)
+
+[667Client]
+Repredicts when you change the hook direction in the middle of a tick. Hooks are more accurate, but it can cost FPS.
+== Refait la prédiction quand vous changez la direction du grappin en plein tick. Les grappins sont plus précis, mais cela peut coûter des FPS.
+
+Request already in progress
+== Demande déjà en cours
+
+Reset all
+== Tout réinitialiser
+
+Reset All
+== Tout réinitialiser
+
+Reset part
+== Réinitialiser la partie
+
+[667Client]
+Reset position
+== Réinitialiser la position
+
+Reset position of mouse when opening bindwheel
+== Réinitialiser la position de la souris à l'ouverture de la roue
+
+[667Client]
+Reset scale
+== Réinitialiser l'échelle
+
+[667Client]
+Responsive input profile
+== Profil d'entrée réactive
+
+[667Client]
+Restore
+== Restaurer
+
+[667Client]
+Restored. Your profile is loading on this computer.
+== Restauré. Votre profil se charge sur cet ordinateur.
+
+Result
+== Résultat
+
+[667Client]
+Retry
+== Réessayer
+
+Retrying…
+== Nouvelle tentative…
+
+Reverse drift direction
+== Inverser la direction de la dérive
+
+Revert
+== Rétablir
+
+Right
+== Droite
+
+Right jump
+== Saut à droite
+
+[667Client]
+Right rail
+== Rail droit
+
+[667Client]
+Rocket
+== Fusée
+
+[667Client]
+Rocket Glow
+== Lueur de fusée
+
+[667Client]
+Rounding
+== Arrondi
+
+Run a console command before connect
+== Exécuter une commande console avant la connexion
+
+Run a console command on join
+== Exécuter une commande console en rejoignant
+
+[667Client]
+Run Analysis
+== Analyse de course
+
+[667Client]
+Runs on top of the game. Esc stops it.
+== Fonctionne par-dessus le jeu. Échap l'arrête.
+
+[667Client]
+Saiko input others
+== Saiko input pour les autres
+
+[667Client]
+Saiko input: sends your input as soon as a key changes instead of waiting for the next tick, and predicts your tee ahead by the offset.
+== Saiko input : envoie vos entrées dès qu'une touche change au lieu d'attendre le tick suivant, et prédit votre tee en avance du décalage.
+
+[667Client]
+Same as the official DDNet client: shows as DDNet with the server and map,
+== Comme le client DDNet officiel : apparaît comme DDNet avec le serveur et la carte,
+
+[667Client]
+Same server
+== Même serveur
+
+[667Client]
+Sampling FPS
+== FPS d'échantillonnage
+
+Save & Apply
+== Enregistrer et appliquer
+
+[667Client]
+Save a clip when I finish
+== Enregistrer un clip à l'arrivée
+
+Save all changes before switching selected button?
+== Enregistrer toutes les modifications avant de changer de bouton ?
+
+Save all changes before turning off the editor?
+== Enregistrer toutes les modifications avant de désactiver l'éditeur ?
+
+[667Client]
+Save and load
+== Enregistrer et charger
+
+Save asset before closing?
+== Enregistrer l'asset avant de fermer ?
+
+[667Client]
+Save attempt statistics per map
+== Enregistrer les statistiques de tentatives par carte
+
+[667Client]
+Save clip key
+== Touche de sauvegarde de clip
+
+[667Client]
+Save current
+== Enregistrer l'actuel
+
+Save power by lowering update rate (higher input latency)
+== Économiser l'énergie en réduisant la fréquence de mise à jour (latence d'entrée plus élevée)
+
+Save replay
+== Enregistrer le replay
+
+[667Client]
+Save teammates 1 000 times
+== Sauver vos coéquipiers 1 000 fois
+
+[667Client]
+Save teammates 10 000 times
+== Sauver vos coéquipiers 10 000 fois
+
+[667Client]
+Save teammates 100 times
+== Sauver vos coéquipiers 100 fois
+
+[667Client]
+Save teammates 2 500 times
+== Sauver vos coéquipiers 2 500 fois
+
+[667Client]
+Save teammates 250 times
+== Sauver vos coéquipiers 250 fois
+
+[667Client]
+Save teammates 5 000 times
+== Sauver vos coéquipiers 5 000 fois
+
+[667Client]
+Save teammates 50 times
+== Sauver vos coéquipiers 50 fois
+
+[667Client]
+Save teammates 500 times
+== Sauver vos coéquipiers 500 fois
+
+[667Client]
+Save unsent messages
+== Enregistrer les messages non envoyés
+
+[667Client]
+Save your team the most in 10 finished team runs
+== Sauver votre équipe le plus souvent dans 10 courses en équipe terminées
+
+[667Client]
+Save your teammates 100 times in one finished team run
+== Sauver vos coéquipiers 100 fois en une seule course en équipe terminée
+
+[667Client]
+Save your teammates 30 times in one finished team run
+== Sauver vos coéquipiers 30 fois en une seule course en équipe terminée
+
+Save/Load Assets
+== Enregistrer/charger les assets
+
+Save/Load Clan
+== Enregistrer/charger le clan
+
+Save/Load Colors
+== Enregistrer/charger les couleurs
+
+Save/Load Emote
+== Enregistrer/charger l'émote
+
+Save/Load Flag
+== Enregistrer/charger le drapeau
+
+Save/Load Name
+== Enregistrer/charger le nom
+
+Save/Load Skin
+== Enregistrer/charger le skin
+
+[667Client]
+Saved
+== Enregistré
+
+Saved %d files to %s
+== %d fichiers enregistrés dans %s
+
+Saved and applied %s
+== %s enregistré et appliqué
+
+Saved to %s
+== Enregistré dans %s
+
+Saved with %d missing file(s).
+== Enregistré avec %d fichier(s) manquant(s).
+
+[667Client]
+Saved: %d
+== Enregistrés : %d
+
+Saves
+== Sauvetages
+
+Saves file
+== Fichier de sauvegardes
+
+Saves on %s: %d
+== Sauvegardes sur %s : %d
+
+Saves/death
+== Sauvetages/mort
+
+[667Client]
+Say hello
+== Dire bonjour
+
+[667Client]
+sc_assets_market_url is not a valid https:// address
+== sc_assets_market_url n'est pas une adresse https:// valide
+
+sc_custom_sounds_url is not a valid https:// address
+== sc_custom_sounds_url n'est pas une adresse https:// valide
+
+[667Client]
+Scale
+== Échelle
+
+[667Client]
+Scale by distance
+== Échelle selon la distance
+
+[667Client]
+Scene
+== Scène
+
+Scoreboard cursor
+== Curseur du tableau des scores
+
+[667Client]
+Scoreboard scale
+== Échelle du tableau des scores
+
+[667Client]
+Scoreboard size
+== Taille du tableau des scores
+
+Screen center line color
+== Couleur de la ligne centrale de l'écran
+
+Screen center line width
+== Épaisseur de la ligne centrale de l'écran
+
+[667Client]
+Screen shake
+== Tremblement de l'écran
+
+[667Client]
+Screen, performance, quality
+== Écran, performances, qualité
+
+Screenshots
+== Captures d'écran
+
+[667Client]
+Scrollbar
+== Barre de défilement
+
+[667Client]
+Search a name
+== Rechercher un nom
+
+[667Client]
+Search players…
+== Rechercher des joueurs…
+
+Searching…
+== Recherche…
+
+[667Client]
+Second color
+== Deuxième couleur
+
+Second line
+== Deuxième ligne
+
+Seconds
+== Secondes
+
+[667Client]
+Select a profile to see it here
+== Sélectionnez un profil pour le voir ici
+
+Select a random asset
+== Choisir un asset au hasard
+
+Select a sound on the left first.
+== Choisissez d'abord un son à gauche.
+
+Select button by touch
+== Sélectionner un bouton au toucher
+
+Selected button not visible
+== Le bouton sélectionné n'est pas visible
+
+[667Client]
+Selected slot
+== Emplacement sélectionné
+
+[667Client]
+Send
+== Envoyer
+
+[667Client]
+Send crash, freeze and stutter reports
+== Envoyer les rapports de plantage, de gel et de saccades
+
+[667Client]
+Sends your exact mouse position between ticks, so hook and fire aim where the cursor was when you clicked.
+== Envoie la position exacte de la souris entre les ticks, pour que le grappin et le tir visent là où était le curseur au moment du clic.
+
+[667Client]
+Sensitivity
+== Sensibilité
+
+[667Client]
+Server
+== Serveur
+
+Server alert
+== Alerte du serveur
+
+Server could not be started
+== Le serveur n'a pas pu être démarré
+
+Server could not be started. Make sure to grant the notification permission in the app settings so the server can run in the background.
+== Le serveur n'a pas pu être démarré. Assurez-vous d'accorder l'autorisation de notification dans les paramètres de l'application pour que le serveur puisse tourner en arrière-plan.
+
+Server message
+== Message du serveur
+
+[667Client]
+Server messages
+== Messages du serveur
+
+[667Client]
+Set up your Cecen profile first
+== Configurez d'abord votre profil Cecen
+
+[667Client]
+Set your mouse DPI to see eDPI and mouse travel in cm.
+== Indiquez le DPI de votre souris pour voir l'eDPI et la course de souris en cm.
+
+[667Client]
+Sets the DDNet prediction margin from your connection: the server tells the client how early each input arrived, and the margin follows how much that changes. It rises at once when your connection gets worse and comes down slowly when it is stable again. Your old margin comes back when you turn it off.
+== Règle la marge de prédiction DDNet selon votre connexion : le serveur indique au client à quel point chaque entrée est arrivée tôt, et la marge suit ces variations. Elle monte aussitôt quand votre connexion se dégrade et redescend lentement quand elle redevient stable. Votre ancienne marge revient quand vous le désactivez.
+
+[667Client]
+Settings (ms)
+== Paramètres (ms)
+
+[667Client]
+Settings animation
+== Animation des paramètres
+
+[667Client]
+Settings blocks
+== Blocs de paramètres
+
+[667Client]
+Settings menu
+== Menu des paramètres
+
+[667Client]
+Settings tabs
+== Onglets des paramètres
+
+[667Client]
+Shadows
+== Ombres
+
+Shape
+== Forme
+
+Sharing
+== Partage
+
+Shift+click
+== Maj+clic
+
+[667Client]
+Short EGO/KoG server name
+== Nom court de serveur EGO/KoG
+
+[667Client]
+Shotgun Glow
+== Lueur du fusil à pompe
+
+[667Client]
+Show
+== Afficher
+
+[667Client]
+Show a notice to Cecen Client players when I join
+== Afficher une notification aux joueurs Cecen Client quand je rejoins
+
+[667Client]
+Show alive teammates
+== Afficher les coéquipiers vivants
+
+Show all buttons
+== Afficher tous les boutons
+
+Show all warlist groups
+== Afficher tous les groupes de la liste ennemie
+
+[667Client]
+Show always
+== Toujours afficher
+
+Show any enabled Indicators
+== Afficher les indicateurs activés
+
+Show any enabled outlines
+== Afficher les contours activés
+
+Show background quads
+== Afficher les quads d'arrière-plan
+
+[667Client]
+Show binds on overlay
+== Afficher les raccourcis dans la superposition
+
+Show Cecen Client badge next to players
+== Afficher le badge Cecen Client à côté des joueurs
+
+[667Client]
+Show chat bubbles above players
+== Afficher les bulles de chat au-dessus des joueurs
+
+[667Client]
+Show chat bubbles above you
+== Afficher les bulles de chat au-dessus de vous
+
+[667Client]
+Show chat bubbles in demo
+== Afficher les bulles de chat dans les démos
+
+Show clan if war
+== Afficher le clan si ennemi
+
+Show client IDs in name plates
+== Afficher les ID clients dans les noms
+
+Show client IDs on a separate line
+== Afficher les ID clients sur une ligne séparée
+
+Show country flags in nameplates
+== Afficher les drapeaux dans les noms
+
+[667Client]
+Show current checkpoint in hud
+== Afficher le point de contrôle actuel dans le HUD
+
+[667Client]
+Show current time
+== Afficher l'heure actuelle
+
+[667Client]
+Show delay
+== Afficher le délai
+
+Show DM notifications (7 seconds)
+== Afficher les notifications de MP (7 secondes)
+
+Show dummy position
+== Afficher la position du dummy
+
+Show dummy speed
+== Afficher la vitesse du dummy
+
+Show dummy target angle
+== Afficher l'angle de visée du dummy
+
+Show elapsed time
+== Afficher le temps écoulé
+
+[667Client]
+Show finished map on EGO
+== Afficher les cartes terminées sur EGO
+
+[667Client]
+Show for
+== Afficher pendant
+
+Show FPS
+== Afficher les FPS
+
+[667Client]
+Show FPS counter in game
+== Afficher le compteur FPS en jeu
+
+[667Client]
+Show frame time next to the FPS
+== Afficher le temps d'image à côté des FPS
+
+Show friend icon in name plates
+== Afficher l'icône d'ami dans les noms
+
+[667Client]
+Show frozen teammates
+== Afficher les coéquipiers gelés
+
+Show frozen tee display
+== Afficher l'affichage des tees gelés
+
+[667Client]
+Show GIFs in chat media
+== Afficher les GIF dans les médias du chat
+
+[667Client]
+Show hook lines of other players
+== Afficher les lignes de grappin des autres joueurs
+
+Show hookline
+== Afficher la ligne du grappin
+
+Show katan on frozen players
+== Afficher le katana sur les joueurs gelés
+
+Show labels on status bar items
+== Afficher les libellés sur les éléments de la barre d'état
+
+Show max FPS
+== Afficher les FPS max
+
+[667Client]
+Show milliseconds
+== Afficher les millisecondes
+
+Show mini vote HUD
+== Afficher le mini HUD de vote
+
+Show moving tiles in entities
+== Afficher les tuiles mobiles en entities
+
+Show number of spectators
+== Afficher le nombre de spectateurs
+
+[667Client]
+Show numbers on entity tiles
+== Afficher les nombres sur les tuiles entities
+
+Show only freeze Players
+== Afficher seulement les joueurs gelés
+
+Show only tags and private messages
+== Afficher seulement les mentions et les messages privés
+
+[667Client]
+Show other players' chat styles
+== Afficher les styles de chat des autres joueurs
+
+[667Client]
+Show other players' join notices
+== Afficher les notifications d'arrivée des autres joueurs
+
+[667Client]
+Show other players' styles without animation
+== Afficher les styles des autres joueurs sans animation
+
+Show other tees' trails
+== Afficher les traînées des autres tees
+
+[667Client]
+Show percentage
+== Afficher le pourcentage
+
+[667Client]
+Show photos in chat media
+== Afficher les photos dans les médias du chat
+
+Show ping colored circle in nameplates
+== Afficher un cercle coloré selon le ping dans les noms
+
+Show player count
+== Afficher le nombre de joueurs
+
+Show players' key presses
+== Afficher les touches pressées des joueurs
+
+Show position and angle (mini debug)
+== Afficher la position et l'angle (mini débogage)
+
+[667Client]
+Show practice overlay
+== Afficher la superposition d'entraînement
+
+Show screen center lines
+== Afficher les lignes centrales de l'écran
+
+Show seconds on clock
+== Afficher les secondes sur l'horloge
+
+Show skin names in nameplate
+== Afficher les noms des skins dans les noms
+
+[667Client]
+Show song lyrics
+== Afficher les paroles
+
+Show spectator cursor
+== Afficher le curseur du spectateur
+
+[667Client]
+Show spectator nicknames
+== Afficher les pseudos des spectateurs
+
+Show Spotify badge on nameplates
+== Afficher le badge Spotify dans les noms
+
+Show status bar
+== Afficher la barre d'état
+
+[667Client]
+Show the chat
+== Afficher le chat
+
+[667Client]
+Show the HUD
+== Afficher le HUD
+
+Show the pet
+== Afficher le familier
+
+[667Client]
+Show the weapon panel
+== Afficher le panneau des armes
+
+[667Client]
+Show time
+== Afficher le temps
+
+Show unpredicted ghosts for other players
+== Afficher les fantômes non prédits des autres joueurs
+
+[667Client]
+Show vote percentage
+== Afficher le pourcentage du vote
+
+Show what other Cecen players listen to on Spotify
+== Afficher ce que les autres joueurs Cecen écoutent sur Spotify
+
+Show when you are the last alive
+== Afficher quand vous êtes le dernier en vie
+
+Show your cursor when in free spectate
+== Afficher votre curseur en spectateur libre
+
+[667Client]
+Shows as Cecen Client or your own Discord app, with your own text and image
+== Apparaît comme Cecen Client ou votre propre application Discord, avec votre texte et votre image
+
+Shows the fastest frame of every half second instead of the average frame rate
+== Affiche l'image la plus rapide de chaque demi-seconde au lieu de la fréquence moyenne
+
+Shrug:
+== Haussement d'épaules :
+
+[667Client]
+Shuffle
+== Aléatoire
+
+[667Client]
+Side panel
+== Panneau latéral
+
+[667Client]
+Side title
+== Titre latéral
+
+[667Client]
+Silent typing
+== Saisie silencieuse
+
+since you joined your team
+== depuis que vous avez rejoint votre équipe
+
+Size of hook strength icon and number indicator
+== Taille de l'icône et du nombre de force du grappin
+
+Size of key press icons
+== Taille des icônes de touches pressées
+
+Skid
+== Dérapage
+
+Skin could not be found.
+== Le skin est introuvable.
+
+Skin could not be loaded due to an error. Check the local console for details.
+== Le skin n'a pas pu être chargé à cause d'une erreur. Consultez la console locale pour plus de détails.
+
+Skin quality
+== Qualité des skins
+
+Skin to show on frozen players, empty keeps the default behavior
+== Skin à afficher sur les joueurs gelés, vide garde le comportement par défaut
+
+Skin: %s
+== Skin : %s
+
+[667Client]
+Skip a frame instead of waiting for the GPU
+== Sauter une image au lieu d'attendre le GPU
+
+Slot %d is empty
+== L'emplacement %d est vide
+
+[667Client]
+Slowest frame
+== Image la plus lente
+
+[667Client]
+Small file
+== Petit fichier
+
+Small image
+== Petite image
+
+[667Client]
+Small image text
+== Texte de la petite image
+
+Small sens bind
+== Raccourci de petite sensibilité
+
+small sens off
+== petite sensibilité désactivée
+
+small sens on
+== petite sensibilité activée
+
+[667Client]
+Smallest
+== Le plus petit
+
+[667Client]
+Smooth
+== Lisse
+
+[667Client]
+Smooth jump start
+== Début de saut lissé
+
+[667Client]
+Smooth small prediction corrections (experimental)
+== Lisser les petites corrections de prédiction (expérimental)
+
+[667Client]
+Smoothing
+== Lissage
+
+[667Client]
+Snow
+== Neige
+
+[667Client]
+Snow color
+== Couleur de la neige
+
+[667Client]
+Snowflakes
+== Flocons de neige
+
+[667Client]
+Soft
+== Doux
+
+[667Client]
+Soft Slate
+== Ardoise douce
+
+Solid
+== Uni
+
+sound pack
+== pack de sons
+
+Spawn
+== Apparition
+
+Spawns & flags
+== Apparitions et drapeaux
+
+[667Client]
+Special
+== Spécial
+
+Spectate cursor alpha
+== Opacité du curseur spectateur
+
+[667Client]
+Spectrum
+== Spectre
+
+Speedup
+== Accélérateurs
+
+[667Client]
+Spend 1 000 hours on servers
+== Passer 1 000 heures sur des serveurs
+
+[667Client]
+Spend 100 hours on servers
+== Passer 100 heures sur des serveurs
+
+[667Client]
+Spend 500 hours in Cecen Client
+== Passer 500 heures dans Cecen Client
+
+[667Client]
+SPIN
+== TOURNER
+
+[667Client]
+Spin the reels, bet & win
+== Faites tourner les rouleaux, pariez et gagnez
+
+[667Client]
+Spinning...
+== Ça tourne...
+
+[667Client]
+Spotify code:
+== Code Spotify :
+
+[667Client]
+Spotify Connect is not available in this build
+== Spotify Connect n'est pas disponible dans cette version
+
+[667Client]
+Spotify didn't send the songs, open the playlist again
+== Spotify n'a pas envoyé les titres, rouvrez la playlist
+
+[667Client]
+Spotify didn't send your playlists, try Refresh
+== Spotify n'a pas envoyé vos playlists, essayez Actualiser
+
+[667Client]
+Spotify: Connect control is off
+== Spotify : contrôle Connect désactivé
+
+[667Client]
+Spotify: connected
+== Spotify : connecté
+
+[667Client]
+Spotify: connecting...
+== Spotify : connexion...
+
+[667Client]
+Spotify: not connected
+== Spotify : non connecté
+
+[667Client]
+Spreads the position change of a jump over one tick instead of showing it as a single jump.
+== Étale le changement de position d'un saut sur un tick au lieu de l'afficher d'un coup.
+
+[667Client]
+Stack animation
+== Animation d'empilement
+
+Stars
+== Étoiles
+
+Start & finish
+== Départ et arrivée
+
+[667Client]
+Start 1 000 runs
+== Commencer 1 000 courses
+
+Start and connect to local server
+== Démarrer et se connecter au serveur local
+
+Start music in Spotify, Apple Music or your browser
+== Lancez de la musique dans Spotify, Apple Music ou votre navigateur
+
+[667Client]
+Started DDNet
+== A commencé DDNet
+
+[667Client]
+Started DDNet on %s
+== A commencé DDNet le %s
+
+[667Client]
+Starts measuring once you join a server
+== Commence à mesurer dès que vous rejoignez un serveur
+
+[667Client]
+Starts the response from the exact moment inside the tick the key was pressed, instead of from the start of the next tick.
+== Démarre la réponse au moment exact de l'appui dans le tick, au lieu du début du tick suivant.
+
+[667Client]
+Static
+== Statique
+
+[667Client]
+Static color
+== Couleur fixe
+
+Stats unavailable
+== Stats indisponibles
+
+Status Bar
+== Barre d'état
+
+Status bar alpha
+== Opacité de la barre d'état
+
+Status Bar Codes:
+== Codes de la barre d'état :
+
+Status bar color
+== Couleur de la barre d'état
+
+Status bar height
+== Hauteur de la barre d'état
+
+Status Scheme:
+== Schéma d'état :
+
+Stop
+== Arrêter
+
+Stop listening along
+== Arrêter d'écouter ensemble
+
+Stop practice
+== Arrêter l'entraînement
+
+Stop spectating
+== Arrêter de regarder
+
+Stopped listening along
+== Écoute partagée arrêtée
+
+Stopped listening along because you changed the song
+== Écoute partagée arrêtée car vous avez changé de titre
+
+[667Client]
+Strength
+== Force
+
+[667Client]
+Style my name too
+== Styliser aussi mon nom
+
+[667Client]
+Sub-Tick aiming
+== Visée sous-tick
+
+[667Client]
+Sub-tick input timing
+== Synchronisation des entrées sous-tick
+
+[667Client]
+Sudoku Solved
+== Sudoku résolu
+
+Support ♥
+== Soutenir ♥
+
+[667Client]
+Sure?
+== Sûr ?
+
+[667Client]
+Surface opacity
+== Opacité des surfaces
+
+[667Client]
+Surface style
+== Style des surfaces
+
+Swap ghosts and normal players
+== Inverser les fantômes et les joueurs normaux
+
+Swaps the active action (fire and hook) for direct touch input and virtual joysticks.
+== Échange l'action active (tir et grappin) pour l'entrée tactile directe et les joysticks virtuels.
+
+Switch dummy
+== Changer de dummy
+
+Switches
+== Interrupteurs
+
+[667Client]
+Tabbed out
+== Hors de la fenêtre
+
+Taper trail width
+== Affiner la largeur de la traînée
+
+TClient Developers
+== Développeurs de TClient
+
+TClient Links
+== Liens TClient
+
+TClient Settings
+== Paramètres de TClient
+
+[667Client]
+Team points
+== Points d'équipe
+
+[667Client]
+Team rank points
+== Points de classement d'équipe
+
+[667Client]
+Team runs
+== Courses en équipe
+
+[667Client]
+Team scoreboard
+== Tableau des scores d'équipe
+
+Team stats
+== Stats d'équipe
+
+Teams
+== Équipes
+
+Tee Size
+== Taille du tee
+
+Tee trail color
+== Couleur de la traînée du tee
+
+Tee Trails
+== Traînées des tees
+
+[667Client]
+teedata.net answered with HTTP %d
+== teedata.net a répondu HTTP %d
+
+[667Client]
+teedata.net is receiving too many requests, try again in a minute
+== teedata.net reçoit trop de requêtes, réessayez dans une minute
+
+[667Client]
+teedata.net sent a response that could not be read
+== teedata.net a envoyé une réponse illisible
+
+Tees left alive text
+== Texte des tees encore en vie
+
+Tele
+== Téléporteur
+
+Teleport dummy to cursor
+== Téléporter le dummy au curseur
+
+Teleport to cursor
+== Se téléporter au curseur
+
+Teleporters
+== Téléporteurs
+
+[667Client]
+Tell others about yourself
+== Parlez de vous aux autres
+
+[667Client]
+Text
+== Texte
+
+Text alpha
+== Opacité du texte
+
+Text color
+== Couleur du texte
+
+[667Client]
+Text scale
+== Échelle du texte
+
+[667Client]
+That device already has a profile of its own
+== Cet appareil a déjà son propre profil
+
+[667Client]
+That file is not an image
+== Ce fichier n'est pas une image
+
+[667Client]
+That is not a recovery code: it has 64 letters and digits.
+== Ce n'est pas un code de récupération : il contient 64 lettres et chiffres.
+
+That message is already in %s
+== Ce message est déjà dans %s
+
+[667Client]
+That username is not valid
+== Ce nom d'utilisateur n'est pas valide
+
+[667Client]
+The Assets Market is turned off. Enable "Load from teedata.net" to browse assets.
+== Le Marché d'assets est désactivé. Activez « Charger depuis teedata.net » pour parcourir les assets.
+
+[667Client]
+The Cecen service is not reachable right now
+== Le service Cecen est injoignable pour le moment
+
+The command is ran in console not chat
+== La commande est exécutée dans la console, pas dans le chat
+
+The extra menu button which toggles visibility of buttons with "Extra Menu" visibilities. Also opens the ingame menu on long press.
+== Le bouton du menu supplémentaire qui bascule la visibilité des boutons avec les visibilités « Menu supplémentaire ». Ouvre aussi le menu en jeu par appui long.
+
+The extra menu with the given number is activated.
+== Le menu supplémentaire portant ce numéro est activé.
+
+[667Client]
+The game's classic chat
+== Le chat classique du jeu
+
+[667Client]
+The highest prediction offset 667 input may use, in ticks (1.00 = 20 ms). Higher feels more instant, but on a bad connection the tee gets corrected back more often.
+== Le décalage de prédiction maximal que 667 input peut utiliser, en ticks (1.00 = 20 ms). Plus haut semble plus instantané, mais sur une mauvaise connexion le tee est corrigé plus souvent.
+
+[667Client]
+The picture is too large (max 8 MB)
+== L'image est trop grande (8 Mo max)
+
+[667Client]
+the same app ID and image. Pick Cecen to customize it.
+== avec le même ID d'application et la même image. Choisissez Cecen pour le personnaliser.
+
+The selected button is not visible. Do you want to deselect it or edit its visibility?
+== Le bouton sélectionné n'est pas visible. Voulez-vous le désélectionner ou modifier sa visibilité ?
+
+The selected button is overlapping with other buttons.
+== Le bouton sélectionné chevauche d'autres boutons.
+
+The song switches once you leave the game. Connect Spotify in the Cecen settings to switch songs without leaving the game
+== Le titre change quand vous quittez le jeu. Connectez Spotify dans les paramètres Cecen pour changer de titre sans quitter le jeu
+
+[667Client]
+The text needs {name} where your name goes.
+== Le texte doit contenir {name} là où va votre nom.
+
+There are no Tutorial servers available
+== Aucun serveur Tutoriel n'est disponible
+
+There is not enough space available for the button. Check its visibilities and size.
+== Il n'y a pas assez de place pour le bouton. Vérifiez ses visibilités et sa taille.
+
+There is not enough space available to place another button.
+== Il n'y a pas assez de place pour ajouter un autre bouton.
+
+There's an unsaved change in the touch controls editor, you might want to save it.
+== Il y a une modification non enregistrée dans l'éditeur des contrôles tactiles, vous voudrez peut-être l'enregistrer.
+
+These entities could not be loaded.
+== Ces entities n'ont pas pu être chargées.
+
+[667Client]
+This build can't make MP4s.
+== Cette version ne peut pas créer de MP4.
+
+This game skin could not be loaded.
+== Ce skin de jeu n'a pas pu être chargé.
+
+[667Client]
+This month
+== Ce mois-ci
+
+This name cannot be used for files and folders
+== Ce nom ne peut pas être utilisé pour des fichiers et des dossiers
+
+[667Client]
+This name's profile belongs to another device. Enter its recovery code under Edit profile, or ask an admin to move it here.
+== Le profil de ce nom appartient à un autre appareil. Saisissez son code de récupération dans Modifier le profil, ou demandez à un admin de le déplacer ici.
+
+[667Client]
+This player doesn't use Cecen Client
+== Ce joueur n'utilise pas Cecen Client
+
+[667Client]
+This player has no Cecen profile
+== Ce joueur n'a pas de profil Cecen
+
+[667Client]
+This player has no Cecen profile yet
+== Ce joueur n'a pas encore de profil Cecen
+
+This player's Spotify doesn't share the exact track, so you can't listen along
+== Le Spotify de ce joueur ne partage pas le titre exact, vous ne pouvez donc pas écouter ensemble
+
+[667Client]
+This playlist is empty
+== Cette playlist est vide
+
+[667Client]
+This profile is private
+== Ce profil est privé
+
+[667Client]
+This server has no votes
+== Ce serveur n'a pas de votes
+
+[667Client]
+This server uses a fixed 10 ms margin
+== Ce serveur utilise une marge fixe de 10 ms
+
+This skin name cannot be used.
+== Ce nom de skin ne peut pas être utilisé.
+
+this year
+== cette année
+
+Tile Outlines
+== Contours des tuiles
+
+[667Client]
+Tilt
+== Inclinaison
+
+[667Client]
+TIME
+== TEMPS
+
+Time checkpoints
+== Points de contrôle de temps
+
+[667Client]
+Time in Cecen Client
+== Temps dans Cecen Client
+
+[667Client]
+Time left
+== Temps restant
+
+[667Client]
+Time on the maps
+== Temps sur les cartes
+
+Time until strokes disappear
+== Délai avant la disparition des traits
+
+[667Client]
+Timed (30 seconds)
+== Chronométré (30 secondes)
+
+[667Client]
+Tinted Duotone
+== Bichromie teintée
+
+Tiny Tee Size
+== Taille des mini tees
+
+Tiny Tees
+== Mini tees
+
+[667Client]
+Title
+== Titre
+
+[667Client]
+TITLE
+== TITRE
+
+[667Client]
+Title color
+== Couleur du titre
+
+[667Client]
+Title text, up to 24 letters
+== Texte du titre, 24 lettres max
+
+[667Client]
+Titles
+== Titres
+
+[667Client]
+Titles are earned in Challenges. Only Cecen Client players see yours, under your name in tab.
+== Les titres s'obtiennent dans les Défis. Seuls les joueurs Cecen Client voient le vôtre, sous votre nom dans le tableau.
+
+[667Client]
+Today
+== Aujourd'hui
+
+today
+== aujourd'hui
+
+Toggle auto camera
+== Basculer la caméra automatique
+
+Toggle between composed preview and raw texture
+== Basculer entre l'aperçu composé et la texture brute
+
+Toggle ghosts key
+== Touche pour afficher/masquer les fantômes
+
+[667Client]
+Toggle practice
+== Basculer l'entraînement
+
+Toggles
+== Bascules
+
+[667Client]
+Too many messages, wait a minute
+== Trop de messages, attendez une minute
+
+Tools
+== Outils
+
+[667Client]
+Top
+== Haut
+
+Trail alpha
+== Opacité de la traînée
+
+[667Client]
+Trail image
+== Image de la traînée
+
+Trail length
+== Longueur de la traînée
+
+[667Client]
+Trail size
+== Taille de la traînée
+
+Trail width
+== Largeur de la traînée
+
+Translate ID:
+== ID de traduction :
+
+Translate:
+== Traduire :
+
+Translated %s's last %d messages
+== Derniers messages de %s traduits : %d
+
+Translated %s's last message
+== Dernier message de %s traduit
+
+Translated text hidden due to streamer mode
+== Texte traduit masqué à cause du mode streamer
+
+Translated the last %d messages
+== %d derniers messages traduits
+
+Translated the last message
+== Dernier message traduit
+
+Translation failed: %s
+== Échec de la traduction : %s
+
+Translation failed; message was not sent
+== Échec de la traduction ; message non envoyé
+
+Translation failed; message was not sent: %s
+== Échec de la traduction ; message non envoyé : %s
+
+Translation queue is busy; message was not sent
+== La file de traduction est occupée ; message non envoyé
+
+Translation queue is full
+== La file de traduction est pleine
+
+Translation timed out
+== La traduction a expiré
+
+Translation timed out; message was not sent
+== La traduction a expiré ; message non envoyé
+
+[667Client]
+Trending
+== Tendances
+
+Tune zone
+== Zone de réglage
+
+[667Client]
+Turn it on to save clips with a key or on finish.
+== Activez-le pour enregistrer des clips avec une touche ou à l'arrivée.
+
+[667Client]
+Turn off the Cecen Client features that are on by default
+== Désactiver les fonctions de Cecen Client activées par défaut
+
+[667Client]
+Turn on direct messages above to use your inbox
+== Activez les messages privés ci-dessus pour utiliser votre boîte de réception
+
+[667Client]
+Turn: Black
+== Tour : Noirs
+
+[667Client]
+Turn: White
+== Tour : Blancs
+
+[667Client]
+Turns off V-Sync, removes the update rate limit and enables the low latency options above
+== Désactive la V-Sync, retire la limite de fréquence de mise à jour et active les options faible latence ci-dessus
+
+[667Client]
+Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server.
+== Active l'anti-rebond des entrées : les appuis plus courts qu'un tick de jeu (20 ms) atteignent quand même le serveur.
+
+[667Client]
+Type a name first.
+== Saisissez d'abord un nom.
+
+[667Client]
+Type to search settings
+== Tapez pour chercher dans les paramètres
+
+[667Client]
+UI
+== Interface
+
+[667Client]
+UI background
+== Fond de l'interface
+
+[667Client]
+UI color theme
+== Thème de couleurs de l'interface
+
+[667Client]
+UI scale
+== Échelle de l'interface
+
+Unable to delete the asset '%s'
+== Impossible de supprimer l'asset '%s'
+
+Unable to save demo
+== Impossible d'enregistrer la démo
+
+Uncertainty duration
+== Durée d'incertitude
+
+Unflip:
+== Remettre à l'endroit :
+
+Unfreeze
+== Dégel
+
+Unfreeze & undeep
+== Dégel et sortie du gel profond
+
+Unfriend
+== Retirer des amis
+
+Unhook & hook
+== Décrocher et accrocher
+
+Unhookable
+== Non accrochable
+
+Unknown artist
+== Artiste inconnu
+
+[667Client]
+unlimited
+== illimité
+
+Unmute
+== Réactiver le son
+
+Unmute emoticons
+== Réactiver les émoticônes
+
+Unmute:
+== Réactiver :
+
+Unpredicted alpha
+== Opacité non prédite
+
+[667Client]
+Unsupported video codec.
+== Codec vidéo non pris en charge.
+
+Update downloaded
+== Mise à jour téléchargée
+
+Update failed
+== Échec de la mise à jour
+
+[667Client]
+Update rate
+== Fréquence de mise à jour
+
+Update Rate
+== Fréquence de mise à jour
+
+[667Client]
+Use
+== Utiliser
+
+Use 12 hour clock
+== Utiliser l'horloge 12 heures
+
+[667Client]
+Use a direct image link ending in .png or .jpg, like https://i.imgur.com/abc.png
+== Utilisez un lien d'image direct finissant par .png ou .jpg, comme https://i.imgur.com/abc.png
+
+[667Client]
+Use custom colors
+== Utiliser des couleurs personnalisées
+
+Use left mouse to select
+== Clic gauche pour sélectionner
+
+Use middle mouse select without copy
+== Clic du milieu pour sélectionner sans copier
+
+Use new smoothing algorithm
+== Utiliser le nouvel algorithme de lissage
+
+Use only letters, numbers, spaces, - and _ in the name.
+== N'utilisez que des lettres, chiffres, espaces, - et _ dans le nom.
+
+Use right mouse to swap with selected
+== Clic droit pour échanger avec la sélection
+
+Use skins instead of ninja tees
+== Utiliser les skins au lieu des tees ninja
+
+Use translate_to_language TR or translate_to_language EN
+== Utilisez translate_to_language TR ou translate_to_language EN
+
+Use warlist colors instead of regular colors
+== Utiliser les couleurs de la liste ennemie au lieu des couleurs normales
+
+Use warlist groups for indicator
+== Utiliser les groupes de la liste ennemie pour l'indicateur
+
+[667Client]
+User Customization
+== Personnalisation
+
+Uses the active action with the current aiming position.
+== Utilise l'action active avec la position de visée actuelle.
+
+v = Velocity
+== v = Vitesse
+
+[667Client]
+V-Sync (adds input delay)
+== V-Sync (ajoute du délai d'entrée)
+
+[667Client]
+V-Sync and FSAA add input delay
+== La V-Sync et le FSAA ajoutent du délai d'entrée
+
+[667Client]
+Variables:
+== Variables :
+
+[667Client]
+Vertical offset
+== Décalage vertical
+
+[667Client]
+Victory
+== Victoire
+
+[667Client]
+Video backgrounds are unavailable in this build.
+== Les fonds vidéo ne sont pas disponibles dans cette version.
+
+Virtual joystick which always uses fire.
+== Joystick virtuel qui utilise toujours le tir.
+
+Virtual joystick which always uses hook.
+== Joystick virtuel qui utilise toujours le grappin.
+
+Virtual joystick which only aims and moves the mouse pointer relatively.
+== Joystick virtuel qui vise seulement et déplace le pointeur de la souris en relatif.
+
+Virtual joystick which only aims without using an action.
+== Joystick virtuel qui vise seulement sans utiliser d'action.
+
+Virtual joystick which uses the active action.
+== Joystick virtuel qui utilise l'action active.
+
+Visibility
+== Visibilité
+
+[667Client]
+Visible area (%)
+== Zone visible (%)
+
+Visual
+== Visuel
+
+Visual & HUD
+== Visuel et HUD
+
+[667Client]
+Visualizer
+== Visualiseur
+
+[667Client]
+Visualizer grows from
+== Le visualiseur s'agrandit depuis
+
+Visuals
+== Visuels
+
+[667Client]
+Visuals QoL
+== Confort visuel
+
+[667Client]
+Visuals, gameplay, cosmetics
+== Visuels, gameplay, cosmétiques
+
+[667Client]
+Volume and audio device
+== Volume et périphérique audio
+
+Volume is not available
+== Le volume n'est pas disponible
+
+Vote
+== Voter
+
+Vote in progress
+== Vote en cours
+
+[667Client]
+W/S or Up/Down to move paddle
+== W/S ou Haut/Bas pour déplacer la raquette
+
+Wait %d s before the next invite
+== Attendez %d s avant la prochaine invitation
+
+Waiting for local server to start…
+== En attente du démarrage du serveur local…
+
+Waiting for local server to stop…
+== En attente de l'arrêt du serveur local…
+
+wants you on
+== vous veut sur
+
+War Entries
+== Entrées ennemies
+
+War Groups
+== Groupes ennemis
+
+War List
+== Liste ennemie
+
+Warlist
+== Liste ennemie
+
+warning
+== avertissement
+
+[667Client]
+watching
+== regarde
+
+[667Client]
+Waves
+== Vagues
+
+Weapon panel
+== Panneau des armes
+
+Weapon switch
+== Changement d'arme
+
+[667Client]
+Wear it right away
+== Le porter tout de suite
+
+[667Client]
+Wear title
+== Porter le titre
+
+[667Client]
+Wearing
+== Porté
+
+[667Client]
+Wears
+== Porte
+
+[667Client]
+Wears no title
+== Ne porte aucun titre
+
+[667Client]
+Weather
+== Météo
+
+Wheel animate
+== Animation de la roue
+
+[667Client]
+When the server disagrees with the prediction, the difference is faded out over this many milliseconds instead of snapping. 0 snaps instantly.
+== Quand le serveur n'est pas d'accord avec la prédiction, l'écart s'estompe sur ce nombre de millisecondes au lieu de sauter. 0 saute instantanément.
+
+[667Client]
+When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing.
+== Quand le serveur déplace un peu votre tee contre la prédiction, l'écart s'estompe en environ 45 ms au lieu de sauter. Les grosses corrections sautent toujours. 667 input utilise son propre lissage des corrections.
+
+[667Client]
+While Cecen Client is in beta, crashes, freezes, stutters and lag are sent to the Cecen team with your name, the server, the map, your system and a few settings, so they can be fixed
+== Pendant la bêta de Cecen Client, les plantages, gels, saccades et lags sont envoyés à l'équipe Cecen avec votre nom, le serveur, la carte, votre système et quelques réglages, afin de pouvoir les corriger
+
+[667Client]
+While playing
+== En jouant
+
+Whisper
+== Chuchoter
+
+White feet
+== Pieds blancs
+
+[667Client]
+White Wins
+== Les blancs gagnent
+
+Width
+== Largeur
+
+Width and height are required to be within the range from %d to %d.
+== La largeur et la hauteur doivent être comprises entre %d et %d.
+
+[667Client]
+Windowed: switch to fullscreen to allow macOS Game Mode
+== Fenêtré : passez en plein écran pour permettre le mode Jeu de macOS
+
+[667Client]
+Winner: Black
+== Vainqueur : Noirs
+
+[667Client]
+Winner: White
+== Vainqueur : Blancs
+
+[667Client]
+Worked out from your stats on this computer. A title once earned stays yours; wear it here or in User Customization.
+== Calculé à partir de vos stats sur cet ordinateur. Un titre obtenu reste à vous ; portez-le ici ou dans Personnalisation.
+
+[667Client]
+Works like the official DDNet client: shows as DDNet with the server and map
+== Fonctionne comme le client DDNet officiel : apparaît comme DDNet avec le serveur et la carte
+
+[667Client]
+Write a message…
+== Écrivez un message…
+
+Wrong button settings
+== Paramètres de bouton incorrects
+
+yesterday
+== hier
+
+[667Client]
+You
+== Vous
+
+You can manage your touch controls settings on this page. Only changes that are saved will be available after restarting the client. You can share your touch controls with others by exporting them to the clipboard.\n\nYou can find more detailed information about the touch controls on the DDNet Wiki.
+== Vous pouvez gérer les paramètres des contrôles tactiles sur cette page. Seules les modifications enregistrées seront disponibles après le redémarrage du client. Vous pouvez partager vos contrôles tactiles en les exportant dans le presse-papiers.\n\nVous trouverez des informations plus détaillées sur les contrôles tactiles sur le wiki DDNet.
+
+You can select buttons directly in the list below, or long press on a touch button on the screen to select it. You can also move and resize buttons by touch.
+== Vous pouvez sélectionner les boutons directement dans la liste ci-dessous, ou appuyer longuement sur un bouton tactile à l'écran pour le sélectionner. Vous pouvez aussi déplacer et redimensionner les boutons au toucher.
+
+You earned a new title. Wear it in User Customization.
+== Vous avez obtenu un nouveau titre. Portez-le dans Personnalisation.
+
+You earned new titles. Wear them in User Customization.
+== Vous avez obtenu de nouveaux titres. Portez-les dans Personnalisation.
+
+You finished it %d×
+== Vous l'avez terminée %d×
+
+You finished it %d× · best %s
+== Vous l'avez terminée %d× · meilleur %s
+
+You got the %s badge, it shows next to your name
+== Vous avez obtenu le badge %s, il s'affiche à côté de votre nom
+
+You got the title %s, it is on you now
+== Vous avez obtenu le titre %s, vous le portez maintenant
+
+You got the title %s. Wear it in User Customization.
+== Vous avez obtenu le titre %s. Portez-le dans Personnalisation.
+
+[667Client]
+You have no titles yet. Earn them by finishing challenges.
+== Vous n'avez pas encore de titre. Obtenez-en en réussissant des défis.
+
+You have unsaved changes.
+== Vous avez des modifications non enregistrées.
+
+You voted no
+== Vous avez voté non
+
+You voted yes
+== Vous avez voté oui
+
+You will be disconnected from the server.
+== Vous serez déconnecté du serveur.
+
+[667Client]
+You Win
+== Vous avez gagné
+
+You'll lose unsaved changes after deselecting.
+== Vous perdrez les modifications non enregistrées après la désélection.
+
+You're playing on a local server because no online Tutorial server could be found.\n\nYour record will only be saved locally.
+== Vous jouez sur un serveur local car aucun serveur Tutoriel en ligne n'a été trouvé.\n\nVotre record ne sera enregistré que localement.
+
+[667Client]
+Your Cecen Client badges and how they show next to names. This page is being built.
+== Vos badges Cecen Client et leur affichage à côté des noms. Cette page est en construction.
+
+[667Client]
+Your Cecen profile
+== Votre profil Cecen
+
+[667Client]
+Your clips
+== Vos clips
+
+[667Client]
+Your current sensitivity is saved and restored if you stop the test.
+== Votre sensibilité actuelle est enregistrée et restaurée si vous arrêtez le test.
+
+[667Client]
+Your flying hook is drawn this much further along its way, never past the first wall. Only what you see changes: the hook still grabs when the server says so. 100% is off.
+== Votre grappin en vol est dessiné d'autant plus loin sur sa trajectoire, jamais au-delà du premier mur. Seul l'affichage change : le grappin accroche toujours quand le serveur le dit. 100 % = désactivé.
+
+[667Client]
+Your playlists
+== Vos playlists
+
+Your profile
+== Votre profil
+
+[667Client]
+Your profile belongs to this computer. Keep this code somewhere safe and never share it:
+== Votre profil appartient à cet ordinateur. Gardez ce code en lieu sûr et ne le partagez jamais :
+
+[667Client]
+Your tee, skin and colors
+== Votre tee, votre skin et vos couleurs
+
+Yours
+== Le vôtre
+
+[667Client]
+Zero delay
+== Zéro délai
+
+Zoom is allowed on this server.
+== Le zoom est autorisé sur ce serveur.
+
+[667Client]
+Zoom level used when you join and when you reset the zoom. Hold Ctrl (Cmd on macOS) and scroll for 0.1 steps.
+== Niveau de zoom utilisé quand vous rejoignez et quand vous réinitialisez le zoom. Maintenez Ctrl (Cmd sur macOS) et faites défiler pour des pas de 0.1.
+
+— join a KoG server
+== — rejoignez un serveur KoG
+
+[AntiPing: predict other players]
+All
+== Tous
+
+[AntiPing: predict other players]
+Interact
+== Interaction
+
+[AntiPing: predict other players]
+Off
+== Désactivé
+
+[Auto camera]
+Disabled
+== Désactivée
+
+[Auto camera]
+Enabled
+== Activée
+
+[Auto camera]
+Unavailable for this player
+== Indisponible pour ce joueur
+
+[Demo playback]
+Go to Live
+== Aller au direct
+
+[Demo playback]
+Live
+== Direct
+
+[Direct touch input]
+Relative aim
+== Visée relative
+
+[Hammer Mode]
+Rotate with cursor
+== Tourner avec le curseur
+
+[Hammer Mode]
+Rotate with cursor like gun
+== Tourner avec le curseur comme une arme
+
+[Hook collision line color]
+Hook collision line tip
+== Pointe de la ligne de collision du grappin
+
+[Hook collision line color]
+When a Tee is hookable
+== Quand un tee est accrochable
+
+[Hook collision line color]
+When nothing is hookable
+== Quand rien n'est accrochable
+
+[Hook collision line color]
+When something is hookable
+== Quand quelque chose est accrochable
+
+[Important alert message]
+Press Esc or Tab to dismiss…
+== Appuyez sur Échap ou Tab pour fermer…
+
+[Important alert message]
+Tap to dismiss…
+== Touchez pour fermer…
+
+[Outlines]
+Width
+== Largeur
+
+[Predefined touch button behaviors]
+Emoticon
+== Émoticône
+
+[Predefined touch button behaviors]
+Extra Menu
+== Menu supplémentaire
+
+[Predefined touch button behaviors]
+Ingame Menu
+== Menu en jeu
+
+[Predefined touch button behaviors]
+Joystick Action
+== Joystick d'action
+
+[Predefined touch button behaviors]
+Joystick Aim
+== Joystick de visée
+
+[Predefined touch button behaviors]
+Joystick Fire
+== Joystick de tir
+
+[Predefined touch button behaviors]
+Joystick Hook
+== Joystick de grappin
+
+[Predefined touch button behaviors]
+Joystick Relative Aim
+== Joystick de visée relative
+
+[Predefined touch button behaviors]
+Spectate
+== Spectateur
+
+[Predefined touch button behaviors]
+Swap Action
+== Échanger l'action
+
+[Predefined touch button behaviors]
+Use Action
+== Utiliser l'action
+
+[Show name plates]
+All
+== Tous
+
+[Show name plates]
+None
+== Aucun
+
+[Show name plates]
+Others
+== Autres
+
+[Show name plates]
+Own
+== Le vôtre
+
+[Show players' key presses]
+All
+== Tous
+
+[Show players' key presses]
+None
+== Aucun
+
+[Show players' key presses]
+Others
+== Autres
+
+[Show players' key presses]
+Own
+== Le vôtre
+
+[Spectating]
+Following %d: %s
+== Suivi de %d : %s
+
+[Team status]
+allowed
+== autorisé
+
+[Team status]
+forbidden
+== interdit
+
+[Team status]
+required
+== obligatoire
+
+[Touch button behavior]
+Bind
+== Raccourci
+
+[Touch button behavior]
+Bind Toggle
+== Raccourci alterné
+
+[Touch button behavior]
+Predefined
+== Prédéfini
+
+[Touch button label type]
+Icon
+== Icône
+
+[Touch button label type]
+Localized
+== Traduit
+
+[Touch button label type]
+Plain
+== Simple
+
+[Touch button shape]
+Circle
+== Cercle
+
+[Touch button visibilities]
+Demo Player
+== Lecteur de démo
+
+[Touch button visibilities]
+Dummy Allowed
+== Dummy autorisé
+
+[Touch button visibilities]
+Dummy Connected
+== Dummy connecté
+
+[Touch button visibilities]
+Extra Menu
+== Menu supplémentaire
+
+[Touch button visibilities]
+Ingame
+== En jeu
+
+[Touch button visibilities]
+Rcon Authed
+== Authentifié rcon
+
+[Touch button visibilities]
+Vote Active
+== Vote en cours
+
+[Touch button visibilities]
+Zoom Allowed
+== Zoom autorisé
+
+[Touch button visibility preview]
+Excluded
+== Exclu
+
+[Touch button visibility preview]
+Ignore
+== Ignorer
+
+[Touch button visibility preview]
+Included
+== Inclus
+
+[bgdraw]
+Failed to create bgdraw folder
+== Impossible de créer le dossier bgdraw
+
+[bgdraw]
+Loaded %d items
+== %d éléments chargés
+
+[bgdraw]
+Loaded %d items (discarded %d items)
+== %d éléments chargés (%d éléments ignorés)
+
+[bgdraw]
+No changes since last save
+== Aucune modification depuis le dernier enregistrement
+
+[bgdraw]
+No items to write
+== Aucun élément à écrire
+
+[bgdraw]
+Writing item %d failed
+== Échec de l'écriture de l'élément %d
+
+[bgdraw]
+Written %d items
+== %d éléments écrits
+
+[data_version.h]
+You have probably only installed the TClient DDNet.exe which is not supported, please use the entire TClient folder
+== Vous avez probablement installé seulement le DDNet.exe de TClient, ce qui n'est pas pris en charge ; utilisez le dossier TClient complet
+
+[667Client]
+Crown
+== Couronne
+
+[667Client]
+Developer
+== Développeur
+
+[667Client]
+Lightning
+== Éclair
+
+[667Client]
+Knife
+== Couteau
+
+[667Client]
+King
+== Roi
+
+[667Client]
+Demon
+== Démon
+
+[667Client]
+Fire
+== Feu
+
+[667Client]
+Diamond
+== Diamant
+
+
+[667Client]
+Show teammates
+== Afficher les coéquipiers
+
+[667Client]
+Show teammates (rotates when more than 3)
+== Afficher les coéquipiers (alterne au-delà de 3)
