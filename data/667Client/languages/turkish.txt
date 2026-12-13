@@ -6027,3 +6027,11 @@ name1, name2
 [667Client]
 Modern Vote Pop-up
 == Modern Oylama Pop-up'ı
+
+[667Client]
+Modern Weapon Panel
+== Modern Silah Paneli
+
+[667Client]
+Modern Vote Panel
+== Modern Oylama Paneli

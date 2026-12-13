@@ -6182,3 +6182,11 @@ name1, name2
 [667Client]
 Modern Vote Pop-up
 == 现代投票弹窗
+
+[667Client]
+Modern Weapon Panel
+== 现代武器面板
+
+[667Client]
+Modern Vote Panel
+== 现代投票面板

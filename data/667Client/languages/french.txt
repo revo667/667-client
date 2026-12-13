@@ -6564,3 +6564,11 @@ name1, name2
 [667Client]
 Modern Vote Pop-up
 == Pop-up de vote moderne
+
+[667Client]
+Modern Weapon Panel
+== Panneau d'armes moderne
+
+[667Client]
+Modern Vote Panel
+== Panneau de vote moderne

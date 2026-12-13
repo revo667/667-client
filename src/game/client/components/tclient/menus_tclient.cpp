@@ -929,9 +929,6 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 		DoSettingsBlockTitle(&Label, TCLocalize("HUD"), HeadlineFontSize);
 		Column.HSplitTop(MarginSmall, nullptr, &Column);
 
-		// 667client: the Cecen vote card for running votes, and the Call vote list in the ESC menu
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVotePopup, ScLocalize("Modern Vote Pop-up"), &g_Config.m_ScModernVotePopup, &Column, RowSize);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVoteMenu, ScLocalize("Modern Vote Menu"), &g_Config.m_ScModernVoteMenu, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcMiniVoteHud, TCLocalize("Show mini vote HUD"), &g_Config.m_TcMiniVoteHud, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcMiniDebug, TCLocalize("Show position and angle (mini debug)"), &g_Config.m_TcMiniDebug, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcRenderCursorSpec, TCLocalize("Show your cursor when in free spectate"), &g_Config.m_TcRenderCursorSpec, &Column, RowSize);
@@ -1000,12 +997,12 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 	// 667client
 	if(ShowPart(TCLIENT_PART_VISUAL))
 	{
-		// ***** Weapon Panel ***** //
+		// ***** Modern Weapon Panel ***** //
 		Column.HSplitTop(SectionGap(), nullptr, &Column);
 		PartSectionBoxes.push_back(Column);
 		BeginSettingsSection(&PartSectionBoxes);
 		Column.HSplitTop(TitleHeight, &Label, &Column);
-		DoSettingsBlockTitle(&Label, ScLocalize("Weapon panel"), HeadlineFontSize);
+		DoSettingsBlockTitle(&Label, ScLocalize("Modern Weapon Panel"), HeadlineFontSize);
 		Column.HSplitTop(MarginSmall, nullptr, &Column);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScWeaponPanel, ScLocalize("Show the weapon panel"), &g_Config.m_ScWeaponPanel, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScWeaponPanelHideDefault, ScLocalize("Hide the default weapons and jumps"), &g_Config.m_ScWeaponPanelHideDefault, &Column, RowSize);
@@ -1013,6 +1010,31 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 		static CButtonContainer s_WeaponPanelHudEditorButton;
 		const bool WeaponPanelCanOpenHudEditor = g_Config.m_ScWeaponPanel && (Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK);
 		if(DoButton_Menu(&s_WeaponPanelHudEditorButton, TCLocalize("Open in HUD editor"), WeaponPanelCanOpenHudEditor ? 0 : 1, &Button) && WeaponPanelCanOpenHudEditor)
+		{
+			SetActive(false);
+			GameClient()->m_HudEditor.Activate();
+		}
+		Column.HSplitTop(MarginExtraSmall, nullptr, &Column);
+		EndSettingsSection(&Column);
+		PartSectionBoxes.back().h = Column.y - PartSectionBoxes.back().y;
+	}
+
+	if(ShowPart(TCLIENT_PART_VISUAL))
+	{
+		// ***** Modern Vote Panel ***** //
+		// the Cecen vote card for running votes, and the Call vote list in the ESC menu
+		Column.HSplitTop(SectionGap(), nullptr, &Column);
+		PartSectionBoxes.push_back(Column);
+		BeginSettingsSection(&PartSectionBoxes);
+		Column.HSplitTop(TitleHeight, &Label, &Column);
+		DoSettingsBlockTitle(&Label, ScLocalize("Modern Vote Panel"), HeadlineFontSize);
+		Column.HSplitTop(MarginSmall, nullptr, &Column);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVotePopup, ScLocalize("Modern Vote Pop-up"), &g_Config.m_ScModernVotePopup, &Column, RowSize);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVoteMenu, ScLocalize("Modern Vote Menu"), &g_Config.m_ScModernVoteMenu, &Column, RowSize);
+		Column.HSplitTop(RowSize, &Button, &Column);
+		static CButtonContainer s_VotePanelHudEditorButton;
+		const bool VotePanelCanOpenHudEditor = Client()->State() == IClient::STATE_ONLINE || Client()->State() == IClient::STATE_DEMOPLAYBACK;
+		if(DoButton_Menu(&s_VotePanelHudEditorButton, TCLocalize("Open in HUD editor"), VotePanelCanOpenHudEditor ? 0 : 1, &Button) && VotePanelCanOpenHudEditor)
 		{
 			SetActive(false);
 			GameClient()->m_HudEditor.Activate();

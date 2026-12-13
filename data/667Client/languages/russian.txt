@@ -6245,3 +6245,11 @@ name1, name2
 [667Client]
 Modern Vote Pop-up
 == Современное окно голосования
+
+[667Client]
+Modern Weapon Panel
+== Современная панель оружия
+
+[667Client]
+Modern Vote Panel
+== Современная панель голосования
