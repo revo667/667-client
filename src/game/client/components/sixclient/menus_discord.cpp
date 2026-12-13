@@ -254,13 +254,13 @@ void CMenus::RenderSettingsSixClientDiscord(CUIRect &Column)
 	const int PreviewPlayers = Online ? GameClient()->m_Snap.m_NumPlayers : 12;
 
 	const int PreviewPage = (int)((time_get() / (time_freq() * 8)) % std::max(1, SixClientCountDiscordTeammatePages(vpPreviewTeammates.data(), (int)vpPreviewTeammates.size())));
-	char aPreviewTeamLabel[32];
+	char aPreviewTeamLabel[32] = "";
 	if(PreviewRealTeam)
 		str_format(aPreviewTeamLabel, sizeof(aPreviewTeamLabel), "Team %d", PreviewTeam);
-	else if(PreviewTeam <= 0 && PreviewPlayers > 3)
-		str_copy(aPreviewTeamLabel, "Team 0");
-	else
+	else if(PreviewTeam > 0)
 		str_copy(aPreviewTeamLabel, "Solo");
+	else if(PreviewPlayers > 3)
+		str_copy(aPreviewTeamLabel, "Team 0");
 	char aPreviewTeammates[128] = "";
 	if(PreviewRealTeam)
 		SixClientFormatDiscordTeammatePage(aPreviewTeammates, sizeof(aPreviewTeammates), PreviewTeam, vpPreviewTeammates.data(), (int)vpPreviewTeammates.size(), PreviewPage, false);

@@ -906,7 +906,13 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 					TextRender()->SetFontPreset(EFontPreset::DEFAULT_FONT);
 					FriendRoom = HeartGap + Player.m_FriendMark.Width();
 				}
-				const float NameMaxWidth = std::max(NameLength - (NameTextOffset - NameOffset) - FriendRoom - (pMusic ? SpotifySize + SpotifyGap : 0.0f), 0.0f);
+				// the badges the player wears, after the name
+				const unsigned WornBadges = GameClient()->m_ClientIndicator.BadgesInGame(pInfo->m_ClientId);
+				const float BadgeSize = FontSize * 0.85f;
+				const float BadgeGap = FontSize * 0.3f;
+				const float BadgesW = WornBadges ? CecenSocial::RenderBadges(Ui(), WornBadges, 0.0f, 0.0f, BadgeSize, true) : 0.0f;
+				const float BadgesRoom = BadgesW > 0.0f ? BadgeGap + BadgesW : 0.0f;
+				const float NameMaxWidth = std::max(NameLength - (NameTextOffset - NameOffset) - FriendRoom - BadgesRoom - (pMusic ? SpotifySize + SpotifyGap : 0.0f), 0.0f);
 				Player.m_Name.Update(TextRender(), aBuf, FontSize, NameMaxWidth, TEXTFLAG_RENDER | TEXTFLAG_ELLIPSIS_AT_END);
 				// 667client: a Cecen Client player's title sits under the name in a smaller line
 				const SCecenLook *pLook = g_Config.m_ScShowTitles ? GameClient()->m_ClientIndicator.LookInGame(pInfo->m_ClientId) : nullptr;
@@ -922,10 +928,18 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 				}
 				if(Friend)
 					Player.m_FriendMark.Render(TextRender(), vec2(NameTextOffset + Player.m_Name.Width() + HeartGap, TextY + NameShift + (FontSize - HeartSize) * 0.5f), ColorRGBA(1.0f, 0.3f, 0.35f, TextColor.a));
+				if(BadgesW > 0.0f)
+				{
+					const float BadgesX = NameTextOffset + Player.m_Name.Width() + FriendRoom + BadgeGap;
+					const float BadgesY = Row.y + (Row.h - BadgeSize) / 2.0f + NameShift;
+					CecenSocial::RenderBadges(Ui(), WornBadges, BadgesX, BadgesY, BadgeSize);
+					if(m_MouseUnlocked)
+						CecenSocial::BadgeTooltips(Ui(), WornBadges, BadgesX, BadgesY, BadgeSize);
+				}
 				if(pMusic)
 				{
 					const bool Listening = GameClient()->m_ClientIndicator.IsListeningTo(ClientData.m_aName);
-					const CUIRect SpotifyRect = {NameTextOffset + Player.m_Name.Width() + FriendRoom + SpotifyGap, Row.y + (Row.h - SpotifySize) / 2.0f, SpotifySize, SpotifySize};
+					const CUIRect SpotifyRect = {NameTextOffset + Player.m_Name.Width() + FriendRoom + BadgesRoom + SpotifyGap, Row.y + (Row.h - SpotifySize) / 2.0f, SpotifySize, SpotifySize};
 					GameClient()->m_ClientIndicator.RenderSpotifyIcon(SpotifyRect.x, SpotifyRect.y, SpotifyRect.w, (pMusic->m_Playing || Listening ? 1.0f : 0.5f) * TextColor.a);
 					if(m_MouseUnlocked)
 					{

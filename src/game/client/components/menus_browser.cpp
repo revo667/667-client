@@ -738,6 +738,7 @@ void CMenus::RenderServerbrowserStatusBox(CUIRect StatusBox, bool WasListboxItem
 
 			SMenuButtonProperties Props;
 			Props.m_HintRequiresStringCheck = true;
+			Props.m_HintCanChangePositionOrSize = true; // 667client
 			Props.m_UseIconFont = true;
 
 			static CButtonContainer s_RefreshButton;
@@ -754,6 +755,8 @@ void CMenus::RenderServerbrowserStatusBox(CUIRect StatusBox, bool WasListboxItem
 			SMenuButtonProperties Props;
 			Props.m_UseIconFont = true;
 			Props.m_Color = ColorRGBA(0.5f, 1.0f, 0.5f, 0.5f);
+			// 667client: the in-game browser puts it lower than the main menu one, so the cached quad must follow
+			Props.m_HintCanChangePositionOrSize = true;
 
 			static CButtonContainer s_ConnectButton;
 			if(Ui()->DoButton_Menu(m_ConnectButton, &s_ConnectButton, ConnectLabelFunc, &ButtonConnect, Props) || WasListboxItemActivated || (!Ui()->IsPopupOpen() && Ui()->ConsumeHotkey(CUi::HOTKEY_ENTER)))

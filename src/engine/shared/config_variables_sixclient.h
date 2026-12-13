@@ -22,6 +22,7 @@ MACRO_CONFIG_STR(ScTitlesUnlocked, sc_titles_unlocked, 1024, "", CFGFLAG_CLIENT 
 MACRO_CONFIG_INT(ScClipOnFinish, sc_clip_on_finish, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Save a clip a moment after you finish a race (needs cl_replays)")
 MACRO_CONFIG_INT(ScClipFinishDelay, sc_clip_finish_delay, 2, 0, 10, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Seconds after the finish the clip keeps going")
 MACRO_CONFIG_STR(ScTitlesCustomSeen, sc_titles_custom_seen, 768, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Custom titles an admin gave you that you were told about, comma separated")
+MACRO_CONFIG_INT(ScBadgeCecen, sc_badge_cecen, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Wear the Cecen badge every player has, next to your name for every Cecen Client player")
 MACRO_CONFIG_STR(ScBadgesHidden, sc_badges_hidden, 128, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Badges an admin gave you that you took off on the Badges page, comma separated")
 MACRO_CONFIG_STR(ScBadgesSeen, sc_badges_seen, 128, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "Badges an admin gave you that you were told about, comma separated")
 MACRO_CONFIG_STR(ScLookTitle, sc_look_title, 24, "", CFGFLAG_CLIENT | CFGFLAG_SAVE, "The earned title shown under your name in tab for other Cecen Client players")

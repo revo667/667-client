@@ -624,15 +624,15 @@ class CDiscord : public IDiscord
 		}
 
 		const std::vector<const char *> vpTeammates = TeammatePtrs();
-		// {team}: alone in a team is Solo; without a team it is Team 0 once more than three play
-		// on the server, so it does not read Solo on a full server
-		char aTeamLabel[32];
+		// {team}: Team N in a team with others, Solo alone in a team; without a team it is Team 0
+		// once more than three play on the server and nothing below that
+		char aTeamLabel[32] = "";
 		if(m_InGame && InRealTeam())
 			str_format(aTeamLabel, sizeof(aTeamLabel), "Team %d", m_Team);
-		else if(m_InGame && m_Team <= 0 && m_NumPlayers > 3)
-			str_copy(aTeamLabel, "Team 0");
-		else
+		else if(m_InGame && m_Team > 0)
 			str_copy(aTeamLabel, "Solo");
+		else if(m_InGame && m_NumPlayers > 3)
+			str_copy(aTeamLabel, "Team 0");
 		// {teammates}: the whole team with your own name, "revo667, r4she, cylose"
 		char aTeammatesPage[128] = "";
 		char aTeammatesFull[128] = "";
