@@ -4368,11 +4368,12 @@ void CClient::SaveReplay(const int Length, const char *pFilename)
 		{
 			char aTimestamp[20];
 			str_timestamp(aTimestamp, sizeof(aTimestamp));
-			str_format(aFilename, sizeof(aFilename), "demos/replays/%s_%s_(replay).demo", GameClient()->Map()->BaseName(), aTimestamp);
+			// 667client: saved replays are Cecen Instant Clips; the recording they are cut from stays in demos/replays
+			str_format(aFilename, sizeof(aFilename), "demos/Cecen Instant Clips/%s_%s_(replay).demo", GameClient()->Map()->BaseName(), aTimestamp);
 		}
 		else
 		{
-			str_format(aFilename, sizeof(aFilename), "demos/replays/%s.demo", pFilename);
+			str_format(aFilename, sizeof(aFilename), "demos/Cecen Instant Clips/%s.demo", pFilename); // 667client
 			IOHANDLE Handle = m_pStorage->OpenFile(aFilename, IOFLAG_WRITE, IStorage::TYPE_SAVE);
 			if(!Handle)
 			{
