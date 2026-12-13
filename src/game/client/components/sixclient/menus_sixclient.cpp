@@ -67,6 +67,7 @@ namespace
 		SC_LEGACY_FEATURE(ScUiSurfaceOpacity, "sc_ui_surface_opacity"),
 		SC_LEGACY_FEATURE(ScUiLiquidGlass, "sc_ui_liquid_glass"),
 		SC_LEGACY_FEATURE(ScUiPillButtons, "sc_ui_pill_buttons"),
+		SC_LEGACY_FEATURE(ScModernVoteMenu, "sc_modern_vote_menu"),
 		SC_LEGACY_FEATURE(ScChatMessageActions, "sc_chat_message_actions"),
 		SC_LEGACY_FEATURE(ScNotifySavesOnMap, "sc_notify_saves_on_map"),
 		SC_LEGACY_FEATURE(ScShowSpectatorNames, "sc_show_spectator_names"),
@@ -2870,7 +2871,7 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		const float StyleBlockHeight = LineSize +
 					       5.0f * (MarginSmall * 3.0f + LineSize + CardRowHeight) +
 					       MarginSmall + LineSize +
-					       3.0f * (MarginSmall + LineSize) + GlassExpanded;
+					       4.0f * (MarginSmall + LineSize) + GlassExpanded;
 
 		MainView.HSplitTop(10.0f, nullptr, &MainView);
 		CUIRect StyleBlock;
@@ -2993,6 +2994,9 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
 		StyleBlock.HSplitTop(LineSize, &Content, &StyleBlock);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiPillButtons, ScLocalize("Pill buttons"), &g_Config.m_ScUiPillButtons, &Content, LineSize);
+		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
+		StyleBlock.HSplitTop(LineSize, &Content, &StyleBlock);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVoteMenu, ScLocalize("Modern Vote Menu"), &g_Config.m_ScModernVoteMenu, &Content, LineSize);
 		StyleBlock.HSplitTop(MarginSmall, nullptr, &StyleBlock);
 		StyleBlock.HSplitTop(LineSize, &Content, &StyleBlock);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScUiThemes, ScLocalize("Enable custom UI colors"), &g_Config.m_ScUiThemes, &Content, LineSize);
@@ -4545,7 +4549,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 	const float RightColumnStartY = RightColumn.y;
 
 	static CSixClientColumnSplit s_InputsColumns;
-	s_InputsColumns.Begin(5, 2, MarginBetweenViews);
+	s_InputsColumns.Begin(8, 2, MarginBetweenViews);
 	int GameplayBlockIndex = 0;
 	const auto NextGameplayBlock = [&](float Height) {
 		const int Index = GameplayBlockIndex++;
@@ -4869,6 +4873,65 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		TextRender()->TextColor(TextRender()->DefaultTextColor());
 	}
 
+	// 667client: the Responsive input profile, its options apply while it is on and your own values come back when it is off
+	{
+		const bool ProfileOn = g_Config.m_ScResponsiveInput != 0;
+		const float DescriptionH = LineSize;
+		const float OptionsTarget = 3.0f * (MarginSmall + LineSize) + (InputDebounceBlocked ? MarginSmall + LineSize : 0.0f);
+		const float OptionsH = SC_MODULE_REVEAL(ProfileOn, OptionsTarget, Client()->RenderFrameTime());
+		CUIRect ProfileBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + DescriptionH + OptionsH);
+		CUIRect ProfileBg = ProfileBlock;
+		ProfileBg.w += BlockPadding;
+		ProfileBg.h += BlockPadding;
+		ProfileBg.x -= BlockPadding * 0.5f;
+		ProfileBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&ProfileBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScResponsiveInput, &ProfileBg);
+
+		ProfileBlock.HSplitTop(LineSize, &Label, &ProfileBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("Responsive input profile"), HeadlineFontSize);
+		ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+		ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveInput, ScLocalize("Enable"), &g_Config.m_ScResponsiveInput, &Content, LineSize);
+		ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+		ProfileBlock.HSplitTop(DescriptionH, &Label, &ProfileBlock);
+		{
+			SLabelProperties Props;
+			Props.m_MaxWidth = Label.w;
+			Props.m_EllipsisAtEnd = true;
+			TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+			Ui()->DoLabel(&Label, ScLocalize("Custom response profile; turning it off restores your saved base settings."), FontSize * 0.85f, TEXTALIGN_ML, Props);
+			TextRender()->TextColor(TextRender()->DefaultTextColor());
+		}
+		if(OptionsH > 0.5f)
+		{
+			CUIRect Visible = ProfileBlock;
+			Visible.h = OptionsH;
+			Ui()->ClipEnable(&Visible);
+			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
+			Ui()->DoToolTip(&g_Config.m_ScResponsiveLinear, &Content, ScLocalize("Draws your tee with straight blending between ticks, without the easing curves of 667 input (jump ease) and Best input."));
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveLinear, ScLocalize("Linear visual interpolation"), &g_Config.m_ScResponsiveLinear, &Content, LineSize);
+			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
+			Ui()->DoToolTip(&g_Config.m_ScResponsivePreserve, &Content, ScLocalize("Turns on Input Debounce: presses shorter than one game tick (20 ms) still reach the server."));
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsivePreserve, ScLocalize("Preserve short button presses"), &g_Config.m_ScResponsivePreserve, &Content, LineSize);
+			if(InputDebounceBlocked)
+			{
+				ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+				ProfileBlock.HSplitTop(LineSize, &Label, &ProfileBlock);
+				TextRender()->TextColor(1.0f, 0.4f, 0.4f, 1.0f);
+				Ui()->DoLabel(&Label, ScLocalize("Looks like you're on a server where this feature is forbidden"), FontSize * 0.85f, TEXTALIGN_ML);
+				TextRender()->TextColor(TextRender()->DefaultTextColor());
+			}
+			ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
+			ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
+			Ui()->DoToolTip(&g_Config.m_ScResponsiveSmooth, &Content, ScLocalize("When the server moves your tee a little against the prediction, the difference fades out over about 45 ms instead of snapping. Big corrections still snap. 667 input uses its own correction smoothing."));
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveSmooth, ScLocalize("Smooth small prediction corrections (experimental)"), &g_Config.m_ScResponsiveSmooth, &Content, LineSize);
+			Ui()->ClipDisable();
+		}
+	}
+
 	const bool AutoMarginExpanded = g_Config.m_ScAutoMargin != 0;
 	const float AutoMarginHeaderHeight = LineSize + MarginSmall + LineSize;
 	const float AutoMarginExpandedTargetHeight = 3.0f * (MarginSmall + LineSize);
@@ -5032,10 +5095,52 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		}
 	}
 
+	// 667client: hook visual response, with a preview of the real hook (grey) and the one you see
+	{
+		const float PreviewH = 22.0f;
+		CUIRect HookBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + PreviewH + MarginSmall + LineSize);
+		CUIRect HookBg = HookBlock;
+		HookBg.w += BlockPadding;
+		HookBg.h += BlockPadding;
+		HookBg.x -= BlockPadding * 0.5f;
+		HookBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&HookBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_ScHookVisualResponse, &HookBg);
+
+		HookBlock.HSplitTop(LineSize, &Label, &HookBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("Hook visual response"), HeadlineFontSize);
+		HookBlock.HSplitTop(MarginSmall, nullptr, &HookBlock);
+		HookBlock.HSplitTop(LineSize, &Button, &HookBlock);
+		Ui()->DoScrollbarOption(&g_Config.m_ScHookVisualResponse, &g_Config.m_ScHookVisualResponse, &Button, ScLocalize("Scale"), 100, 300, &CUi::ms_LinearScrollbarScale, 0u, "%");
+		Ui()->DoToolTip(&g_Config.m_ScHookVisualResponse, &Button, ScLocalize("Your flying hook is drawn this much further along its way, never past the first wall. Only what you see changes: the hook still grabs when the server says so. 100% is off."));
+
+		CUIRect Preview;
+		HookBlock.HSplitTop(MarginSmall, nullptr, &HookBlock);
+		HookBlock.HSplitTop(PreviewH, &Preview, &HookBlock);
+		Preview.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.22f), IGraphics::CORNER_ALL, 6.0f);
+		Preview.Margin(9.0f, &Preview);
+		Preview.HMargin((Preview.h - 4.0f) / 2.0f, &Preview);
+		Preview.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.08f), IGraphics::CORNER_ALL, 2.0f);
+		// one throw slowed down: it flies out, stays a moment and starts again
+		const float Cycle = std::fmod(Client()->LocalTime(), 1.6f);
+		const float Real = std::clamp(Cycle / 0.9f, 0.0f, 1.0f);
+		const float Shown = std::min(1.0f, Real * g_Config.m_ScHookVisualResponse / 100.0f);
+		const CUIRect ShownBar = {Preview.x, Preview.y, Preview.w * Shown, Preview.h};
+		ShownBar.Draw(SixClientUiTheme::CecenUiAccent(0.85f), IGraphics::CORNER_ALL, 2.0f);
+		const CUIRect RealMark = {Preview.x + Preview.w * Real - 1.0f, Preview.y - 3.0f, 2.0f, Preview.h + 6.0f};
+		RealMark.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.75f), IGraphics::CORNER_ALL, 1.0f);
+
+		HookBlock.HSplitTop(MarginSmall, nullptr, &HookBlock);
+		HookBlock.HSplitTop(LineSize, &Label, &HookBlock);
+		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+		Ui()->DoLabel(&Label, ScLocalize("Bar: the hook you see, line: where it really is"), FontSize * 0.85f, TEXTALIGN_ML);
+		TextRender()->TextColor(TextRender()->DefaultTextColor());
+	}
+
 	// the TClient anti latency options live here since they are about how inputs are predicted
-	const char *apLatencyTitles[] = {TCLocalize("Anti Latency Tools"), TCLocalize("Anti Ping Smoothing")};
-	const void *apLatencyIds[] = {&g_Config.m_TcRemoveAnti, &g_Config.m_TcAntiPingImproved};
-	for(int LatencyBlock = 0; LatencyBlock < 2; ++LatencyBlock)
+	const char *apLatencyTitles[] = {TCLocalize("Anti Latency Tools")};
+	const void *apLatencyIds[] = {&g_Config.m_TcRemoveAnti};
+	for(int LatencyBlock = 0; LatencyBlock < 1; ++LatencyBlock)
 	{
 		CUIRect Block = NextGameplayBlock(LineSize + MarginSmall + TClientAntiLatencyHeight(LatencyBlock));
 		CUIRect BlockBg = Block;
@@ -5050,6 +5155,81 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		DoSettingsBlockTitle(&Label, apLatencyTitles[LatencyBlock], HeadlineFontSize);
 		Block.HSplitTop(MarginSmall, nullptr, &Block);
 		RenderTClientAntiLatency(LatencyBlock, Block);
+	}
+
+	// 667client: AntiPing smoothing, DDNet's smoothing of other tees or TClient's newer one
+	{
+		const bool SmoothOn = g_Config.m_ClAntiPingSmooth || g_Config.m_TcAntiPingImproved;
+		const bool Improved = g_Config.m_TcAntiPingImproved != 0;
+		const float DescriptionH = 2.0f * FontSize * 0.85f * 1.35f;
+		const float OptionsTarget = (MarginSmall + LineSize) + (Improved ? 3.0f * (MarginSmall + LineSize) : 0.0f);
+		const float OptionsH = SC_MODULE_REVEAL(SmoothOn, OptionsTarget, Client()->RenderFrameTime());
+		CUIRect SmoothBlock = NextGameplayBlock(LineSize + MarginSmall + LineSize + MarginSmall + DescriptionH + OptionsH);
+		CUIRect SmoothBg = SmoothBlock;
+		SmoothBg.w += BlockPadding;
+		SmoothBg.h += BlockPadding;
+		SmoothBg.x -= BlockPadding * 0.5f;
+		SmoothBg.y -= BlockPadding * 0.5f;
+		SixClientUiTheme::DrawUiBlock(&SmoothBg, IGraphics::CORNER_ALL, 10.0f);
+		SixClientSettingsSearch::DrawBlockHighlight(&g_Config.m_TcAntiPingImproved, &SmoothBg);
+
+		SmoothBlock.HSplitTop(LineSize, &Label, &SmoothBlock);
+		DoSettingsBlockTitle(&Label, ScLocalize("AntiPing smoothing"), HeadlineFontSize);
+		SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+		SmoothBlock.HSplitTop(LineSize, &Content, &SmoothBlock);
+		static CButtonContainer s_AntiPingSmoothButton;
+		if(DoButton_CheckBox(&s_AntiPingSmoothButton, ScLocalize("Enable"), SmoothOn, &Content))
+		{
+			if(SmoothOn)
+			{
+				g_Config.m_ClAntiPingSmooth = 0;
+				g_Config.m_TcAntiPingImproved = 0;
+			}
+			else
+			{
+				// smoothing works on predicted tees, so antiping comes on with it
+				g_Config.m_ClAntiPingSmooth = 1;
+				g_Config.m_ClAntiPing = 1;
+			}
+		}
+		Ui()->DoToolTip(&s_AntiPingSmoothButton, &Content, ScLocalize("Also turns on antiping (cl_antiping), which it needs."));
+		SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+		SmoothBlock.HSplitTop(DescriptionH, &Label, &SmoothBlock);
+		{
+			SLabelProperties Props;
+			Props.m_MaxWidth = Label.w;
+			TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
+			Ui()->DoLabel(&Label, ScLocalize("High ping makes remote tees arrive in delayed position updates. Their movement can look like short jumps, which makes close touches and precise positioning harder to read."), FontSize * 0.85f, TEXTALIGN_TL, Props);
+			TextRender()->TextColor(TextRender()->DefaultTextColor());
+		}
+		if(OptionsH > 0.5f)
+		{
+			CUIRect Visible = SmoothBlock;
+			Visible.h = OptionsH;
+			Ui()->ClipEnable(&Visible);
+			SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+			SmoothBlock.HSplitTop(LineSize, &Content, &SmoothBlock);
+			static CButtonContainer s_ImprovedButton;
+			if(DoButton_CheckBox(&s_ImprovedButton, TCLocalize("Use new smoothing algorithm"), Improved, &Content))
+			{
+				// the two algorithms don't work together
+				g_Config.m_TcAntiPingImproved = Improved ? 0 : 1;
+				g_Config.m_ClAntiPingSmooth = Improved ? 1 : 0;
+			}
+			if(Improved)
+			{
+				SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+				SmoothBlock.HSplitTop(LineSize, &Content, &SmoothBlock);
+				DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcAntiPingStableDirection, TCLocalize("Optimistic prediction in stable direction"), &g_Config.m_TcAntiPingStableDirection, &Content, LineSize);
+				SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+				SmoothBlock.HSplitTop(LineSize, &Content, &SmoothBlock);
+				DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcAntiPingNegativeBuffer, TCLocalize("Remember instability for longer"), &g_Config.m_TcAntiPingNegativeBuffer, &Content, LineSize);
+				SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
+				SmoothBlock.HSplitTop(LineSize, &Button, &SmoothBlock);
+				Ui()->DoScrollbarOption(&g_Config.m_TcAntiPingUncertaintyScale, &g_Config.m_TcAntiPingUncertaintyScale, &Button, TCLocalize("Uncertainty duration"), 50, 400, &CUi::ms_LinearScrollbarScale, CUi::SCROLLBAR_OPTION_NOCLAMPVALUE, "%");
+			}
+			Ui()->ClipDisable();
+		}
 	}
 
 	const float LeftColumnEndY = LeftColumn.y;

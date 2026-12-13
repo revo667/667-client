@@ -3332,6 +3332,7 @@ if(CLIENT)
     components/sixclient/client_indicator.cpp
     components/sixclient/client_indicator.h
     components/sixclient/menus_assets_market.cpp
+    components/sixclient/menus_callvote.cpp
     components/sixclient/menus_cecen_pages.cpp
     components/sixclient/menus_cecen_ui.cpp
     components/sixclient/menus_clips.cpp
@@ -3355,6 +3356,11 @@ if(CLIENT)
     components/sixclient/ui_theme/settings_nav.cpp
     components/sixclient/ui_theme/settings_nav.h
     components/sixclient/ui_theme/style.h
+    components/sixclient/responsive_input.cpp
+    components/sixclient/responsive_input.h
+    components/sixclient/vote_card.cpp
+    components/sixclient/vote_menu.cpp
+    components/sixclient/vote_menu.h
   )
   list(APPEND GAME_CLIENT ${GAME_CLIENT_PRIVATE})
   set_src(GAME_EDITOR GLOB_RECURSE src/game/editor

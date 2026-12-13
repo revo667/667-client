@@ -583,7 +583,26 @@ void CPlayers::RenderHook(
 		// 667client
 	}
 	else
+	{
 		HookPos = mix(vec2(Prev.m_HookX, Prev.m_HookY), vec2(Player.m_HookX, Player.m_HookY), Intra);
+		// 667client: hook visual response, your flying hook drawn further along its way, up to the first wall
+		const bool OwnHook = ClientId >= 0 && (ClientId == GameClient()->m_aLocalIds[0] || ClientId == GameClient()->m_aLocalIds[1]);
+		if(OwnHook && g_Config.m_ScHookVisualResponse > 100 && pPlayerChar->m_HookState == HOOK_FLYING && Client()->State() != IClient::STATE_DEMOPLAYBACK)
+		{
+			const vec2 Out = HookPos - Pos;
+			const float Flown = length(Out);
+			const float HookLength = GameClient()->m_aClients[ClientId].m_Predicted.m_Tuning.m_HookLength;
+			if(Flown > 0.0f && Flown < HookLength)
+			{
+				vec2 Ahead = Pos + Out / Flown * std::min(Flown * g_Config.m_ScHookVisualResponse / 100.0f, HookLength);
+				vec2 Wall;
+				if(Collision()->IntersectLine(HookPos, Ahead, &Wall, nullptr))
+					Ahead = Wall;
+				HookPos = Ahead;
+			}
+		}
+		// 667client
+	}
 
 	if((Pos.x < ScreenRect.m_TopLeft.x && HookPos.x < ScreenRect.m_TopLeft.x) ||
 		(Pos.x > ScreenRect.m_BottomRight.x && HookPos.x > ScreenRect.m_BottomRight.x) ||

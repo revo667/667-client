@@ -31,6 +31,7 @@
 #include "components/players.h"
 #include "components/race_demo.h"
 #include "components/scoreboard.h"
+#include <game/client/components/sixclient/responsive_input.h> // 667client
 #include "components/sixclient/inputs.h" // sixclient
 #include "components/skins.h"
 #include "components/skins7.h"
@@ -556,6 +557,7 @@ void CGameClient::OnInit()
 void CGameClient::OnUpdate()
 {
 	HandleLanguageChanged();
+	ResponsiveInput::Update(); // 667client
 
 	CUIElementBase::Init(Ui()); // update static pointer because game and editor use separate UI
 
@@ -3399,6 +3401,9 @@ void CGameClient::OnPredict()
 
 	// 667client
 	const bool LocalRespawning = CorrectionTick < m_aBetaIgnoreCorrectionsUntil[m_Snap.m_LocalClientId];
+	// 667client: the Responsive input profile fades small corrections out (667 input has its own)
+	if(ResponsiveInput::SmoothActive() && !SixMode && HadPredictionBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
+		ResponsiveInput::OnCorrection(PredictedBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[CorrectionSlot]);
 	if(HadPredictionBefore && !LocalRespawning && m_aClients[m_Snap.m_LocalClientId].m_aPredTick[CorrectionSlot] == CorrectionTick)
 	{
 		const float Correction = distance(PredictedBefore, m_aClients[m_Snap.m_LocalClientId].m_aPredPos[CorrectionSlot]);
@@ -5001,6 +5006,8 @@ void CGameClient::UpdateRenderedCharacters()
 			const vec2 RawPos = Pos;
 			if(m_SixInput.Active())
 				Pos = m_SixInput.Smooth(Pos, time_get(), Client()->GameTickSpeed());
+			else if(ResponsiveInput::SmoothActive())
+				Pos = ResponsiveInput::Smooth(Pos, time_get()); // 667client
 			if(m_FastInputLog.Active())
 			{
 				const int RegularTick = Client()->PredGameTick(g_Config.m_ClDummy);

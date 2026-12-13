@@ -610,6 +610,7 @@ protected:
 	void RenderServerControl(CUIRect MainView);
 	bool RenderServerControlKick(CUIRect MainView, bool FilterSpectators, bool UpdateScroll);
 	bool RenderServerControlServer(CUIRect MainView, bool UpdateScroll);
+	bool RenderCecenVoteOptions(CUIRect MainView, bool UpdateScroll); // 667client
 	void RenderIngameHint();
 
 	// found in menus_browser.cpp
@@ -1119,6 +1120,7 @@ private:
 	void ShowCecenProfile(const char *pName); // 667client: opens Cecen Social on this player's profile
 	void RenderCecenAdmin(CUIRect MainView); // 667client: the admin tab of Cecen Social
 	float RenderSocialCard(CUIRect View, const struct SSocialCard &Card, bool Own, bool Measure); // 667client
+	static CUi::EPopupMenuFunctionResult PopupFriendCard(void *pContext, CUIRect View, bool Active); // 667client: the card a click on a friend in Cecen Social opens
 	void RenderSettingsSixClientAssetsEditor(CUIRect MainView);
 	void RenderSettingsSixClientSensitivity(CUIRect MainView);
 	void RenderSixClientGameSkinEditor(CUIRect MainView);

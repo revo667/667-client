@@ -138,6 +138,7 @@
 	{"Surface opacity", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiSurfaceOpacity, nullptr},
 	{"Glass darkness", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiGlassOpacity, nullptr},
 	{"Pill buttons", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScUiPillButtons, nullptr},
+	{"Modern Vote Menu", SETTINGS_NAV_LEAF_SC_UI, "Menu style", &g_Config.m_ScModernVoteMenu, nullptr},
 	{"Cecen chat", SETTINGS_NAV_LEAF_SC_UI, "CECEN", &g_Config.m_ScChatModernStyle, nullptr},
 	{"Legacy mode", SETTINGS_NAV_LEAF_SC_UI, "CECEN", &g_Config.m_ScLegacyMode, nullptr},
 	{"Map preview in server list", SETTINGS_NAV_LEAF_SC_VISUALS, "Visuals QoL", &g_Config.m_ScServerMapPreview, nullptr},
@@ -201,6 +202,8 @@
 
 	{"Snap Tap", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScSnapTap, nullptr},
 	{"Zero delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScZeroDelay, nullptr},
+	{"Hook visual response", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScHookVisualResponse, nullptr},
+	{"Responsive input profile", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_ScResponsiveInput, nullptr},
 	{"Delay", SETTINGS_NAV_LEAF_SC_INPUTS, "Snap Tap", &g_Config.m_ScSnapTapDelay, &g_Config.m_ScSnapTap},
 
 	{"Gores mode", SETTINGS_NAV_LEAF_SC_GAMEPLAY, "Gameplay", &g_Config.m_ScGoresMode, nullptr},
@@ -299,7 +302,7 @@
 	{"Dont predict other players if you are frozen", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Latency Tools", &g_Config.m_TcUnpredOthersInFreeze, nullptr},
 	{"Adjust your prediction margin while frozen", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Latency Tools", &g_Config.m_TcPredMarginInFreeze, nullptr},
 
-	{"Anti Ping Smoothing", SETTINGS_NAV_LEAF_TC_LATENCY, "Anti Ping Smoothing", &g_Config.m_TcAntiPingImproved, nullptr},
+	{"AntiPing smoothing", SETTINGS_NAV_LEAF_SC_INPUTS, "Inputs", &g_Config.m_TcAntiPingImproved, nullptr},
 
 	{"Voting", SETTINGS_NAV_LEAF_TC_AUTOMATION, "Voting", &g_Config.m_TcAutoVoteWhenFar, nullptr},
 

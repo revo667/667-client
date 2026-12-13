@@ -21,6 +21,7 @@
 #include <generated/client_data.h>
 
 // 667client
+#include <game/client/components/sixclient/ui_theme/style.h>
 #include <game/client/components/sixclient/version.h>
 // 667client
 #include <game/client/gameclient.h>
@@ -111,7 +112,8 @@ void CMenusStart::RenderTextLogo(float CenterX, float Top, float Height, bool De
 	// 667client
 	const ColorRGBA White(1.0f, 1.0f, 1.0f, 1.0f);
 	DrawSpaced("CECEN", TitleSize, (Decorated ? 0.02f : -0.04f) * TitleSize, Top - Height * 0.04f, 0.0f, Decorated ? 0.8f : 0.62f, White);
-	const ColorRGBA SubTint = Decorated ? ColorRGBA(1.0f, 0.3f, 0.32f, 1.0f) : White;
+	// the red parts follow the UI accent color
+	const ColorRGBA SubTint = Decorated ? SixClientUiTheme::CecenUiAccentOr(ColorRGBA(1.0f, 0.3f, 0.32f)) : White;
 	const float SubWidth = DrawSpaced("CLIENT", SubSize, 0.6f * SubSize, Top + Height * 0.8f, 0.12f, Decorated ? 0.95f : 0.5f, SubTint);
 	if(Decorated && SubWidth > 0.0f)
 	{
@@ -119,7 +121,7 @@ void CMenusStart::RenderTextLogo(float CenterX, float Top, float Height, bool De
 		const float LineY = Top + Height * 0.8f + SubSize * 0.62f;
 		const float LineLength = Height * 0.55f * Progress;
 		const float LineGap = SubSize * 0.9f;
-		const ColorRGBA Solid(1.0f, 0.22f, 0.25f, 0.75f * Progress);
+		const ColorRGBA Solid = SixClientUiTheme::CecenUiAccentOr(ColorRGBA(1.0f, 0.22f, 0.25f), 0.75f * Progress);
 		const ColorRGBA Clear = Solid.WithAlpha(0.0f);
 		Graphics()->DrawRect4(CenterX - SubWidth * 0.5f - LineGap - LineLength, LineY, LineLength, 1.5f, Clear, Solid, Clear, Solid, IGraphics::CORNER_NONE, 0.0f);
 		Graphics()->DrawRect4(CenterX + SubWidth * 0.5f + LineGap, LineY, LineLength, 1.5f, Solid, Clear, Solid, Clear, IGraphics::CORNER_NONE, 0.0f);

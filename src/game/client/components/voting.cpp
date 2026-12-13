@@ -157,6 +157,10 @@ int CVoting::SecondsLeft() const
 
 CVoting::CVoting()
 {
+	// 667client
+	m_aPendingCaller[0] = '\0';
+	m_PendingCallerTime = 0;
+	// 667client
 	ClearOptions();
 	CVoting::OnReset();
 }
@@ -242,6 +246,7 @@ void CVoting::OnReset()
 	m_Yes = m_No = m_Pass = m_Total = 0;
 	m_Voted = 0;
 	m_ReceivingOptions = false;
+	m_aCaller[0] = '\0'; // 667client
 }
 
 void CVoting::OnConsoleInit()
@@ -261,6 +266,11 @@ void CVoting::OnMessage(int MsgType, void *pRawMsg)
 		OnReset();
 		if(pMsg->m_Timeout)
 		{
+			// 667client
+			if(m_aPendingCaller[0] && time() - m_PendingCallerTime < time_freq() * 3)
+				str_copy(m_aCaller, m_aPendingCaller);
+			m_aPendingCaller[0] = '\0';
+			// 667client
 			str_copy(m_aDescription, pMsg->m_pDescription);
 			str_copy(m_aReason, pMsg->m_pReason);
 			m_Opentime = time();
@@ -275,6 +285,14 @@ void CVoting::OnMessage(int MsgType, void *pRawMsg)
 			}
 		}
 	}
+	// 667client
+	else if(MsgType == NETMSGTYPE_SV_CHAT)
+	{
+		const CNetMsg_Sv_Chat *pMsg = (CNetMsg_Sv_Chat *)pRawMsg;
+		if(pMsg->m_ClientId < 0)
+			NoteCaller(pMsg->m_pMessage);
+	}
+	// 667client
 	else if(MsgType == NETMSGTYPE_SV_VOTESTATUS)
 	{
 		CNetMsg_Sv_VoteStatus *pMsg = (CNetMsg_Sv_VoteStatus *)pRawMsg;
@@ -343,7 +361,9 @@ void CVoting::Render(bool ForcePreview)
 	// 667client
 	if(!ForcePreview && !HudLayout::IsEnabled(HudLayout::MODULE_VOTES))
 		return;
-	if(!ForcePreview && ((!g_Config.m_ClShowVotesAfterVoting && !GameClient()->m_Scoreboard.IsActive() && TakenChoice()) || !IsVoting()))
+	// the Modern Vote Menu card stays as one line after you voted
+	const bool ModernCard = g_Config.m_ScModernVoteMenu && g_Config.m_TcMiniVoteHud <= 0;
+	if(!ForcePreview && ((!g_Config.m_ClShowVotesAfterVoting && !ModernCard && !GameClient()->m_Scoreboard.IsActive() && TakenChoice()) || !IsVoting()))
 		return;
 	const int Seconds = ForcePreview ? 12 : SecondsLeft();
 	if(!ForcePreview && Seconds < 0)
@@ -366,6 +386,11 @@ void CVoting::Render(bool ForcePreview)
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_VOTES, HudWidth, HudHeight);
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
 	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_VOTES);
+	if(g_Config.m_ScModernVoteMenu)
+	{
+		RenderModernCard(View, Scale, ModuleAlpha, ForcePreview);
+		return;
+	}
 	const int Corners = HudLayout::BackgroundCorners(IGraphics::CORNER_ALL, View.x, View.y, View.w, View.h, HudWidth, HudHeight);
 	View.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.4f * ModuleAlpha), Corners, 3.0f * Scale);
 	View.Margin(3.0f * Scale, &View);
@@ -433,6 +458,11 @@ CUIRect CVoting::GetHudRect(float HudWidth, float HudHeight, bool ForcePreview) 
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
 	const bool Mini = g_Config.m_TcMiniVoteHud > 0;
 	CUIRect Rect = {Layout.m_X, Layout.m_Y, (Mini ? 70.0f : 120.0f) * Scale, (Mini ? 35.0f : 38.0f) * Scale};
+	if(!Mini && g_Config.m_ScModernVoteMenu)
+	{
+		Rect.w = ModernCardWidth(Scale);
+		Rect.h = ModernCardHeight(Scale, ForcePreview);
+	}
 	Rect.x = std::clamp(Rect.x, 0.0f, std::max(0.0f, HudWidth - Rect.w));
 	Rect.y = std::clamp(Rect.y, 0.0f, std::max(0.0f, HudHeight - Rect.h));
 	if(!ForcePreview)
