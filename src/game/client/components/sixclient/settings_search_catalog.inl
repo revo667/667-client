@@ -338,6 +338,7 @@
 
 	{"Finish Name", SETTINGS_NAV_LEAF_TC_AUTOMATION, "Finish Name", &g_Config.m_TcChangeNameNearFinish, nullptr},
 
+	{"Modern Vote Pop-up", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_ScModernVotePopup, nullptr},
 	{"Show mini vote HUD", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcMiniVoteHud, nullptr},
 	{"Show position and angle (mini debug)", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcMiniDebug, nullptr},
 	{"Show your cursor when in free spectate", SETTINGS_NAV_LEAF_TC_SETTINGS, "HUD", &g_Config.m_TcRenderCursorSpec, nullptr},

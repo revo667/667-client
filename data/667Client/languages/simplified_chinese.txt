@@ -6106,3 +6106,79 @@ Show teammates
 [667Client]
 Show teammates (rotates when more than 3)
 == 显示队友（超过 3 人时轮换显示）
+
+[667Client]
+Disabled
+== 已禁用
+
+[667Client]
+%d of %d unlocked
+== 已解锁 %d/%d
+
+[667Client]
+%d worn
+== 已佩戴 %d 个
+
+[667Client]
+Unlocked
+== 已解锁
+
+[667Client]
+Default badge
+== 默认徽章
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== 每位 Cecen Client 玩家都有这个徽章：两个相互穿插的 C。
+
+[667Client]
+Everyone
+== 所有人
+
+[667Client]
+VIP badges
+== VIP 徽章
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== 由 Cecen 团队授予。你拥有的徽章可以同时佩戴任意多个。
+
+[667Client]
+Take off
+== 取下
+
+[667Client]
+Wear
+== 佩戴
+
+[667Client]
+Only VIP
+== 仅限 VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== 你佩戴的徽章会显示在计分板和 Cecen Social 名片上你的名字旁边，所有 Cecen Client 玩家都能看到。
+
+[667Client]
+Live, with the menu's own frames
+== 实时，包含菜单本身的帧
+
+[667Client]
+Join messages
+== 加入消息
+
+[667Client]
+Hide join messages of
+== 隐藏这些玩家的加入消息
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== 用逗号分隔名字。这些玩家的加入和离开消息不会显示在聊天中。
+
+[667Client]
+name1, name2
+== 名字1, 名字2
+
+[667Client]
+Modern Vote Pop-up
+== 现代投票弹窗

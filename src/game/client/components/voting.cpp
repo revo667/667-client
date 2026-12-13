@@ -362,7 +362,7 @@ void CVoting::Render(bool ForcePreview)
 	if(!ForcePreview && !HudLayout::IsEnabled(HudLayout::MODULE_VOTES))
 		return;
 	// the Modern Vote Menu card stays as one line after you voted
-	const bool ModernCard = g_Config.m_ScModernVoteMenu && g_Config.m_TcMiniVoteHud <= 0;
+	const bool ModernCard = g_Config.m_ScModernVotePopup && g_Config.m_TcMiniVoteHud <= 0;
 	if(!ForcePreview && ((!g_Config.m_ClShowVotesAfterVoting && !ModernCard && !GameClient()->m_Scoreboard.IsActive() && TakenChoice()) || !IsVoting()))
 		return;
 	const int Seconds = ForcePreview ? 12 : SecondsLeft();
@@ -386,7 +386,7 @@ void CVoting::Render(bool ForcePreview)
 	const auto Layout = HudLayout::Get(HudLayout::MODULE_VOTES, HudWidth, HudHeight);
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
 	const float ModuleAlpha = HudLayout::AlphaFactor(HudLayout::MODULE_VOTES);
-	if(g_Config.m_ScModernVoteMenu)
+	if(g_Config.m_ScModernVotePopup)
 	{
 		RenderModernCard(View, Scale, ModuleAlpha, ForcePreview);
 		return;
@@ -458,7 +458,7 @@ CUIRect CVoting::GetHudRect(float HudWidth, float HudHeight, bool ForcePreview) 
 	const float Scale = std::clamp(Layout.m_Scale / 100.0f, 0.25f, 3.0f);
 	const bool Mini = g_Config.m_TcMiniVoteHud > 0;
 	CUIRect Rect = {Layout.m_X, Layout.m_Y, (Mini ? 70.0f : 120.0f) * Scale, (Mini ? 35.0f : 38.0f) * Scale};
-	if(!Mini && g_Config.m_ScModernVoteMenu)
+	if(!Mini && g_Config.m_ScModernVotePopup)
 	{
 		Rect.w = ModernCardWidth(Scale);
 		Rect.h = ModernCardHeight(Scale, ForcePreview);

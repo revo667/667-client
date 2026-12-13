@@ -3415,7 +3415,7 @@ void CMenus::RenderSettingsSixClientUi(CUIRect MainView)
 			Content.VSplitRight(*apEnable[Elem] ? ColorPickerLineSize : 0.0f, &CheckArea, &ColorPicker);
 			CUIRect CheckLine = CheckArea;
 			CheckLine.HMargin((CheckArea.h - LineSize) * 0.5f, &CheckLine);
-			DoButton_CheckBoxAutoVMarginAndSet(apEnable[Elem], ScLocalize("Enable"), apEnable[Elem], &CheckLine, LineSize);
+			DoButton_CheckBoxAutoVMarginAndSet(apEnable[Elem], (*(apEnable[Elem]) ? ScLocalize("Enabled") : ScLocalize("Disabled")), apEnable[Elem], &CheckLine, LineSize);
 			if(*apEnable[Elem])
 			{
 				DoButton_ColorPicker(&ColorPicker, apColor[Elem], true, aDefaults[Elem], true);
@@ -4880,7 +4880,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		DoSettingsBlockTitle(&Label, ScLocalize("Responsive input profile"), HeadlineFontSize);
 		ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
 		ProfileBlock.HSplitTop(LineSize, &Content, &ProfileBlock);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveInput, ScLocalize("Enable"), &g_Config.m_ScResponsiveInput, &Content, LineSize);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScResponsiveInput, (g_Config.m_ScResponsiveInput ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScResponsiveInput, &Content, LineSize);
 		ProfileBlock.HSplitTop(MarginSmall, nullptr, &ProfileBlock);
 		ProfileBlock.HSplitTop(DescriptionH, &Label, &ProfileBlock);
 		{
@@ -4942,7 +4942,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 
 	AutoMarginBlock.HSplitTop(LineSize, &Content, &AutoMarginBlock);
 	Ui()->DoToolTip(&g_Config.m_ScAutoMargin, &Content, ScLocalize("Sets the DDNet prediction margin from your connection: the server tells the client how early each input arrived, and the margin follows how much that changes. It rises at once when your connection gets worse and comes down slowly when it is stable again. Your old margin comes back when you turn it off."));
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoMargin, ScLocalize("Enable"), &g_Config.m_ScAutoMargin, &Content, LineSize);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScAutoMargin, (g_Config.m_ScAutoMargin ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScAutoMargin, &Content, LineSize);
 
 	if(AutoMarginExpandedHeight > 0.5f)
 	{
@@ -5006,7 +5006,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 	SnapTapBlock.HSplitTop(MarginSmall, nullptr, &SnapTapBlock);
 
 	SnapTapBlock.HSplitTop(LineSize, &Content, &SnapTapBlock);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScSnapTap, ScLocalize("Enable"), &g_Config.m_ScSnapTap, &Content, LineSize);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScSnapTap, (g_Config.m_ScSnapTap ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScSnapTap, &Content, LineSize);
 
 	if(SnapTapExpandedHeight > 0.5f)
 	{
@@ -5067,7 +5067,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		DoSettingsBlockTitle(&Label, ScLocalize("Zero delay"), HeadlineFontSize);
 		ZeroDelayBlock.HSplitTop(MarginSmall, nullptr, &ZeroDelayBlock);
 		ZeroDelayBlock.HSplitTop(LineSize, &Content, &ZeroDelayBlock);
-		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScZeroDelay, ScLocalize("Enable"), &g_Config.m_ScZeroDelay, &Content, LineSize);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScZeroDelay, (g_Config.m_ScZeroDelay ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScZeroDelay, &Content, LineSize);
 		ZeroDelayBlock.HSplitTop(MarginSmall, nullptr, &ZeroDelayBlock);
 		ZeroDelayBlock.HSplitTop(LineSize, &Label, &ZeroDelayBlock);
 		TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.55f);
@@ -5166,7 +5166,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		SmoothBlock.HSplitTop(MarginSmall, nullptr, &SmoothBlock);
 		SmoothBlock.HSplitTop(LineSize, &Content, &SmoothBlock);
 		static CButtonContainer s_AntiPingSmoothButton;
-		if(DoButton_CheckBox(&s_AntiPingSmoothButton, ScLocalize("Enable"), SmoothOn, &Content))
+		if(DoButton_CheckBox(&s_AntiPingSmoothButton, (SmoothOn ? ScLocalize("Enabled") : ScLocalize("Disabled")), SmoothOn, &Content))
 		{
 			if(SmoothOn)
 			{
@@ -5337,7 +5337,7 @@ namespace
 	}
 }
 
-// 667client: in game every frame drawn with the menu closed is sampled
+// 667client: every frame is sampled, with the menu open too, so the page's numbers stay live
 static bool PerformanceStatsInGame(IClient *pClient)
 {
 	return pClient->State() == IClient::STATE_ONLINE || pClient->State() == IClient::STATE_DEMOPLAYBACK;
@@ -5345,7 +5345,7 @@ static bool PerformanceStatsInGame(IClient *pClient)
 
 void CMenus::SamplePerformanceStats()
 {
-	if(!IsActive() && PerformanceStatsInGame(Client()) && !GameClient()->m_AimTrainer.IsActive())
+	if(!GameClient()->m_AimTrainer.IsActive())
 		gs_PerformanceStats.Sample(Client()->RenderFrameTime());
 }
 
@@ -5370,7 +5370,7 @@ void CMenus::RenderSettingsSixClientPerformanceStats(CUIRect Block, float BlockP
 	DoSettingsBlockTitle(&Header, ScLocalize("Live stats"), HeadlineFontSize);
 	TextRender()->TextColor(1.0f, 1.0f, 1.0f, 0.5f);
 	const bool InGame = PerformanceStatsInGame(Client());
-	Ui()->DoLabel(&Note, InGame ? ScLocalize("In game, the last 5 seconds before the menu opened") : ScLocalize("Menu frames; join a server for the in-game numbers"), 11.0f, TEXTALIGN_MR);
+	Ui()->DoLabel(&Note, InGame ? ScLocalize("Live, with the menu's own frames") : ScLocalize("Menu frames; join a server for the in-game numbers"), 11.0f, TEXTALIGN_MR);
 	TextRender()->TextColor(TextRender()->DefaultTextColor());
 
 	const CPerformanceStats &Stats = gs_PerformanceStats;
@@ -5564,9 +5564,7 @@ void CMenus::RenderSettingsSixClientPerformance(CUIRect MainView)
 	[[maybe_unused]] CUIRect Content, Label, Button;
 	CUIRect LeftView, RightView;
 
-	// live stats over the whole width; in game they stay at the frames played before the menu opened
-	if(!PerformanceStatsInGame(Client()) || gs_PerformanceStats.NumFrames() == 0)
-		gs_PerformanceStats.Sample(Client()->RenderFrameTime());
+	// live stats over the whole width, sampled every frame in CMenus::OnRender
 	const float StatsTileHeight = 50.0f;
 	const float StatsGraphHeight = 50.0f;
 	const float StatsBlockHeight = LineSize + MarginSmall * 2.0f + StatsTileHeight + MarginSmall * 2.0f + StatsGraphHeight + MarginSmall * 2.0f + LineSize;
@@ -6523,7 +6521,7 @@ void CMenus::RenderSettingsSixClientWeaponGlow(CUIRect &Column)
 	}
 	Block.HSplitTop(MarginSmall, nullptr, &Block);
 	Block.HSplitTop(LineSize, &Row, &Block);
-	DoButton_CheckBoxAutoVMarginAndSet(apEnabled[s_Weapon], ScLocalize("Enable"), apEnabled[s_Weapon], &Row, LineSize);
+	DoButton_CheckBoxAutoVMarginAndSet(apEnabled[s_Weapon], (*(apEnabled[s_Weapon]) ? ScLocalize("Enabled") : ScLocalize("Disabled")), apEnabled[s_Weapon], &Row, LineSize);
 	Block.HSplitTop(MarginSmall, nullptr, &Block);
 	Block.HSplitTop(LineSize, &Row, &Block);
 	Ui()->DoScrollbarOption(apPower[s_Weapon], apPower[s_Weapon], &Row, ScLocalize("Power"), 0, 100, &CUi::ms_LinearScrollbarScale, 0u, "%");
@@ -6796,7 +6794,7 @@ void CMenus::RenderSettingsSixClientCursorTrail(CUIRect &Column)
 	DoSettingsBlockTitle(&CursorTrailTitleLabel, ScLocalize("Cursor Trail"), HeadlineFontSize);
 	MainView.HSplitTop(MarginSmall, nullptr, &MainView);
 	MainView.HSplitTop(LineSize, &Content, &MainView);
-	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScCursorTrail, ScLocalize("Enable"), &g_Config.m_ScCursorTrail, &Content, LineSize);
+	DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScCursorTrail, (g_Config.m_ScCursorTrail ? ScLocalize("Enabled") : ScLocalize("Disabled")), &g_Config.m_ScCursorTrail, &Content, LineSize);
 
 	if(CursorTrailExpandedHeight > 0.5f)
 	{

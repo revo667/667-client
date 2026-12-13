@@ -5947,3 +5947,83 @@ Show teammates
 [667Client]
 Show teammates (rotates when more than 3)
 == Takım arkadaşlarını göster (3'ten fazlaysa sırayla döner)
+
+[667Client]
+Disabled
+== Devre dışı
+
+[667Client]
+%d of %d unlocked
+== %d/%d açık
+
+[667Client]
+%d worn
+== %d takılı
+
+[667Client]
+Unlocked
+== Açık
+
+[667Client]
+Locked
+== Kilitli
+
+[667Client]
+Default badge
+== Varsayılan rozet
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== Her Cecen Client oyuncusunda bu rozet var: iç içe geçmiş iki C.
+
+[667Client]
+Everyone
+== Herkes
+
+[667Client]
+VIP badges
+== VIP rozetleri
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== Cecen ekibi verir. Sende olanlardan istediğin kadarını takabilirsin.
+
+[667Client]
+Take off
+== Çıkar
+
+[667Client]
+Wear
+== Tak
+
+[667Client]
+Only VIP
+== Sadece VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== Taktığın rozetler skor tablosunda ve Cecen Social kartında adının yanında, her Cecen Client oyuncusuna görünür.
+
+[667Client]
+Live, with the menu's own frames
+== Canlı, menünün kendi kareleriyle
+
+[667Client]
+Join messages
+== Giriş mesajları
+
+[667Client]
+Hide join messages of
+== Giriş mesajlarını gizle
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== İsimleri virgülle ayır. Bu oyuncuların giriş ve çıkış satırları sohbette gösterilmez.
+
+[667Client]
+name1, name2
+== isim1, isim2
+
+[667Client]
+Modern Vote Pop-up
+== Modern Oylama Pop-up'ı

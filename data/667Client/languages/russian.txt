@@ -6169,3 +6169,79 @@ Show teammates
 [667Client]
 Show teammates (rotates when more than 3)
 == Показывать сокомандников (листает, если больше 3)
+
+[667Client]
+Disabled
+== Выключено
+
+[667Client]
+%d of %d unlocked
+== Открыто %d из %d
+
+[667Client]
+%d worn
+== Надето: %d
+
+[667Client]
+Unlocked
+== Открыто
+
+[667Client]
+Default badge
+== Стандартный значок
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== Этот значок есть у каждого игрока Cecen Client: две буквы C, продетые одна в другую.
+
+[667Client]
+Everyone
+== Все
+
+[667Client]
+VIP badges
+== VIP-значки
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== Выдаёт команда Cecen. Носите сколько угодно своих значков.
+
+[667Client]
+Take off
+== Снять
+
+[667Client]
+Wear
+== Надеть
+
+[667Client]
+Only VIP
+== Только VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== Надетые значки видны всем игрокам Cecen Client рядом с вашим именем в таблице счёта и на карточке Cecen Social.
+
+[667Client]
+Live, with the menu's own frames
+== В реальном времени, с кадрами меню
+
+[667Client]
+Join messages
+== Сообщения о входе
+
+[667Client]
+Hide join messages of
+== Скрывать сообщения о входе
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== Разделяйте имена запятыми. Строки об их входе и выходе не показываются в чате.
+
+[667Client]
+name1, name2
+== имя1, имя2
+
+[667Client]
+Modern Vote Pop-up
+== Современное окно голосования

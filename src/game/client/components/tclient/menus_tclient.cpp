@@ -929,6 +929,9 @@ void CMenus::RenderSettingsTClientSettings(CUIRect MainView, int Part)
 		DoSettingsBlockTitle(&Label, TCLocalize("HUD"), HeadlineFontSize);
 		Column.HSplitTop(MarginSmall, nullptr, &Column);
 
+		// 667client: the Cecen vote card for running votes, and the Call vote list in the ESC menu
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVotePopup, ScLocalize("Modern Vote Pop-up"), &g_Config.m_ScModernVotePopup, &Column, RowSize);
+		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScModernVoteMenu, ScLocalize("Modern Vote Menu"), &g_Config.m_ScModernVoteMenu, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcMiniVoteHud, TCLocalize("Show mini vote HUD"), &g_Config.m_TcMiniVoteHud, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcMiniDebug, TCLocalize("Show position and angle (mini debug)"), &g_Config.m_TcMiniDebug, &Column, RowSize);
 		DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_TcRenderCursorSpec, TCLocalize("Show your cursor when in free spectate"), &g_Config.m_TcRenderCursorSpec, &Column, RowSize);

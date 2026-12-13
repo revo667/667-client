@@ -5864,3 +5864,83 @@ Show teammates
 [667Client]
 Show teammates (rotates when more than 3)
 == Mostrar colegas de equipe (alterna acima de 3)
+
+[667Client]
+Disabled
+== Desativado
+
+[667Client]
+%d of %d unlocked
+== %d de %d desbloqueados
+
+[667Client]
+%d worn
+== %d em uso
+
+[667Client]
+Unlocked
+== Desbloqueado
+
+[667Client]
+Locked
+== Bloqueado
+
+[667Client]
+Default badge
+== Emblema padrão
+
+[667Client]
+Every Cecen Client player has this badge: two C's, one through the other.
+== Todo jogador do Cecen Client tem este emblema: dois C entrelaçados.
+
+[667Client]
+Everyone
+== Todos
+
+[667Client]
+VIP badges
+== Emblemas VIP
+
+[667Client]
+Given by the Cecen team. Wear as many of yours as you like.
+== Dados pela equipe Cecen. Use quantos dos seus quiser.
+
+[667Client]
+Take off
+== Tirar
+
+[667Client]
+Wear
+== Usar
+
+[667Client]
+Only VIP
+== Só VIP
+
+[667Client]
+The badges you wear show next to your name in the scoreboard and on your Cecen Social card, for every Cecen Client player.
+== Os emblemas que você usa aparecem ao lado do seu nome no placar e no seu cartão do Cecen Social, para todo jogador do Cecen Client.
+
+[667Client]
+Live, with the menu's own frames
+== Ao vivo, com os quadros do próprio menu
+
+[667Client]
+Join messages
+== Mensagens de entrada
+
+[667Client]
+Hide join messages of
+== Ocultar entradas de
+
+[667Client]
+Separate names with commas. Their join and leave lines are not shown in chat.
+== Separe os nomes com vírgulas. As linhas de entrada e saída deles não aparecem no chat.
+
+[667Client]
+name1, name2
+== nome1, nome2
+
+[667Client]
+Modern Vote Pop-up
+== Pop-up de votação moderno
