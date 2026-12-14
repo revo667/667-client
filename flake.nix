@@ -10,11 +10,11 @@
     in {
       packages.${system}.default = pkgs.stdenv.mkDerivation rec {
         pname = "cecenclient";
-        version = "2.1.2";
+        version = "2.3";
 
         src = pkgs.fetchurl {
           url = "https://github.com/revo667/cecen-client-releases/releases/download/v${version}/CecenClient-linux.tar.xz";
-          hash = "sha256-DynyNz+1PRvciYCvl9hzVEiiFK5hWmNjKwcz1nUUXf4=";
+          hash = "sha256-bS4hR5RrA1PipKM+XxyMysGpmfFxbsapm34+o3owQAw=";
         };
 
         nativeBuildInputs = [ 
