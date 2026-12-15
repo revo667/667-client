@@ -5433,7 +5433,11 @@ vec2 CGameClient::GetFreezePos(int ClientId)
 
 	if(IsMeowInputMode())
 	{
+		int PredTick = Client()->PredGameTick(g_Config.m_ClDummy);
+		float PredIntra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
+		m_MeowInput.AdjustTick(*this, ClientId, PredTick, PredIntra);
 		vec2 Pos = mix(m_aClients[ClientId].m_PrevPredicted.m_Pos, m_aClients[ClientId].m_Predicted.m_Pos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
+		m_MeowInput.GetPos(*this, ClientId, PredTick, PredIntra, Pos);
 		CCharacter *pChar = m_PredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
 		CCharacter *pExtraChar = m_ExtraPredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
 
