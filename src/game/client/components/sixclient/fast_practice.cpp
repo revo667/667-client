@@ -1566,8 +1566,9 @@ void CFastPractice::TickPracticeWorld()
 	const bool Spectating = GameClient()->m_Snap.m_SpecInfo.m_Active ||
 				(GameClient()->m_Snap.m_pLocalInfo && GameClient()->m_Snap.m_pLocalInfo->m_Team == TEAM_SPECTATORS);
 	const float FastInputOffsetTicks = (CloudInputMode || Spectating) ? 0.0f : ScInputs::EffectiveOffsetTicks();
-	const int FastInputTicks = Spectating ? 0 : (CloudInputMode ? GameClient()->m_CloudInput.SelfTickOffset() : ScInputs::PredictionTicks(FastInputOffsetTicks));
-	const int FastInputOthersTicks = Spectating ? 0 : (CloudInputMode ? GameClient()->m_CloudInput.OthersTickOffset() : (ScInputs::AnyOthers() ? ScInputs::PredictionTicksOthers(FastInputOffsetTicks) : 0));
+	const bool MeowClientInputMode = GameClient()->IsMeowClientInputMode();
+	const int FastInputTicks = Spectating ? 0 : (CloudInputMode ? GameClient()->m_CloudInput.SelfTickOffset() : MeowClientInputMode ? GameClient()->MeowClientSelfTicks() : ScInputs::PredictionTicks(FastInputOffsetTicks));
+	const int FastInputOthersTicks = Spectating ? 0 : (CloudInputMode ? GameClient()->m_CloudInput.OthersTickOffset() : MeowClientInputMode ? GameClient()->MeowClientOthersTicks() : (ScInputs::AnyOthers() ? ScInputs::PredictionTicksOthers(FastInputOffsetTicks) : 0));
 	const int FinalTickRegular = Client()->PredGameTick(g_Config.m_ClDummy);
 	const int FinalTickSelf = FinalTickRegular + FastInputTicks;
 	const int FinalTickOthers = FinalTickRegular + FastInputOthersTicks;
@@ -1672,7 +1673,7 @@ void CFastPractice::TickPracticeWorld()
 			}
 
 			if(FastInputTicks > 0 && Tick > FinalTickRegular)
-				pInputData = CloudInputMode ? &GameClient()->m_CloudInput.Input(LocalTee) : GameClient()->IsMeowInputMode() ? &GameClient()->m_MeowInput.Input(LocalTee) : &GameClient()->m_Controls.m_aFastInput[LocalTee];
+				pInputData = CloudInputMode ? &GameClient()->m_CloudInput.Input(LocalTee) : &GameClient()->FastInputData(LocalTee);
 		}
 		const bool SuppressTransitionTick = Tick == BaseGameTick + 1 && (m_SuppressFireOnNextPredictTick || GameClient()->m_IsDummySwapping);
 		const bool SuppressCooldownTick = m_InputSuppressTicks > 0;

@@ -131,6 +131,19 @@ bool CControls::IsInputDebounceBlocked() const
 	return GameClient()->m_SnapTap.IsBlockedByCommunity();
 }
 
+CNetObj_PlayerInput CControls::FastInputSnapshot(int Dummy) const
+{
+	CNetObj_PlayerInput Input = m_aInputData[Dummy];
+	if(Dummy == g_Config.m_ClDummy)
+	{
+		const bool LeftPressed = m_aInputDirectionLeft[Dummy] != 0;
+		const bool RightPressed = m_aInputDirectionRight[Dummy] != 0;
+		Input.m_Direction = GameClient()->m_SnapTap.ResolveMovementDirection(Dummy, LeftPressed, RightPressed, false);
+		ApplyInputDebounce(Dummy, Input);
+	}
+	return Input;
+}
+
 void CControls::ApplyInputDebounce(int Dummy, CNetObj_PlayerInput &Input) const
 {
 	// the state is only set while allowed and cleared in SnapInput once it isn't, so no server check per call

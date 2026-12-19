@@ -4631,7 +4631,20 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 			s_InputsModeState.m_SelectionPopupContext.m_pScrollRegion = &s_InputsModeScrollRegion;
 			const int NewSelected = Ui()->DoDropDown(&ModeSelect, Selected, apModeNames, (int)std::size(apModeNames), s_InputsModeState);
 			if(NewSelected != Selected && NewSelected >= 0 && NewSelected < (int)std::size(s_aModes))
+			{
 				g_Config.m_ScInputs = s_aModes[NewSelected];
+				if(s_aModes[NewSelected] == SC_INPUTS_NEXT && g_Config.m_ScNextInputAmount == 0)
+				{
+					int Amount = 0;
+					switch(InputsMode)
+					{
+					case SC_INPUTS_FAST: Amount = g_Config.m_TcFastInputAmount * 5; break;
+					case SC_INPUTS_MEOW: Amount = round_to_int(g_Config.m_ScMeowInputAmount / 10000.0f); break;
+					case SC_INPUTS_SAIKO: Amount = g_Config.m_ScSaikoInputAmount; break;
+					}
+					g_Config.m_ScNextInputAmount = std::clamp(Amount, 0, 500);
+				}
+			}
 			Ui()->DoToolTip(&s_InputsModeState.m_ButtonContainer, &ModeSelect, apModeTips[Selected]);
 		}
 
@@ -4822,13 +4835,13 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 		{
 			InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
 			InputsBlock.HSplitTop(LineSize, &Button, &InputsBlock);
-			DoTickAmountSlider(&g_Config.m_ScMeowInputAmount, &Button, ScLocalize("Prediction offset"), 0, 5000, 1000);
+			DoTickAmountSlider(&g_Config.m_ScMeowInputAmount, &Button, ScLocalize("Prediction offset"), 0, 5000000, 1000000);
 			Ui()->DoToolTip(&g_Config.m_ScMeowInputAmount, &Button, ScLocalize("Prediction offset in ticks (1.00 = 20 ms)."));
 
 			InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
 			InputsBlock.HSplitTop(LineSize, &Content, &InputsBlock);
 			Ui()->DoToolTip(&g_Config.m_ScMeowInputOthers, &Content, ScLocalize("Also predicts other players ahead with Meow input."));
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScMeowInputOthers, ScLocalize("Meow input others"), &g_Config.m_ScMeowInputOthers, &Content, LineSize);
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScMeowInputOthers, ScLocalize("Apply to other tees"), &g_Config.m_ScMeowInputOthers, &Content, LineSize);
 		}
 		else if(InputsMode == SC_INPUTS_NEXT)
 		{
@@ -4840,7 +4853,7 @@ void CMenus::RenderSettingsSixClientInputs(CUIRect MainView)
 			InputsBlock.HSplitTop(MarginSmall, nullptr, &InputsBlock);
 			InputsBlock.HSplitTop(LineSize, &Content, &InputsBlock);
 			Ui()->DoToolTip(&g_Config.m_ScNextInputOthers, &Content, ScLocalize("Also predicts other players ahead with Next input."));
-			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScNextInputOthers, ScLocalize("Next input others"), &g_Config.m_ScNextInputOthers, &Content, LineSize);
+			DoButton_CheckBoxAutoVMarginAndSet(&g_Config.m_ScNextInputOthers, ScLocalize("Apply to other tees"), &g_Config.m_ScNextInputOthers, &Content, LineSize);
 		}
 
 		Ui()->ClipDisable();

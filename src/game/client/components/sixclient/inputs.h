@@ -3,6 +3,9 @@
 
 #include <base/vmath.h>
 
+class CGameClient;
+struct CNetObj_PlayerInput;
+
 namespace ScInputs
 {
 	float EffectiveOffsetTicks();
@@ -12,6 +15,8 @@ namespace ScInputs
 	int PredictionTicksOthers(float OffsetTicks);
 
 	void ApplyOffset(float OffsetTicks, int &Tick, float &Intra);
+	bool HasInputChange(const CNetObj_PlayerInput &Previous, const CNetObj_PlayerInput &Current);
+	bool TryGetPredPos(const CGameClient &GameClient, int ClientId, int Tick, float Intra, int MaxTick, vec2 &OutPos);
 
 	float BestInterpolationAmount(float Fraction, float DeltaLength, bool Enable);
 	vec2 BestInterpolate(vec2 PrevPos, vec2 CurPos, float Fraction, bool Enable);
@@ -23,8 +28,6 @@ namespace ScInputs
 	bool FOthers();
 	bool CloudOthers();
 	bool SixOthers();
-	bool MeowOthers();
-	bool NextOthers();
 	bool AnyOthers();
 	bool ImmediateOthers();
 } // namespace ScInputs

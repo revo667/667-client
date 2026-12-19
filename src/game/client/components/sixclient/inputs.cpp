@@ -3,8 +3,11 @@
 #include <base/math.h>
 #include <engine/shared/config.h>
 
+#include <game/client/gameclient.h>
+
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 
 namespace
 {
@@ -46,20 +49,6 @@ namespace
 			return 0.0f;
 		return g_Config.m_ScFInputAmount / 1000.0f;
 	}
-
-	float MeowModeOffsetTicks()
-	{
-		if(g_Config.m_ScInputs != SC_INPUTS_MEOW || g_Config.m_ScMeowInputAmount <= 0)
-			return 0.0f;
-		return g_Config.m_ScMeowInputAmount / 1000.0f;
-	}
-
-	float NextModeOffsetTicks()
-	{
-		if(g_Config.m_ScInputs != SC_INPUTS_NEXT || g_Config.m_ScNextInputAmount <= 0)
-			return 0.0f;
-		return g_Config.m_ScNextInputAmount / 100.0f;
-	}
 } // namespace
 
 float ScInputs::EffectiveOffsetTicks()
@@ -70,8 +59,6 @@ float ScInputs::EffectiveOffsetTicks()
 	case SC_INPUTS_BEST: return BestModeOffsetTicks();
 	case SC_INPUTS_SAIKO: return SaikoModeOffsetTicks();
 	case SC_INPUTS_F: return FModeOffsetTicks();
-	case SC_INPUTS_MEOW: return MeowModeOffsetTicks();
-	case SC_INPUTS_NEXT: return NextModeOffsetTicks();
 	case SC_INPUTS_SIX: return gs_SixOffsetTicks;
 	default: return 0.0f;
 	}
@@ -86,18 +73,11 @@ int ScInputs::PredictionTicks(float OffsetTicks)
 {
 	if(OffsetTicks <= 0.0f)
 		return 0;
-	// Next input simulates one tick past the offset: the tee is drawn at the offset, the hook at the last tick
-	if(g_Config.m_ScInputs == SC_INPUTS_NEXT)
-		OffsetTicks += 1.0f;
 	return (int)std::ceil(OffsetTicks);
 }
 
 int ScInputs::PredictionTicksOthers(float OffsetTicks)
 {
-	if(g_Config.m_ScInputs == SC_INPUTS_MEOW)
-		return OffsetTicks > 0.0f ? 1 : 0;
-	if(g_Config.m_ScInputs == SC_INPUTS_NEXT)
-		return OffsetTicks > 0.0f ? (int)std::ceil(OffsetTicks) : 0;
 	return PredictionTicks(OffsetTicks);
 }
 
@@ -114,6 +94,32 @@ void ScInputs::ApplyOffset(float OffsetTicks, int &Tick, float &Intra)
 
 	Tick += WholeTicks + CarryOverTicks;
 	Intra = CombinedIntra - CarryOverTicks;
+}
+
+bool ScInputs::HasInputChange(const CNetObj_PlayerInput &Previous, const CNetObj_PlayerInput &Current)
+{
+	return Previous.m_Direction != Current.m_Direction ||
+	       Previous.m_Hook != Current.m_Hook ||
+	       Previous.m_Fire != Current.m_Fire ||
+	       Previous.m_Jump != Current.m_Jump ||
+	       Previous.m_NextWeapon != Current.m_NextWeapon ||
+	       Previous.m_PrevWeapon != Current.m_PrevWeapon ||
+	       Previous.m_WantedWeapon != Current.m_WantedWeapon;
+}
+
+bool ScInputs::TryGetPredPos(const CGameClient &GameClient, int ClientId, int Tick, float Intra, int MaxTick, vec2 &OutPos)
+{
+	if(Tick <= 0 || Tick > MaxTick)
+		return false;
+
+	const auto &Data = GameClient.m_aClients[ClientId];
+	const int PrevIndex = (Tick - 1) % std::size(Data.m_aPredTick);
+	const int Index = Tick % std::size(Data.m_aPredTick);
+	if(Data.m_aPredTick[PrevIndex] != Tick - 1 || Data.m_aPredTick[Index] != Tick)
+		return false;
+
+	OutPos = mix(Data.m_aPredPos[PrevIndex], Data.m_aPredPos[Index], Intra);
+	return true;
 }
 
 float ScInputs::BestInterpolationAmount(float Fraction, float DeltaLength, bool Enable)
@@ -175,22 +181,12 @@ bool ScInputs::SixOthers()
 	return g_Config.m_ScInputs == SC_INPUTS_SIX && g_Config.m_ScSixInputOthers != 0;
 }
 
-bool ScInputs::MeowOthers()
-{
-	return g_Config.m_ScInputs == SC_INPUTS_MEOW && g_Config.m_ScMeowInputOthers != 0;
-}
-
-bool ScInputs::NextOthers()
-{
-	return g_Config.m_ScInputs == SC_INPUTS_NEXT && g_Config.m_ScNextInputOthers != 0;
-}
-
 bool ScInputs::AnyOthers()
 {
-	return FastOthers() || BestOthers() || SaikoOthers() || FOthers() || CloudOthers() || SixOthers() || MeowOthers() || NextOthers();
+	return FastOthers() || BestOthers() || SaikoOthers() || FOthers() || CloudOthers() || SixOthers();
 }
 
 bool ScInputs::ImmediateOthers()
 {
-	return BestOthers() || SaikoOthers() || NextOthers();
+	return BestOthers() || SaikoOthers();
 }

@@ -1177,7 +1177,9 @@ std::string CBetaReporter::BuildPayload(const std::vector<SEvent> &vEvents)
 	Json.WriteAttribute("input");
 	Json.BeginObject();
 	Setting("mode", g_Config.m_ScInputs);
-	Setting("offset_us", (int)(ScInputs::EffectiveOffsetTicks() * 1000000 / std::max(1, Client()->GameTickSpeed())));
+	const CGameClient &Game = *GameClient();
+	const float OffsetTicks = Game.m_MeowInput.IsActive() ? Game.m_MeowInput.Amount() : Game.m_NextInput.IsActive() ? Game.m_NextInput.Amount() : ScInputs::EffectiveOffsetTicks();
+	Setting("offset_us", (int)(OffsetTicks * 1000000 / std::max(1, Client()->GameTickSpeed())));
 	Setting("fast_input_snapshot_jumps", m_NumFastSnapshotJumps);
 	Setting("fast_input_input_jumps", m_NumFastInputJumps);
 	Setting("max_fast_input_jump", m_MaxFastJump);

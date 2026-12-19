@@ -3042,11 +3042,151 @@ bool CGameClient::IsMeowInputMode() const
 	return m_MeowInput.IsActive();
 }
 
+bool CGameClient::IsMeowClientInputMode() const
+{
+	return m_MeowInput.IsActive() || m_NextInput.IsActive();
+}
+
 const CNetObj_PlayerInput &CGameClient::FastInputData(int Dummy) const
 {
-	if(IsMeowInputMode())
+	if(m_MeowInput.IsActive())
 		return m_MeowInput.Input(Dummy);
+	if(m_NextInput.IsActive())
+		return m_NextInput.Input(Dummy);
 	return m_Controls.m_aFastInput[Dummy];
+}
+
+int CGameClient::MeowClientSelfTicks() const
+{
+	if(m_MeowInput.IsActive())
+		return m_MeowInput.SelfTickOffset();
+	if(m_NextInput.IsActive())
+		return m_NextInput.SelfTickOffset();
+	return 0;
+}
+
+int CGameClient::MeowClientOthersTicks() const
+{
+	if(m_MeowInput.IsActive())
+		return m_MeowInput.OthersTickOffset();
+	if(m_NextInput.IsActive())
+		return m_NextInput.OthersTickOffset();
+	return 0;
+}
+
+vec2 CGameClient::GetMeowClientFastPos(int ClientId)
+{
+	if(m_MeowInput.IsActive())
+		return GetMeowClientSmoothPos(ClientId);
+
+	const int BaseTick = Client()->PredGameTick(g_Config.m_ClDummy);
+	int Tick = BaseTick;
+	float Intra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
+	vec2 Pos = mix(m_aClients[ClientId].m_PrevPredicted.m_Pos, m_aClients[ClientId].m_Predicted.m_Pos, Intra);
+	const bool Local = IsFastInputLocalClient(ClientId);
+	const int ExtraTicks = Local ? m_NextInput.SelfTickOffset() : m_NextInput.OthersTickOffset();
+	if(Local || ExtraTicks > 0)
+	{
+		ScInputs::ApplyOffset(m_NextInput.Amount(), Tick, Intra);
+		ScInputs::TryGetPredPos(*this, ClientId, Tick, Intra, BaseTick + ExtraTicks, Pos);
+	}
+	return Pos;
+}
+
+vec2 CGameClient::GetMeowClientSmoothPos(int ClientId)
+{
+	const bool Local = IsFastInputLocalClient(ClientId);
+	const bool NextMode = m_NextInput.IsActive();
+	if(!Local && m_NextInput.Others())
+		return GetMeowClientFastPos(ClientId);
+
+	const int BaseTick = Client()->PredGameTick(g_Config.m_ClDummy);
+	const int ExtraTicks = !Local && NextMode ? 0 : MeowClientSelfTicks();
+	const int MaxTick = BaseTick + ExtraTicks;
+
+	int Tick = BaseTick;
+	float Intra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
+	const auto &Data = m_aClients[ClientId];
+	vec2 Pos = mix(Data.m_PrevPredicted.m_Pos, Data.m_Predicted.m_Pos, Intra);
+	const bool MeowMode = m_MeowInput.IsActive();
+	if(MeowMode)
+	{
+		m_MeowInput.ApplyOffset(*this, ClientId, Tick, Intra);
+		m_MeowInput.TryGetPredPos(*this, ClientId, Tick, Intra, Pos);
+	}
+
+	const int64_t Now = time_get();
+	for(int Axis = 0; Axis < 2; ++Axis)
+	{
+		const int64_t Length = std::clamp(Data.m_aSmoothLen[Axis], (int64_t)1, time_freq());
+		const int64_t TimePassed = Now - Data.m_aSmoothStart[Axis];
+		if(!in_range(TimePassed, (int64_t)0, Length - 1))
+			continue;
+
+		const float MixAmount = 1.0f - std::pow(1.0f - TimePassed / (float)Length, 1.2f);
+		Client()->GetSmoothTick(&Tick, &Intra, MixAmount);
+
+		vec2 SmoothPos;
+		if(MeowMode)
+		{
+			m_MeowInput.ApplyOffset(*this, ClientId, Tick, Intra);
+			if(m_MeowInput.TryGetPredPos(*this, ClientId, Tick, Intra, SmoothPos))
+				Pos[Axis] = SmoothPos[Axis];
+		}
+		else if(ScInputs::TryGetPredPos(*this, ClientId, Tick, Intra, MaxTick, SmoothPos))
+			Pos[Axis] = SmoothPos[Axis];
+	}
+	return Pos;
+}
+
+vec2 CGameClient::GetMeowClientFreezePos(int ClientId)
+{
+	const bool Local = IsFastInputLocalClient(ClientId);
+	if(!Local && m_NextInput.Others())
+		return GetMeowClientFastPos(ClientId);
+
+	const CCharacter *pChar = m_PredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
+	const CCharacter *pExtraChar = m_ExtraPredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
+	float MixAmount = 1.0f;
+	if(g_Config.m_TcRemoveAnti && pChar && pExtraChar && pChar->m_FreezeTime > 0)
+	{
+		const int AdjustTicks = std::clamp(pChar->m_FreezeAccumulation - std::max(pExtraChar->m_AliveAccumulation, 0), 0, pChar->m_FreezeTime);
+		if(AdjustTicks > 0)
+			MixAmount = 1.0f - AdjustTicks / (float)g_Config.m_TcUnfreezeLagDelayTicks;
+	}
+
+	const auto &Data = m_aClients[ClientId];
+	const float PredIntra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
+	const int PredTick = Client()->PredGameTick(g_Config.m_ClDummy);
+	vec2 Pos = mix(Data.m_PrevPredicted.m_Pos, Data.m_Predicted.m_Pos, PredIntra);
+
+	int Tick;
+	float Intra;
+	Client()->GetSmoothFreezeTick(&Tick, &Intra, MixAmount);
+	m_SmoothTick = Tick;
+	m_SmoothIntraTick = Intra;
+	if(m_NextInput.IsActive())
+	{
+		if(Local)
+			ScInputs::ApplyOffset(m_NextInput.Amount(), Tick, Intra);
+		ScInputs::TryGetPredPos(*this, ClientId, Tick, Intra, PredTick + (Local ? m_NextInput.SelfTickOffset() : 0), Pos);
+		return Pos;
+	}
+
+	m_MeowInput.ApplyOffset(*this, ClientId, Tick, Intra);
+	vec2 FreezePos;
+	if(!m_MeowInput.TryGetPredPos(*this, ClientId, Tick, Intra, FreezePos))
+		return Pos;
+
+	const int64_t Now = time_get();
+	for(int Axis = 0; Axis < 2; ++Axis)
+	{
+		const int64_t Length = std::clamp(Data.m_aSmoothLen[Axis], (int64_t)1, time_freq());
+		const int64_t TimePassed = Now - Data.m_aSmoothStart[Axis];
+		if(in_range(TimePassed, (int64_t)0, Length - 1))
+			Pos[Axis] = FreezePos[Axis];
+	}
+	return Pos;
 }
 
 bool CGameClient::IsFastInputLocalClient(int ClientId) const
@@ -3133,7 +3273,6 @@ void CGameClient::OnPredict()
 
 	// 667client
 	const bool CloudInputMode = IsCloudInputMode();
-	const bool MeowInputMode = IsMeowInputMode();
 	vec2 aBeforeRender[MAX_CLIENTS];
 	for(int i = 0; i < MAX_CLIENTS; i++)
 	{
@@ -3197,11 +3336,13 @@ void CGameClient::OnPredict()
 
 	// 667client
 	ScInputs::SetSixOffsetTicks(m_SixInput.OffsetTicks());
+	const bool MeowClientInputMode = IsMeowClientInputMode();
+	const bool MeowInputOthers = m_MeowInput.Others();
 	const float FastInputOffsetTicks = CloudInputMode ? 0.0f : ScInputs::EffectiveOffsetTicks();
-	const int FastInputTicks = CloudInputMode ? m_CloudInput.SelfTickOffset() : ScInputs::PredictionTicks(FastInputOffsetTicks);
-	const bool FastInputOthers = CloudInputMode ? (g_Config.m_ScCloudInputOthers != 0 && m_ReceivedPreInput) : ScInputs::AnyOthers();
-	const int FastInputTicksOthers = CloudInputMode ? (FastInputOthers ? m_CloudInput.OthersTickOffset() : 0) : (FastInputOthers ? ScInputs::PredictionTicksOthers(FastInputOffsetTicks) : 0);
-	const bool NextInputMode = g_Config.m_ScInputs == SC_INPUTS_NEXT && FastInputTicks > 0;
+	const int FastInputTicks = CloudInputMode ? m_CloudInput.SelfTickOffset() : MeowClientInputMode ? MeowClientSelfTicks() : ScInputs::PredictionTicks(FastInputOffsetTicks);
+	const int MeowClientTicksOthers = MeowClientOthersTicks();
+	const bool FastInputOthers = CloudInputMode ? (g_Config.m_ScCloudInputOthers != 0 && m_ReceivedPreInput) : MeowClientInputMode ? MeowClientTicksOthers > 0 : ScInputs::AnyOthers();
+	const int FastInputTicksOthers = CloudInputMode ? (FastInputOthers ? m_CloudInput.OthersTickOffset() : 0) : MeowClientInputMode ? MeowClientTicksOthers : (FastInputOthers ? ScInputs::PredictionTicksOthers(FastInputOffsetTicks) : 0);
 	// 667client
 
 	int FinalTickRegular = Client()->PredGameTick(g_Config.m_ClDummy); // The vanilla final tick disregarding fast input
@@ -3247,8 +3388,6 @@ void CGameClient::OnPredict()
 			m_PrevPredictedWorld.CopyWorld(&m_PredictedWorld);
 			m_PredictedPrevChar = pLocalChar->GetCore();
 			m_aClients[m_Snap.m_LocalClientId].m_PrevPredicted = pLocalChar->GetCore();
-			if(NextInputMode && pDummyChar)
-				m_aClients[m_aLocalIds[!g_Config.m_ClDummy]].m_PrevPredicted = pDummyChar->GetCore();
 		}
 		if(Tick == FinalTickOthers)
 		{
@@ -3274,7 +3413,7 @@ void CGameClient::OnPredict()
 			pLocalChar->m_CanMoveInFreeze = true;
 
 		// apply inputs and tick
-		CNetObj_PlayerInput *pInputData = (CNetObj_PlayerInput *)Client()->GetInput(Tick, m_IsDummySwapping);
+		const CNetObj_PlayerInput *pInputData = (const CNetObj_PlayerInput *)Client()->GetInput(Tick, m_IsDummySwapping);
 		CNetObj_PlayerInput *pDummyInputData = !pDummyChar ? nullptr : (CNetObj_PlayerInput *)Client()->GetInput(Tick, m_IsDummySwapping ^ 1);
 		CNetObj_PlayerInput DummyFastInput{};
 		bool DummyFirst = pInputData && pDummyInputData && pDummyChar->GetCid() < pLocalChar->GetCid();
@@ -3288,9 +3427,8 @@ void CGameClient::OnPredict()
 		}
 		else if(FastInputTicks > 0 && Tick > FinalTickRegular)
 		{
-			pInputData = CloudInputMode ? &m_CloudInput.Input(LocalTee) : MeowInputMode ? &m_MeowInput.Input(LocalTee) :
-												      &m_Controls.m_aFastInput[LocalTee];
-			if(g_Config.m_ScInputs != SC_INPUTS_SAIKO && GetDummyFastInput(DummyFastInput, pDummyInputData, pDummyChar, LocalTee, DummyTee))
+			pInputData = CloudInputMode ? &m_CloudInput.Input(LocalTee) : &FastInputData(LocalTee);
+			if(g_Config.m_ScInputs != SC_INPUTS_SAIKO && !m_NextInput.IsActive() && GetDummyFastInput(DummyFastInput, pDummyInputData, pDummyChar, LocalTee, DummyTee))
 				pDummyInputData = &DummyFastInput;
 		}
 		// 667client
@@ -3337,8 +3475,6 @@ void CGameClient::OnPredict()
 		{
 			m_PredictedChar = pLocalChar->GetCore();
 			m_aClients[m_Snap.m_LocalClientId].m_Predicted = pLocalChar->GetCore();
-			if(NextInputMode && pDummyChar)
-				m_aClients[m_aLocalIds[!g_Config.m_ClDummy]].m_Predicted = pDummyChar->GetCore();
 		}
 		if(Tick == FinalTickOthers)
 		{
@@ -3368,7 +3504,7 @@ void CGameClient::OnPredict()
 				// 667client
 				if(PracticeActive && m_FastPractice.IsPracticeParticipant(i))
 					continue;
-				if(!MeowInputMode && Tick > FinalTickOthers && !IsFastInputLocalClient(i))
+				if(Tick > FinalTickOthers && !IsFastInputLocalClient(i) && !MeowInputOthers)
 					continue;
 				// 667client
 				m_aClients[i].m_aPredPos[Tick % 200] = pChar->Core()->m_Pos;
@@ -3613,7 +3749,8 @@ void CGameClient::OnPredict()
 		RealPredTick && m_PredictedTick >= MIN_TICK)
 	{
 		int PredTime = std::clamp(Client()->GetPredictionTime(), 0, 8000); // Milliseconds for some reason?? TODO: Use more precision
-		const int PredEndTick = (CloudInputMode || MeowInputMode) ? FinalTickRegular + FastInputTicksOthers : FinalTickRegular;
+		const bool SmoothWithOthers = CloudInputMode || m_MeowInput.IsActive();
+		const int PredEndTick = SmoothWithOthers ? FinalTickOthers : FinalTickRegular;
 		const int SmoothTick = PredEndTick;
 		// 667client
 
@@ -3682,12 +3819,12 @@ void CGameClient::OnPredict()
 				if(!m_CloudInput.TryGetPredPos(*this, i, PredTick, PredIntra, PredPos))
 					PredPos = mix(m_aClients[i].m_PrevPredicted.m_Pos, m_aClients[i].m_Predicted.m_Pos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
 			}
-			else if(MeowInputMode)
+			else if(m_MeowInput.IsActive())
 			{
 				int PredTick = Client()->PredGameTick(g_Config.m_ClDummy);
 				float PredIntra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
-				m_MeowInput.AdjustTick(*this, i, PredTick, PredIntra);
-				if(!m_MeowInput.GetPos(*this, i, PredTick, PredIntra, PredPos))
+				m_MeowInput.ApplyOffset(*this, i, PredTick, PredIntra);
+				if(!m_MeowInput.TryGetPredPos(*this, i, PredTick, PredIntra, PredPos))
 					PredPos = mix(m_aClients[i].m_PrevPredicted.m_Pos, m_aClients[i].m_Predicted.m_Pos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
 			}
 			// 667client
@@ -4852,11 +4989,12 @@ void CGameClient::UpdateRenderedCharacters()
 {
 	// 667client
 	const bool CloudInputMode = IsCloudInputMode();
+	const bool MeowClientInputMode = IsMeowClientInputMode();
 	const float FastInputOffsetTicks = CloudInputMode ? 0.0f : ScInputs::EffectiveOffsetTicks();
-	const int FastInputTicks = CloudInputMode ? m_CloudInput.SelfTickOffset() : ScInputs::PredictionTicks(FastInputOffsetTicks);
-	const bool FastInputOthers = CloudInputMode ? (g_Config.m_ScCloudInputOthers != 0 && m_ReceivedPreInput) : ScInputs::AnyOthers();
-	const int FastInputTicksOthers = CloudInputMode ? (FastInputOthers ? m_CloudInput.OthersTickOffset() : 0) : ScInputs::PredictionTicksOthers(FastInputOffsetTicks);
-	const bool MeowInputMode = IsMeowInputMode();
+	const int FastInputTicks = CloudInputMode ? m_CloudInput.SelfTickOffset() : MeowClientInputMode ? MeowClientSelfTicks() : ScInputs::PredictionTicks(FastInputOffsetTicks);
+	const int MeowClientTicksOthers = MeowClientOthersTicks();
+	const bool FastInputOthers = CloudInputMode ? (g_Config.m_ScCloudInputOthers != 0 && m_ReceivedPreInput) : MeowClientInputMode ? MeowClientTicksOthers > 0 : ScInputs::AnyOthers();
+	const int FastInputTicksOthers = CloudInputMode ? (FastInputOthers ? m_CloudInput.OthersTickOffset() : 0) : MeowClientInputMode ? MeowClientTicksOthers : ScInputs::PredictionTicksOthers(FastInputOffsetTicks);
 	const bool HasFastInput = FastInputTicks > 0;
 	const bool HasFastInputOthers = FastInputTicksOthers > 0;
 	// 667client
@@ -4940,7 +5078,15 @@ void CGameClient::UpdateRenderedCharacters()
 				vec2(m_aClients[i].m_RenderCur.m_X, m_aClients[i].m_RenderCur.m_Y),
 				Client()->PredIntraGameTick(g_Config.m_ClDummy));
 			// 667client
-			if(HasFastInput && !CloudInputMode && !m_Snap.m_SpecInfo.m_Active && IsFastInputLocalClient(i))
+			if(MeowClientInputMode && !m_Snap.m_SpecInfo.m_Active)
+			{
+				int Tick = Client()->PredGameTick(g_Config.m_ClDummy);
+				float Intra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
+				const int MaxTick = Tick + MeowClientSelfTicks();
+				ScInputs::ApplyOffset(m_MeowInput.IsActive() ? m_MeowInput.Amount() : m_NextInput.Amount(), Tick, Intra);
+				ScInputs::TryGetPredPos(*this, i, Tick, Intra, MaxTick, Pos);
+			}
+			else if(HasFastInput && !CloudInputMode && !m_Snap.m_SpecInfo.m_Active && IsFastInputLocalClient(i))
 				Pos = GetFastInputPos(i);
 			else if(HasFastInput && !CloudInputMode && !m_Snap.m_SpecInfo.m_Active)
 			{
@@ -4982,7 +5128,7 @@ void CGameClient::UpdateRenderedCharacters()
 
 			if(g_Config.m_TcRemoveAnti)
 				Pos = GetFreezePos(i);
-			else if(HasFastInput && (i == m_Snap.m_LocalClientId || IsDummy)) // 667client
+			else if((HasFastInput || MeowClientInputMode) && (i == m_Snap.m_LocalClientId || IsDummy)) // 667client
 				Pos = GetFastInputPos(i);
 
 			if(i == m_Snap.m_LocalClientId || IsDummy)
@@ -5012,11 +5158,13 @@ void CGameClient::UpdateRenderedCharacters()
 
 				if(HasFastInputOthers && ScInputs::ImmediateOthers())
 					Pos = GetFastInputPos(i);
-				else if(g_Config.m_TcAntiPingImproved && ((CloudInputMode && FastInputOthers) || MeowInputMode || (!CloudInputMode && m_aClients[i].m_ValidAntipingSmooth)))
+				else if(g_Config.m_TcAntiPingImproved && ((CloudInputMode && FastInputOthers) || (!CloudInputMode && m_aClients[i].m_ValidAntipingSmooth)))
 					Pos = mix(m_aClients[i].m_PrevImprovedPredPos, m_aClients[i].m_ImprovedPredPos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
 
 				if(g_Config.m_TcRemoveAnti && m_pClient->m_IsLocalFrozen)
 					Pos = GetFreezePos(i);
+				else if(m_NextInput.Others())
+					Pos = GetFastInputPos(i);
 				else if(CloudInputMode && FastInputOthers && !g_Config.m_TcAntiPingImproved)
 					Pos = GetFastInputPos(i);
 				else if(HasFastInputOthers && FastInputOthers && !g_Config.m_TcAntiPingImproved)
@@ -5188,33 +5336,8 @@ void CGameClient::DetectStrongHook()
 vec2 CGameClient::GetSmoothPos(int ClientId)
 {
 	// 667client
-	if(IsMeowInputMode())
-	{
-		int PredTick = Client()->PredGameTick(g_Config.m_ClDummy);
-		float PredIntra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
-		m_MeowInput.AdjustTick(*this, ClientId, PredTick, PredIntra);
-		vec2 Pos = mix(m_aClients[ClientId].m_PrevPredicted.m_Pos, m_aClients[ClientId].m_Predicted.m_Pos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
-		m_MeowInput.GetPos(*this, ClientId, PredTick, PredIntra, Pos);
-
-		int64_t Now = time_get();
-		for(int i = 0; i < 2; i++)
-		{
-			int64_t Len = std::clamp(m_aClients[ClientId].m_aSmoothLen[i], (int64_t)1, time_freq());
-			int64_t TimePassed = Now - m_aClients[ClientId].m_aSmoothStart[i];
-			if(in_range(TimePassed, (int64_t)0, Len - 1))
-			{
-				float MixAmount = 1.f - std::pow(1.f - TimePassed / (float)Len, 1.2f);
-				int SmoothTick;
-				float SmoothIntra;
-				Client()->GetSmoothTick(&SmoothTick, &SmoothIntra, MixAmount);
-				m_MeowInput.AdjustTick(*this, ClientId, SmoothTick, SmoothIntra);
-				vec2 SmoothPos;
-				if(m_MeowInput.GetPos(*this, ClientId, SmoothTick, SmoothIntra, SmoothPos))
-					Pos[i] = SmoothPos[i];
-			}
-		}
-		return Pos;
-	}
+	if(IsMeowClientInputMode())
+		return GetMeowClientSmoothPos(ClientId);
 
 	const bool CloudInputMode = IsCloudInputMode();
 	const float FastInputOffsetTicks = CloudInputMode ? 0.0f : ScInputs::EffectiveOffsetTicks();
@@ -5265,8 +5388,8 @@ vec2 CGameClient::GetSmoothPos(int ClientId)
 vec2 CGameClient::GetFastInputPos(int ClientId)
 {
 	// 667client
-	if(IsMeowInputMode())
-		return GetSmoothPos(ClientId);
+	if(IsMeowClientInputMode())
+		return GetMeowClientFastPos(ClientId);
 
 	if(IsCloudInputMode())
 	{
@@ -5431,60 +5554,8 @@ vec2 CGameClient::GetFreezePos(int ClientId)
 		return Pos;
 	}
 
-	if(IsMeowInputMode())
-	{
-		int PredTick = Client()->PredGameTick(g_Config.m_ClDummy);
-		float PredIntra = Client()->PredIntraGameTick(g_Config.m_ClDummy);
-		m_MeowInput.AdjustTick(*this, ClientId, PredTick, PredIntra);
-		vec2 Pos = mix(m_aClients[ClientId].m_PrevPredicted.m_Pos, m_aClients[ClientId].m_Predicted.m_Pos, Client()->PredIntraGameTick(g_Config.m_ClDummy));
-		m_MeowInput.GetPos(*this, ClientId, PredTick, PredIntra, Pos);
-		CCharacter *pChar = m_PredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
-		CCharacter *pExtraChar = m_ExtraPredictedWorld.GetCharacterById(m_Snap.m_LocalClientId);
-
-		int64_t Now = time_get();
-		for(int i = 0; i < 2; i++)
-		{
-			int64_t Len = std::clamp(m_aClients[ClientId].m_aSmoothLen[i], (int64_t)1, time_freq());
-			int64_t TimePassed = Now - m_aClients[ClientId].m_aSmoothStart[i];
-			if(!in_range(TimePassed, (int64_t)0, Len - 1))
-				continue;
-
-			int AdjustTicks = 0;
-			int FreezeTime = 0;
-			if(pExtraChar && pChar)
-			{
-				AdjustTicks = pChar->m_FreezeAccumulation;
-				if(pExtraChar->m_AliveAccumulation > 0)
-					AdjustTicks -= pExtraChar->m_AliveAccumulation;
-
-				AdjustTicks = std::max(AdjustTicks, 0);
-				FreezeTime = pChar->m_FreezeTime;
-
-				AdjustTicks = std::min(FreezeTime, AdjustTicks);
-			}
-			float MixAmount;
-			if(g_Config.m_TcRemoveAnti && pChar && AdjustTicks > 0 && FreezeTime > 0)
-				MixAmount = mix(0.0f, 1.0f, 1.0f - AdjustTicks / (float)g_Config.m_TcUnfreezeLagDelayTicks);
-			else
-				MixAmount = 1.f;
-
-			int SmoothTick;
-			float SmoothIntra;
-			Client()->GetSmoothFreezeTick(&SmoothTick, &SmoothIntra, MixAmount);
-
-			if(i == 0)
-			{
-				m_SmoothTick = SmoothTick;
-				m_SmoothIntraTick = SmoothIntra;
-			}
-
-			m_MeowInput.AdjustTick(*this, ClientId, SmoothTick, SmoothIntra);
-			vec2 SmoothPos;
-			if(m_MeowInput.GetPos(*this, ClientId, SmoothTick, SmoothIntra, SmoothPos))
-				Pos[i] = SmoothPos[i];
-		}
-		return Pos;
-	}
+	if(IsMeowClientInputMode())
+		return GetMeowClientFreezePos(ClientId);
 
 	const float FastInputOffsetTicks = ScInputs::EffectiveOffsetTicks();
 	const int FastInputTicks = ScInputs::PredictionTicks(FastInputOffsetTicks);
@@ -6701,6 +6772,8 @@ bool CGameClient::CheckNewInput()
 	}
 	if(IsMeowInputMode()) // 667client
 		return m_MeowInput.CheckNewInput(m_Controls);
+	if(m_NextInput.IsActive())
+		return m_NextInput.CheckNewInput(m_Controls);
 	const bool WasJumping = m_Controls.m_aFastInput[g_Config.m_ClDummy].m_Jump != 0;
 	const bool NewInput = m_Controls.CheckNewInput();
 	m_SixInputChanged |= NewInput;

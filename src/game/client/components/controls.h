@@ -81,6 +81,7 @@ public:
 	};
 	CInputDebounceState m_aInputDebounce[NUM_DUMMIES];
 	void ApplyInputDebounce(int Dummy, CNetObj_PlayerInput &Input) const;
+	CNetObj_PlayerInput FastInputSnapshot(int Dummy) const;
 	// 667client
 
 private:

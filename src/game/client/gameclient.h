@@ -250,6 +250,7 @@ public:
 	CSnapTap m_SnapTap; // 667client
 	CCloudInput m_CloudInput; // 667client
 	CMeowInput m_MeowInput; // 667client
+	CNextInput m_NextInput;
 	CSixInput m_SixInput;
 	CFastInputLog m_FastInputLog;
 	CRunAnalyzer m_RunAnalyzer;
@@ -884,7 +885,13 @@ public:
 	bool GetDummyFastInput(CNetObj_PlayerInput &DummyFastInput, const CNetObj_PlayerInput *pDummyInputData, const class CCharacter *pDummyChar, int LocalTee, int DummyTee) const;
 	bool IsCloudInputMode() const; // 667client
 	bool IsMeowInputMode() const; // 667client
+	bool IsMeowClientInputMode() const;
 	const CNetObj_PlayerInput &FastInputData(int Dummy) const; // 667client
+	int MeowClientSelfTicks() const;
+	int MeowClientOthersTicks() const;
+	vec2 GetMeowClientFastPos(int ClientId);
+	vec2 GetMeowClientSmoothPos(int ClientId);
+	vec2 GetMeowClientFreezePos(int ClientId);
 	bool IsFastInputLocalClient(int ClientId) const; // 667client
 
 	int m_aNextChangeInfo[NUM_DUMMIES];
