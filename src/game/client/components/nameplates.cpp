@@ -35,6 +35,7 @@ public:
 	char m_aName[std::max((size_t)MAX_NAME_LENGTH, (size_t)protocol7::MAX_NAME_ARRAY_SIZE)];
 	bool m_ShowFriendMark;
 	bool m_ShowClientIndicator; // 667client
+	bool m_RiseIndicator = false;
 	bool m_ShowSpotify; // 667client
 	bool m_ShowClientId;
 	int m_ClientId;
@@ -351,12 +352,12 @@ public:
 
 	void Update(CGameClient &This, const CNamePlateData &Data) override
 	{
-		m_Texture = This.m_ClientIndicator.MonoTexture();
+		m_Texture = This.m_ClientIndicator.MonoTexture(Data.m_RiseIndicator);
 		m_Visible = Data.m_ShowClientIndicator && m_Texture.IsValid();
 		if(!m_Visible)
 			return;
 		const float Height = Data.m_FontSize * 0.65f;
-		m_Size = vec2(This.m_ClientIndicator.IconWidth(Height), Height);
+		m_Size = vec2(This.m_ClientIndicator.IconWidth(Height, Data.m_RiseIndicator), Height);
 		m_Color = ColorRGBA(1.0f, 1.0f, 1.0f, Data.m_Color.a * 0.9f);
 	}
 };
@@ -952,6 +953,7 @@ void CNamePlates::RenderNamePlateGame(vec2 Position, const CNetObj_PlayerInfo *p
 	// 667client
 	Data.m_ShowFriendMark = Data.m_ShowName && g_Config.m_ClNamePlatesFriendMark && GameClient()->m_aClients[pPlayerInfo->m_ClientId].m_Friend;
 	Data.m_ShowClientIndicator = Data.m_ShowName && GameClient()->m_ClientIndicator.IsUserInGame(pPlayerInfo->m_ClientId); // 667client
+	Data.m_RiseIndicator = Data.m_ShowClientIndicator && GameClient()->m_ClientIndicator.IsRiseInGame(pPlayerInfo->m_ClientId);
 	const auto *pMusic = GameClient()->m_ClientIndicator.MusicInGame(pPlayerInfo->m_ClientId); // 667client
 	Data.m_ShowSpotify = Data.m_ShowName && g_Config.m_ScSpotifyNameplate && pMusic && pMusic->m_Playing; // 667client
 	Data.m_ShowClientId = Data.m_ShowName && (g_Config.m_Debug || g_Config.m_ClNamePlatesIds);

@@ -811,9 +811,10 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
 			// 667client
 			if(BadgeHeight > 0.0f && GameClient()->m_ClientIndicator.IsUserInGame(pInfo->m_ClientId))
 			{
-				const float BadgeWidth = GameClient()->m_ClientIndicator.IconWidth(BadgeHeight);
+				const bool Rise = GameClient()->m_ClientIndicator.IsRiseInGame(pInfo->m_ClientId);
+				const float BadgeWidth = GameClient()->m_ClientIndicator.IconWidth(BadgeHeight, Rise);
 				const float GapStart = ScoreOffset + ScoreLength;
-				GameClient()->m_ClientIndicator.RenderIcon(GapStart + (TeeOffset - GapStart - BadgeWidth) / 2.0f, Row.y + (Row.h - BadgeHeight) / 2.0f, BadgeHeight, TextColor.a);
+				GameClient()->m_ClientIndicator.RenderIcon(GapStart + (TeeOffset - GapStart - BadgeWidth) / 2.0f, Row.y + (Row.h - BadgeHeight) / 2.0f, BadgeHeight, TextColor.a, Rise);
 			}
 			// 667client
 
@@ -1523,10 +1524,12 @@ void CScoreboard::CScoreboardPopupContext::RenderCard(CUIRect Card)
 	if(pGameClient->m_ClientIndicator.IsUserInGame(m_ClientId))
 	{
 		const float IconH = 10.0f;
-		pGameClient->m_ClientIndicator.RenderIcon(CX, Y + 1.0f, IconH);
-		CX += pGameClient->m_ClientIndicator.IconWidth(IconH) + 4.0f;
-		Label(CX, Y, Width, 12.0f, "Cecen Client", 9.5f, ColorRGBA(0.82f, 0.72f, 1.0f, 0.95f));
-		CX += pTextRender->TextWidth(9.5f, "Cecen Client") + 8.0f;
+		const bool Rise = pGameClient->m_ClientIndicator.IsRiseInGame(m_ClientId);
+		const char *pClientName = Rise ? "RISE" : "Cecen Client";
+		pGameClient->m_ClientIndicator.RenderIcon(CX, Y + 1.0f, IconH, 1.0f, Rise);
+		CX += pGameClient->m_ClientIndicator.IconWidth(IconH, Rise) + 4.0f;
+		Label(CX, Y, Width, 12.0f, pClientName, 9.5f, Rise ? ColorRGBA(0.86f, 0.88f, 0.92f, 0.95f) : ColorRGBA(0.82f, 0.72f, 1.0f, 0.95f));
+		CX += pTextRender->TextWidth(9.5f, pClientName) + 8.0f;
 		const CClientIndicator::SMusic *pMusic = pGameClient->m_ClientIndicator.MusicInGame(m_ClientId);
 		if(pMusic)
 			pGameClient->m_ClientIndicator.RenderSpotifyIcon(CX, Y + 1.0f, IconH, pMusic->m_Playing ? 1.0f : 0.5f);

@@ -1693,9 +1693,10 @@ void CMenus::RenderServerbrowserFriends(CUIRect View)
 				// 667client
 				if(GameClient()->m_ClientIndicator.IsUserOnServer(Friend.Name(), Friend.ServerInfo()))
 				{
+					const bool Rise = GameClient()->m_ClientIndicator.IsRiseOnServer(Friend.Name(), Friend.ServerInfo());
 					const float IconH = NameLabel.h * 0.85f;
-					GameClient()->m_ClientIndicator.RenderIcon(NameLabel.x, NameLabel.y + (NameLabel.h - IconH) / 2.0f, IconH);
-					NameLabel.VSplitLeft(GameClient()->m_ClientIndicator.IconWidth(IconH) + 2.0f, nullptr, &NameLabel);
+					GameClient()->m_ClientIndicator.RenderIcon(NameLabel.x, NameLabel.y + (NameLabel.h - IconH) / 2.0f, IconH, 1.0f, Rise);
+					NameLabel.VSplitLeft(GameClient()->m_ClientIndicator.IconWidth(IconH, Rise) + 2.0f, nullptr, &NameLabel);
 				}
 				// 667client
 				Ui()->DoLabel(&NameLabel, Friend.Name(), FontSize - 1.0f, TEXTALIGN_ML);
